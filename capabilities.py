@@ -3,6 +3,7 @@ from collections import defaultdict, Counter
 from datetime import datetime, timezone
 from statistics import median
 import math
+import json
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
@@ -96,15 +97,20 @@ def run(aid,p):
             available=timestamp(x['available_at']);observed=timestamp(x['observed_at'])
             if observed>available:raise ValueError('Observation occurs after declared availability')
             if available<=now:obs.append(x)
-        return result('evidence_dossier',{'facts':sorted(obs,key=lambda x:x['observed_at']),'confirmed_cause':None,'next_step':'Review competing hypotheses with the service owner'},evidence=[x['id'] for x in obs],limitations=['No causal conclusion is generated from correlations'])
+        return result('evidence_dossier',{'facts':sorted(obs,key=lambda x:timestamp(x['observed_at'])),'confirmed_cause':None,'next_step':'Review competing hypotheses with the service owner'},evidence=[x['id'] for x in obs],limitations=['No causal conclusion is generated from correlations'])
     if aid=='2.11':
         if 'feedback' not in p:return need('feedback [{recommendation_id,decision,reason,outcome,version}]')
         return result('descriptive',{'decisions':dict(Counter(x.get('decision','unknown') for x in p['feedback'])),'records':p['feedback']},limitations=['Acceptance is not effectiveness; no policy is learned from acceptance alone'])
     if aid=='3.03':
         if p.get('scan_complete') is not True or 'dependencies' not in p or 'advisories' not in p or not p.get('database_as_of'):return need('dependencies [{ecosystem,name,version}]','advisories [{id,ecosystem,name,affected_versions}]','scan_complete','database_as_of')
+        database_at=timestamp(p['database_as_of'])
+        decision=timestamp(p['decision_at']) if p.get('decision_at') else datetime.now(timezone.utc)
+        if database_at>decision:raise ValueError('Advisory database is not available at decision time')
+        if not isinstance(p['dependencies'],list) or not isinstance(p['advisories'],list):raise ValueError('Dependencies and advisories must be lists')
         matches=[];unsupported=[]
         for a in p['advisories']:
             if 'affected_versions' not in a:unsupported.append(a.get('id'));continue
+            if not isinstance(a['affected_versions'],list) or not all(isinstance(v,str) for v in a['affected_versions']):raise ValueError('affected_versions must be a list of version strings')
             for d in p['dependencies']:
                 if d['ecosystem']==a['ecosystem'] and d['name']==a['name'] and d['version'] in a['affected_versions']:matches.append({'dependency':d,'advisory_id':a['id']})
         return result('review' if matches else 'unknown' if unsupported else 'no_known_match',{'matches':matches,'unsupported_advisories':unsupported,'database_as_of':p['database_as_of']},limitations=['Exact-version matching only; affected ranges, transitive SBOM completeness and freshness policy require a proper scanner'])
@@ -112,24 +118,31 @@ def run(aid,p):
         if 'expected_config' not in p or 'observed_config' not in p or not p.get('reference_version'):return need('expected_config','observed_config','reference_version')
         def flatten(obj,prefix=''):
             out={}
-            for k,v in obj.items():
-                path=prefix+'.'+k if prefix else k
-                out.update(flatten(v,path)) if isinstance(v,dict) else out.update({path:v})
+            if isinstance(obj,dict) and obj:
+                for k,v in obj.items():
+                    if not isinstance(k,str):raise ValueError('Configuration keys must be strings')
+                    path=prefix+'/'+k.replace('~','~0').replace('/','~1')
+                    out.update(flatten(v,path))
+            else:out[prefix]=obj
             return out
         exp,obs=flatten(p['expected_config']),flatten(p['observed_config']);approved=set(p.get('approved_paths',[]));ignored=set(p.get('ignored_paths',[]))
-        diff=[{'path':k,'expected':exp.get(k),'observed':obs.get(k),'approved':k in approved} for k in sorted(exp.keys()|obs.keys()) if k not in ignored and (k not in exp or k not in obs or exp[k]!=obs[k])]
-        return result('differences',{'diff':diff,'reference_version':p.get('reference_version')},limitations=['Differences need owner adjudication; approved paths are supplied by the operator'])
+        diff=[{'path':k,'expected':exp.get(k),'observed':obs.get(k),'expected_present':k in exp,'observed_present':k in obs,'approved':k in approved} for k in sorted(exp.keys()|obs.keys()) if k not in ignored and (k not in exp or k not in obs or json.dumps(exp[k],sort_keys=True,allow_nan=False)!=json.dumps(obs[k],sort_keys=True,allow_nan=False))]
+        return result('differences',{'diff':diff,'reference_version':p.get('reference_version'),'path_convention':'JSON Pointer; empty objects preserved; arrays compared atomically'},limitations=['Differences need owner adjudication; approved/ignored paths are exact JSON Pointers supplied by the operator'])
     if aid=='3.05':
         if p.get('scan_complete') is not True or 'iac_findings' not in p:return need('scanner output iac_findings','scan_complete','scanner_version')
         return result('scanner_report',{'findings':p['iac_findings'],'scanner_version':p.get('scanner_version')},limitations=['Consumes scanner findings; does not implement or install Checkov/tfsec'])
     if aid=='3.12':
-        checks=p.get('rollback_checks',{}); required=['artifact','procedure_test','schema_compatibility','dependencies','permissions','health_criteria'];now=datetime.now(timezone.utc);states={}
+        if not p.get('decision_at') or not isinstance(p.get('target_context'),dict) or not all(p['target_context'].get(k) for k in ('environment','artifact','procedure')):return need('decision_at','target_context {environment,artifact,procedure}')
+        checks=p.get('rollback_checks',{}); required=['artifact','procedure_test','schema_compatibility','dependencies','permissions','health_criteria'];now=timestamp(p['decision_at']);states={}
         for k in required:
             c=checks.get(k,{});state=c.get('passed')
             if type(state) is not bool:state=None
             if not c.get('evidence_id'):state=None
-            if not c.get('valid_until'):state=None
-            elif timestamp(c['valid_until'])<=now:state=None
+            if c.get('target_context')!=p['target_context']:state=None
+            if not all(c.get(t) for t in ('observed_at','available_at','valid_until')):state=None
+            else:
+                observed,available,expires=(timestamp(c[t]) for t in ('observed_at','available_at','valid_until'))
+                if not observed<=available<=now<expires:state=None
             states[k]={'passed':state,'evidence_id':c.get('evidence_id')}
         status='not_ready' if any(x['passed'] is False for x in states.values()) else 'unknown' if any(x['passed'] is None for x in states.values()) else 'ready_for_human_review'
         return result(status,{'checks':states},limitations=['Readiness is not a probability of restoration'])

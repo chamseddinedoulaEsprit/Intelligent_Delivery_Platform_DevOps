@@ -48,6 +48,8 @@ La forme CSV ne contient pas tous les éléments métier pour vérifier l’iden
 
 ## Contraintes v2.1
 
+Extension après troisième audit : cibles binaires strictement 0/1 ; `affected_versions` liste de chaînes et date advisory validée ; tri des observations en UTC. Pour 3.04, chemins JSON Pointer exacts, objets vides et absent/null distingués, tableaux atomiques. Pour 3.12, `decision_at`, contexte `{environment,artifact,procedure}` et preuves du même contexte satisfaisant `observed_at <= available_at <= decision_at < valid_until` sont nécessaires. Voir `lab/README.md` pour la convention complète.
+
 Les résolutions de 1.08 portent `resolution_available_at`. La référence 3.04 porte `reference_version`. Les preuves 3.12 portent un booléen strict, une identité et `valid_until`. Les runs 4.04 portent `finished_at`; la période suit la convention semi-ouverte `[début, fin)`. Tous ces instants comportent un fuseau.
 
 Entraînement : `--dataset-as-of` limite aussi la maturité des labels du test. L’inférence exige un modèle disponible à l’instant de décision; une version créée après cet instant est refusée. Les données et calculs de features fournis restent non vérifiés; ni les empreintes ni la chronologie ne prouvent leur justesse.

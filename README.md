@@ -1,4 +1,6 @@
-# Delivery Lab v2.1 — correction après audit
+# Delivery Lab v2.2 — laboratoire local Voting App
+
+Le laboratoire Voting App et les corrections du troisième audit sont décrits dans [lab/README.md](lab/README.md). Résultats réellement exécutés : [lab/results/REPORT.md](lab/results/REPORT.md), avec distinction des scénarios bloqués par Docker. Les contrats de diff utilisent désormais JSON Pointer ; la checklist exige contexte cible et dates de preuve.
 
 Le catalogue conserve les 15 idées sélectionnées et les 12 idées de secours. **Le kit ne prétend plus que 27 modèles entraînés sur une même table réalisent les 27 objectifs.**
 

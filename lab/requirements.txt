@@ -1,0 +1,5 @@
+-r ../requirements.txt
+python-socketio==5.11.4
+Flask==3.0.3
+redis==5.0.8
+requests==2.32.3

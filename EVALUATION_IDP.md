@@ -1,6 +1,6 @@
 # Évaluation critique des 27 idées — Intelligent Delivery Platform
 
-> Évaluation historique de la première implémentation. Le dépôt a été modifié depuis. Pour l’état actuel, consulter [la réévaluation v2](EVALUATION_IDP_V2.md). Les constats de code ci-dessous ne doivent pas être appliqués tels quels à la version actuelle.
+> Évaluation historique de la première implémentation. Le dépôt a été modifié depuis. Pour l’état actuel, consulter [la troisième évaluation](EVALUATION_IDP_V3.md). Les constats de code ci-dessous ne doivent pas être appliqués tels quels à la version actuelle.
 
 Évaluation du 2 octobre 2026, à partir du texte joint, du code et du CSV présents dans le dépôt. Aucun pipeline réel n’a été appelé, aucun modèle réentraîné et aucune performance métier mesurée. Les outils proposés ci-dessous ne sont pas présentés comme installés ou connectés.
 

@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+voting-app/
+lab/worktree/
+lab/controller/
+lab/runs/
+lab/results/
+lab/.docker/

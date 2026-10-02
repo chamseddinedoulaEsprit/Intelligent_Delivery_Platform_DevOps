@@ -57,6 +57,10 @@ def train_real(aid,csv,dataset_as_of=None):
     missing=[k for k in required if k not in df]
     if missing:raise ValueError('Missing columns: '+', '.join(missing))
     if df[required].isna().any().any():raise ValueError('Required data are incomplete. Resolve or explicitly exclude cases with an audited policy; no automatic row deletion')
+    if aid != '1.01':
+        labels=pd.to_numeric(df[spec['target']],errors='coerce')
+        if labels.isna().any() or not labels.isin([0,1]).all():raise ValueError('Invalid binary target: only 0/1 are allowed')
+        df[spec['target']]=labels.astype(int)
     for col in ('decision_at','features_available_at','label_available_at'):df[col]=_date(df[col])
     if (df.features_available_at>df.decision_at).any():raise ValueError('Future features detected: features_available_at is after decision_at')
     if (df.label_available_at<df.decision_at).any():raise ValueError('Outcome label must not precede the decision for these contracts')

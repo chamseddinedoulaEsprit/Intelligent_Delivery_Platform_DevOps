@@ -1,3 +1,11 @@
+# v2.2 — laboratoire Voting App et troisième audit
+
+- Domaines binaires contrôlés, advisories typés/datés, chronologie UTC, diff JSON Pointer préservant les objets vides et checklist contextualisée à un instant explicite.
+- Laboratoire Compose isolé, checkout upstream épinglé, contrôleur d'injections et snapshots de preuves sans références privées.
+- Baseline de signatures et agent déterministe à outils en lecture seule ; aucun LLM exécuté.
+- 20 tests de régression passent dans un venv isolé ; configuration Compose validée. Trois scénarios hors Docker évalués ; six scénarios conteneurisés bloqués avant build par l'échec Hyper-V du moteur.
+- Résultats et limites dans lab/results/REPORT.md. Aucun parcours applicatif complet, rollback général ni gain de MTTR humain validé.
+
 # v2.1 — seconde évaluation
 
 Cinq défauts reproduits et corrigés : booléens de readiness, disponibilité des résolutions, disponibilité des modèles, filtrage des périodes et référence de configuration. Contrôles complémentaires sur fuseaux, observations, complétude des scans et maturité des labels. 11 tests logiciels réussis; aucune performance métier revendiquée.

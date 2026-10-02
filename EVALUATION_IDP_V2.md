@@ -1,5 +1,7 @@
 # Réévaluation critique — Intelligent Delivery Platform v2
 
+> Rapport historique sur la v2. Les corrections ultérieures de la v2.1 sont examinées dans [la troisième évaluation](EVALUATION_IDP_V3.md). Plusieurs défauts décrits ci-dessous sont désormais corrigés.
+
 État du dépôt examiné le 2 octobre 2026. Cette réévaluation remplace les conclusions techniques de `EVALUATION_IDP.md`, qui décrivait la première implémentation. Elle porte sur les 27 idées du texte joint et sur le code actuel, notamment `model_lab.py`, `capabilities.py`, `CONTRACTS.md`, `README.md`, les exemples, templates et tests.
 
 **Verdict général :** la v2 corrige plusieurs erreurs de conception importantes. Les capacités sont mieux séparées, certaines limites sont explicitement affichées et les méthodes correspondent davantage aux objectifs. Le projet reste cependant un ensemble de prototypes locaux, sans preuve de performance, de causalité, de sûreté opérationnelle ou de bénéfice sur des pipelines réels. La prochaine étape justifiée est un replay hors ligne sur des données auditées, puis une observation en lecture seule ; les gates bloquants ou remédiations automatiques ne sont pas justifiés par les éléments disponibles.

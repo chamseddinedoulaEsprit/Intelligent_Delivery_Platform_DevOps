@@ -17,7 +17,7 @@ class Corrections(unittest.TestCase):
   r=cap.impact({'source':'a','nodes':{'a':1,'b':2},'edges':[['a','b'],['b','a']]})
   self.assertEqual(r['output']['potentially_affected'],['b'])
  def test_unknowns_and_flaky(self):
-  self.assertEqual(cap.run('3.12',{})['status'],'unknown')
+  self.assertEqual(cap.run('3.12',{})['status'],'needs_data')
   self.assertEqual(cap.run('3.03',{})['status'],'needs_data')
   p=example('1.04');p['test_attempts'][1]['outcome']='fail'
   self.assertEqual(cap.run('1.04',p)['output']['suspects'],[])
@@ -30,8 +30,8 @@ class Corrections(unittest.TestCase):
    lab.REGISTRY=Path(d)/'models';csv=Path(d)/'verified_fixture.csv'
    rows=[]
    for i in range(100):
-    when=pd.Timestamp('2026-01-01',tz='UTC')+pd.Timedelta(days=i)
-    rows.append({'entity_id':str(i),'group_id':'g'+str(i),'decision_at':when.isoformat(),'features_available_at':when.isoformat(),'label_available_at':(when+pd.Timedelta(hours=1)).isoformat(),'failure_category':'dependency' if i%2 else 'infra','log_text':'package version conflict' if i%2 else 'runner disk full'})
+    when=pd.Timestamp('2026-01-01',tz='UTC')+timedelta(days=i)
+    rows.append({'entity_id':str(i),'group_id':'g'+str(i),'decision_at':when.isoformat(),'features_available_at':when.isoformat(),'label_available_at':(when+timedelta(hours=1)).isoformat(),'failure_category':'dependency' if i%2 else 'infra','log_text':'package version conflict' if i%2 else 'runner disk full'})
    pd.DataFrame(rows).to_csv(csv,index=False)
    rows[-1]['label_available_at']='2027-01-01T00:00:00Z';pd.DataFrame(rows).to_csv(csv,index=False)
    manifest=lab.train_real('1.01',csv,'2026-05-01T00:00:00Z');model,version=lab.version_path('real','1.01');before=hashlib.sha256(model.read_bytes()).hexdigest()
@@ -52,10 +52,11 @@ class Corrections(unittest.TestCase):
  def test_readiness_strict_boolean(self):
   keys=['artifact','procedure_test','schema_compatibility','dependencies','permissions','health_criteria']
   until=(datetime.now(timezone.utc)+timedelta(days=1)).isoformat()
+  now=datetime.now(timezone.utc).isoformat();target={'environment':'test','artifact':'image','procedure':'p1'}
   for value in ('false','true',1,0,[],{}):
-   p={'rollback_checks':{k:{'passed':value,'evidence_id':k,'valid_until':until} for k in keys}}
+   p={'decision_at':now,'target_context':target,'rollback_checks':{k:{'passed':value,'evidence_id':k,'valid_until':until,'observed_at':now,'available_at':now,'target_context':target} for k in keys}}
    self.assertEqual(cap.run('3.12',p)['status'],'unknown')
-  p={'rollback_checks':{k:{'passed':True,'evidence_id':k,'valid_until':until} for k in keys}}
+  p={'decision_at':now,'target_context':target,'rollback_checks':{k:{'passed':True,'evidence_id':k,'valid_until':until,'observed_at':now,'available_at':now,'target_context':target} for k in keys}}
   self.assertEqual(cap.run('3.12',p)['status'],'ready_for_human_review')
   p['rollback_checks']['artifact']['passed']=False
   self.assertEqual(cap.run('3.12',p)['status'],'not_ready')
