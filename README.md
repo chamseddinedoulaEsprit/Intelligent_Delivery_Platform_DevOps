@@ -1,3 +1,5 @@
+Nouvelle evaluation des diagnostics Ollama avec preuves identifiees : [protocole](lab/EVIDENCE.md), [rapport separe](lab/results/evidence-20261002/sealed/REPORT.md).
+
 # Delivery Lab v2.2 — laboratoire local Voting App
 
 L’intégration locale des modèles Ollama et la comparaison des trois politiques sont documentées dans [lab/OLLAMA.md](lab/OLLAMA.md). Les diagnostics LLM, erreurs et traces sont enregistrés dans une campagne distincte.

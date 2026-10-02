@@ -1,3 +1,5 @@
+La nouvelle iteration avec preuves explicites et variantes Llama A/B : [EVIDENCE.md](EVIDENCE.md), [rapport separe](results/evidence-20261002/sealed/REPORT.md). Les 19 cas precedents deviennent des cas de developpement et de regression.
+
 # Laboratoire local IDP / Docker Example Voting App
 
 La politique LLM locale, les modèles installés et les commandes de comparaison sont décrits dans [OLLAMA.md](OLLAMA.md). Elle s’ajoute aux deux politiques actuelles. [Rapport Ollama séparé](results/llm-20261002/comparison/REPORT.md) ; campagnes antérieures conservées.

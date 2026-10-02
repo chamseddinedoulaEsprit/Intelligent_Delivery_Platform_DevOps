@@ -1,0 +1,49 @@
+# Preuves explicites : nouvelle itération locale
+
+La baseline et l’agent déterministe restent les références. Qwen est suspendu pour le diagnostic principal et conservé uniquement pour l’investigation des références. Llama est comparé en mode adaptatif et avec une collecte fixe de six sources. Aucun modèle n’est téléchargé ou entraîné.
+
+Depuis PowerShell, entrer dans Ubuntu avec `wsl -d Ubuntu`, puis exécuter ces commandes dans **bash Linux** :
+
+```bash
+cd /mnt/c/Users/chams/OneDrive/Bureau/projetPIDEV/Intelligent_Delivery_Platform_DevOps
+test "$(uname -s)" = Linux
+.venv-wsl/bin/python --version
+docker compose version
+bash lab/start_ollama_local.sh
+export IDP_LAB_BATCH=evidence-20261002
+.venv-wsl/bin/python -m lab.evidence_audit
+.venv-wsl/bin/python -m lab.evidence_validate
+.venv-wsl/bin/python -m lab.evidence_campaign develop
+.venv-wsl/bin/python -m lab.evidence_campaign develop --iteration filtered
+.venv-wsl/bin/python -m lab.evidence_campaign prepare
+.venv-wsl/bin/python -m lab.evidence_campaign verify
+.venv-wsl/bin/python -m lab.evidence_campaign run
+.venv-wsl/bin/python -m lab.evidence_report
+.venv-wsl/bin/python -m lab.evidence_findings
+```
+
+La campagne livrée est déjà exécutée ; `run` reprend uniquement les diagnostics absents et conserve les erreurs. Ne pas relancer `audit` pour remplacer les empreintes d’une campagne existante. Pour une nouvelle campagne, choisir un autre `IDP_LAB_BATCH`. `prepare` refuse une campagne déjà préparée ou figée. Un changement de code, de prompt, de preuve, de corpus ou de paramètres après le gel bloque `verify` : reclasser le lot en développement et créer un autre lot avant une nouvelle mesure finale.
+
+Les traces `development/diagnostics` correspondent à la première version v4 archivée dans `runtime/evidence_llm-v4.py`. La version livrée v4.1 est retestée dans `development/filtered`. Relancer aujourd’hui `develop` sur un nouveau batch exécute v4.1 ; cela ne reproduit pas à l’identique l’ancien code v4. Les erreurs et timeouts de cette première étape sont conservés. Après l’accumulation observée de cache/swap, le protocole v4.1 décharge et précharge le modèle avant chaque diagnostic, puis le décharge. Les ressources et durées de préchargement sont tracées séparément et ajoutées au coût total exporté.
+
+Le Python utilisé est `.venv-wsl/bin/python`, distinct de `.venv/Scripts/python.exe`. Les dépendances locales sont dans `requirements.ollama.lock.txt`. Docker utilise le contexte Linux courant et le socket Unix de WSL ; aucune commande ne dépend de Hyper-V ou d’un chemin Windows `npipe`.
+
+Les fichiers `evidence_llm.py`, `evidence_campaign.py`, `evidence_report.py` et `test_evidence.py` constituent une nouvelle version. Les anciennes politiques `llm.py` et `agent.py` ainsi que leurs rapports restent inchangées.
+
+Une observation fournie contient `evidence_id`, `origin`, `timestamp`, `available_at`, `timestamp_kind` et `content`. Un ID est stable pour le même run, la même origine et le même contenu/datage. Une date absente est explicitement la disponibilité du snapshot, sans prétendre connaître l’heure de l’événement. Les dates avec fuseau sont comparées en UTC ; les observations postérieures à la décision sont écartées. Les six outils sont limités aux fichiers de la vue du run, avec validation des arguments, protection des liens symboliques, budget et délai global. Les contrôleurs privés et labels ne sont jamais des outils.
+
+La sortie finale ne contient que `category`, `evidence_ids`, `justification`, `missing_information`, `next_check`, `abstention_reason`. Aucun remplacement de référence, fallback déterministe ou réparation automatique. Les requêtes API et réponses brutes sont conservées ; les traces ne demandent ni n’enregistrent un raisonnement privé. La validité d’un ID ne suffit pas à valider une justification : `HUMAN_REVIEW.md` définit la revue à effectuer.
+
+Le lot précédent de 19 cas est entièrement reclassé développement/régression. Les appels réels sélectionnés servent à reproduire ses défauts, les tests à client simulé à vérifier les limites du logiciel. Le nouveau lot contient 16 instances de probes/transformation, avec des familles apparentées documentées : contraintes pip, paramètres Redis/PostgreSQL, erreurs du handler, assertions avec queue factice, parcours sain, GET sain, manque/corrélation des preuves et processus isolés arrêtés. Les six tentatives d’un contrat ne sont pas six incidents.
+
+Le corpus contient exclusivement des documents de développement antérieurs ; les résolutions non vérifiées sont retirées du texte structuré. Aucune solution du nouveau scénario ni prédiction de la baseline n’entre dans la collecte fixe. Le test est créé après le développement, avec snapshots figés et disponibles au moment de décision. Il mesure un transfert entre instances contrôlées de familles déjà connues, pas une généralisation à des familles entièrement nouvelles. Une future évaluation doit réserver des incidents chronologiquement ultérieurs et des groupes indépendants, exclure doublons et documents contenant leurs solutions, puis faire vérifier les labels par les responsables de service.
+
+Les probes sont des conteneurs jetables sur les images locales avec `--pull=never`, sans changement des services principaux. Un probe sain vérifie un nouveau vote jusqu’au worker, PostgreSQL et au flux Socket.IO ; le second ne valide que GET. Aucun nouveau déploiement ni restauration applicative n’est revendiqué. Les anciennes validations `source_only` restent des validations de fichiers.
+
+Artefacts : [rapport séparé](results/evidence-20261002/sealed/REPORT.md), `audit-before-changes.json`, `software-validation.json`, `development/diagnostics/`, `sealed/manifest.json`, `sealed/config.json`, `sealed/order.json`, `sealed/controller/executions/`, `sealed/diagnostics/`, `sealed/evaluation.json`, `sealed/cases.csv`, `sealed/human-review.csv`.
+
+Campagne exécutée : 53 tests logiciels passent, Compose est valide, 64 diagnostics sont enregistrés sur 16 instances contrôlées, sans timeout dans le lot final. Scores de catégorie et validation complète : baseline 10/16, agent déterministe 10/16, Llama adaptatif 9/16, collecte fixe avec Llama 10/16. Les deux variantes Llama ont chacune 16 schémas et listes d’IDs valides, mais seulement 14 réponses acceptées par toutes les règles. La collecte fixe échoue sur les trois cas ambigus. La revue humaine reste non mesurée ; aucun gagnant final n’est choisi.
+
+`evidence_findings` ajoute uniquement une lecture après scoring : les tentatives refusées, les abstentions brutes/acceptées et les liens de provenance. Il ne modifie ni les labels ni les politiques ni les scores. Les 12 noms de familles forment 8 composantes lorsqu’on réunit les transformations avec leurs sources, sans les assimiler à des incidents indépendants. Les fichiers `findings.json` et le complément du rapport explicitent ces limites.
+
+Protocole natif : [Ollama tool calling](https://docs.ollama.com/capabilities/tool-calling). Schéma structuré, paramètres et compteurs : [API chat](https://docs.ollama.com/api/chat).

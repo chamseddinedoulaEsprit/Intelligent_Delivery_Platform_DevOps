@@ -1,3 +1,9 @@
+# Preuves explicites et comparaison A/B — 2026-10-02
+
+- Analyse des traces historiques, IDs de preuves stables et sortie simplifiée avec validation stricte.
+- Deux variantes locales Llama : choix adaptatif des outils et collecte fixe sans prédiction préalable.
+- Qwen réservé à l’investigation des références ; 19 anciens cas reclassés développement/régression.
+- Nouveau lot figé de probes et transformations, traces réelles et revue humaine séparées des tests simulés.
 # Intégration Ollama et comparaison figée — 2026-10-02
 
 - Politique LLM distincte avec vrais appels natifs, outils en lecture seule, schéma final validé, budget, délai, bornes de résultats, refus des appels invalides/répétés et absence de fallback déterministe.
