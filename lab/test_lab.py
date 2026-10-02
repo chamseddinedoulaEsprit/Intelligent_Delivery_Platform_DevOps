@@ -1,6 +1,7 @@
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 from .agent import ReadOnlyTools,diagnose
 from .common import save,sha
 
@@ -41,6 +42,23 @@ class AgentBoundaries(unittest.TestCase):
                 dict(id='future',text='dependency error',available_at='2027-01-01T00:00:00Z')]})
             r=ReadOnlyTools(path).call('search_incidents','dependency error')
             self.assertEqual(r['status'],'unknown')
+
+
+class CampaignIsolation(unittest.TestCase):
+    def test_old_source_only_runs_never_become_new_docker_validations(self):
+        from . import evaluation
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);private=root/'private';runs=root/'runs';results=root/'results'
+            for rid,batch in [('old',''),('new','linux-batch')]:
+                save(private/'references'/f'{rid}.json',dict(run_id=rid,batch=batch,scenario='incomplete',split='evaluation'))
+                save(runs/rid/'pipeline.json',dict(run_id=rid,status='unknown',failure_phase='redacted',stages=[],application_status='not_executed'))
+                save(runs/rid/'restoration.json',dict(status='source_only',source_restoration='passed',docker_restoration='not_executed'))
+            with patch.multiple(evaluation,PRIVATE=private,RUNS=runs,RESULTS=results,BATCH='linux-batch'):
+                report=evaluation.evaluate()
+            self.assertEqual([e['run_id'] for e in report['executions']],['new'])
+            self.assertFalse(report['executions'][0]['docker_build_executed'])
+            self.assertFalse(report['executions'][0]['application_restoration_verified'])
+            self.assertNotIn('old |',(results/'REPORT.md').read_text(encoding='utf-8'))
 
 
 if __name__=='__main__':unittest.main()

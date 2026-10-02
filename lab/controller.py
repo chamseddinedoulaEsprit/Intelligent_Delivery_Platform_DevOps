@@ -9,7 +9,7 @@ import time
 import uuid
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from .common import APP, LAB, WORK, PRIVATE, RUNS, RESULTS, ROOT, PROJECT, utc, save, read, sha, command, docker, compose
+from .common import APP, LAB, WORK, PRIVATE, RUNS, RESULTS, ROOT, PROJECT, BATCH, utc, save, read, sha, command, docker, compose
 
 SCENARIOS={
     'healthy':('none','application'), 'bad-dependency':('dependency','build'),
@@ -38,7 +38,7 @@ def prepare():
     needle='Redis(host="redis", db=0, socket_timeout=5)'
     if needle not in original:raise RuntimeError('Unsupported upstream Redis implementation; inspect the pinned source')
     vote.write_text(original.replace(needle,'Redis(host=os.getenv("IDP_REDIS_HOST", "redis"), db=0, socket_timeout=5)'),encoding='utf-8')
-    commit=command(['git','-C',str(APP),'rev-parse','HEAD'])
+    commit=command(['git','-c',f'safe.directory={APP}','-C',str(APP),'rev-parse','HEAD'])
     if commit['returncode']!=0:raise RuntimeError(commit['stderr'])
     config={'services':{
         'vote':{'build':{'context':str(WORK/'vote'),'target':'final'},'image':'idp-voting-vote:healthy','ports':['127.0.0.1:18080:80'],
@@ -56,7 +56,7 @@ def prepare():
     tracked=['vote/app.py','vote/requirements.txt']
     save(PRIVATE/'base-files.json',{name:(WORK/name).read_text(encoding='utf-8') for name in tracked})
     save(PRIVATE/'source.json',dict(repository='https://github.com/dockersamples/example-voting-app',commit=commit['stdout'].strip(),
-        prepared_at=utc(),adaptation='Redis host configurable via IDP_REDIS_HOST in owned copy only',project=PROJECT))
+        prepared_at=utc(),adaptation='Redis host configurable via IDP_REDIS_HOST in owned copy only',project=PROJECT,batch=BATCH,python_executable=sys.executable,execution_platform=sys.platform))
     save(LAB/'provenance.json',read(PRIVATE/'source.json'))
     return read(PRIVATE/'source.json')
 
@@ -76,11 +76,16 @@ def doctor():
     for port in (8000,18080,18081,11434,1234):
         with socket.socket() as s:s.settimeout(.3);info['ports'][str(port)]=s.connect_ex(('127.0.0.1',port))==0
     info['model_executables']={k:shutil.which(k) for k in ('ollama','llama-server','lmstudio')}
-    backend=Path.home()/'AppData'/'Local'/'Docker'/'log'/'host'/'com.docker.backend.exe.log'
-    try:
-        errors=[line for line in backend.read_text(encoding='utf-8',errors='replace').splitlines() if 'engine failed to start' in line or 'Hyper-V is not supported' in line or 'NotAvailable' in line and 'Hyper-V' in line]
-        info['docker_startup_errors']=errors[-5:]
-    except OSError as e:info['docker_startup_log_error']=str(e)
+    info['execution_platform']=sys.platform
+    info['batch']=BATCH
+    info['docker_context']=docker('context','show',timeout=10)
+    info['docker_endpoint']=docker('context','inspect',timeout=10)
+    if sys.platform=='win32':
+        backend=Path.home()/'AppData'/'Local'/'Docker'/'log'/'host'/'com.docker.backend.exe.log'
+        try:
+            errors=[line for line in backend.read_text(encoding='utf-8',errors='replace').splitlines() if 'engine failed to start' in line or 'Hyper-V is not supported' in line or 'NotAvailable' in line and 'Hyper-V' in line]
+            info['docker_startup_errors']=errors[-5:]
+        except OSError as e:info['docker_startup_log_error']=str(e)
     import urllib.request
     for name,url in [('ollama','http://127.0.0.1:11434/api/tags'),('local_openai_compatible','http://127.0.0.1:1234/v1/models')]:
         try:
@@ -95,7 +100,7 @@ def inject(name,split='evaluation'):
     if (PRIVATE/'active.json').exists():raise RuntimeError('An injection is active: restore before another injection')
     run_id=uuid.uuid4().hex;cat,phase=SCENARIOS[name]
     record=dict(run_id=run_id,scenario=name,expected_category=cat,expected_phase=phase,split=split,
-        injected_at=utc(),commit=read(PRIVATE/'source.json')['commit'],attempt=1)
+        injected_at=utc(),commit=read(PRIVATE/'source.json')['commit'],attempt=1,batch=BATCH,execution_platform=sys.platform,python_executable=sys.executable)
     config=read(PRIVATE/'base-compose.json')
     if name=='bad-dependency':
         (WORK/'vote'/'requirements.txt').write_text('Flask==0.0.0\nRedis\ngunicorn\n',encoding='utf-8')
@@ -163,7 +168,7 @@ def run_pipeline():
         engine=docker('info','--format','{{.ServerVersion}}',timeout=15);stages.append(dict(name='engine_check',**engine))
         if engine['returncode']!=0:record.update(status='blocked',failure_phase='environment')
         else:
-            build=compose('build','--progress','plain',timeout=900);stages.append(dict(name='build',**build))
+            build=compose('--progress','plain','build',timeout=900);stages.append(dict(name='build',**build))
             if build['returncode']!=0:record.update(status='failed',failure_phase='build')
             else:
                 deploy=compose('up','-d','--wait','--wait-timeout','100',timeout=150);stages.append(dict(name='deployment',**deploy))
@@ -290,7 +295,7 @@ def execute(name,split='evaluation'):
                 available_at=utc(),text=json.dumps(logs,ensure_ascii=False)[:6000],
                 resolution='Controller restored the laboratory; verify individual restoration record before reuse'))
         return record
-    finally:restore(check_app=name in ('healthy','redis-config','worker-stop','broken-release','slow-stage'))
+    finally:restore(check_app=name in ('healthy','bad-dependency','redis-config','worker-stop','broken-release','slow-stage'))
 
 
 def main():
@@ -309,11 +314,13 @@ def main():
         out=diagnostics(rid)
     elif a.action=='restore':out=restore(a.check_app)
     elif a.action=='start':
-        require_prepared();out=dict(build=compose('build',timeout=900));
+        require_prepared();out=dict(build=compose('--progress','plain','build',timeout=900));
         if out['build']['returncode']==0:out['deployment']=compose('up','-d','--wait','--wait-timeout','100',timeout=150)
+        save(RESULTS/'start.json',out)
     elif a.action=='verify':
         from .application_checks import journey
-        out=journey()
+        out=journey(trace_queue=True)
+        save(RESULTS/'verify.json',out)
     elif a.action=='stop':out=compose('down',timeout=60) # Never remove volumes or resources from other projects.
     elif a.action=='suite':
         names=['failing-test','flaky-test','incomplete'] if a.offline else list(SCENARIOS)

@@ -2,7 +2,7 @@
   "services": {
     "vote": {
       "build": {
-        "context": "C:\\Users\\chams\\OneDrive\\Bureau\\projetPIDEV\\Intelligent_Delivery_Platform_DevOps\\lab\\worktree\\vote",
+        "context": "/mnt/c/Users/chams/OneDrive/Bureau/projetPIDEV/Intelligent_Delivery_Platform_DevOps/lab/worktree/vote",
         "target": "final"
       },
       "image": "idp-voting-vote:healthy",
@@ -31,7 +31,7 @@
     },
     "result": {
       "build": {
-        "context": "C:\\Users\\chams\\OneDrive\\Bureau\\projetPIDEV\\Intelligent_Delivery_Platform_DevOps\\lab\\worktree\\result"
+        "context": "/mnt/c/Users/chams/OneDrive/Bureau/projetPIDEV/Intelligent_Delivery_Platform_DevOps/lab/worktree/result"
       },
       "image": "idp-voting-result:healthy",
       "ports": [
@@ -56,7 +56,7 @@
     },
     "worker": {
       "build": {
-        "context": "C:\\Users\\chams\\OneDrive\\Bureau\\projetPIDEV\\Intelligent_Delivery_Platform_DevOps\\lab\\worktree\\worker"
+        "context": "/mnt/c/Users/chams/OneDrive/Bureau/projetPIDEV/Intelligent_Delivery_Platform_DevOps/lab/worktree/worker"
       },
       "image": "idp-voting-worker:healthy",
       "depends_on": {

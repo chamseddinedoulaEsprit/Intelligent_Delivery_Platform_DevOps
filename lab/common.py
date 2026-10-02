@@ -2,6 +2,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 import hashlib
 import json
+import os
+import re
 import subprocess
 import time
 
@@ -11,7 +13,10 @@ APP = ROOT/'voting-app'
 WORK = LAB/'worktree'
 PRIVATE = LAB/'controller'
 RUNS = LAB/'runs'
-RESULTS = LAB/'results'
+BATCH = os.environ.get('IDP_LAB_BATCH', '')
+if BATCH and not re.fullmatch(r'[A-Za-z0-9_-]+', BATCH):
+    raise ValueError('IDP_LAB_BATCH must be a safe directory name')
+RESULTS = LAB/'results'/BATCH if BATCH else LAB/'results'
 PROJECT = 'idp-voting-lab'
 
 
@@ -43,7 +48,8 @@ def command(args, timeout=120, cwd=ROOT):
 
 
 def docker(*args, timeout=120):
-    return command(['docker','--config',str(LAB/'.docker'),'--host','npipe:////./pipe/dockerDesktopLinuxEngine',*args],timeout)
+    # Use the engine selected by the execution environment/context/DOCKER_HOST.
+    return command(['docker',*args],timeout)
 
 
 def compose(*args, timeout=120):

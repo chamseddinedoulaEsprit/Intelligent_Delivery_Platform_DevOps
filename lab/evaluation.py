@@ -2,7 +2,7 @@
 import csv
 import math
 from collections import Counter
-from .common import PRIVATE,RUNS,RESULTS,read,save,utc
+from .common import PRIVATE,RUNS,RESULTS,BATCH,read,save,utc
 from .agent import ReadOnlyTools,text
 
 
@@ -24,11 +24,17 @@ def eligibility(ref,run):
 
 
 def evaluate():
-    rows=[];excluded=[];capability_validation=[]
+    rows=[];excluded=[];capability_validation=[];executions=[]
     for f in sorted((PRIVATE/'references').glob('*.json')):
         ref=read(f);rid=ref['run_id'];folder=RUNS/rid
+        if BATCH and ref.get('batch')!=BATCH:continue
         if not (folder/'pipeline.json').exists():continue
         run=read(folder/'pipeline.json');valid,reason=eligibility(ref,run)
+        restoration=read(folder/'restoration.json') if (folder/'restoration.json').exists() else {}
+        executions.append(dict(run_id=rid,scenario=ref['scenario'],split=ref['split'],status=run['status'],failure_phase=run.get('failure_phase'),
+            docker_build_executed=any(s['name']=='build' for s in run['stages']),application_status=run.get('application_status'),
+            restoration_status=restoration.get('status','not_recorded'),source_restoration=restoration.get('source_restoration'),
+            application_restoration_verified=restoration.get('docker_restoration')=='passed' and restoration.get('application',{}).get('status')=='passed'))
         if ref['split']!='evaluation':excluded.append(dict(run_id=rid,reason='development set'));continue
         if not valid:excluded.append(dict(run_id=rid,reason=reason,pipeline_status=run['status']));continue
         caps=read(folder/'capabilities.json') if (folder/'capabilities.json').exists() else {}
@@ -84,7 +90,7 @@ def evaluate():
             mean_analysis_seconds=sum(r['analysis_seconds'] for r in selected)/len(selected) if selected else None,
             incomplete_abstentions=sum(r['abstained'] for r in selected if r['expected_category']=='unknown'),
             incomplete_cases=sum(r['expected_category']=='unknown' for r in selected))
-    report=dict(generated_at=utc(),origin='controlled_injected_laboratory_incidents',rows=rows,summary=summary,excluded=excluded,capability_validation=capability_validation,
+    report=dict(generated_at=utc(),batch=BATCH,executions=executions,origin='controlled_injected_laboratory_incidents',rows=rows,summary=summary,excluded=excluded,capability_validation=capability_validation,
         retrieval_relevance='not_measured_no_human_judgments',causal_assertion_quality='not_measured_no_human_review',
         human_mttr_gain='not_measured',supervised_forecasts='not_evaluated_no_relevant_history',
         limitations=['Small controlled suite, not independent production incidents','Repeated scenarios share an independent_group',
@@ -126,14 +132,19 @@ def evaluate():
         for message in env.get('docker_startup_errors',[]):
             if 'Hyper-V' in message:lines.append('- Journal de démarrage : '+message)
     lines+=['','## Vérifications du livrable réellement exécutées','']
-    for name in ('regression-tests.json','compose-validation.json','build-attempt.json','application-attempt.json','final-source-restoration.json'):
+    for name in ('regression-tests.json','compose-validation.json','start.json','verify.json','build-attempt.json','application-attempt.json','final-source-restoration.json'):
         p=RESULTS/name
         if p.exists():
             value=read(p);lines.append(f"- {name} : {value.get('status')}, code {value.get('returncode')}, erreur {str(value.get('error',''))[:400]}")
-    lines+=['','## Blocage et reprise','',
-        'Le moteur Docker configuré pour Hyper-V ne démarre pas : les journaux signalent un espace de noms Hyper-V invalide et Hyper-V indisponible. Aucun réglage global n’a été changé.',
-        'Une intervention manuelle sur le backend Docker/WSL est nécessaire. Les commandes exactes figurent dans ../README.md. Une fois le moteur disponible, exécuter start, verify puis suite pour valider les scénarios conteneurisés.',
-        'Le harnais a d’abord révélé un chemin de templates Flask incorrect ; il a été corrigé et rejoué. Les traces initiales sont conservées, les références invalides exclues du corpus/scoring.',
-        'Les replays remplaçant le premier protocole de corpus sont conservés mais exclus, afin de ne pas compter des répétitions comme incidents indépendants.']
+    lines+=['','## Exécutions et restaurations de cette campagne','',f'Campagne : `{BATCH or "historique"}`. Les campagnes antérieures sont exclues lorsque IDP_LAB_BATCH est défini.',
+        'Les échecs contrôlés sont des observations attendues, à distinguer des blocages du harnais. Une restauration source_only ne valide jamais Docker.',
+        '', '| Scénario | Run | Statut pipeline | Phase d’échec | Build Docker exécuté | Parcours applicatif | Restauration | Retour applicatif vérifié |',
+        '|---|---|---|---|---|---|---|---|']
+    for e in executions:
+        lines.append(f"| {e['scenario']} | {e['run_id']} | {e['status']} | {e['failure_phase']} | {e['docker_build_executed']} | {e['application_status']} | {e['restoration_status']} | {e['application_restoration_verified']} |")
+    blocked=[e for e in executions if e['status']=='blocked']
+    lines+=['',f"Builds Docker réellement lancés : {sum(e['docker_build_executed'] for e in executions)} ; restaurations applicatives vérifiées : {sum(e['application_restoration_verified'] for e in executions)} ; scénarios bloqués : {len(blocked)}.",
+        'Les scénarios de tests utilisent Flask et une queue factice ; le cas incomplet teste une vue masquée. Leur restauration de fichiers ne constitue pas une validation conteneurisée.',
+        'Le rapport antérieur reste conservé dans results/REPORT.md ; les résultats d’une campagne nommée sont écrits dans results/<campagne>/.']
     (RESULTS/'REPORT.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')
     return report

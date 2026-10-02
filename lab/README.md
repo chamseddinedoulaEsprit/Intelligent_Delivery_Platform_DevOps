@@ -1,57 +1,57 @@
 # Laboratoire local IDP / Docker Example Voting App
 
-Depuis la racine du workspace, utiliser PowerShell et Python de `.venv`. Le contrôleur possède les mutations/restaurations ; le diagnostic ne reçoit que des snapshots de preuves autorisées. Aucun compte cloud ni API payante. Rien n'est publié ni poussé.
+Exécuter le laboratoire dans **Ubuntu WSL**, avec le Docker Engine Linux de cette distribution et un environnement Python Linux distinct `.venv-wsl`. Le contrôleur possède les mutations/restaurations ; le diagnostic ne reçoit que des snapshots de preuves autorisées. Aucun compte cloud ni API payante. Rien n'est publié ni poussé.
 
-**État de cette machine :** consulter `results/environment.json` et `results/REPORT.md`. Lors de la construction, le moteur Docker a échoué au démarrage Hyper-V. Les scénarios sans Docker ont été exécutés ; les scénarios conteneurisés ont été tentés mais bloqués avant build. Les commandes ci-dessous permettent leur reprise une fois le moteur disponible. Ne pas considérer le parcours Redis→worker→Postgres→résultat comme testé sans résultat `application.status=passed`.
+**Rapports séparés :** [ancien rapport Windows](results/REPORT.md), conservé sans modification ; [nouvelle campagne WSL](results/wsl-20261002/REPORT.md). Le Docker Engine Linux et Compose sont interrogés depuis Ubuntu. Les anciennes restaurations `source_only` ne comptent pas comme validations Docker.
 
 ## Préparation reproductible
 
-```powershell
-cd C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r lab/requirements.lock.txt
+Depuis PowerShell, entrer dans Ubuntu : `wsl -d Ubuntu`. Puis, dans le shell Linux :
+
+```bash
+cd /mnt/c/Users/chams/OneDrive/Bureau/projetPIDEV/Intelligent_Delivery_Platform_DevOps
+uname -s
+python3 --version
+docker version
+docker compose version
+python3 -m venv .venv-wsl
+.venv-wsl/bin/python -m pip install -r lab/requirements.linux.lock.txt
+export IDP_LAB_BATCH="wsl-$(date -u +%Y%m%dT%H%M%SZ)"
 ```
+
+Le lock Linux correspond à Python 3.12. Pour un autre Python compatible, utiliser `lab/requirements.txt`, puis conserver les versions installées. Ne jamais utiliser `.venv/Scripts/python.exe` depuis WSL : ce serait le Python Windows. Le contrôleur enregistre `sys.platform` et `sys.executable` ; ses sous-processus utilisent ce même exécutable. L'environnement Windows historique reste distinct.
 
 Le checkout `voting-app/` a été cloné séparément du kit. Commit utilisé : `63e9150ca17af4ed05880d4245e486481f73fcb4`, également conservé dans `provenance.json`. Pour recréer ce checkout s'il est absent :
 
-```powershell
+```bash
 git clone https://github.com/dockersamples/example-voting-app.git voting-app
 git -C voting-app checkout --detach 63e9150ca17af4ed05880d4245e486481f73fcb4
-.\.venv\Scripts\python.exe -m lab.controller prepare
-.\.venv\Scripts\python.exe -m lab.controller doctor
+.venv-wsl/bin/python -m lab.controller prepare
+.venv-wsl/bin/python -m lab.controller doctor
 ```
+
+Si le checkout existe déjà, exécuter seulement `prepare` puis `doctor`. `prepare` régénère les chemins de build pour Linux : ne pas réutiliser un `compose.json` préparé sous Windows.
 
 `prepare` crée une copie possédée dans `lab/worktree/` et ne modifie pas le checkout upstream. Le seul adaptateur permanent remplace le host Redis constant par `IDP_REDIS_HOST`. Les autres changements sont injectés/restaurés par le contrôleur. Refus de préparation si une injection est active ; un worktree sans marqueur de propriété ne sera pas écrasé.
 
-## Blocage Docker et reprise manuelle
+## Moteur Docker sélectionné
 
-Docker CLI 24.0.5 et Compose 2.20.2 sont présents. Les journaux constatent `Failed to create or configure Hyper-V VM: Espace de noms non valide`, puis `Hyper-V not supported`. Le backend ne répond pas, y compris hors sandbox. WSL répond à `--status` et annonce une version par défaut 2 ; cela ne prouve pas que le backend Docker WSL fonctionne.
+Le contrôleur utilise `docker` sans imposer de backend ni de socket Windows. Le contexte Docker et un éventuel `DOCKER_HOST` de l'environnement restent respectés. `doctor` conserve le contexte et son endpoint. Sur cette campagne, le moteur observé est Docker Engine 29.1.2, Linux amd64, et Compose v5.0.0. Les anciens messages Hyper-V appartiennent au rapport Windows historique.
 
-Le laboratoire n'a ni modifié les fonctionnalités Windows, ni changé le backend global de Docker. Intervention manuelle proposée : ouvrir Docker Desktop, vérifier les prérequis WSL puis sélectionner **Settings → General → Use the WSL 2 based engine**, et appliquer/redémarrer si cette option est disponible. Si Docker/WSL requiert une réparation ou mise à jour, suivre la documentation officielle et les règles d'administration de la machine ; aucune désinstallation, réinitialisation de données ou suppression de distribution n'est effectuée par le laboratoire.
-
-Vérifications en PowerShell :
-
-```powershell
-wsl --status
-wsl --version
-wsl --list --verbose
-Start-Process -FilePath 'C:\Program Files\Docker\Docker\Docker Desktop.exe' -WindowStyle Hidden
-.\.venv\Scripts\python.exe -m lab.controller doctor
-```
-
-Sources : [backend Docker WSL 2](https://docs.docker.com/desktop/features/wsl/) et [installation/prérequis Windows](https://docs.docker.com/desktop/setup/install/windows-install/). La version installée est ancienne ; vérifier les options réellement disponibles avant toute intervention. Les lectures Docker peuvent aussi être refusées dans une sandbox ; lancer les commandes du laboratoire depuis le compte autorisé à Docker, sans changer les groupes ou ACL globales pour cet agent.
+Un refus `Wsl/Service/E_ACCESSDENIED` de la sandbox n'est pas un échec du moteur : les commandes doivent accéder à Ubuntu depuis le compte autorisé. Aucun réglage global de Docker, groupe utilisateur ou backend Windows n'est modifié par le laboratoire.
 
 ## Démarrer et vérifier
 
-```powershell
-.\.venv\Scripts\python.exe -m unittest test_regressions test_audit3 lab.test_lab -v
-.\.venv\Scripts\python.exe -m lab.controller start
-.\.venv\Scripts\python.exe -m lab.controller verify
+```bash
+.venv-wsl/bin/python -m unittest test_regressions test_audit3 lab.test_lab -v
+.venv-wsl/bin/python -m lab.controller start
+.venv-wsl/bin/python -m lab.controller verify
+.venv-wsl/bin/python -m lab.controller suite --split evaluation
 ```
 
 Ports réservés au labo : vote `127.0.0.1:18080`, résultat `127.0.0.1:18081`. Redis et Postgres ne sont pas publiés sur l'hôte. Le serveur du kit sur 8000 est indépendant. Les ports ont été vérifiés libres lors de l'inspection ; `doctor` les revérifie. Compose signalera un conflit si un autre processus les prend entre-temps.
 
-`verify` soumet un vote unique, vérifie ce voter dans Postgres puis observe l'événement `scores` réellement émis par le serveur résultat Socket.IO. Ce test utilise le serveur réel via polling, pas un navigateur automatisé ; il vérifie l'apparition dans le flux consommé par l'UI, sans certifier le rendu visuel du navigateur.
+`verify` suspend brièvement le worker du laboratoire, soumet un vote unique et observe son payload dans la vraie liste Redis. Il relance le worker, retrouve son log pour ce voter, vérifie la ligne Postgres puis l'événement `scores` réellement émis par Socket.IO. Le redémarrage est aussi tenté en sortie d'erreur. Les parcours des scénarios et restaurations ne suspendent pas le worker. Le test utilise le serveur réel via polling ; il vérifie le flux consommé par l'UI, sans certifier le rendu visuel du navigateur.
 
 Projet Compose fixe : `idp-voting-lab`. Volume : celui de ce projet seulement. `stop` exécute `compose down` sur ce projet, **sans `--volumes`**, sans prune. Les images et bases contiennent les versions upstream de cette application de démonstration ; ce laboratoire n'est pas une validation de leur adéquation à la production.
 
@@ -59,13 +59,13 @@ Projet Compose fixe : `idp-voting-lab`. Volume : celui de ce projet seulement. `
 
 Les noms de scénarios appartiennent au contrôleur. Les vues de diagnostic portent seulement un UUID opaque ; elles ne contiennent pas le nom du scénario ni la référence attendue.
 
-```powershell
-.\.venv\Scripts\python.exe -m lab.controller inject --scenario redis-config --split evaluation
-.\.venv\Scripts\python.exe -m lab.controller run
-.\.venv\Scripts\python.exe -m lab.controller restore --check-app
+```bash
+.venv-wsl/bin/python -m lab.controller inject --scenario redis-config --split evaluation
+.venv-wsl/bin/python -m lab.controller run
+.venv-wsl/bin/python -m lab.controller restore --check-app
 ```
 
-Pour les appels séparés, `run` collecte le pipeline, calcule les adaptateurs et produit les deux diagnostics ; `restore` reste une action explicite. `evaluate` compare les diagnostics déjà produits. La commande `suite` produit automatiquement diagnostics, adaptateurs et restauration. Pour rejouer le diagnostic d'un run collecté : `.\.venv\Scripts\python.exe -m lab.controller diagnose --run-id <UUID>`.
+Pour les appels séparés, `run` collecte le pipeline, calcule les adaptateurs et produit les deux diagnostics ; `restore` reste une action explicite. `evaluate` compare les diagnostics déjà produits. La commande `suite` produit automatiquement diagnostics, adaptateurs et restauration. Pour rejouer le diagnostic d'un run collecté : `.venv-wsl/bin/python -m lab.controller diagnose --run-id <UUID>`.
 
 | Scénario contrôleur | Injection / effet recherché | Exécution | Restauration |
 |---|---|---|---|
@@ -83,11 +83,11 @@ La restauration ne remet pas à zéro la base : conserver les votes antérieurs 
 
 ## Suites de développement et d'évaluation
 
-```powershell
-.\.venv\Scripts\python.exe -m lab.controller suite --offline --split development
-.\.venv\Scripts\python.exe -m lab.controller suite --offline --split evaluation
-.\.venv\Scripts\python.exe -m lab.controller suite --split evaluation
-.\.venv\Scripts\python.exe -m lab.controller evaluate
+```bash
+.venv-wsl/bin/python -m lab.controller suite --offline --split development
+.venv-wsl/bin/python -m lab.controller suite --offline --split evaluation
+.venv-wsl/bin/python -m lab.controller suite --split evaluation
+.venv-wsl/bin/python -m lab.controller evaluate
 ```
 
 Offline exécute les deux défauts de tests et le cas incomplet. La suite complète tente les neuf scénarios ; les cibles non exécutées faute de moteur sont exclues des métriques de diagnostic. La pause peut avoir été réellement exécutée même lorsque l'étape Docker suivante est bloquée.

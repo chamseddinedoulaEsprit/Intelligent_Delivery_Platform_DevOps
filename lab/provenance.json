@@ -1,7 +1,10 @@
 {
   "repository": "https://github.com/dockersamples/example-voting-app",
   "commit": "63e9150ca17af4ed05880d4245e486481f73fcb4",
-  "prepared_at": "2026-10-02T15:36:57.134954+00:00",
+  "prepared_at": "2026-10-02T16:31:56.037252+00:00",
   "adaptation": "Redis host configurable via IDP_REDIS_HOST in owned copy only",
-  "project": "idp-voting-lab"
+  "project": "idp-voting-lab",
+  "batch": "wsl-20261002",
+  "python_executable": "/mnt/c/Users/chams/OneDrive/Bureau/projetPIDEV/Intelligent_Delivery_Platform_DevOps/.venv-wsl/bin/python",
+  "execution_platform": "linux"
 }
