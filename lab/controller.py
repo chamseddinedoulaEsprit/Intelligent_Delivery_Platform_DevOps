@@ -324,7 +324,13 @@ def main():
     elif a.action=='stop':out=compose('down',timeout=60) # Never remove volumes or resources from other projects.
     elif a.action=='suite':
         names=['failing-test','flaky-test','incomplete'] if a.offline else list(SCENARIOS)
-        out=[execute(name,a.split) for name in names]
+        out=[]
+        for name in names:
+            print(f'Executing {name}',file=sys.stderr,flush=True)
+            record=execute(name,a.split);out.append(record)
+            restoration=read(RUNS/record['run_id']/'restoration.json')
+            print(json.dumps(dict(scenario=name,run_id=record['run_id'],status=record['status'],failure_phase=record.get('failure_phase'),restoration=restoration['status'])),file=sys.stderr,flush=True)
+        save(RESULTS/'suite.json',dict(batch=BATCH,finished_at=utc(),runs=out))
         from .evaluation import evaluate
         evaluate()
     else:
