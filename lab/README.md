@@ -1,3 +1,5 @@
+Pour tester manuellement et présenter les résultats en direct : [DEMO.md](DEMO.md), avec le parcours de vote, les logs, les diagnostics Llama et les restaurations.
+
 La nouvelle iteration avec preuves explicites et variantes Llama A/B : [EVIDENCE.md](EVIDENCE.md), [rapport separe](results/evidence-20261002/sealed/REPORT.md). Les 19 cas precedents deviennent des cas de developpement et de regression.
 
 # Laboratoire local IDP / Docker Example Voting App
