@@ -1,58 +1,70 @@
-# Modèles locaux Intelligent Delivery Platform
+# Delivery Lab v2.1 — correction après audit
 
-Ce kit contient **27 modèles ou moteurs spécialisés**, un par idée sélectionnée ou de secours. Les modèles supervisés sont de vrais estimateurs scikit-learn; quelques objectifs sont des contrôles déterministes ou des opérations sur graphes lorsqu’un modèle appris serait inadapté.
+Le catalogue conserve les 15 idées sélectionnées et les 12 idées de secours. **Le kit ne prétend plus que 27 modèles entraînés sur une même table réalisent les 27 objectifs.**
 
-## Démarrage sur le PC
+## Lancer localement
 
-Prérequis : Python 3.10 ou plus récent. Le kit fonctionne localement; aucune clé API, connexion Internet pendant l’exécution, ni compte cloud ne sont nécessaires.
-
-### Windows PowerShell
+Python 3.10+. Sous Windows PowerShell, dans ce dossier :
 
 ```powershell
-cd local_delivery_models
 py -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt
-.venv\Scripts\python.exe train.py
 .venv\Scripts\python.exe server.py
 ```
 
-### Linux / WSL / macOS
+Sous Linux / WSL :
 
 ```bash
-cd local_delivery_models
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python train.py
 python server.py
 ```
 
-Ouvre ensuite <http://127.0.0.1:8000>. Le modèle choisi ou les 27 modèles peuvent être testés sur les entrées modifiables. Le bouton de comparaison envoie exactement le même scénario à chaque objectif. Les modèles entraînés sont enregistrés localement sous `models/*.joblib`.
+Ouvrir http://127.0.0.1:8000. Choisir une capacité, charger un exemple **fictif** ou coller ses sources JSON, puis exécuter. Aucun modèle n’est entraîné automatiquement. Aucune clé API n’est requise. L’installation initiale des dépendances nécessite Internet; l’exécution ensuite est locale.
 
-On peut aussi démarrer directement avec `python server.py`; si les fichiers de modèles sont absents, le serveur lance automatiquement l’entraînement de démonstration.
+## Périmètre précis
 
-## Ce que les modèles font réellement
+- 15 capacités ont un prototype local fondé sur leurs sources spécifiques : documents, tests, preuves, snapshots, rapports de scanners, couverture, graphe ou séries numériques. Certaines restent partielles; voir `CONTRACTS.md`.
+- 5 objectifs ont un entraîneur de baseline spécifique : 1.01, 1.02, 3.01, 3.02 et 2.06. Ils exigent des labels et timestamps fournis par l’équipe. Aucun modèle réel préentraîné n’est livré en l’absence de vos données.
+- 7 objectifs signalent `not_implemented`, plutôt qu’une prédiction fictive : 1.03, 1.09, 2.01, 2.03, 2.07, 4.01 et 4.05. Leur réalisation nécessite les contrats spécialisés décrits dans `CONTRACTS.md`.
 
-- Classification, régression, détection d’anomalies, clustering et recherche des cas voisins reposent sur des estimateurs scikit-learn exécutés sur le PC.
-- Les idées 3.03 (advisory CVE), 3.04 (dérive), 3.05 (contrôles IaC) et 3.12 (préparation rollback) utilisent des règles vérifiables, car ces décisions ont des conditions explicites.
-- 4.09 et 4.10 utilisent le graphe JSON fourni dans l’interface pour calculer un chemin le plus long et les nœuds aval atteignables.
-- Aucun agent n’exécute de déploiement, ne modifie un dépôt ou n’appelle un service externe.
+## Entraîner un modèle sur vos données
 
-## Données et limites du premier test
-
-Le jeu fourni est synthétique. Il sert à vérifier l’installation, la prédiction, les interfaces et le cycle de travail; les scores n’indiquent pas la qualité sur vos pipelines. Après `python train.py`, les fichiers locaux sont de vraies instances de modèles entraînées sur ces exemples générés, mais elles doivent être réentraînées sur des incidents et résultats labellisés de votre projet avant toute conclusion métier.
-
-Le script `generate_demo_csv.py` recrée `data/demo_pipeline_runs.csv`. Pour entraîner à partir de données réelles, construis un CSV qui contient toutes les colonnes de caractéristiques décrites dans `data/SCHEMA.md`, puis lance :
+Les fichiers `templates/*.csv` contiennent seulement les en-têtes attendus. Une table par objectif; chaque ligne correspond à l’unité propre à cet objectif. `entity_id` identifie l’exemple et `group_id` regroupe relances/versions/checkpoints apparentés.
 
 ```bash
-python train.py --csv data/my_pipeline_runs.csv
+python train.py --idea 1.01 --csv YOUR_LABELLED_FAILURES.csv --dataset-as-of 2026-09-01T00:00:00Z
 ```
 
-Un agent supervisé ne sera entraîné que si sa colonne cible vérifiée est présente et compte au moins 40 lignes étiquetées. Les modèles sans étiquette sont signalés `needs_labels`; aucun modèle synthétique ne sera conservé en remplacement après cet entraînement réel. Les objectifs non supervisés utilisent les caractéristiques et les règles/graphes continuent à fonctionner sans cibles.
+Les instants sont ISO-8601 avec fuseau : `decision_at`, `features_available_at`, `label_available_at`. Le formateur rejette les features futures, les champs requis manquants et les unités dupliquées. Il effectue une séparation chronologique train/validation/test, exclut les groupes apparentés dans les blocs antérieurs et n’utilise que des labels connus au moment de construire le train/validation. Les proportions 70/15/15 sont un défaut logiciel à adapter aux périodes métier; elles ne garantissent ni taille suffisante ni représentativité. Il faut encore effectuer des validations à origine glissante et une revue du protocole avant un pilote.
 
-## Fichiers utiles
+Les versions sont conservées dans `models/real/<version>/`. Les sorties fournissent la provenance, la version et la signification du score. Les scores de classification ne sont pas calibrés et n’autorisent pas d’action.
 
-- `model_lab.py` : registre, entraînement et prédiction des 27 objectifs.
-- `train.py` : entraînement synthétique ou depuis un CSV labellisé.
-- `server.py`, `index.html` : interface web servie uniquement sur `127.0.0.1`.
-- `data/SCHEMA.md` : caractéristiques et colonnes cibles attendues.
+## Démonstration numérique séparée
+
+Pour conserver un test du parcours numérique historique, **sans l’utiliser comme preuve de validité métier** :
+
+```bash
+python train.py --demo
+```
+
+Le générateur et ses modèles sont isolés dans `models/demo/<version>/`. Chaque entraînement crée une nouvelle version, sans effacer ni remplacer les versions propres. Il faut explicitement choisir le mode démo dans l’interface. Les proxies de contrôles à règles ne sont plus exécutés dans ce mode. L’API ne propose aucun endpoint d’entraînement.
+
+## Vérifications et limites
+
+Les tests couvrent les bugs de graphe relevés dans l’audit, la séparation demo/propre, les champs inconnus et la chronologie. Ils ne mesurent aucun MTTR, risque opérationnel ni bénéfice utilisateur. Les sources fictives servent à vérifier les algorithmes locaux, pas à valider leurs résultats sur votre environnement. Aucun connecteur CI, scanner externe, sandbox de remédiation ou modèle causal n’est installé par ce kit.
+
+Voir `CONTRACTS.md` pour les limites de chacune des 27 idées et `test_regressions.py` pour les vérifications exécutables.
+
+## Corrections de la seconde évaluation (v2.1)
+
+- 3.12 : seuls les booléens JSON `true` et `false` sont reconnus. Une chaîne ou un nombre laisse le contrôle inconnu. Une preuve et une expiration valide restent nécessaires.
+- 1.08 : une résolution n’est renvoyée que si `resolution_available_at` est renseigné et antérieur ou égal à la décision. Sans cette date, le texte de résolution reste masqué.
+- 3.04 : `reference_version` est obligatoire.
+- 4.04 : sélection des exécutions terminées dans `[period_start, period_end)`, avec compte des exclusions. Les états admis sont `success`, `failed` et `cancelled`; les annulations ne comptent pas comme échecs.
+- Les timestamps utilisés par ces contrôles doivent porter un fuseau explicite. Le dossier 2.02 impose `observed_at <= available_at <= decision_at` pour ses faits retenus.
+- `--dataset-as-of` est obligatoire pour l’entraînement propre : aucun résultat dont le label est encore futur à cette date ne participe au split. Le manifeste conserve la date limite, la disponibilité du modèle, les empreintes du CSV et du formateur et les versions des dépendances.
+- L’inférence refuse les décisions antérieures à `eligible_from`. Un modèle entraîné aujourd’hui ne peut pas servir de modèle déjà disponible hier. Les anciens modèles sans cette information doivent être réentraînés. Le kit ne fournit pas encore un moteur de replay à origine glissante.
+
+11 tests logiciels passent. Les agrégats historiques déclarés par l’utilisateur ne sont pas vérifiés à partir des événements bruts. Restent à réaliser : protocole métier daté, revue des labels et horizons, calibration, replay hors ligne, collecte CI en lecture seule et implémentation des sept objectifs manquants.
