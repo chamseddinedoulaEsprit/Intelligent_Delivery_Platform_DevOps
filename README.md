@@ -1,3 +1,5 @@
+Évaluation des 31 idées de la nouvelle demande : [audit complet, fiches, architecture et protocole de validation](docs/ideas31/README.md). Le catalogue logiciel actuel comporte 27 idées ; les quatre ajouts sont évalués sans être présentés comme déjà implémentés.
+
 Nouvelle evaluation des diagnostics Ollama avec preuves identifiees : [protocole](lab/EVIDENCE.md), [rapport separe](lab/results/evidence-20261002/sealed/REPORT.md).
 
 # Delivery Lab v2.2 — laboratoire local Voting App
