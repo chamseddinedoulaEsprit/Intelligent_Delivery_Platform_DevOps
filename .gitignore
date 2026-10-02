@@ -8,3 +8,4 @@ lab/controller/
 lab/runs/
 lab/results/
 lab/.docker/
+lab/*.log

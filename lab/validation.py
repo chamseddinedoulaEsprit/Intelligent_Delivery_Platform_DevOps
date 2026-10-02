@@ -5,7 +5,7 @@ from .common import RESULTS, command, compose, save
 
 
 def main():
-    tests=command([sys.executable,'-m','unittest','test_regressions','test_audit3','lab.test_lab','-v'],timeout=120)
+    tests=command([sys.executable,'-m','unittest','test_regressions','test_audit3','lab.test_lab','lab.test_llm','-v'],timeout=120)
     config=compose('config','--quiet',timeout=30)
     save(RESULTS/'regression-tests.json',tests)
     save(RESULTS/'compose-validation.json',config)

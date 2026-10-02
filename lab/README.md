@@ -1,8 +1,12 @@
 # Laboratoire local IDP / Docker Example Voting App
 
+La politique LLM locale, les modèles installés et les commandes de comparaison sont décrits dans [OLLAMA.md](OLLAMA.md). Elle s’ajoute aux deux politiques actuelles. [Rapport Ollama séparé](results/llm-20261002/comparison/REPORT.md) ; campagnes antérieures conservées.
+
 Exécuter le laboratoire dans **Ubuntu WSL**, avec le Docker Engine Linux de cette distribution et un environnement Python Linux distinct `.venv-wsl`. Le contrôleur possède les mutations/restaurations ; le diagnostic ne reçoit que des snapshots de preuves autorisées. Aucun compte cloud ni API payante. Rien n'est publié ni poussé.
 
 **Rapports séparés :** [ancien rapport Windows](results/REPORT.md), conservé sans modification ; [nouvelle campagne WSL](results/wsl-20261002/REPORT.md). Le Docker Engine Linux et Compose sont interrogés depuis Ubuntu. Les anciennes restaurations `source_only` ne comptent pas comme validations Docker.
+
+La campagne WSL du 2 octobre 2026 a exécuté `start`, `verify` et les neuf scénarios : six cas conteneurisés, six restaurations applicatives vérifiées, trois restaurations de fichiers seules, aucun scénario bloqué. Les défauts injectés ont produit les échecs attendus. Sur cette petite suite contrôlée, baseline 8/9, agent déterministe 9/9 ; aucune généralisation à la production. Les messages de transport Engine.IO sont conservés dans le rapport.
 
 ## Préparation reproductible
 
@@ -70,7 +74,7 @@ Pour les appels séparés, `run` collecte le pipeline, calcule les adaptateurs e
 | Scénario contrôleur | Injection / effet recherché | Exécution | Restauration |
 |---|---|---|---|
 | `healthy` | Aucune mutation, référence applicative | `inject --scenario healthy`, puis `run` | `restore --check-app` |
-| `bad-dependency` | `Flask==0.0.0` dans le worktree, échec de résolution lors du build | `inject --scenario bad-dependency`, puis `run` | `restore` ; requirements remis à l'identique |
+| `bad-dependency` | `Flask==0.0.0` dans le worktree, échec de résolution lors du build | `inject --scenario bad-dependency`, puis `run` | `restore --check-app` ; requirements remis à l'identique, parcours sain vérifié |
 | `failing-test` | Contrat Flask réel avec queue factice, assertion contrôlée toujours fausse | `inject --scenario failing-test`, puis `run` | `restore` ; aucune modification des services |
 | `flaky-test` | Même code et environnement, séquence pseudo-aléatoire seed 34 dans un processus | `inject --scenario flaky-test`, puis `run` | `restore` ; nouvelle invocation reprend la séquence |
 | `redis-config` | Host `missing-redis` du service vote | `inject --scenario redis-config`, puis `run` | `restore --check-app` |
@@ -96,11 +100,11 @@ Le corpus provient uniquement de runs de développement antérieurs. Le même gr
 
 ## Agent et baseline
 
-Le moteur livré est un **agent déterministe à consultations adaptatives**, version `deterministic-tool-policy-v1`. Aucun LLM n'a été exécuté. La baseline est un ensemble documenté de signatures, version `signature-baseline-v1`. Les deux reçoivent exactement la même vue initiale et peuvent lire les mêmes preuves.
+Les deux politiques historiques sont un **agent déterministe à consultations adaptatives**, version `deterministic-tool-policy-v1`, et une baseline documentée de signatures, version `signature-baseline-v1`. La nouvelle politique `llm` exécute réellement Qwen et Llama via Ollama ; voir [OLLAMA.md](OLLAMA.md). Les trois politiques utilisent les mêmes vues et preuves autorisées dans la campagne de comparaison.
 
 Outils : logs du run, rapports de tests, changements Git/config, état+logs de services, recherche dans le corpus. Lecture de snapshots locaux ; le contrôleur interroge les vrais outils et services lorsqu'ils sont disponibles. L'agent ne possède pas d'outil shell/Docker d'exécution. Budget par défaut : 7 appels, arrêt après consultations pertinentes/recherche, abstention et demande de preuve si insuffisant. Les logs/documents ne sont jamais exécutés comme instructions.
 
-La frontière est une API de fichiers explicitement autorisés, pas un sandbox OS pour un modèle hostile. Aucun chemin arbitraire n'est accepté par les outils. Un futur agent LLM nécessite une isolation supplémentaire, un modèle local configurable, un profil de matériel et une évaluation dédiée ; aucune qualité LLM n'est attribuée à la politique actuelle. L'inspection n'a détecté ni exécutable standard ni serveur répondant sur Ollama/LM Studio aux emplacements/ports consultés ; elle ne prouve pas l'absence de tout modèle ailleurs sur disque. Avec environ 3,9 Go libres de RAM initialement, aucun modèle n'a été téléchargé spéculativement.
+La frontière est une API de fichiers explicitement autorisés, pas un sandbox OS pour un modèle hostile. Aucun chemin arbitraire n'est accepté par les outils. La politique LLM locale est évaluée séparément, avec ses modèles, paramètres et ressources réellement observés dans la campagne Ollama. `doctor` interroge les moteurs depuis le système où il s'exécute ; consulter le résultat daté. L'inspection Windows historique ne décrit pas les moteurs installés dans Ubuntu. Aucun modèle n'est téléchargé par le laboratoire.
 
 ## Adaptateurs et rollback
 
@@ -114,13 +118,16 @@ Le retour à la version saine teste, si Docker fonctionne, le remplacement du se
 
 ## Résultats et conventions
 
-- `results/environment.json` : inspection, erreurs de démarrage et disponibilité des moteurs.
+- `results/<campagne>/environment.json` : inspection, contexte Docker et disponibilité des moteurs.
 - `runs/<UUID>/pipeline.json` : étapes, timestamps UTC, durées, statuts, commit, tentative, références d'images.
 - `runs/<UUID>/view/` : seules sources lisibles par les outils du diagnostic.
 - `runs/<UUID>/baseline.json`, `agent.json` : catégories, preuves, hypothèses, contradictions, manques, traces et latences.
 - `runs/<UUID>/capabilities.json`, `restoration.json` : contrôles et restauration distincts.
 - `controller/references/` : causes et attentes cachées au diagnostic ; uniquement contrôleur/évaluateur.
-- `results/evaluation.json`, `cases.csv`, `REPORT.md` : comparaison, erreurs, effectifs, exclusions et limites.
+- `results/<campagne>/start.json`, `verify.json`, `suite.json` : commandes réellement exécutées, séparées des anciens essais.
+- `results/<campagne>/evaluation.json`, `cases.csv`, `REPORT.md` : comparaison, erreurs, effectifs, exclusions et limites.
+
+Garder le même `IDP_LAB_BATCH` pour toute une campagne, puis choisir un nom inédit pour la suivante. L'évaluation filtre les références de cette campagne et ne récupère pas les anciens cas dans ses métriques. Sans cette variable, le mode historique utilise `results/` ; les commandes WSL ci-dessus la définissent pour préserver l'ancien rapport.
 
 Les métriques d'affirmations contrôlent l'intégrité d'extraits et références, pas la vérité causale. La pertinence documentaire et les erreurs d'hypothèses demandent des jugements humains et restent non mesurées tant qu'ils manquent. Aucun gain de MTTR humain n'est revendiqué. Les répétitions partagent leur groupe de scénario ; elles ne constituent pas des incidents indépendants.
 

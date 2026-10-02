@@ -1,5 +1,6 @@
 """Controller-side scoring. Hidden references never enter the diagnostic view."""
 import csv
+import json
 import math
 from collections import Counter
 from .common import PRIVATE,RUNS,RESULTS,BATCH,read,save,utc
@@ -114,7 +115,7 @@ def evaluate():
         for c,v in s['classes'].items():lines.append(f"| {c} | {v['support']} | {v['tp']} | {v['fp']} | {v['fn']} | {v['precision']} | {v['recall']} |")
     lines+=['','## Cas et erreurs','','| Run | Scénario contrôleur | Politique | Attendu | Proposé | Correct | Restauration |','|---|---|---|---|---|---|---|']
     for r in rows:lines.append(f"| {r['run_id']} | {r['scenario']} | {r['policy']} | {r['expected_category']} | {r['predicted_category']} | {r['correct']} | {r['restoration_status']} |")
-    lines+=['','## Cas exclus ou bloqués','']+[f"- {r['run_id']} : {r['reason']}" for r in excluded]
+    lines+=['','## Cas exclus ou bloqués','']+([f"- {r['run_id']} : {r['reason']}" for r in excluded] or ['Aucun cas de cette campagne exclu ou bloqué.'])
     lines+=['','## Vérifications des adaptateurs','',
         'Références : suspicion attendue des tentatives contrôlées, diff du host déclaré, checklist conservant inconnu, somme des étapes sérialisées et avals du graphe statique. Aucun impact réel de production certifié.','']
     for v in capability_validation:lines.append(f"- {v['run_id']} : {v['checks']}")
@@ -129,13 +130,28 @@ def evaluate():
     if (RESULTS/'environment.json').exists():
         env=read(RESULTS/'environment.json');lines+=['','## Environnement exécuté','',f"- Système : {env['os']}",f"- Python : {env['python_executable']}",
             f"- Vérification moteur : {env['docker_engine']['status']} ; {env['docker_engine']['stderr'][:1000]}"]
+        lines.append(f"- Compose : {env['compose']['status']} ; {env['compose']['stdout'].strip()}")
+        if env['docker_engine']['returncode']==0:
+            engine_info=json.loads(env['docker_engine']['stdout'])
+            lines.append(f"- Docker Engine : {engine_info.get('ServerVersion')} ; OS : {engine_info.get('OSType')}.")
+        lines.append(f"- Contexte Docker : {env.get('docker_context',{}).get('stdout','non enregistré').strip()}. Endpoint conservé dans environment.json.")
+        if env.get('ram_total_bytes'):
+            lines.append(f"- RAM Linux totale : {env['ram_total_bytes']} octets ; disponible à l’inspection : {env['ram_available_bytes']} octets.")
         for message in env.get('docker_startup_errors',[]):
             if 'Hyper-V' in message:lines.append('- Journal de démarrage : '+message)
     lines+=['','## Vérifications du livrable réellement exécutées','']
     for name in ('regression-tests.json','compose-validation.json','start.json','verify.json','build-attempt.json','application-attempt.json','final-source-restoration.json'):
         p=RESULTS/name
         if p.exists():
-            value=read(p);lines.append(f"- {name} : {value.get('status')}, code {value.get('returncode')}, erreur {str(value.get('error',''))[:400]}")
+            value=read(p)
+            if name=='start.json':
+                lines.append(f"- start : build {value['build']['status']}, déploiement {value.get('deployment',{}).get('status','not_executed')}. Durées enregistrées séparément.")
+            else:
+                details=f", code {value['returncode']}" if 'returncode' in value else ''
+                if value.get('error'):details+=f", erreur {str(value['error'])[:400]}"
+                lines.append(f"- {name} : {value.get('status','non renseigné')}{details}.")
+            if name=='verify.json':
+                lines.append(f"- Parcours verify : voter `{value['voter_id']}`, checks `{value['checks']}`, PostgreSQL `{value.get('database_vote')}`, Socket.IO `{value.get('socket_scores')}`. Payload Redis et log worker conservés dans verify.json.")
     lines+=['','## Exécutions et restaurations de cette campagne','',f'Campagne : `{BATCH or "historique"}`. Les campagnes antérieures sont exclues lorsque IDP_LAB_BATCH est défini.',
         'Les échecs contrôlés sont des observations attendues, à distinguer des blocages du harnais. Une restauration source_only ne valide jamais Docker.',
         '', '| Scénario | Run | Statut pipeline | Phase d’échec | Build Docker exécuté | Parcours applicatif | Restauration | Retour applicatif vérifié |',
@@ -146,5 +162,13 @@ def evaluate():
     lines+=['',f"Builds Docker réellement lancés : {sum(e['docker_build_executed'] for e in executions)} ; restaurations applicatives vérifiées : {sum(e['application_restoration_verified'] for e in executions)} ; scénarios bloqués : {len(blocked)}.",
         'Les scénarios de tests utilisent Flask et une queue factice ; le cas incomplet teste une vue masquée. Leur restauration de fichiers ne constitue pas une validation conteneurisée.',
         'Le rapport antérieur reste conservé dans results/REPORT.md ; les résultats d’une campagne nommée sont écrits dans results/<campagne>/.']
+    preservation=RESULTS/'old-report-preservation.json'
+    if preservation.exists():
+        proof=read(preservation)
+        lines+=['',f"Ancien rapport inchangé : {proof.get('unchanged')}. SHA-256 : `{proof.get('sha256_after')}`."]
+    progress=RESULTS/'suite-progress.log'
+    if progress.exists() and 'packet queue is empty, aborting' in progress.read_text(encoding='utf-8'):
+        lines+=['','## Observation de transport','',
+            'Le client Engine.IO a émis des messages `packet queue is empty, aborting`, conservés dans suite-progress.log. Le code local les émet lorsque sa boucle d’écriture attend un paquet au-delà du délai. Les statuts de parcours reposent sur les observations HTTP, Redis, worker, PostgreSQL et scores enregistrées, pas sur l’absence de messages du client. La stabilité d’une connexion longue et le rendu visuel du navigateur ne sont pas validés par ces parcours courts.']
     (RESULTS/'REPORT.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')
     return report

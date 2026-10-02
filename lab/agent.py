@@ -18,20 +18,30 @@ class ReadOnlyTools:
     """Explicit file allowlist. No method can read controller state or execute commands."""
     FILES={'read_run_logs':'run_logs.json','read_test_reports':'tests.json',
            'read_git_changes':'git_changes.json','read_service_state':'services.json',
-           'search_incidents':'history.json'}
+           'search_incidents':'history.json','compare_configuration':'git_changes.json'}
 
     def __init__(self, view, budget=7):
         self.view=Path(view).resolve();self.budget=budget;self.trace=[];self.seen={}
+        if (self.view/'initial.json').resolve().parent!=self.view:raise ValueError('Initial evidence must remain inside the view')
         self.initial=read(self.view/'initial.json')
 
     def call(self,name,query=''):
         if name not in self.FILES:raise ValueError('Tool is not allowed')
         if len(self.trace)>=self.budget:raise RuntimeError('Tool budget exhausted')
         started=utc();clock=time.perf_counter();path=self.view/self.FILES[name]
+        if path.resolve().parent!=self.view:raise ValueError('Evidence must remain inside the view')
         data=read(path) if path.exists() else {'status':'missing','reason':'Evidence not collected'}
         if name=='search_incidents' and data.get('documents'):
             data=capabilities.run('1.07',dict(documents=data['documents'],query_text=query,
                 decision_at=self.initial['decision_at'],incident_id=self.initial['run_id']))
+        if name=='compare_configuration':
+            expected={};observed={}
+            for change in data.get('configuration_changes',[]):
+                for target,key in ((expected,'before'),(observed,'after')):
+                    cursor=target;parts=change['path'].lstrip('/').split('/')
+                    for part in parts[:-1]:cursor=cursor.setdefault(part.replace('~1','/').replace('~0','~'),{})
+                    cursor[parts[-1].replace('~1','/').replace('~0','~')]=change[key]
+            data=capabilities.run('3.04',dict(expected_config=expected,observed_config=observed,reference_version=data.get('commit','snapshot'))) if data.get('configuration_changes') else {'status':'missing','reason':'No observed configuration pair'}
         self.trace.append(dict(tool=name,query=query if name=='search_incidents' else None,
             started_at=started,duration_seconds=time.perf_counter()-clock,evidence_ref=self.FILES[name],status=data.get('status','observed')))
         self.seen[self.FILES[name]]=data

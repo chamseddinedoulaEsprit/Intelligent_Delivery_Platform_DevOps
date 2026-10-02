@@ -72,6 +72,9 @@ def doctor():
     if sys.platform=='win32':
         m=Memory();m.length=ctypes.sizeof(m)
         if ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(m)):info.update(ram_total_bytes=m.total,ram_available_bytes=m.available)
+    elif Path('/proc/meminfo').exists():
+        memory={line.split(':')[0]:int(line.split()[1])*1024 for line in Path('/proc/meminfo').read_text().splitlines() if line.startswith(('MemTotal:','MemAvailable:'))}
+        info.update(ram_total_bytes=memory.get('MemTotal'),ram_available_bytes=memory.get('MemAvailable'))
     info['ports']={}
     for port in (8000,18080,18081,11434,1234):
         with socket.socket() as s:s.settimeout(.3);info['ports'][str(port)]=s.connect_ex(('127.0.0.1',port))==0
@@ -303,6 +306,8 @@ def main():
     p.add_argument('action',choices=['prepare','doctor','start','verify','inject','run','diagnose','restore','suite','evaluate','stop'])
     p.add_argument('--scenario',choices=list(SCENARIOS),default='healthy');p.add_argument('--split',choices=['development','evaluation'],default='evaluation')
     p.add_argument('--run-id');p.add_argument('--check-app',action='store_true');p.add_argument('--offline',action='store_true')
+    p.add_argument('--policy',choices=['existing','llm'],default='existing');p.add_argument('--model',default='qwen2.5:3b')
+    p.add_argument('--ollama-url',default='http://127.0.0.1:11434');p.add_argument('--llm-timeout',type=float,default=150)
     a=p.parse_args()
     if a.action=='prepare':out=prepare()
     elif a.action=='doctor':out=doctor()
@@ -311,7 +316,15 @@ def main():
     elif a.action=='diagnose':
         rid=a.run_id or (read(PRIVATE/'active.json')['run_id'] if (PRIVATE/'active.json').exists() else None)
         if not rid:raise ValueError('Provide --run-id or an active run')
-        out=diagnostics(rid)
+        if a.policy=='llm':
+            if not isinstance(rid,str) or len(rid)!=32 or any(c not in '0123456789abcdef' for c in rid):raise ValueError('Opaque run ID required')
+            from .llm import diagnose_llm
+            out=diagnose_llm(RUNS/rid/'view',a.model,a.ollama_url,timeout=a.llm_timeout)
+            path=RESULTS/'standalone'/rid/a.model.replace(':','_')/'llm.json';attempt=1
+            while path.exists():
+                attempt+=1;path=path.with_name(f'llm-{attempt}.json')
+            save(path,out)
+        else:out=diagnostics(rid)
     elif a.action=='restore':out=restore(a.check_app)
     elif a.action=='start':
         require_prepared();out=dict(build=compose('--progress','plain','build',timeout=900));

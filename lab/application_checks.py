@@ -33,6 +33,15 @@ def journey(vote_port=18080,result_port=18081,timeout=35,trace_queue=False):
         response=requests.post(f'http://127.0.0.1:{vote_port}/',data={'vote':'a'},cookies={'voter_id':voter},timeout=8)
         result['checks'].append(dict(check='vote_submission',http_status=response.status_code))
         if response.status_code!=200:raise RuntimeError(f'HTTP vote submission failed: {response.status_code}')
+        if not trace_queue:
+            queue=compose('exec','-T','redis','redis-cli','--raw','LRANGE','votes','0','-1',timeout=8)
+            matching=[]
+            for line in queue['stdout'].splitlines():
+                if line.startswith('{'):
+                    item=json.loads(line)
+                    if item.get('voter_id')==voter:matching.append(item)
+            result['redis_queue_observation']=dict(status=queue['status'],matching_votes=matching,
+                note='Absence can mean the running worker has already consumed the vote')
         if trace_queue:
             queue=compose('exec','-T','redis','redis-cli','--raw','LRANGE','votes','0','-1',timeout=8)
             result['redis_queue']=queue

@@ -1,6 +1,8 @@
 # Delivery Lab v2.2 — laboratoire local Voting App
 
-Le laboratoire Voting App et les corrections du troisième audit sont décrits dans [lab/README.md](lab/README.md). Résultats réellement exécutés : [lab/results/REPORT.md](lab/results/REPORT.md), avec distinction des scénarios bloqués par Docker. Les contrats de diff utilisent désormais JSON Pointer ; la checklist exige contexte cible et dates de preuve.
+L’intégration locale des modèles Ollama et la comparaison des trois politiques sont documentées dans [lab/OLLAMA.md](lab/OLLAMA.md). Les diagnostics LLM, erreurs et traces sont enregistrés dans une campagne distincte.
+
+Le laboratoire Voting App et les corrections du troisième audit sont décrits dans [lab/README.md](lab/README.md). Rapports séparés : [historique Windows](lab/results/REPORT.md) et [reprise sous Ubuntu WSL](lab/results/wsl-20261002/REPORT.md). Les contrats de diff utilisent JSON Pointer ; la checklist exige contexte cible et dates de preuve.
 
 Le catalogue conserve les 15 idées sélectionnées et les 12 idées de secours. **Le kit ne prétend plus que 27 modèles entraînés sur une même table réalisent les 27 objectifs.**
 
@@ -17,8 +19,8 @@ py -m venv .venv
 Sous Linux / WSL :
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
+python3 -m venv .venv-wsl
+source .venv-wsl/bin/activate
 python -m pip install -r requirements.txt
 python server.py
 ```
