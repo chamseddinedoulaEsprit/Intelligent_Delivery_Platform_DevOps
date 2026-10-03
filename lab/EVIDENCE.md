@@ -1,5 +1,7 @@
 # Preuves explicites : nouvelle itération locale
 
+Pour tester les 31 agents depuis une interface avec progression et un parcours de présentation, voir le [guide pour le professeur](../docs/AGENTS_INTERFACE.md). Les nouvelles exécutions sont enregistrées dans `results/interface-agents31/`, séparément de la campagne historique décrite ci-dessous.
+
 La baseline et l’agent déterministe restent les références. Qwen est suspendu pour le diagnostic principal et conservé uniquement pour l’investigation des références. Llama est comparé en mode adaptatif et avec une collecte fixe de six sources. Aucun modèle n’est téléchargé ou entraîné.
 
 Depuis PowerShell, entrer dans Ubuntu avec `wsl -d Ubuntu`, puis exécuter ces commandes dans **bash Linux** :

@@ -1,4 +1,6 @@
-Évaluation des 31 idées de la nouvelle demande : [audit complet, fiches, architecture et protocole de validation](docs/ideas31/README.md). Le catalogue logiciel actuel comporte 27 idées ; les quatre ajouts sont évalués sans être présentés comme déjà implémentés.
+Interface de présentation des **31 agents** : [guide pour le professeur](docs/AGENTS_INTERFACE.md). Sous Ubuntu WSL, lancer `.venv-wsl/bin/python server.py --port 8002`, puis ouvrir http://localhost:8002. Tester individuellement ou lancer la campagne complète, suivre les résultats et exporter le rapport. Le mode outils utilise des exemples fictifs ; le mode Llama effectue des appels réels au modèle local installé. Les estimations sur exemples fictifs ne prouvent pas une performance métier.
+
+Évaluation des 31 idées : [audit complet, fiches, architecture et protocole de validation](docs/ideas31/README.md). Le nouveau paquet `delivery_agents` couvre 31 contrats spécialisés. Les descriptions ci-dessous du catalogue à 27 idées concernent l’API historique `model_lab`, conservée pour les régressions ; l’interface utilise maintenant `/api/agents`.
 
 Nouvelle evaluation des diagnostics Ollama avec preuves identifiees : [protocole](lab/EVIDENCE.md), [rapport separe](lab/results/evidence-20261002/sealed/REPORT.md).
 
@@ -29,7 +31,7 @@ python -m pip install -r requirements.txt
 python server.py
 ```
 
-Ouvrir http://127.0.0.1:8000. Choisir une capacité, charger un exemple **fictif** ou coller ses sources JSON, puis exécuter. Aucun modèle n’est entraîné automatiquement. Aucune clé API n’est requise. L’installation initiale des dépendances nécessite Internet; l’exécution ensuite est locale.
+Ouvrir http://127.0.0.1:8000. Choisir un agent, charger un exemple **fictif** ou coller ses sources JSON, puis exécuter. Les quatre baselines supervisées du nouveau paquet sont ajustées localement sur l’historique fourni pendant le calcul, avec holdout chronologique ; aucun modèle de production n’est publié. Aucune clé API n’est requise. Le mode Llama demande aussi les dépendances de `lab/requirements.ollama.lock.txt` et le serveur Ollama local. L’installation initiale des dépendances nécessite Internet ; l’exécution ensuite est locale.
 
 ## Périmètre précis
 
