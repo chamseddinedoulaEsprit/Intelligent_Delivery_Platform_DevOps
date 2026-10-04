@@ -1,5 +1,9 @@
 # Preuves explicites : nouvelle itération locale
 
+**Mise à jour du 4 octobre 2026 :** la nouvelle version du laboratoire ajoute une interface authentifiée sur [localhost:8003](http://localhost:8003), des contrats stricts, un stockage SQLite et un registre hors ligne. Voir le [bilan vérifiable](results/hardened-20261003/REPORT.md), la [matrice des 31 idées](../docs/hardened/MATRICE_31.md), les [architectures et maturités](../docs/hardened/ARCHITECTURE.md) et le [guide d’exploitation et de présentation](../docs/hardened/EXPLOITATION.md). Les preuves sont dans `results/hardened-20261003/` ; les campagnes historiques ci-dessous sont conservées.
+
+La qualification livrée compte **81 tests logiciels et 155 cas fonctionnels réussis**. Dix exécutions de diagnostic/explication Llama réelles sont conservées, avec leurs erreurs et la correction du schéma d’explication. La restauration Voting App a été vérifiée séparément par son trajet complet. Aucun entraînement Llama, aucun résultat métier ni statut de production n’est revendiqué. Les quatre entraînements logistiques restent explicitement fictifs et hors ligne.
+
 Pour tester les 31 agents depuis une interface avec progression et un parcours de présentation, voir le [guide pour le professeur](../docs/AGENTS_INTERFACE.md). Les nouvelles exécutions sont enregistrées dans `results/interface-agents31/`, séparément de la campagne historique décrite ci-dessous.
 
 La baseline et l’agent déterministe restent les références. Qwen est suspendu pour le diagnostic principal et conservé uniquement pour l’investigation des références. Llama est comparé en mode adaptatif et avec une collecte fixe de six sources. Aucun modèle n’est téléchargé ou entraîné.

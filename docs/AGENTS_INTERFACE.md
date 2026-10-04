@@ -1,4 +1,10 @@
-# Tester et présenter les 31 agents
+# Nouvelle interface authentifiée — 4 octobre 2026
+
+Le service sur **http://localhost:8003** utilise les contrats et le stockage du laboratoire durci. Pour son lancement, l’accès par jeton et le parcours devant le professeur, lire [EXPLOITATION.md](hardened/EXPLOITATION.md). Les résultats vérifiables sont dans [le nouveau bilan](hardened/BILAN.md). Le guide ci-dessous décrit l’interface historique sur 8002 ; ses modèles ajustés sur fixtures ne constituent pas le registre d’inférence de la nouvelle version.
+
+# Tester et présenter les 31 agents — interface historique
+
+Pour préparer les schémas de présentation, copier le [prompt détaillé des 31 architectures](PROMPT_IMAGES_31_AGENTS.md) dans ChatGPT. Il décrit les calculs, les sorties possibles, le rôle de Llama et un plan de 39 images, en distinguant l’intégration locale et le workflow prévu.
 
 Depuis un terminal **Ubuntu WSL**, lancer :
 

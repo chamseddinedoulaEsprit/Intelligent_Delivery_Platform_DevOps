@@ -1,0 +1,19 @@
+{
+  "services": {
+    "vote": {
+      "image": "sha256:d5c81e48a6592dbb2b00d4593442720fb0c3921eddf14c4bf3c66dee6901aa25"
+    },
+    "worker": {
+      "image": "sha256:3e973214cab308802cfdd930dce4854fb5a86316eb97e672e092a4c3f963572f"
+    },
+    "result": {
+      "image": "sha256:e1def4c5f0bbfabb90dbeec8e728dfa15aad5d0a460d3e56302e97d1a2b0d099"
+    },
+    "redis": {
+      "image": "sha256:dba89ec3fc9542f476086f4468763aeb23a45ef61ffcf6108ec5d2be5a82f182"
+    },
+    "db": {
+      "image": "sha256:319d040b5d68e3e5b98a238f0b5d375b4b4d9c5b3a6a9afb0308a8bcf0de72a5"
+    }
+  }
+}
