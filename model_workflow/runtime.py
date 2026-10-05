@@ -56,6 +56,7 @@ def prepare(out,progress=lambda *a:None):
     actual('2.02',{'observations':[{'id':log['id'],'statement':log['text'],'observed_at':failure['finished_at'],
         'available_at':failure['finished_at']}],'hypotheses':['Redis database selection is outside configured database count; inspect setting.']},
         ['observations'],'Observed exception with a supplied unconfirmed hypothesis')
+    provenance['2.02'].update(kind='mixed',simulated_fields=['hypotheses'])
     actual('2.03',{'logs':[log],'components':[{'location':'/services/vote/redis/db','signatures':['DB index is out of range'],
             'contradiction_signatures':['successful vote for db=42']}]},['logs'],'Component signatures are manually configured, not discovered autonomously')
     provenance['2.03'].update(kind='mixed',simulated_fields=['components'])
@@ -78,6 +79,7 @@ def prepare(out,progress=lambda *a:None):
         'runs':[{'id':identity,'pipeline_type':'redis_probe','status':'failed','duration_min':failure['duration_seconds']/60,
              'finished_at':failure['finished_at'],'available_at':available}]},['runs'],'One scoped container probe; no large-scale delivery statistics')
     inputs['2.14']['event']={'id':identity+'-workflow-audit','kind':'personalized_workflow','run_id':identity,'scope':'mixed_lab_data'}
+    inputs['2.14'].update(_fixture=False,provenance='executed_lab_metadata')
     provenance['2.14'].update(kind='executed_lab_metadata',real_fields=['event'],simulated_fields=[],scope='Actual workflow metadata audit, not authentication of model truth')
     versions={}
     progress('training','Quatre baselines hors ligne sur historique fictif, avant leurs inférences')
@@ -105,7 +107,7 @@ def slim(value,limit=5000):
         if len(canonical(answer))<=limit:return answer,True
     return {'excerpt':raw[:limit],'scope':'Bounded textual excerpt; excluded content is unavailable to model'},True
 
-def propose(aid,p,calculation,provenance,upstream=None,client=None,timeout=120):
+def propose(aid,p,calculation,provenance,upstream=None,client=None,timeout=120,budget=240):
     client=client or OllamaClient();prof=profile(aid);started=time.monotonic()
     input_view=copy.deepcopy(p);input_view.pop('history',None)
     raw_inputs,truncated_input=slim(input_view,4000);tool_data,truncated_tool=slim(calculation['computed']['data'],3500)
@@ -118,7 +120,7 @@ def propose(aid,p,calculation,provenance,upstream=None,client=None,timeout=120):
         'reason':{'type':'string','minLength':1,'maxLength':500},
         'next_check':{'type':'string','minLength':1,'maxLength':300}},'required':['decision','evidence_id','reason','next_check']}
     payload={'model':prof['alias'],'stream':False,'keep_alive':0,'format':schema,
-        'options':{'temperature':0,'seed':42,'num_ctx':4096,'num_predict':240},
+        'options':{'temperature':0,'seed':42,'num_ctx':4096,'num_predict':budget},
         'messages':[{'role':'user','content':canonical({'evidence_id':reference,'observations':evidence,
             'task':'Produce your own advisory assessment. Do not output the idea name as decision. Describe a specific observed field or a precise missing field.'})}]}
     result={'idea':aid,'profile':prof['alias'],'profile_sha256':prof['profile_sha256'],'weights_fine_tuned':False,
@@ -159,7 +161,8 @@ def run(out,progress=lambda *a:None,cancel=lambda:False,ids=None,client=None):
             save(dest,result)
         byidea[aid]=result;results.append(result);progress('completed_idea',aid+' · '+result['status'],results)
     summary={'workflow_id':plan['workflow_id'],'completed':len(results),'total':len(order),'results':results,
-       'actual_model_calls':sum(r.get('execution_kind')=='real_ollama' for r in results),
+       'actual_model_attempts':sum(r.get('execution_kind')=='real_ollama' for r in results),
+       'actual_model_responses':sum(r.get('execution_kind')=='real_ollama' and 'response' in r for r in results),
        'protocol_valid':sum(r.get('status') in ('protocol_valid','disagrees') for r in results),
        'agrees':sum(r.get('agrees_with_specialist') is True for r in results),
        'blocked':sum(r.get('status')=='blocked' for r in results),'cancelled':cancel(),

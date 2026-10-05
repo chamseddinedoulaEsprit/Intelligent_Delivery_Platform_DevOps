@@ -1,3 +1,9 @@
+# Modèles personnalisés par idée — 4 octobre 2026
+
+**5 octobre :** utiliser le [guide des profils V1/V2 et de leurs contrôles](REVIEW_V2_GUIDE.md) pour la dernière interface locale. Les campagnes historiques restent accessibles.
+
+La nouvelle interface sur **http://localhost:8005** utilise 31 profils Ollama nommés, un par idée. Chaque modèle produit sa propre proposition, comparée séparément au calcul spécialisé. Voir [le parcours de démonstration](PERSONALIZED_MODELS_WORKFLOW.md). Les poids Llama sont partagés sans fine-tuning ; les observations Docker réelles et les données fictives sont distinguées.
+
 # Nouvelle interface authentifiée — 4 octobre 2026
 
 Le service sur **http://localhost:8003** utilise les contrats et le stockage du laboratoire durci. Pour son lancement, l’accès par jeton et le parcours devant le professeur, lire [EXPLOITATION.md](hardened/EXPLOITATION.md). Les résultats vérifiables sont dans [le nouveau bilan](hardened/BILAN.md). Le guide ci-dessous décrit l’interface historique sur 8002 ; ses modèles ajustés sur fixtures ne constituent pas le registre d’inférence de la nouvelle version.
