@@ -15,6 +15,7 @@ from .semantic import context
 from .score_review import review
 
 VERSION='profiles-v2.1'
+BOUNDED_REASON="L'action est non destructive et réversible. Les quatre contrôles fournis sont satisfaits : préconditions, sauvegarde, test de restauration et portée. Le risque est encadré selon ces déclarations ; une revue humaine reste nécessaire."
 RULES={
 '1.01':'Une famille de signatures concordante donne sa catégorie ; aucune ou plusieurs familles donnent unknown. Une phase de job ne prouve pas sa cause.',
 '1.02':'scored exige une version logistique éligible calculée avant la décision ; sinon needs_data. Le score de classe reste non calibré.',
@@ -48,8 +49,33 @@ RULES={
 '4.09':'critical_path provient du DAG, durées et marges ; aucun partage de ressources ou calendrier n’est modélisé.',
 '4.10':'impact_mapped indique portée potentielle, propriétaires fournis et états réellement observés. Ne pas inventer de propriétaire.'}
 
-def profile(aid):
+def _profile_base(aid):
     old=old_profile(aid)
+    if aid=='2.01':
+        from .review_v2 import profile as previous_profile
+        previous=previous_profile(aid)
+        system=previous['system'].replace('Choisis ta propre décision à partir des faits ; aucun label attendu de test ne t’est donné.',
+            'La décision de risque appartient au moteur de règles. Explique son résultat et les booléens fournis ; ne remplace pas la politique par ton jugement.')+'''
+Correction spécifique au risque d'action : applique les règles suivantes dans cet ordre.
+1. Si action ou checks est absent/null, ou si un booléen obligatoire de l'action manque, needs_data.
+2. Sinon, destructive=true OU reversible=false OU au moins un contrôle=false donne high, même si d'autres contrôles sont inconnus.
+3. Sinon, un contrôle absent/null donne unknown.
+4. Sinon, destructive=false, reversible=true et les quatre contrôles true donnent bounded.
+Les quatre contrôles sont preconditions, backup, restoration_test, scope_verified.
+false signifie NON, jamais true. Avec destructive=false, écris explicitement « non destructive » ; avec reversible=true, écris « réversible ».
+Avec destructive=false ET reversible=false : l'action est NON DESTRUCTIVE mais NON RÉVERSIBLE ; high vient seulement de la non-réversibilité. Ne déduis jamais destructive=true du label high.
+Les inconnues des checks ne rendent jamais inconnus les booléens de action. Cite exactement le contrôle inconnu dans interpretation_contract.unknown_checks.
+Exemple de lecture : destructive=false, reversible=true, backup=null, autres contrôles true : « L'action est non destructive et réversible, mais la preuve backup est inconnue. » La décision est unknown parce que backup manque, pas parce que destructive manque.
+Lorsque destructive=false est fourni, ne dis jamais que destructive est absent, inconnu ou non fourni. false est une information connue.
+success_probability=null ne rend pas les contrôles manquants et ne justifie ni high ni unknown : la réussite n'est pas estimée par cet outil.
+Ne confonds pas risque encadré, complétude des preuves et succès. bounded n'autorise aucune exécution.
+Copie dans claims les booléens /input/action/destructive et /input/action/reversible lorsqu'ils sont fournis, sans les inverser.
+Prochain contrôle : vérifier les preuves de portée et de restauration pour le contexte cible, sans exécuter l'action.'''
+        system+='\nPour bounded, reason est une formulation contrôlée fournie dans le contrat : copie-la exactement. Elle décrit les contrôles déclarés, sans certifier les preuves ni autoriser une action. next_check reste une proposition de revue humaine.'
+        version='profiles-v2.4-action-risk'
+        sha=digest({'version':version,'idea':aid,'system':system})
+        return {**previous,'system':system,'alias':'idp-review-2-01:'+sha[:12],
+                'profile_version':version,'profile_sha256':sha}
     if aid not in ('1.02','2.06','3.01','3.02'):
         from .review_v2 import profile as unchanged_profile
         return unchanged_profile(aid)
@@ -77,6 +103,11 @@ Poids Llama partagés, inférence sans fine-tuning.'''
     sha=digest({'version':VERSION,'idea':aid,'system':system})
     return {**old,'system':system,'strategy':RULES[aid],'alias':'idp-review-'+aid.replace('.','-')+':'+sha[:12],
             'profile_version':VERSION,'profile_sha256':sha}
+
+def profile(aid):
+    from .idea_revisions import REVISIONS,revised_profile
+    base=_profile_base(aid)
+    return revised_profile(aid,base) if aid in REVISIONS else base
 
 def install(out):
     out=Path(out)
@@ -107,6 +138,33 @@ def propose(aid,p,calculation,provenance,upstream=None,client=None,timeout=120,b
         'properties':{'path':{'type':'string','maxLength':200},'value':{'type':'string','maxLength':180}},'required':['path','value']}}},
       'required':['decision','evidence_id','reason','next_check','claims']}
     numeric_interpretation=aid in ('1.02','2.06','3.01','3.02')
+    risk_interpretation=aid=='2.01'
+    if risk_interpretation:
+        # Risk policy belongs to the rules; explicitly constrain, never rewrite responses.
+        schema['properties']['decision']['enum']=[calculation['computed']['decision']]
+        action_facts=[{'path':path,'value':e['facts'][path]['value']} for path in
+            ('/input/action/destructive','/input/action/reversible') if path in e['facts']]
+        fact=action_facts[0] if action_facts else {'path':'/availability/action','value':e['facts']['/availability/action']['value']}
+        schema['properties']['claims']={'type':'array','minItems':1,'maxItems':1,'items':{
+            'type':'object','additionalProperties':False,'properties':{
+                'path':{'type':'string','enum':[fact['path']]},'value':{'type':'string','enum':[fact['value']]}},
+            'required':['path','value']}}
+        e['interpretation_contract']={'role':'Explain the risk policy result, not an independent risk prediction',
+            'computed_risk':calculation['computed']['decision'],'action_booleans':action_facts,
+            'success_probability_is_not_a_risk_rule':True}
+        action=p.get('action') or {}
+        e['interpretation_contract']['literal_action_description']={
+            'destructive':{True:'destructive',False:'non destructive'}.get(action.get('destructive'),'inconnue'),
+            'reversible':{True:'réversible',False:'non réversible'}.get(action.get('reversible'),'inconnue')}
+        checks=p.get('checks') or {}
+        e['interpretation_contract']['unknown_checks']=[k for k in
+            ('preconditions','backup','restoration_test','scope_verified') if type(checks.get(k)) is not bool]
+        e['interpretation_contract']['failed_checks']=[k for k in
+            ('preconditions','backup','restoration_test','scope_verified') if checks.get(k) is False]
+        if calculation['computed']['decision']=='bounded':
+            # Controlled factual wording is declared before inference, not a repaired answer.
+            schema['properties']['reason']['enum']=[BOUNDED_REASON]
+            e['interpretation_contract']['controlled_reason']=BOUNDED_REASON
     if numeric_interpretation:
         # Numeric availability is owned by the registry, not a language judgment.
         schema['properties']['decision']['enum']=[calculation['computed']['decision']]
@@ -118,6 +176,8 @@ def propose(aid,p,calculation,provenance,upstream=None,client=None,timeout=120,b
                     'value':{'type':'string','enum':[score_fact['value']]}},'required':['path','value']}}
         e['interpretation_contract']={'role':'Explain the registry result; availability is determined by the specialized computation',
                                      'computed_availability':calculation['computed']['decision']}
+    from .idea_revisions import contract as revise_contract
+    revision_metadata=revise_contract(aid,calculation,e,schema)
     reference='E'+digest(e)[:16]
     payload={'model':prof['alias'],'stream':False,'keep_alive':0,'format':schema,
        'options':{'temperature':0,'seed':42,'num_ctx':4096,'num_predict':budget},
@@ -126,10 +186,13 @@ def propose(aid,p,calculation,provenance,upstream=None,client=None,timeout=120,b
     result={'idea':aid,'profile':prof['alias'],'profile_version':prof['profile_version'],'runtime_version':VERSION,'profile_sha256':prof['profile_sha256'],
        'source_scope':provenance['kind'],'specialist':calculation,'request':payload,'evidence_id':reference,
        'execution_kind':'real_ollama' if isinstance(client,OllamaClient) else 'simulated_client','authorizes_execution':False,
-       'decision_forced_to_specialist':numeric_interpretation,
-       'decision_owner':'specialized_registry' if numeric_interpretation else 'llama_proposal',
-       'llm_role':'numeric_score_explanation' if numeric_interpretation else 'independent_proposal',
+       'decision_forced_to_specialist':numeric_interpretation or risk_interpretation,
+       'decision_owner':'specialized_registry' if numeric_interpretation else 'specialized_risk_policy' if risk_interpretation else 'llama_proposal',
+       'llm_role':'numeric_score_explanation' if numeric_interpretation else 'risk_policy_explanation' if risk_interpretation else 'independent_proposal',
        'weights_fine_tuned':False,'human_review_required':True}
+    if risk_interpretation:
+        result['explanation_mode']='controlled_policy_statement' if calculation['computed']['decision']=='bounded' else 'llama_free_text'
+    result.update(revision_metadata)
     with LOCK:
         try:
             response=client.chat(payload,timeout);response.get('message',{}).pop('thinking',None);result['response']=response

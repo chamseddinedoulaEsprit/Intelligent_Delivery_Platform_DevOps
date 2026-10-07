@@ -2,6 +2,43 @@ import unittest
 from .score_review import review
 
 class ScoreTests(unittest.TestCase):
+    def test_bounded_missing_scope_claim_is_flagged_without_rewriting(self):
+        p={'action':{'destructive':False,'reversible':True},'checks':dict.fromkeys(('preconditions','backup','restoration_test','scope_verified'),True)}
+        c={'computed':{'data':{},'required':[],'decision':'bounded'}}
+        for phrase in ("La preuve de portée n'est pas disponible.","La preuve de portée n'est pas fournie.","Le contrôle backup est inconnu."):
+            proposal={'decision':'bounded','evidence_id':'E','reason':phrase,'next_check':'Revue humaine.'}
+            v=review('2.01',p,c,proposal,{'facts':{}},'E',False)
+            self.assertTrue(any(i['code']=='bounded_missing_check' for i in v['issues']))
+            self.assertEqual(proposal['reason'],phrase)
+    def test_bounded_reason_is_explicitly_controlled_before_inference(self):
+        from .review_v21 import propose,BOUNDED_REASON
+        class Client:
+            def chat(self,payload,timeout):
+                self.payload=payload
+                return {'message':{'content':'{"decision":"bounded","reason":"La preuve est absente."}'}}
+        client=Client()
+        r=propose('2.01',{'action':{'destructive':False,'reversible':True}},
+            {'computed':{'data':{},'required':[],'decision':'bounded'}},{'kind':'fictional'},client=client)
+        self.assertEqual(client.payload['format']['properties']['reason']['enum'],[BOUNDED_REASON])
+        self.assertEqual(r['explanation_mode'],'controlled_policy_statement')
+        self.assertEqual(r['status'],'blocked')
+        self.assertIn('absente',r['response']['message']['content'])
+    def test_risk_policy_contract_preserves_bad_response(self):
+        from .review_v21 import propose
+        class Client:
+            def chat(self,payload,timeout):
+                self.payload=payload
+                return {'message':{'content':'{"decision":"high"}'}}
+        client=Client()
+        p={'action':{'destructive':False,'reversible':True},'checks':{}}
+        c={'computed':{'data':{'checks':{},'success_probability':None},'required':[],'decision':'bounded'}}
+        r=propose('2.01',p,c,{'kind':'fictional'},client=client)
+        self.assertEqual(client.payload['format']['properties']['decision']['enum'],['bounded'])
+        claim=client.payload['format']['properties']['claims']['items']
+        self.assertEqual(claim['properties']['value']['enum'],['false'])
+        self.assertEqual(r['decision_owner'],'specialized_risk_policy')
+        self.assertEqual(r['status'],'blocked')
+        self.assertIn('high',r['response']['message']['content'])
     def test_numeric_explanation_contract_is_explicit_and_not_silently_repaired(self):
         from .review_v21 import propose
         class Client:

@@ -32,7 +32,30 @@ vm.createContext(context);vm.runInContext(IDP_TEST_HTML.match(/<script>([\s\S]*?
   assert(elements.results.children[0].className.includes('warning'));assert(elements.results.children[0].children.some(n=>n.textContent.includes('destructive=false')));
   assert(!IDP_TEST_HTML.includes('id="compare"'));assert(!IDP_TEST_HTML.includes('id="version"'));assert(!IDP_TEST_HTML.includes('id="paired"'));
   for(const score of [0,0.7321,1]){context.render({results:[{idea:'1.02',specialist:{computed:{decision:'scored',data:{class_score:score,model_version:'test-version',model_scope:'fictional_lab_only'}}},verification:{decision_agreement:false}}]});assert(elements.results.children[0].children.some(n=>n.textContent==='Score calculé : '+score));assert(elements.results.children[0].children.some(n=>n.textContent.includes('Désaccord :')))}
+  context.render({results:[{idea:'1.08',explanation_mode:'controlled_tool_statement',next_check_mode:'controlled_review_procedure',specialist:{computed:{data:{matches:[{id:'real-source-id',similarity:0.5,text:'Symptoms',historical_resolution:'Original English procedure'}]}}}}]});
+  assert(elements.results.children[0].children.some(n=>n.textContent.includes('Original English procedure')));
+  assert(elements.results.children[0].children.some(n=>n.textContent.includes('formulation contrôlée')));
+  assert(elements.results.children[0].children.some(n=>n.textContent.includes('procédure de revue')));
+  const contents=n=>[n.textContent,...n.children.map(contents)].join(' ');
+  for(const row of IDP_TEST_ROWS){
+    elements.agent.value=row.id;elements.agent.onchange();
+    const text=contents(elements.card);
+    assert(text.includes('Architecture du pipeline · '+row.id));
+    assert(text.includes('Messages du pipeline'));
+    assert(text.includes('Réponses possibles du calcul spécialisé'));
+    assert(!text.includes('undefined'));
+    assert.equal(JSON.parse(elements.input.value).decision_at,row.example.decision_at);
+  }
+  vm.runInContext("for(const m of Object.values(pipelineCatalog)) for(const d of m.decisions) if(!pipelineMeanings[d]) throw Error('Missing decision description: '+d)",context);
+  context.render({results:[{idea:'2.07',source_scope:'mixed',specialist:{computed:{decision:'simulation_passed',data:{simulated_state:{label:'<img onerror=alert(1)>'},checks:[]}}},request:{messages:[{content:'actual request'}]},response:{message:{content:'actual response'}}}]});
+  const actual=contents(elements.results);
+  assert(actual.includes('actual request'));assert(actual.includes('actual response'));
+  assert(actual.includes('simulated_state'));assert(actual.includes('<img onerror=alert(1)>'));
+  assert(actual.includes('simulation_passed'));
+  context.render({results:[],error:'Laboratoire Docker indisponible'});
+  assert(contents(elements.results).includes('Laboratoire Docker indisponible'));
+  assert(elements.message.textContent.includes('Laboratoire Docker indisponible'));
   await elements.single.onclick();assert.equal(requestBody.mode,'personalized');
   await elements.workflow.onclick();assert.equal(requestBody.mode,'personalized');assert.equal(requestBody.suite,true);
-  console.log(JSON.stringify({scope:'simulated DOM, not real browser rendering',passed:8,checks:['31 latest profile JSON selections','token cleared','edited JSON submitted','disagreement visible','fixture and observed sources','agreement alone never green','no comparison or version selector','individual and workflow use latest mode']}));
+  console.log(JSON.stringify({scope:'simulated DOM, not real browser rendering',passed:12,checks:['31 latest profile JSON selections','token cleared','edited JSON submitted','disagreement visible','fixture and observed sources','agreement alone never green','no comparison or version selector','individual and workflow use latest mode','original runbook and controlled-review labels visible','31 architecture panels retain input selection','all decision labels explained','actual messages and computed data rendered as text']}));
 })().catch(e=>{console.error(e);process.exitCode=1});

@@ -6,7 +6,7 @@ from pathlib import Path
 import requests
 from .runtime import ROOT,save
 
-def check(out,mode='personalized',idea='1.01'):
+def check(out,mode='personalized',idea='1.01',input_path=None):
     out=Path(out)
     if out.exists():raise FileExistsError('Use a new HTTP verification file')
     accounts=json.loads((ROOT/'lab/results/hardened-service/auth.json').read_text())['accounts']
@@ -15,6 +15,7 @@ def check(out,mode='personalized',idea='1.01'):
     base='http://127.0.0.1:8005';headers={'Authorization':'Bearer '+operator['token']}
     rows=client.get(base+'/api/agents',headers=headers,timeout=10);rows.raise_for_status();rows=rows.json()
     p=next(r['example'] for r in rows if r['id']==idea)
+    if input_path is not None:p=json.loads(Path(input_path).read_text(encoding='utf-8'))
     submitted=client.post(base+'/api/agent-run',headers=headers,json={'id':idea,'data':p,'mode':mode},timeout=10)
     submitted.raise_for_status();key=submitted.json()['job_id'];states=[];deadline=time.monotonic()+160
     while time.monotonic()<deadline:
@@ -34,4 +35,4 @@ def check(out,mode='personalized',idea='1.01'):
         'issues':r.get('verification',{}).get('issues')}
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser();parser.add_argument('--out',required=True);parser.add_argument('--mode',choices=['personalized','legacy','comparison'],default='personalized');parser.add_argument('--idea',default='1.01');args=parser.parse_args();print(json.dumps(check(args.out,args.mode,args.idea)))
+    parser=argparse.ArgumentParser();parser.add_argument('--out',required=True);parser.add_argument('--mode',choices=['personalized','legacy','comparison'],default='personalized');parser.add_argument('--idea',default='1.01');parser.add_argument('--input');args=parser.parse_args();print(json.dumps(check(args.out,args.mode,args.idea,args.input)))

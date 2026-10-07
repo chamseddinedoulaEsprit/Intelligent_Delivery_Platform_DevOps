@@ -4,9 +4,22 @@ from pathlib import Path
 from platform_lab.store import Store,utc
 from platform_lab.models import Registry
 from platform_lab.tools import execute
-from .runtime import prepare,save,LINKS
+from .runtime import prepare as prepare_original,save,LINKS
 from .review_v21 import profile,propose
 from delivery_agents.validation import digest
+
+def prepare(out,progress=lambda *a:None):
+    """Fail before collecting misleading evidence when lab services are stopped."""
+    from platform_lab.laboratory import COMPOSE,command
+    progress('preflight','Vérification des cinq services Docker du laboratoire')
+    check=command(COMPOSE+['ps','--status','running','--services'])
+    required={'vote','redis','worker','db','result'}
+    running=set(check.get('stdout','').split())
+    if check['returncode']!=0 or required-running:
+        missing=', '.join(sorted(required-running))
+        raise RuntimeError('Laboratoire Docker indisponible. Services arrêtés ou absents : '+missing+
+            '. Dans Ubuntu WSL, depuis le dépôt : docker compose -p idp-voting-lab -f lab/compose.json start')
+    return prepare_original(out,progress)
 
 def run(out,progress=lambda *a:None,cancel=lambda:False):
     out=Path(out);plan=json.loads((out/'plan.json').read_text());inputs=json.loads((out/'inputs.json').read_text());sources=json.loads((out/'provenance.json').read_text())
