@@ -22,7 +22,7 @@ vm.createContext(context);vm.runInContext(IDP_TEST_HTML.match(/<script>([\s\S]*?
 (async()=>{
   document.getElementById('token').value='fictional-test-token';await elements.connect.onclick();
   assert.equal(elements.token.value,'');assert.equal(elements.agent.children.length,31);
-  for(const row of IDP_TEST_ROWS){elements.agent.value=row.id;elements.agent.onchange();assert.equal(JSON.parse(elements.input.value).decision_at,row.example.decision_at);assert(elements.card.children.some(n=>n.textContent.includes(row.legacy_profile.alias)))}
+  for(const row of IDP_TEST_ROWS){elements.agent.value=row.id;elements.agent.onchange();assert.equal(JSON.parse(elements.input.value).decision_at,row.example.decision_at);assert(elements.card.children.some(n=>n.textContent.includes(row.alias)))}
   elements.agent.value='3.03';elements.agent.onchange();elements.fixture.onclick();assert.equal(JSON.parse(elements.input.value)._fixture,true);assert(elements.source.textContent.includes('fictif'));elements.reset.onclick();assert.equal(JSON.parse(elements.input.value)._fixture,false);
   elements.agent.value='1.01';elements.agent.onchange();const edited=JSON.parse(elements.input.value);edited.phase='manual-presentation';elements.input.value=JSON.stringify(edited);
   await context.start(false);assert.equal(requestBody.id,'1.01');assert.equal(requestBody.data.phase,'manual-presentation');
@@ -30,7 +30,9 @@ vm.createContext(context);vm.runInContext(IDP_TEST_HTML.match(/<script>([\s\S]*?
   assert.equal(elements.results.children.length,1);assert(elements.results.children[0].className.includes('warning'));
   context.render({results:[{idea:'2.01',status:'review_required',agrees_with_specialist:true,verification:{format_valid:true,reference_valid:true,decision_agreement:true,semantic_status:'contradiction_detected',issues:[{message:'Le modèle affirme true, mais destructive=false.'}],warnings:[]}}],total:1});
   assert(elements.results.children[0].className.includes('warning'));assert(elements.results.children[0].children.some(n=>n.textContent.includes('destructive=false')));
-  await context.start(false,'comparison');assert.equal(requestBody.mode,'comparison');
-  await elements.single.onclick();assert.equal(requestBody.mode,'legacy');const retainedInput=elements.input.value;elements.version.value='personalized';elements.version.onchange();assert.equal(elements.input.value,retainedInput);assert(elements.card.children.some(n=>n.textContent.includes(IDP_TEST_ROWS.find(r=>r.id==='1.01').alias)));await elements.single.onclick();assert.equal(requestBody.mode,'personalized');
-  console.log(JSON.stringify({scope:'simulated DOM, not real browser rendering',passed:8,checks:['31 JSON selections','token stays out of DOM after connection','edited JSON submitted','disagreement remains visible','fictional and actual source selection','agreement alone never green','comparison uses same input','individual version selector submits selected mode']}));
+  assert(!IDP_TEST_HTML.includes('id="compare"'));assert(!IDP_TEST_HTML.includes('id="version"'));assert(!IDP_TEST_HTML.includes('id="paired"'));
+  for(const score of [0,0.7321,1]){context.render({results:[{idea:'1.02',specialist:{computed:{decision:'scored',data:{class_score:score,model_version:'test-version',model_scope:'fictional_lab_only'}}},verification:{decision_agreement:false}}]});assert(elements.results.children[0].children.some(n=>n.textContent==='Score calculé : '+score));assert(elements.results.children[0].children.some(n=>n.textContent.includes('Désaccord :')))}
+  await elements.single.onclick();assert.equal(requestBody.mode,'personalized');
+  await elements.workflow.onclick();assert.equal(requestBody.mode,'personalized');assert.equal(requestBody.suite,true);
+  console.log(JSON.stringify({scope:'simulated DOM, not real browser rendering',passed:8,checks:['31 latest profile JSON selections','token cleared','edited JSON submitted','disagreement visible','fixture and observed sources','agreement alone never green','no comparison or version selector','individual and workflow use latest mode']}));
 })().catch(e=>{console.error(e);process.exitCode=1});

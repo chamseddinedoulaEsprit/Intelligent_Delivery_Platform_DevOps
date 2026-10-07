@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Architecture du prototype Intelligent Delivery Platform</title>
+  <desc id="desc">Application Docker à cinq services, puis analyse locale avec calcul spécialisé, proposition Llama, vérification et revue humaine. Aucun actuateur de production.</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#53627c"/></marker></defs>
+  <rect width="1200" height="630" rx="18" fill="#fff"/>
+  <g font-family="Arial,sans-serif" fill="#24314b">
+    <text x="30" y="43" font-size="25" font-weight="bold">Intelligent Delivery Platform — prototype de laboratoire</text>
+    <text x="30" y="78" font-size="17">1. Application réelle : cinq services Docker dans Ubuntu WSL</text>
+    <g fill="#eef5fc" stroke="#90b4d4" stroke-width="2">
+      <rect x="30" y="105" width="200" height="96" rx="12"/><rect x="265" y="105" width="200" height="96" rx="12"/>
+      <rect x="500" y="105" width="200" height="96" rx="12"/><rect x="735" y="105" width="200" height="96" rx="12"/>
+      <rect x="970" y="105" width="200" height="96" rx="12"/>
+    </g>
+    <g text-anchor="middle" font-size="19" font-weight="bold"><text x="130" y="139">Vote</text><text x="365" y="139">Redis</text><text x="600" y="139">Worker</text><text x="835" y="139">PostgreSQL</text><text x="1070" y="139">Results</text></g>
+    <g text-anchor="middle" font-size="14"><text x="130" y="166">Flask · port 18080</text><text x="365" y="166">File de votes</text><text x="600" y="166">.NET · consommation</text><text x="835" y="166">Stockage · volume</text><text x="1070" y="166">Node / Socket.IO</text><text x="1070" y="185">port 18081</text></g>
+    <g stroke="#53627c" stroke-width="2" marker-end="url(#arrow)"><path d="M230 153H260"/><path d="M465 153H495"/><path d="M700 153H730"/><path d="M935 153H965"/></g>
+    <text x="30" y="240" font-size="16">Collecte réelle et essais jetables séparés ; historiques prédictifs fictifs identifiés.</text>
+    <text x="30" y="287" font-size="17">2. Analyse locale : interface Python 8005, SQLite et Ollama 11434 hors des cinq conteneurs</text>
+    <g fill="#f2eefb" stroke="#a490ca" stroke-width="2"><rect x="30" y="310" width="240" height="85" rx="12"/><rect x="330" y="310" width="240" height="85" rx="12"/><rect x="630" y="310" width="240" height="85" rx="12"/><rect x="930" y="310" width="240" height="85" rx="12"/></g>
+    <g text-anchor="middle" font-size="18" font-weight="bold"><text x="150" y="340">Idée et JSON</text><text x="450" y="340">Contrat et outil</text><text x="750" y="340">Profil Llama V1 / V2</text><text x="1050" y="340">Contrôles séparés</text></g>
+    <g text-anchor="middle" font-size="14"><text x="150" y="367">Utilisateur authentifié</text><text x="450" y="367">Calcul spécialisé d’abord</text><text x="750" y="367">Proposition indépendante</text><text x="1050" y="367">Référence, décision, claims</text></g>
+    <g stroke="#53627c" stroke-width="2" marker-end="url(#arrow)"><path d="M270 352H325"/><path d="M570 352H625"/><path d="M870 352H925"/><path d="M450 395V423H1050V400" fill="none"/></g>
+    <text x="580" y="448" font-size="13">Résultat calculé conservé pour comparaison ; aucune décision attendue imposée à Llama.</text>
+    <rect x="930" y="475" width="240" height="80" rx="12" fill="#fff5de" stroke="#d4b365" stroke-width="2"/>
+    <path d="M1050 395V470" stroke="#53627c" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="1050" y="506" text-anchor="middle" font-size="18" font-weight="bold">Revue humaine</text><text x="1050" y="532" text-anchor="middle" font-size="14">Erreurs et inconnues visibles</text>
+    <text x="30" y="505" font-size="17">31 rôles par version · mêmes poids Llama · aucun fine-tuning</text>
+    <text x="30" y="536" font-size="15">Quatre baselines logistiques distinctes, entraînées hors ligne sur données fictives.</text>
+    <text x="30" y="588" font-size="16" font-weight="bold" fill="#8b3c31">Aucune proposition du modèle ne déclenche une remédiation de production.</text>
+  </g>
+</svg>

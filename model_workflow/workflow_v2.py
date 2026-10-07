@@ -5,7 +5,7 @@ from platform_lab.store import Store,utc
 from platform_lab.models import Registry
 from platform_lab.tools import execute
 from .runtime import prepare,save,LINKS
-from .review_v2 import profile,propose
+from .review_v21 import profile,propose
 from delivery_agents.validation import digest
 
 def run(out,progress=lambda *a:None,cancel=lambda:False):
@@ -30,5 +30,6 @@ def run(out,progress=lambda *a:None,cancel=lambda:False):
         results.append(r);byid[aid]=r;progress('completed_idea',aid+' · '+r['status'],results)
     answer={'workflow_id':plan['workflow_id'],'results':results,'completed':len(results),'total':31,
         'actual_model_responses':sum('response' in r for r in results),'cancelled':cancel(),'pipeline':plan['docker_collection'],
-        'profile_version':'profiles-v2','production_validated':False,'authorizes_execution':False}
+        'runtime_version':'profiles-v2.1','profile_versions':sorted({profile(aid)['profile_version'] for aid in plan['order']}),
+        'production_validated':False,'authorizes_execution':False}
     save(out/'report.json',answer);return answer

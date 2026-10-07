@@ -1,0 +1,12 @@
+{
+  "catalogue_cards": 31,
+  "selection": {
+    "selected": 16,
+    "backup": 15
+  },
+  "profile_aliases_verified": 62,
+  "compose_images_and_local_ids_verified": 5,
+  "html_navigation_links": 45,
+  "svg_valid_xml": true,
+  "new_model_or_docker_tests": 0
+}

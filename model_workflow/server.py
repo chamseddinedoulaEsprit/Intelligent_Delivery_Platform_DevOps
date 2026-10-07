@@ -15,7 +15,7 @@ from platform_lab.store import Store
 from delivery_agents.catalog import SPECS
 from .profiles import profile as old_profile
 from .runtime import propose as old_propose,save,ROOT
-from .review_v2 import profile,propose
+from .review_v21 import profile,propose
 from .workflow_v2 import prepare,run
 from .semantic import context,review
 

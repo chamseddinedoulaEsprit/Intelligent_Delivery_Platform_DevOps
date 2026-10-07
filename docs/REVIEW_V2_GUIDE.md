@@ -1,5 +1,9 @@
 # Profils v2 : vérifier les propositions avant leur présentation
 
+**Correction des scores du 7 octobre :** les quatre capacités supervisées utilisent la révision 2.1. Le score numérique est visible sur la carte ; sa disponibilité est déterminée par le registre et Llama l’explique. Lire le [bilan ciblé et le test HTTP réel](SCORE_FIX_20261007.md). Il ne s’agit pas d’une nouvelle prédiction indépendante par Llama.
+
+**Interface mise à jour le 7 octobre 2026 :** la présentation utilise désormais uniquement la dernière version Llama, `profiles-v2`, pour les tests individuels et le workflow complet. Les boutons de comparaison et le sélecteur V1/V2 ont été retirés. Les anciennes campagnes et les commandes d’évaluation ci-dessous restent des archives techniques ; leurs résultats ne sont pas effacés. Le bouton du dernier parcours affiche uniquement ses réponses `profiles-v2` et indique explicitement lorsqu’aucune n’est disponible. Actualiser la page 8005 avec Ctrl+F5 pour charger cette interface.
+
 La version v2 ajoute des consignes françaises propres aux 31 idées et des affirmations structurées `claims`. Le modèle choisit sa proposition ; le label attendu du test et la décision finale du contrôle ne lui sont pas transmis. Les anciennes configurations, traces et campagnes sont conservées.
 
 Les vérifications distinguent format, référence, concordance de décision, claims et conditions calculables. Les règles ciblées portent sur booléens d’action, données indispensables, readiness à trois états, couverture de la même révision, comparaison numérique d’anomalie et lecture de survie à l’âge fourni. Des nombres absents des faits ou un prochain contrôle générique peuvent être signalés pour revue. Le texte libre, la causalité, l’utilité et la qualité des sources ne sont pas intégralement vérifiés. La détection de langue est heuristique.
