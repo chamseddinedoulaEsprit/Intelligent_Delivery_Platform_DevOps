@@ -1,0 +1,313 @@
+{
+  "JOB_LOG": {
+    "schema_id": "idp.evidence.JOB_LOG",
+    "schema_version": 1,
+    "required": {
+      "log": "str",
+      "job_context": "dict"
+    },
+    "optional": [],
+    "storage_enabled": true,
+    "max_bytes": 196608
+  },
+  "GIT_DIFF": {
+    "schema_id": "idp.evidence.GIT_DIFF",
+    "schema_version": 1,
+    "required": {
+      "base": "str",
+      "head": "str",
+      "diff": "str"
+    },
+    "optional": [],
+    "storage_enabled": true,
+    "max_bytes": 196608
+  },
+  "GIT_DIFF_STATS": {
+    "schema_id": "idp.evidence.GIT_DIFF_STATS",
+    "schema_version": 1,
+    "required": {
+      "additions": "int",
+      "deletions": "int",
+      "previous_runs": "int",
+      "previous_failures": "int",
+      "history": "list",
+      "decision_at": "str"
+    },
+    "optional": [
+      "num_parents",
+      "is_merge",
+      "message_length",
+      "trigger_hour",
+      "trigger_weekday"
+    ],
+    "storage_enabled": true,
+    "max_bytes": 196608
+  },
+  "TEST_EXECUTIONS": {
+    "schema_id": "idp.evidence.TEST_EXECUTIONS",
+    "schema_version": 1,
+    "required": {
+      "test_attempts": "list",
+      "decision_at": "str"
+    },
+    "optional": [
+      "synthetic"
+    ],
+    "storage_enabled": true,
+    "max_bytes": 196608
+  },
+  "COVERAGE_REPORT": {
+    "schema_id": "idp.evidence.COVERAGE_REPORT",
+    "schema_version": 1,
+    "required": {
+      "commit_sha": "str",
+      "format": "str",
+      "files": "list"
+    },
+    "optional": [],
+    "storage_enabled": true,
+    "max_bytes": 196608
+  },
+  "JOB_TIMINGS": {
+    "schema_id": "idp.evidence.JOB_TIMINGS",
+    "schema_version": 1,
+    "required": {
+      "duration_statistics": "dict",
+      "metadata": "dict"
+    },
+    "optional": [],
+    "storage_enabled": true,
+    "max_bytes": 196608
+  },
+  "PIPELINE_HISTORY": {
+    "schema_id": "idp.evidence.PIPELINE_HISTORY",
+    "schema_version": 1,
+    "required": {
+      "runs": "list",
+      "period_start": "str",
+      "period_end": "str",
+      "decision_at": "str"
+    },
+    "optional": [],
+    "storage_enabled": true,
+    "max_bytes": 196608
+  },
+  "PIPELINE_STATES": {
+    "schema_id": "idp.evidence.PIPELINE_STATES",
+    "schema_version": 1,
+    "required": {
+      "pipeline_graph": "dict",
+      "decision_at": "str"
+    },
+    "optional": [],
+    "storage_enabled": true,
+    "max_bytes": 196608
+  },
+  "OBSERVATIONS": {
+    "schema_id": "idp.evidence.OBSERVATIONS",
+    "schema_version": 1,
+    "required": {
+      "observations": "list",
+      "decision_at": "str"
+    },
+    "optional": [
+      "hypotheses"
+    ],
+    "storage_enabled": true,
+    "max_bytes": 196608
+  },
+  "DEPENDENCY_MANIFEST": {
+    "schema_id": "idp.evidence.DEPENDENCY_MANIFEST",
+    "schema_version": 1,
+    "required": {
+      "manifest_type": "str",
+      "manifest_text": "str"
+    },
+    "optional": [
+      "packages",
+      "roots",
+      "dependencies"
+    ],
+    "storage_enabled": true,
+    "max_bytes": 196608
+  },
+  "EXPECTED_CONFIG": {
+    "schema_id": "idp.evidence.EXPECTED_CONFIG",
+    "schema_version": 1,
+    "required": {
+      "expected_config": "dict",
+      "reference_version": "str"
+    },
+    "optional": [
+      "approved_changes"
+    ],
+    "storage_enabled": true,
+    "max_bytes": 196608
+  },
+  "OBSERVED_CONFIG": {
+    "schema_id": "idp.evidence.OBSERVED_CONFIG",
+    "schema_version": 1,
+    "required": {
+      "current_config": "dict"
+    },
+    "optional": [],
+    "storage_enabled": true,
+    "max_bytes": 196608
+  },
+  "METRIC_SERIES": {
+    "schema_id": "idp.evidence.METRIC_SERIES",
+    "schema_version": 1,
+    "required": {
+      "context": "str",
+      "history": "list",
+      "observed_value": "int/float",
+      "decision_at": "str"
+    },
+    "optional": [
+      "minimum_delta",
+      "metadata"
+    ],
+    "storage_enabled": true,
+    "max_bytes": 196608
+  },
+  "IAC_RESOURCES": {
+    "schema_id": "idp.evidence.IAC_RESOURCES",
+    "schema_version": 1,
+    "required": {
+      "iac_resources": "list",
+      "decision_at": "str"
+    },
+    "optional": [],
+    "storage_enabled": true,
+    "max_bytes": 196608
+  },
+  "ACTION_PROPOSAL": {
+    "schema_id": "idp.evidence.ACTION_PROPOSAL",
+    "schema_version": 1,
+    "required": {
+      "action": "dict",
+      "checks": "dict",
+      "decision_at": "str"
+    },
+    "optional": [
+      "candidates"
+    ],
+    "storage_enabled": true,
+    "max_bytes": 196608
+  },
+  "ACTION_POLICY": {
+    "schema_id": "idp.evidence.ACTION_POLICY",
+    "schema_version": 1,
+    "required": {
+      "policy": "dict",
+      "decision_at": "str"
+    },
+    "optional": [],
+    "storage_enabled": true,
+    "max_bytes": 196608
+  },
+  "INCIDENT_HISTORY": {
+    "schema_id": "idp.evidence.INCIDENT_HISTORY",
+    "schema_version": 1,
+    "required": {
+      "documents": "list",
+      "decision_at": "str"
+    },
+    "optional": [],
+    "storage_enabled": true,
+    "max_bytes": 196608
+  },
+  "COMPONENT_MAP": {
+    "schema_id": "idp.evidence.COMPONENT_MAP",
+    "schema_version": 1,
+    "required": {
+      "components": "list",
+      "decision_at": "str"
+    },
+    "optional": [],
+    "storage_enabled": true,
+    "max_bytes": 196608
+  },
+  "PIPELINE_MANIFEST": {
+    "schema_id": "idp.evidence.PIPELINE_MANIFEST",
+    "schema_version": 1,
+    "required": {
+      "version": "int",
+      "jobs": "list"
+    },
+    "optional": [],
+    "storage_enabled": true,
+    "max_bytes": 196608
+  },
+  "WORKFLOW_DEFINITION": {
+    "schema_id": "idp.evidence.WORKFLOW_DEFINITION",
+    "schema_version": 1,
+    "required": {
+      "workflow_yaml": "str"
+    },
+    "optional": [],
+    "storage_enabled": true,
+    "max_bytes": 196608
+  },
+  "GIT_COMMIT_METADATA": {
+    "schema_id": "idp.evidence.GIT_COMMIT_METADATA",
+    "schema_version": 1,
+    "required": {
+      "commit_sha": "str",
+      "parents": "list",
+      "committed_at": "str",
+      "message": "str"
+    },
+    "optional": [],
+    "storage_enabled": false,
+    "max_bytes": 196608
+  },
+  "SBOM": {
+    "schema_id": "idp.evidence.SBOM",
+    "schema_version": 1,
+    "required": {
+      "format": "str",
+      "packages": "list",
+      "dependencies": "list"
+    },
+    "optional": [],
+    "storage_enabled": false,
+    "max_bytes": 196608
+  },
+  "PIPELINE_DEPENDENCIES": {
+    "schema_id": "idp.evidence.PIPELINE_DEPENDENCIES",
+    "schema_version": 1,
+    "required": {
+      "nodes": "list",
+      "edges": "list",
+      "decision_at": "str"
+    },
+    "optional": [],
+    "storage_enabled": false,
+    "max_bytes": 196608
+  },
+  "IAC_SOURCE": {
+    "schema_id": "idp.evidence.IAC_SOURCE",
+    "schema_version": 1,
+    "required": {
+      "commit_sha": "str",
+      "relative_path": "str",
+      "format": "str",
+      "content": "str"
+    },
+    "optional": [],
+    "storage_enabled": false,
+    "max_bytes": 196608
+  },
+  "REMEDIATION_CANDIDATES": {
+    "schema_id": "idp.evidence.REMEDIATION_CANDIDATES",
+    "schema_version": 1,
+    "required": {
+      "candidates": "list",
+      "decision_at": "str"
+    },
+    "optional": [],
+    "storage_enabled": false,
+    "max_bytes": 196608
+  }
+}

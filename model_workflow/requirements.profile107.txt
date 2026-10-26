@@ -1,0 +1,5 @@
+# Optional runtime for the local GitBugs 1.07 profile; inference is served by Ollama.
+-r ../lab/requirements.ollama.lock.txt
+transformers==4.56.2
+tokenizers==0.22.2
+huggingface-hub==0.36.2

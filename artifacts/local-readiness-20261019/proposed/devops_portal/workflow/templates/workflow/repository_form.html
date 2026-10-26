@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+<nav><a href="{% url 'workflow:project_detail' project.id %}">{{ project.name }}</a></nav>
+<h1>Enregistrer un dépôt Git local</h1>
+<p>Le dépôt doit déjà exister sur le serveur dans une racine autorisée par l’administrateur. Le chemin de votre ordinateur n’est utilisable que si le portail y accède localement.</p>
+<p class="warning">Aucun identifiant, mot de passe, jeton ou URL distante. REAL n’autorise aucune exécution du code du dépôt.</p>
+<section><form method="post" action="{% url 'workflow:repository_create' project.id %}">{% csrf_token %}
+{{ form.as_p }}<button type="submit">Vérifier et enregistrer</button>
+</form></section>
+{% endblock %}

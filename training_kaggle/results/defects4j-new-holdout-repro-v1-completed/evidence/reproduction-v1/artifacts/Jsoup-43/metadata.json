@@ -1,0 +1,12 @@
+{
+  "bug_id": "Jsoup-43",
+  "project": "Jsoup",
+  "split": "new_test",
+  "reproduction_status": "reproduced",
+  "version": "buggy",
+  "source_revision": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+  "java": "openjdk version \"11.0.32.1\" 2026-08-18\nOpenJDK Runtime Environment Temurin-11.0.32.1+1 (build 11.0.32.1+1)\nOpenJDK 64-Bit Server VM Temurin-11.0.32.1+1 (build 11.0.32.1+1, mixed mode)\n",
+  "timezone": "America/Los_Angeles",
+  "annotation_status": "pending",
+  "note": "Matching failing test identifiers does not establish identical exception or causal explanation"
+}

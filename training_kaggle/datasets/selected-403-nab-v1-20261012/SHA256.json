@@ -1,0 +1,18 @@
+{
+  "corpus_manifest.json": "9ad7a2d2794a98b5f58b3ddc58d5080f86ea9b01b4a80e8e53edb405e84ac5f3",
+  "PROTOCOL.json": "b8c3dbd608ac775a2cbdde2e10bdfe47bf30064186ef03b80a8d18d34e079f38",
+  "selected-files-before-values.json": "b6bde674c8e9a3f717f2d4dc670fa43afb8d53a44fdc7cb1e52697c81997c67f",
+  "test.jsonl": "25320074298f3d7454380f4f57ddd9d80883cb6c312b5398c9a42cbbd7016599",
+  "train.jsonl": "04671f23acf0b35d82022d8b4409a62992e438c5132986a39f230ff879464806",
+  "validation.jsonl": "71db96e271d527aa66c186bb9a2567a102df1781364751698663620e82bb3d1d",
+  "upstream/LICENSE.txt": "0a0b4d0b10cb1f7ed9ab2993ef93defc03447e6eba9daca1315dd32dae4877e3",
+  "upstream/data/README.md": "1d32963e44a52323b44affff374a1222ebe5ef19ef8f7f6c6fd7a747aa52db30",
+  "upstream/data/realAdExchange/exchange-2_cpc_results.csv": "d869ab165254f3ee77ee21fd9fab2be1d07c1f80b8133cf01bbaf2d768c2ac64",
+  "upstream/data/realAdExchange/exchange-2_cpm_results.csv": "1f01b9438566d2fe1ac446faa202a395ac86db9240a1955bc1f118c8eada2a19",
+  "upstream/data/realAWSCloudwatch/ec2_cpu_utilization_24ae8d.csv": "ab446fbd8b9f37507eb2fdb06315826d8daeef02e241133ce06e0ee571ba53d9",
+  "upstream/data/realAWSCloudwatch/ec2_cpu_utilization_53ea38.csv": "8942e498de7b40f1b4a6d802755592c09b8fb73ce8f658763a09cb9ea1ea94ac",
+  "upstream/data/realAWSCloudwatch/ec2_cpu_utilization_5f5533.csv": "01613e6f632d067f11a5dfd40a188b0789752b388d9bc77a398bd06333878a76",
+  "upstream/data/realAWSCloudwatch/ec2_cpu_utilization_77c1ca.csv": "90ceabd570b449241ee24ff8a116a793979b7671ce4490707311bfea0e0aae1f",
+  "upstream/data/realTraffic/TravelTime_387.csv": "38e70e9ead8227fd023bff6e93247d5bc01ee008f781b921a156962419b399bb",
+  "upstream/data/realTraffic/TravelTime_451.csv": "7c174adfc457b201cd111d60688f7ec37eb7201c8080790dc41eeff477bd7345"
+}

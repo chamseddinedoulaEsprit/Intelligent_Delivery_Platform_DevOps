@@ -1,0 +1,13 @@
+{
+  "id": "chamsdl/idp-llama-access-preflight",
+  "title": "IDP Llama Access Preflight",
+  "code_file": "preflight.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": []
+}

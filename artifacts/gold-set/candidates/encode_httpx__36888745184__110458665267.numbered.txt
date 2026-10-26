@@ -1,0 +1,500 @@
+     1 | ﻿2026-10-01T16:00:57.0363066Z Current runner version: '2.337.0'
+     2 | 2026-10-01T16:00:57.0377497Z ##[group]Runner Image Provisioner
+     3 | 2026-10-01T16:00:57.0377994Z Hosted Compute Agent
+     4 | 2026-10-01T16:00:57.0378416Z Version: 20260901.588
+     5 | 2026-10-01T16:00:57.0378804Z Commit: f88ec8081b781fac6c440065ac7ff9e710ce3d0b
+     6 | 2026-10-01T16:00:57.0379300Z Build Date: 2026-09-01T19:56:44Z
+     7 | 2026-10-01T16:00:57.0379700Z Worker ID: {495032ea-2f71-4380-be3a-eebd7f597141}
+     8 | 2026-10-01T16:00:57.0380104Z Azure Region: westus3
+     9 | 2026-10-01T16:00:57.0380464Z ##[endgroup]
+    10 | 2026-10-01T16:00:57.0381157Z ##[group]Operating System
+    11 | 2026-10-01T16:00:57.0381524Z Ubuntu
+    12 | 2026-10-01T16:00:57.0381872Z 24.04.5
+    13 | 2026-10-01T16:00:57.0382173Z LTS
+    14 | 2026-10-01T16:00:57.0382489Z ##[endgroup]
+    15 | 2026-10-01T16:00:57.0382820Z ##[group]Runner Image
+    16 | 2026-10-01T16:00:57.0383200Z Image: ubuntu-24.04
+    17 | 2026-10-01T16:00:57.0383567Z Version: 20260927.320.1
+    18 | 2026-10-01T16:00:57.0384260Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20260927.320/images/ubuntu/Ubuntu2404-Readme.md
+    19 | 2026-10-01T16:00:57.0385115Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20260927.320
+    20 | 2026-10-01T16:00:57.0385789Z ##[endgroup]
+    21 | 2026-10-01T16:00:57.0387447Z ##[group]GITHUB_TOKEN Permissions
+    22 | 2026-10-01T16:00:57.0388657Z Actions: write
+    23 | 2026-10-01T16:00:57.0389058Z ArtifactMetadata: write
+    24 | 2026-10-01T16:00:57.0389432Z Attestations: write
+    25 | 2026-10-01T16:00:57.0389791Z Checks: write
+    26 | 2026-10-01T16:00:57.0390150Z CodeQuality: write
+    27 | 2026-10-01T16:00:57.0390470Z Contents: write
+    28 | 2026-10-01T16:00:57.0390849Z CopilotRequests: write
+    29 | 2026-10-01T16:00:57.0391216Z Deployments: write
+    30 | 2026-10-01T16:00:57.0391560Z Discussions: write
+    31 | 2026-10-01T16:00:57.0391889Z Drives: write
+    32 | 2026-10-01T16:00:57.0392201Z Issues: write
+    33 | 2026-10-01T16:00:57.0392543Z Metadata: read
+    34 | 2026-10-01T16:00:57.0392940Z Models: read
+    35 | 2026-10-01T16:00:57.0393276Z Packages: write
+    36 | 2026-10-01T16:00:57.0393611Z Pages: write
+    37 | 2026-10-01T16:00:57.0393928Z PullRequests: write
+    38 | 2026-10-01T16:00:57.0394304Z RepositoryProjects: write
+    39 | 2026-10-01T16:00:57.0394686Z SecurityEvents: write
+    40 | 2026-10-01T16:00:57.0395003Z Statuses: write
+    41 | 2026-10-01T16:00:57.0395373Z VulnerabilityAlerts: read
+    42 | 2026-10-01T16:00:57.0395861Z ##[endgroup]
+    43 | 2026-10-01T16:00:57.0397349Z Secret source: Actions
+    44 | 2026-10-01T16:00:57.0397924Z Cache mode: write
+    45 | 2026-10-01T16:00:57.0398335Z Prepare workflow directory
+    46 | 2026-10-01T16:00:57.0584432Z Prepare all required actions
+    47 | 2026-10-01T16:00:57.0613386Z Getting action download info
+    48 | 2026-10-01T16:00:57.4387147Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+    49 | 2026-10-01T16:00:57.5120386Z Download action repository 'actions/setup-python@v6' (SHA:ece7cb06caefa5fff74198d8649806c4678c61a1)
+    50 | 2026-10-01T16:00:57.6520324Z Complete job name: Python 3.10
+    51 | 2026-10-01T16:00:57.6960601Z ##[group]Run actions/checkout@v4
+    52 | 2026-10-01T16:00:57.6961021Z with:
+    53 | 2026-10-01T16:00:57.6961270Z   repository: encode/httpx
+    54 | 2026-10-01T16:00:57.6963371Z   token: ***
+    55 | 2026-10-01T16:00:57.6963612Z   ssh-strict: true
+    56 | 2026-10-01T16:00:57.6963885Z   ssh-user: git
+    57 | 2026-10-01T16:00:57.6964141Z   persist-credentials: true
+    58 | 2026-10-01T16:00:57.6964415Z   clean: true
+    59 | 2026-10-01T16:00:57.6964674Z   sparse-checkout-cone-mode: true
+    60 | 2026-10-01T16:00:57.6964971Z   fetch-depth: 1
+    61 | 2026-10-01T16:00:57.6965224Z   fetch-tags: false
+    62 | 2026-10-01T16:00:57.6965481Z   show-progress: true
+    63 | 2026-10-01T16:00:57.6965856Z   lfs: false
+    64 | 2026-10-01T16:00:57.6966095Z   submodules: false
+    65 | 2026-10-01T16:00:57.6966357Z   set-safe-directory: true
+    66 | 2026-10-01T16:00:57.6966649Z   allow-unsafe-pr-checkout: false
+    67 | 2026-10-01T16:00:57.6967018Z ##[endgroup]
+    68 | 2026-10-01T16:00:57.7565401Z Syncing repository: encode/httpx
+    69 | 2026-10-01T16:00:57.7566587Z ##[group]Getting Git version info
+    70 | 2026-10-01T16:00:57.7567028Z Working directory is '/home/runner/work/httpx/httpx'
+    71 | 2026-10-01T16:00:57.7567551Z [command]/usr/bin/git version
+    72 | 2026-10-01T16:00:57.7610634Z git version 2.55.0
+    73 | 2026-10-01T16:00:57.7626318Z ##[endgroup]
+    74 | 2026-10-01T16:00:57.7630319Z Temporarily overriding HOME='/home/runner/work/_temp/66b52394-ac55-4752-98f4-1f7cdb231e0f' before making global git config changes
+    75 | 2026-10-01T16:00:57.7631693Z Adding repository directory to the temporary git global config as a safe directory
+    76 | 2026-10-01T16:00:57.7634130Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/httpx/httpx
+    77 | 2026-10-01T16:00:57.7669722Z Deleting the contents of '/home/runner/work/httpx/httpx'
+    78 | 2026-10-01T16:00:57.7672572Z ##[group]Initializing the repository
+    79 | 2026-10-01T16:00:57.7674720Z [command]/usr/bin/git init /home/runner/work/httpx/httpx
+    80 | 2026-10-01T16:00:57.7743119Z hint: Using 'master' as the name for the initial branch. This default branch name
+    81 | 2026-10-01T16:00:57.7743795Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+    82 | 2026-10-01T16:00:57.7744520Z hint: to use in all of your new repositories, which will suppress this warning,
+    83 | 2026-10-01T16:00:57.7751339Z hint: call:
+    84 | 2026-10-01T16:00:57.7751829Z hint:
+    85 | 2026-10-01T16:00:57.7752399Z hint: 	git config --global init.defaultBranch <name>
+    86 | 2026-10-01T16:00:57.7753089Z hint:
+    87 | 2026-10-01T16:00:57.7753679Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+    88 | 2026-10-01T16:00:57.7754600Z hint: 'development'. The just-created branch can be renamed via this command:
+    89 | 2026-10-01T16:00:57.7755337Z hint:
+    90 | 2026-10-01T16:00:57.7755895Z hint: 	git branch -m <name>
+    91 | 2026-10-01T16:00:57.7756370Z hint:
+    92 | 2026-10-01T16:00:57.7756977Z hint: Disable this message with "git config set advice.defaultBranchName false"
+    93 | 2026-10-01T16:00:57.7758064Z Initialized empty Git repository in /home/runner/work/httpx/httpx/.git/
+    94 | 2026-10-01T16:00:57.7759060Z [command]/usr/bin/git remote add origin https://github.com/encode/httpx
+    95 | 2026-10-01T16:00:57.7788696Z ##[endgroup]
+    96 | 2026-10-01T16:00:57.7789446Z ##[group]Disabling automatic garbage collection
+    97 | 2026-10-01T16:00:57.7791465Z [command]/usr/bin/git config --local gc.auto 0
+    98 | 2026-10-01T16:00:57.7812460Z ##[endgroup]
+    99 | 2026-10-01T16:00:57.7813123Z ##[group]Setting up auth
+   100 | 2026-10-01T16:00:57.7816569Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+   101 | 2026-10-01T16:00:57.7838224Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+   102 | 2026-10-01T16:00:57.8081237Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+   103 | 2026-10-01T16:00:57.8102471Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+   104 | 2026-10-01T16:00:57.8288232Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+   105 | 2026-10-01T16:00:57.8309237Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+   106 | 2026-10-01T16:00:57.8462257Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+   107 | 2026-10-01T16:00:57.8487756Z ##[endgroup]
+   108 | 2026-10-01T16:00:57.8488350Z ##[group]Fetching the repository
+   109 | 2026-10-01T16:00:57.8493184Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +4abdbb5b9a8900f9e726979b2883cef2e163be40:refs/remotes/pull/3796/merge
+   110 | 2026-10-01T16:00:59.0889243Z From https://github.com/encode/httpx
+   111 | 2026-10-01T16:00:59.0891498Z  * [new ref]         4abdbb5b9a8900f9e726979b2883cef2e163be40 -> pull/3796/merge
+   112 | 2026-10-01T16:00:59.0895266Z ##[endgroup]
+   113 | 2026-10-01T16:00:59.0896793Z ##[group]Determining the checkout info
+   114 | 2026-10-01T16:00:59.0898322Z ##[endgroup]
+   115 | 2026-10-01T16:00:59.0900158Z [command]/usr/bin/git sparse-checkout disable
+   116 | 2026-10-01T16:00:59.0939555Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+   117 | 2026-10-01T16:00:59.0962065Z ##[group]Checking out the ref
+   118 | 2026-10-01T16:00:59.0963729Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/3796/merge
+   119 | 2026-10-01T16:00:59.1100601Z Note: switching to 'refs/remotes/pull/3796/merge'.
+   120 | 2026-10-01T16:00:59.1101102Z 
+   121 | 2026-10-01T16:00:59.1101513Z You are in 'detached HEAD' state. You can look around, make experimental
+   122 | 2026-10-01T16:00:59.1102352Z changes and commit them, and you can discard any commits you make in this
+   123 | 2026-10-01T16:00:59.1103172Z state without impacting any branches by switching back to a branch.
+   124 | 2026-10-01T16:00:59.1103623Z 
+   125 | 2026-10-01T16:00:59.1104068Z If you want to create a new branch to retain commits you create, you may
+   126 | 2026-10-01T16:00:59.1104901Z do so (now or later) by using -c with the switch command. Example:
+   127 | 2026-10-01T16:00:59.1105325Z 
+   128 | 2026-10-01T16:00:59.1105850Z   git switch -c <new-branch-name>
+   129 | 2026-10-01T16:00:59.1106347Z 
+   130 | 2026-10-01T16:00:59.1106811Z Or undo this operation with:
+   131 | 2026-10-01T16:00:59.1107297Z 
+   132 | 2026-10-01T16:00:59.1107685Z   git switch -
+   133 | 2026-10-01T16:00:59.1108138Z 
+   134 | 2026-10-01T16:00:59.1108683Z Turn off this advice by setting config variable advice.detachedHead to false
+   135 | 2026-10-01T16:00:59.1109363Z 
+   136 | 2026-10-01T16:00:59.1110074Z HEAD is now at 4abdbb5 Merge 408943ad645e5497726584691c2020365da3ffb7 into b5addb64f0161ff6bfe94c124ef76f6a1fba5254
+   137 | 2026-10-01T16:00:59.1112883Z ##[endgroup]
+   138 | 2026-10-01T16:00:59.1138381Z [command]/usr/bin/git log -1 --format=%H
+   139 | 2026-10-01T16:00:59.1155175Z 4abdbb5b9a8900f9e726979b2883cef2e163be40
+   140 | 2026-10-01T16:00:59.1434004Z ##[group]Run actions/setup-python@v6
+   141 | 2026-10-01T16:00:59.1434562Z with:
+   142 | 2026-10-01T16:00:59.1435029Z   python-version: 3.10
+   143 | 2026-10-01T16:00:59.1435673Z   allow-prereleases: true
+   144 | 2026-10-01T16:00:59.1436217Z   check-latest: false
+   145 | 2026-10-01T16:00:59.1438145Z   token: ***
+   146 | 2026-10-01T16:00:59.1438630Z   update-environment: true
+   147 | 2026-10-01T16:00:59.1439157Z   freethreaded: false
+   148 | 2026-10-01T16:00:59.1439634Z ##[endgroup]
+   149 | 2026-10-01T16:00:59.2239525Z ##[group]Installed versions
+   150 | 2026-10-01T16:00:59.2296024Z Successfully set up CPython (3.10.21)
+   151 | 2026-10-01T16:00:59.2297057Z ##[endgroup]
+   152 | 2026-10-01T16:00:59.2455326Z ##[group]Run scripts/install
+   153 | 2026-10-01T16:00:59.2456085Z [36;1mscripts/install[0m
+   154 | 2026-10-01T16:00:59.2657931Z shell: /usr/bin/bash -e {0}
+   155 | 2026-10-01T16:00:59.2658454Z env:
+   156 | 2026-10-01T16:00:59.2658976Z   pythonLocation: /opt/hostedtoolcache/Python/3.10.21/x64
+   157 | 2026-10-01T16:00:59.2659624Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.10.21/x64/lib/pkgconfig
+   158 | 2026-10-01T16:00:59.2660266Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.21/x64
+   159 | 2026-10-01T16:00:59.2660865Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.21/x64
+   160 | 2026-10-01T16:00:59.2661467Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.21/x64
+   161 | 2026-10-01T16:00:59.2662067Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.10.21/x64/lib
+   162 | 2026-10-01T16:00:59.2662612Z ##[endgroup]
+   163 | 2026-10-01T16:00:59.2762076Z + [ -z true ]
+   164 | 2026-10-01T16:00:59.2762557Z + PIP=pip
+   165 | 2026-10-01T16:00:59.2763025Z + pip install -U pip
+   166 | 2026-10-01T16:00:59.6866872Z Requirement already satisfied: pip in /opt/hostedtoolcache/Python/3.10.21/x64/lib/python3.10/site-packages (26.2.1)
+   167 | 2026-10-01T16:00:59.8231292Z + pip install -r requirements.txt
+   168 | 2026-10-01T16:01:00.0179095Z Obtaining file:///home/runner/work/httpx/httpx
+   169 | 2026-10-01T16:01:00.0201981Z   Installing build dependencies: started
+   170 | 2026-10-01T16:01:00.5464237Z   Installing build dependencies: finished with status 'done'
+   171 | 2026-10-01T16:01:00.5469781Z   Checking if build backend supports build_editable: started
+   172 | 2026-10-01T16:01:00.5803184Z   Checking if build backend supports build_editable: finished with status 'done'
+   173 | 2026-10-01T16:01:00.5808531Z   Getting requirements to build editable: started
+   174 | 2026-10-01T16:01:00.6601372Z   Getting requirements to build editable: finished with status 'done'
+   175 | 2026-10-01T16:01:00.6614291Z   Installing backend dependencies: started
+   176 | 2026-10-01T16:01:00.9632554Z   Installing backend dependencies: finished with status 'done'
+   177 | 2026-10-01T16:01:00.9638832Z   Preparing editable metadata (pyproject.toml): started
+   178 | 2026-10-01T16:01:01.0802641Z   Preparing editable metadata (pyproject.toml): finished with status 'done'
+   179 | 2026-10-01T16:01:01.1738128Z Collecting chardet==5.2.0 (from -r requirements.txt (line 9))
+   180 | 2026-10-01T16:01:01.2048133Z   Downloading chardet-5.2.0-py3-none-any.whl.metadata (3.4 kB)
+   181 | 2026-10-01T16:01:01.2266277Z Collecting mkdocs==1.6.1 (from -r requirements.txt (line 12))
+   182 | 2026-10-01T16:01:01.2292608Z   Downloading mkdocs-1.6.1-py3-none-any.whl.metadata (6.0 kB)
+   183 | 2026-10-01T16:01:01.2439334Z Collecting mkautodoc==0.2.0 (from -r requirements.txt (line 13))
+   184 | 2026-10-01T16:01:01.2476920Z   Downloading mkautodoc-0.2.0.tar.gz (4.8 kB)
+   185 | 2026-10-01T16:01:01.2517215Z   Installing build dependencies: started
+   186 | 2026-10-01T16:01:01.7216953Z   Installing build dependencies: finished with status 'done'
+   187 | 2026-10-01T16:01:01.7222218Z   Getting requirements to build wheel: started
+   188 | 2026-10-01T16:01:01.9115634Z   Getting requirements to build wheel: finished with status 'done'
+   189 | 2026-10-01T16:01:01.9122247Z   Preparing metadata (pyproject.toml): started
+   190 | 2026-10-01T16:01:02.0120633Z   Preparing metadata (pyproject.toml): finished with status 'done'
+   191 | 2026-10-01T16:01:02.0572378Z Collecting mkdocs-material==9.6.18 (from -r requirements.txt (line 14))
+   192 | 2026-10-01T16:01:02.0611500Z   Downloading mkdocs_material-9.6.18-py3-none-any.whl.metadata (19 kB)
+   193 | 2026-10-01T16:01:02.0773362Z Collecting build==1.3.0 (from -r requirements.txt (line 17))
+   194 | 2026-10-01T16:01:02.0806977Z   Downloading build-1.3.0-py3-none-any.whl.metadata (5.6 kB)
+   195 | 2026-10-01T16:01:02.0979237Z Collecting twine==6.1.0 (from -r requirements.txt (line 18))
+   196 | 2026-10-01T16:01:02.1024861Z   Downloading twine-6.1.0-py3-none-any.whl.metadata (3.7 kB)
+   197 | 2026-10-01T16:01:02.3673961Z Collecting coverage==7.10.6 (from coverage[toml]==7.10.6->-r requirements.txt (line 21))
+   198 | 2026-10-01T16:01:02.3716610Z   Downloading coverage-7.10.6-cp310-cp310-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (8.9 kB)
+   199 | 2026-10-01T16:01:02.4727664Z Collecting cryptography==45.0.7 (from -r requirements.txt (line 22))
+   200 | 2026-10-01T16:01:02.4764737Z   Downloading cryptography-45.0.7-cp37-abi3-manylinux_2_34_x86_64.whl.metadata (5.7 kB)
+   201 | 2026-10-01T16:01:02.5713553Z Collecting mypy==1.17.1 (from -r requirements.txt (line 23))
+   202 | 2026-10-01T16:01:02.5753485Z   Downloading mypy-1.17.1-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.2 kB)
+   203 | 2026-10-01T16:01:02.5975825Z Collecting pytest==8.4.1 (from -r requirements.txt (line 24))
+   204 | 2026-10-01T16:01:02.6001909Z   Downloading pytest-8.4.1-py3-none-any.whl.metadata (7.7 kB)
+   205 | 2026-10-01T16:01:02.7840845Z Collecting ruff==0.12.11 (from -r requirements.txt (line 25))
+   206 | 2026-10-01T16:01:02.7879479Z   Downloading ruff-0.12.11-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (25 kB)
+   207 | 2026-10-01T16:01:02.8046353Z Collecting trio==0.31.0 (from -r requirements.txt (line 26))
+   208 | 2026-10-01T16:01:02.8072025Z   Downloading trio-0.31.0-py3-none-any.whl.metadata (8.5 kB)
+   209 | 2026-10-01T16:01:02.8379888Z Collecting trio-typing==0.10.0 (from -r requirements.txt (line 27))
+   210 | 2026-10-01T16:01:02.8416041Z   Downloading trio_typing-0.10.0-py3-none-any.whl.metadata (10 kB)
+   211 | 2026-10-01T16:01:02.8559270Z Collecting trustme==1.2.1 (from -r requirements.txt (line 28))
+   212 | 2026-10-01T16:01:02.8593727Z   Downloading trustme-1.2.1-py3-none-any.whl.metadata (5.7 kB)
+   213 | 2026-10-01T16:01:02.8793772Z Collecting uvicorn==0.35.0 (from -r requirements.txt (line 29))
+   214 | 2026-10-01T16:01:02.8823304Z   Downloading uvicorn-0.35.0-py3-none-any.whl.metadata (6.5 kB)
+   215 | 2026-10-01T16:01:02.9011711Z Collecting anyio (from httpx==1.0.0)
+   216 | 2026-10-01T16:01:02.9038427Z   Downloading anyio-4.15.1-py3-none-any.whl.metadata (4.7 kB)
+   217 | 2026-10-01T16:01:02.9378216Z Collecting certifi (from httpx==1.0.0)
+   218 | 2026-10-01T16:01:02.9404498Z   Downloading certifi-2026.7.22-py3-none-any.whl.metadata (2.5 kB)
+   219 | 2026-10-01T16:01:02.9571376Z Collecting httpcore==1.* (from httpx==1.0.0)
+   220 | 2026-10-01T16:01:02.9601177Z   Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+   221 | 2026-10-01T16:01:02.9769657Z Collecting idna (from httpx==1.0.0)
+   222 | 2026-10-01T16:01:02.9796438Z   Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+   223 | 2026-10-01T16:01:02.9968455Z Collecting h2<5,>=3 (from httpx==1.0.0)
+   224 | 2026-10-01T16:01:02.9996299Z   Downloading h2-4.4.1-py3-none-any.whl.metadata (3.8 kB)
+   225 | 2026-10-01T16:01:03.0247776Z Collecting brotli (from httpx==1.0.0)
+   226 | 2026-10-01T16:01:03.0278422Z   Downloading brotli-1.2.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.1 kB)
+   227 | 2026-10-01T16:01:03.0449526Z Collecting click==8.* (from httpx==1.0.0)
+   228 | 2026-10-01T16:01:03.0476569Z   Downloading click-8.5.0-py3-none-any.whl.metadata (2.6 kB)
+   229 | 2026-10-01T16:01:03.0654591Z Collecting pygments==2.* (from httpx==1.0.0)
+   230 | 2026-10-01T16:01:03.0690612Z   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+   231 | 2026-10-01T16:01:03.0949971Z Collecting rich<15,>=10 (from httpx==1.0.0)
+   232 | 2026-10-01T16:01:03.0976797Z   Downloading rich-14.3.4-py3-none-any.whl.metadata (18 kB)
+   233 | 2026-10-01T16:01:03.1413380Z Collecting zstandard>=0.18.0 (from httpx==1.0.0)
+   234 | 2026-10-01T16:01:03.1443144Z   Downloading zstandard-0.25.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (3.3 kB)
+   235 | 2026-10-01T16:01:03.1837776Z Collecting socksio==1.* (from httpx==1.0.0)
+   236 | 2026-10-01T16:01:03.1864057Z   Downloading socksio-1.0.0-py3-none-any.whl.metadata (6.1 kB)
+   237 | 2026-10-01T16:01:03.2019879Z Collecting ghp-import>=1.0 (from mkdocs==1.6.1->-r requirements.txt (line 12))
+   238 | 2026-10-01T16:01:03.2045043Z   Downloading ghp_import-2.1.0-py3-none-any.whl.metadata (7.2 kB)
+   239 | 2026-10-01T16:01:03.2202008Z Collecting jinja2>=2.11.1 (from mkdocs==1.6.1->-r requirements.txt (line 12))
+   240 | 2026-10-01T16:01:03.2230068Z   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+   241 | 2026-10-01T16:01:03.2392142Z Collecting markdown>=3.3.6 (from mkdocs==1.6.1->-r requirements.txt (line 12))
+   242 | 2026-10-01T16:01:03.2418554Z   Downloading markdown-3.10.3-py3-none-any.whl.metadata (5.1 kB)
+   243 | 2026-10-01T16:01:03.2765444Z Collecting markupsafe>=2.0.1 (from mkdocs==1.6.1->-r requirements.txt (line 12))
+   244 | 2026-10-01T16:01:03.2806041Z   Downloading markupsafe-3.0.3-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+   245 | 2026-10-01T16:01:03.2940532Z Collecting mergedeep>=1.3.4 (from mkdocs==1.6.1->-r requirements.txt (line 12))
+   246 | 2026-10-01T16:01:03.2973610Z   Downloading mergedeep-1.3.4-py3-none-any.whl.metadata (4.3 kB)
+   247 | 2026-10-01T16:01:03.3103192Z Collecting mkdocs-get-deps>=0.2.0 (from mkdocs==1.6.1->-r requirements.txt (line 12))
+   248 | 2026-10-01T16:01:03.3129806Z   Downloading mkdocs_get_deps-0.2.2-py3-none-any.whl.metadata (4.0 kB)
+   249 | 2026-10-01T16:01:03.3192126Z Collecting packaging>=20.5 (from mkdocs==1.6.1->-r requirements.txt (line 12))
+   250 | 2026-10-01T16:01:03.3200216Z   Using cached packaging-26.3-py3-none-any.whl.metadata (3.5 kB)
+   251 | 2026-10-01T16:01:03.3232274Z Collecting pathspec>=0.11.1 (from mkdocs==1.6.1->-r requirements.txt (line 12))
+   252 | 2026-10-01T16:01:03.3242093Z   Using cached pathspec-1.1.1-py3-none-any.whl.metadata (14 kB)
+   253 | 2026-10-01T16:01:03.3366744Z Collecting pyyaml-env-tag>=0.1 (from mkdocs==1.6.1->-r requirements.txt (line 12))
+   254 | 2026-10-01T16:01:03.3393707Z   Downloading pyyaml_env_tag-1.1-py3-none-any.whl.metadata (5.5 kB)
+   255 | 2026-10-01T16:01:03.3852166Z Collecting pyyaml>=5.1 (from mkdocs==1.6.1->-r requirements.txt (line 12))
+   256 | 2026-10-01T16:01:03.3877924Z   Downloading pyyaml-6.0.3-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.4 kB)
+   257 | 2026-10-01T16:01:03.4181144Z Collecting watchdog>=2.0 (from mkdocs==1.6.1->-r requirements.txt (line 12))
+   258 | 2026-10-01T16:01:03.4206868Z   Downloading watchdog-6.0.0-py3-none-manylinux2014_x86_64.whl.metadata (44 kB)
+   259 | 2026-10-01T16:01:03.4374745Z Collecting babel~=2.10 (from mkdocs-material==9.6.18->-r requirements.txt (line 14))
+   260 | 2026-10-01T16:01:03.4401985Z   Downloading babel-2.18.0-py3-none-any.whl.metadata (2.2 kB)
+   261 | 2026-10-01T16:01:03.4588714Z Collecting backrefs~=5.7.post1 (from mkdocs-material==9.6.18->-r requirements.txt (line 14))
+   262 | 2026-10-01T16:01:03.4622414Z   Downloading backrefs-5.9-py310-none-any.whl.metadata (3.2 kB)
+   263 | 2026-10-01T16:01:03.4654525Z Collecting click==8.* (from httpx==1.0.0)
+   264 | 2026-10-01T16:01:03.4682334Z   Downloading click-8.2.1-py3-none-any.whl.metadata (2.5 kB)
+   265 | 2026-10-01T16:01:03.4835764Z Collecting colorama~=0.4 (from mkdocs-material==9.6.18->-r requirements.txt (line 14))
+   266 | 2026-10-01T16:01:03.4861911Z   Downloading colorama-0.4.6-py2.py3-none-any.whl.metadata (17 kB)
+   267 | 2026-10-01T16:01:03.5022635Z Collecting mkdocs-material-extensions~=1.3 (from mkdocs-material==9.6.18->-r requirements.txt (line 14))
+   268 | 2026-10-01T16:01:03.5048546Z   Downloading mkdocs_material_extensions-1.3.1-py3-none-any.whl.metadata (6.9 kB)
+   269 | 2026-10-01T16:01:03.5192986Z Collecting paginate~=0.5 (from mkdocs-material==9.6.18->-r requirements.txt (line 14))
+   270 | 2026-10-01T16:01:03.5220208Z   Downloading paginate-0.5.7-py2.py3-none-any.whl.metadata (11 kB)
+   271 | 2026-10-01T16:01:03.5452236Z Collecting pymdown-extensions~=10.2 (from mkdocs-material==9.6.18->-r requirements.txt (line 14))
+   272 | 2026-10-01T16:01:03.5481531Z   Downloading pymdown_extensions-10.21.3-py3-none-any.whl.metadata (3.1 kB)
+   273 | 2026-10-01T16:01:03.5679807Z Collecting requests~=2.26 (from mkdocs-material==9.6.18->-r requirements.txt (line 14))
+   274 | 2026-10-01T16:01:03.5707800Z   Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+   275 | 2026-10-01T16:01:03.5955828Z Collecting pyproject_hooks (from build==1.3.0->-r requirements.txt (line 17))
+   276 | 2026-10-01T16:01:03.5983180Z   Downloading pyproject_hooks-1.3.3-py3-none-any.whl.metadata (1.3 kB)
+   277 | 2026-10-01T16:01:03.6080325Z Collecting tomli>=1.1.0 (from build==1.3.0->-r requirements.txt (line 17))
+   278 | 2026-10-01T16:01:03.6088635Z   Using cached tomli-2.4.1-py3-none-any.whl.metadata (10 kB)
+   279 | 2026-10-01T16:01:03.6230118Z Collecting readme-renderer>=35.0 (from twine==6.1.0->-r requirements.txt (line 18))
+   280 | 2026-10-01T16:01:03.6255695Z   Downloading readme_renderer-46.0-py3-none-any.whl.metadata (3.0 kB)
+   281 | 2026-10-01T16:01:03.6413307Z Collecting requests-toolbelt!=0.9.0,>=0.8.0 (from twine==6.1.0->-r requirements.txt (line 18))
+   282 | 2026-10-01T16:01:03.6441656Z   Downloading requests_toolbelt-1.0.0-py2.py3-none-any.whl.metadata (14 kB)
+   283 | 2026-10-01T16:01:03.6632336Z Collecting urllib3>=1.26.0 (from twine==6.1.0->-r requirements.txt (line 18))
+   284 | 2026-10-01T16:01:03.6662021Z   Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+   285 | 2026-10-01T16:01:03.7132036Z Collecting keyring>=15.1 (from twine==6.1.0->-r requirements.txt (line 18))
+   286 | 2026-10-01T16:01:03.7162122Z   Downloading keyring-25.7.0-py3-none-any.whl.metadata (21 kB)
+   287 | 2026-10-01T16:01:03.7434057Z Collecting rfc3986>=1.4.0 (from twine==6.1.0->-r requirements.txt (line 18))
+   288 | 2026-10-01T16:01:03.7461979Z   Downloading rfc3986-2.0.0-py2.py3-none-any.whl.metadata (6.6 kB)
+   289 | 2026-10-01T16:01:03.7639122Z Collecting id (from twine==6.1.0->-r requirements.txt (line 18))
+   290 | 2026-10-01T16:01:03.7665741Z   Downloading id-1.6.1-py3-none-any.whl.metadata (5.1 kB)
+   291 | 2026-10-01T16:01:03.8478052Z Collecting cffi>=1.14 (from cryptography==45.0.7->-r requirements.txt (line 22))
+   292 | 2026-10-01T16:01:03.8507934Z   Downloading cffi-2.1.1-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+   293 | 2026-10-01T16:01:03.8675317Z Collecting typing_extensions>=4.6.0 (from mypy==1.17.1->-r requirements.txt (line 23))
+   294 | 2026-10-01T16:01:03.8701724Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+   295 | 2026-10-01T16:01:03.8838210Z Collecting mypy_extensions>=1.0.0 (from mypy==1.17.1->-r requirements.txt (line 23))
+   296 | 2026-10-01T16:01:03.8867657Z   Downloading mypy_extensions-1.1.0-py3-none-any.whl.metadata (1.1 kB)
+   297 | 2026-10-01T16:01:03.9023802Z Collecting exceptiongroup>=1 (from pytest==8.4.1->-r requirements.txt (line 24))
+   298 | 2026-10-01T16:01:03.9052105Z   Downloading exceptiongroup-1.3.1-py3-none-any.whl.metadata (6.7 kB)
+   299 | 2026-10-01T16:01:03.9185319Z Collecting iniconfig>=1 (from pytest==8.4.1->-r requirements.txt (line 24))
+   300 | 2026-10-01T16:01:03.9210325Z   Downloading iniconfig-2.3.0-py3-none-any.whl.metadata (2.5 kB)
+   301 | 2026-10-01T16:01:03.9260931Z Collecting pluggy<2,>=1.5 (from pytest==8.4.1->-r requirements.txt (line 24))
+   302 | 2026-10-01T16:01:03.9269370Z   Using cached pluggy-1.6.0-py3-none-any.whl.metadata (4.8 kB)
+   303 | 2026-10-01T16:01:03.9439064Z Collecting attrs>=23.2.0 (from trio==0.31.0->-r requirements.txt (line 26))
+   304 | 2026-10-01T16:01:03.9466471Z   Downloading attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+   305 | 2026-10-01T16:01:03.9612389Z Collecting sortedcontainers (from trio==0.31.0->-r requirements.txt (line 26))
+   306 | 2026-10-01T16:01:03.9640116Z   Downloading sortedcontainers-2.4.0-py2.py3-none-any.whl.metadata (10 kB)
+   307 | 2026-10-01T16:01:03.9777002Z Collecting outcome (from trio==0.31.0->-r requirements.txt (line 26))
+   308 | 2026-10-01T16:01:03.9802909Z   Downloading outcome-1.3.0.post0-py2.py3-none-any.whl.metadata (2.6 kB)
+   309 | 2026-10-01T16:01:03.9930744Z Collecting sniffio>=1.3.0 (from trio==0.31.0->-r requirements.txt (line 26))
+   310 | 2026-10-01T16:01:03.9958039Z   Downloading sniffio-1.3.1-py3-none-any.whl.metadata (3.9 kB)
+   311 | 2026-10-01T16:01:04.0140815Z Collecting async-generator (from trio-typing==0.10.0->-r requirements.txt (line 27))
+   312 | 2026-10-01T16:01:04.0168770Z   Downloading async_generator-1.10-py3-none-any.whl.metadata (4.9 kB)
+   313 | 2026-10-01T16:01:04.0400569Z Collecting importlib-metadata (from trio-typing==0.10.0->-r requirements.txt (line 27))
+   314 | 2026-10-01T16:01:04.0426001Z   Downloading importlib_metadata-9.0.1-py3-none-any.whl.metadata (4.5 kB)
+   315 | 2026-10-01T16:01:04.0616693Z Collecting h11>=0.8 (from uvicorn==0.35.0->-r requirements.txt (line 29))
+   316 | 2026-10-01T16:01:04.0641783Z   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+   317 | 2026-10-01T16:01:04.0823812Z Collecting hyperframe<7,>=6.1 (from h2<5,>=3->httpx==1.0.0)
+   318 | 2026-10-01T16:01:04.0852591Z   Downloading hyperframe-6.1.0-py3-none-any.whl.metadata (4.3 kB)
+   319 | 2026-10-01T16:01:04.0984554Z Collecting hpack<5,>=4.2 (from h2<5,>=3->httpx==1.0.0)
+   320 | 2026-10-01T16:01:04.1010970Z   Downloading hpack-4.2.0-py3-none-any.whl.metadata (3.3 kB)
+   321 | 2026-10-01T16:01:04.1846592Z Collecting charset_normalizer<4,>=2 (from requests~=2.26->mkdocs-material==9.6.18->-r requirements.txt (line 14))
+   322 | 2026-10-01T16:01:04.1880310Z   Downloading charset_normalizer-3.5.2-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (46 kB)
+   323 | 2026-10-01T16:01:04.2148403Z Collecting markdown-it-py>=2.2.0 (from rich<15,>=10->httpx==1.0.0)
+   324 | 2026-10-01T16:01:04.2175724Z   Downloading markdown_it_py-4.2.0-py3-none-any.whl.metadata (7.4 kB)
+   325 | 2026-10-01T16:01:04.2364615Z Collecting pycparser (from cffi>=1.14->cryptography==45.0.7->-r requirements.txt (line 22))
+   326 | 2026-10-01T16:01:04.2392628Z   Downloading pycparser-3.0-py3-none-any.whl.metadata (8.2 kB)
+   327 | 2026-10-01T16:01:04.2544616Z Collecting python-dateutil>=2.8.1 (from ghp-import>=1.0->mkdocs==1.6.1->-r requirements.txt (line 12))
+   328 | 2026-10-01T16:01:04.2570467Z   Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl.metadata (8.4 kB)
+   329 | 2026-10-01T16:01:04.2720617Z Collecting SecretStorage>=3.2 (from keyring>=15.1->twine==6.1.0->-r requirements.txt (line 18))
+   330 | 2026-10-01T16:01:04.2748907Z   Downloading secretstorage-3.5.0-py3-none-any.whl.metadata (4.0 kB)
+   331 | 2026-10-01T16:01:04.2884128Z Collecting jeepney>=0.4.2 (from keyring>=15.1->twine==6.1.0->-r requirements.txt (line 18))
+   332 | 2026-10-01T16:01:04.2912229Z   Downloading jeepney-0.9.0-py3-none-any.whl.metadata (1.2 kB)
+   333 | 2026-10-01T16:01:04.3076787Z Collecting jaraco.classes (from keyring>=15.1->twine==6.1.0->-r requirements.txt (line 18))
+   334 | 2026-10-01T16:01:04.3105928Z   Downloading jaraco.classes-3.4.0-py3-none-any.whl.metadata (2.6 kB)
+   335 | 2026-10-01T16:01:04.3271996Z Collecting jaraco.functools (from keyring>=15.1->twine==6.1.0->-r requirements.txt (line 18))
+   336 | 2026-10-01T16:01:04.3297414Z   Downloading jaraco_functools-4.6.0-py3-none-any.whl.metadata (2.9 kB)
+   337 | 2026-10-01T16:01:04.3450593Z Collecting jaraco.context (from keyring>=15.1->twine==6.1.0->-r requirements.txt (line 18))
+   338 | 2026-10-01T16:01:04.3478104Z   Downloading jaraco_context-6.1.2-py3-none-any.whl.metadata (4.2 kB)
+   339 | 2026-10-01T16:01:04.3652402Z Collecting zipp>=3.20 (from importlib-metadata->trio-typing==0.10.0->-r requirements.txt (line 27))
+   340 | 2026-10-01T16:01:04.3677634Z   Downloading zipp-4.1.0-py3-none-any.whl.metadata (3.6 kB)
+   341 | 2026-10-01T16:01:04.3827114Z Collecting mdurl~=0.1 (from markdown-it-py>=2.2.0->rich<15,>=10->httpx==1.0.0)
+   342 | 2026-10-01T16:01:04.3852798Z   Downloading mdurl-0.1.2-py3-none-any.whl.metadata (1.6 kB)
+   343 | 2026-10-01T16:01:04.4056132Z Collecting platformdirs>=2.2.0 (from mkdocs-get-deps>=0.2.0->mkdocs==1.6.1->-r requirements.txt (line 12))
+   344 | 2026-10-01T16:01:04.4083648Z   Downloading platformdirs-4.12.2-py3-none-any.whl.metadata (5.5 kB)
+   345 | 2026-10-01T16:01:04.4340882Z Collecting six>=1.5 (from python-dateutil>=2.8.1->ghp-import>=1.0->mkdocs==1.6.1->-r requirements.txt (line 12))
+   346 | 2026-10-01T16:01:04.4370279Z   Downloading six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+   347 | 2026-10-01T16:01:04.4674154Z Collecting nh3>=0.2.14 (from readme-renderer>=35.0->twine==6.1.0->-r requirements.txt (line 18))
+   348 | 2026-10-01T16:01:04.4703880Z   Downloading nh3-0.3.7-cp38-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (2.0 kB)
+   349 | 2026-10-01T16:01:04.4858889Z Collecting docutils>=0.21.2 (from readme-renderer>=35.0->twine==6.1.0->-r requirements.txt (line 18))
+   350 | 2026-10-01T16:01:04.4884606Z   Downloading docutils-0.23-py3-none-any.whl.metadata (15 kB)
+   351 | 2026-10-01T16:01:04.5533940Z Collecting more-itertools (from jaraco.classes->keyring>=15.1->twine==6.1.0->-r requirements.txt (line 18))
+   352 | 2026-10-01T16:01:04.5565305Z   Downloading more_itertools-11.1.0-py3-none-any.whl.metadata (41 kB)
+   353 | 2026-10-01T16:01:04.5703209Z Collecting backports.tarfile (from jaraco.context->keyring>=15.1->twine==6.1.0->-r requirements.txt (line 18))
+   354 | 2026-10-01T16:01:04.5729669Z   Downloading backports.tarfile-1.2.0-py3-none-any.whl.metadata (2.0 kB)
+   355 | 2026-10-01T16:01:04.5826986Z Downloading chardet-5.2.0-py3-none-any.whl (199 kB)
+   356 | 2026-10-01T16:01:04.5892917Z Downloading mkdocs-1.6.1-py3-none-any.whl (3.9 MB)
+   357 | 2026-10-01T16:01:04.6128629Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.9/3.9 MB 175.4 MB/s  0:00:00
+   358 | 2026-10-01T16:01:04.6172797Z Downloading mkdocs_material-9.6.18-py3-none-any.whl (9.2 MB)
+   359 | 2026-10-01T16:01:04.6941840Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.2/9.2 MB 119.6 MB/s  0:00:00
+   360 | 2026-10-01T16:01:04.6971990Z Downloading build-1.3.0-py3-none-any.whl (23 kB)
+   361 | 2026-10-01T16:01:04.7019558Z Downloading twine-6.1.0-py3-none-any.whl (40 kB)
+   362 | 2026-10-01T16:01:04.7084416Z Downloading coverage-7.10.6-cp310-cp310-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (245 kB)
+   363 | 2026-10-01T16:01:04.7140430Z Downloading cryptography-45.0.7-cp37-abi3-manylinux_2_34_x86_64.whl (4.4 MB)
+   364 | 2026-10-01T16:01:04.7423580Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.4/4.4 MB 156.8 MB/s  0:00:00
+   365 | 2026-10-01T16:01:04.7463392Z Downloading mypy-1.17.1-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (12.7 MB)
+   366 | 2026-10-01T16:01:05.1136726Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.7/12.7 MB 33.9 MB/s  0:00:00
+   367 | 2026-10-01T16:01:05.1168794Z Downloading pytest-8.4.1-py3-none-any.whl (365 kB)
+   368 | 2026-10-01T16:01:05.1224292Z Downloading ruff-0.12.11-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (13.2 MB)
+   369 | 2026-10-01T16:01:05.4146577Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 13.2/13.2 MB 44.4 MB/s  0:00:00
+   370 | 2026-10-01T16:01:05.4196494Z Downloading trio-0.31.0-py3-none-any.whl (512 kB)
+   371 | 2026-10-01T16:01:05.4255666Z Downloading trio_typing-0.10.0-py3-none-any.whl (42 kB)
+   372 | 2026-10-01T16:01:05.4293762Z Downloading trustme-1.2.1-py3-none-any.whl (16 kB)
+   373 | 2026-10-01T16:01:05.4333471Z Downloading uvicorn-0.35.0-py3-none-any.whl (66 kB)
+   374 | 2026-10-01T16:01:05.4374272Z Downloading babel-2.18.0-py3-none-any.whl (10.2 MB)
+   375 | 2026-10-01T16:01:05.5012595Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.2/10.2 MB 160.8 MB/s  0:00:00
+   376 | 2026-10-01T16:01:05.5060377Z Downloading backrefs-5.9-py310-none-any.whl (380 kB)
+   377 | 2026-10-01T16:01:05.5108485Z Downloading click-8.2.1-py3-none-any.whl (102 kB)
+   378 | 2026-10-01T16:01:05.5150871Z Downloading colorama-0.4.6-py2.py3-none-any.whl (25 kB)
+   379 | 2026-10-01T16:01:05.5189771Z Downloading h2-4.4.1-py3-none-any.whl (62 kB)
+   380 | 2026-10-01T16:01:05.5229020Z Downloading hpack-4.2.0-py3-none-any.whl (34 kB)
+   381 | 2026-10-01T16:01:05.5266826Z Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+   382 | 2026-10-01T16:01:05.5437444Z Downloading hyperframe-6.1.0-py3-none-any.whl (13 kB)
+   383 | 2026-10-01T16:01:05.5475632Z Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+   384 | 2026-10-01T16:01:05.5528152Z Downloading markdown-3.10.3-py3-none-any.whl (110 kB)
+   385 | 2026-10-01T16:01:05.5568708Z Downloading mkdocs_material_extensions-1.3.1-py3-none-any.whl (8.7 kB)
+   386 | 2026-10-01T16:01:05.5610774Z Downloading paginate-0.5.7-py2.py3-none-any.whl (13 kB)
+   387 | 2026-10-01T16:01:05.5630625Z Using cached pluggy-1.6.0-py3-none-any.whl (20 kB)
+   388 | 2026-10-01T16:01:05.5661365Z Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+   389 | 2026-10-01T16:01:05.5704572Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 357.2 MB/s  0:00:00
+   390 | 2026-10-01T16:01:05.5744299Z Downloading pymdown_extensions-10.21.3-py3-none-any.whl (269 kB)
+   391 | 2026-10-01T16:01:05.5785300Z Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+   392 | 2026-10-01T16:01:05.5825883Z Downloading charset_normalizer-3.5.2-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (271 kB)
+   393 | 2026-10-01T16:01:05.5867938Z Downloading idna-3.20-py3-none-any.whl (69 kB)
+   394 | 2026-10-01T16:01:05.5909135Z Downloading rich-14.3.4-py3-none-any.whl (310 kB)
+   395 | 2026-10-01T16:01:05.5951241Z Downloading socksio-1.0.0-py3-none-any.whl (12 kB)
+   396 | 2026-10-01T16:01:05.5991608Z Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+   397 | 2026-10-01T16:01:05.6031255Z Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+   398 | 2026-10-01T16:01:05.6072909Z Downloading certifi-2026.7.22-py3-none-any.whl (136 kB)
+   399 | 2026-10-01T16:01:05.6114661Z Downloading cffi-2.1.1-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (218 kB)
+   400 | 2026-10-01T16:01:05.6153682Z Downloading exceptiongroup-1.3.1-py3-none-any.whl (16 kB)
+   401 | 2026-10-01T16:01:05.6190348Z Downloading ghp_import-2.1.0-py3-none-any.whl (11 kB)
+   402 | 2026-10-01T16:01:05.6233718Z Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+   403 | 2026-10-01T16:01:05.6271756Z Downloading iniconfig-2.3.0-py3-none-any.whl (7.5 kB)
+   404 | 2026-10-01T16:01:05.6307889Z Downloading keyring-25.7.0-py3-none-any.whl (39 kB)
+   405 | 2026-10-01T16:01:05.6345279Z Downloading importlib_metadata-9.0.1-py3-none-any.whl (27 kB)
+   406 | 2026-10-01T16:01:05.6384417Z Downloading jeepney-0.9.0-py3-none-any.whl (49 kB)
+   407 | 2026-10-01T16:01:05.6423063Z Downloading markdown_it_py-4.2.0-py3-none-any.whl (91 kB)
+   408 | 2026-10-01T16:01:05.6463619Z Downloading mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+   409 | 2026-10-01T16:01:05.6503679Z Downloading markupsafe-3.0.3-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (20 kB)
+   410 | 2026-10-01T16:01:05.6541577Z Downloading mergedeep-1.3.4-py3-none-any.whl (6.4 kB)
+   411 | 2026-10-01T16:01:05.6580252Z Downloading mkdocs_get_deps-0.2.2-py3-none-any.whl (9.6 kB)
+   412 | 2026-10-01T16:01:05.6618343Z Downloading mypy_extensions-1.1.0-py3-none-any.whl (5.0 kB)
+   413 | 2026-10-01T16:01:05.6637808Z Using cached packaging-26.3-py3-none-any.whl (129 kB)
+   414 | 2026-10-01T16:01:05.6645689Z Using cached pathspec-1.1.1-py3-none-any.whl (57 kB)
+   415 | 2026-10-01T16:01:05.6677409Z Downloading platformdirs-4.12.2-py3-none-any.whl (32 kB)
+   416 | 2026-10-01T16:01:05.6715649Z Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl (229 kB)
+   417 | 2026-10-01T16:01:05.6758588Z Downloading pyyaml-6.0.3-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (770 kB)
+   418 | 2026-10-01T16:01:05.6794334Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 770.3/770.3 kB 245.6 MB/s  0:00:00
+   419 | 2026-10-01T16:01:05.6820492Z Downloading pyyaml_env_tag-1.1-py3-none-any.whl (4.7 kB)
+   420 | 2026-10-01T16:01:05.6857391Z Downloading readme_renderer-46.0-py3-none-any.whl (14 kB)
+   421 | 2026-10-01T16:01:05.6901071Z Downloading docutils-0.23-py3-none-any.whl (634 kB)
+   422 | 2026-10-01T16:01:05.6932548Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 634.7/634.7 kB 201.0 MB/s  0:00:00
+   423 | 2026-10-01T16:01:05.6965662Z Downloading nh3-0.3.7-cp38-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (832 kB)
+   424 | 2026-10-01T16:01:05.8128672Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 832.2/832.2 kB 5.0 MB/s  0:00:00
+   425 | 2026-10-01T16:01:05.8165652Z Downloading requests_toolbelt-1.0.0-py2.py3-none-any.whl (54 kB)
+   426 | 2026-10-01T16:01:05.8206080Z Downloading rfc3986-2.0.0-py2.py3-none-any.whl (31 kB)
+   427 | 2026-10-01T16:01:05.8248925Z Downloading secretstorage-3.5.0-py3-none-any.whl (15 kB)
+   428 | 2026-10-01T16:01:05.8287472Z Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+   429 | 2026-10-01T16:01:05.8326478Z Downloading sniffio-1.3.1-py3-none-any.whl (10 kB)
+   430 | 2026-10-01T16:01:05.8345914Z Using cached tomli-2.4.1-py3-none-any.whl (14 kB)
+   431 | 2026-10-01T16:01:05.8373273Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+   432 | 2026-10-01T16:01:05.8411193Z Downloading watchdog-6.0.0-py3-none-manylinux2014_x86_64.whl (79 kB)
+   433 | 2026-10-01T16:01:05.8449593Z Downloading zipp-4.1.0-py3-none-any.whl (10 kB)
+   434 | 2026-10-01T16:01:05.8489249Z Downloading zstandard-0.25.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (5.6 MB)
+   435 | 2026-10-01T16:01:05.8790976Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.6/5.6 MB 186.2 MB/s  0:00:00
+   436 | 2026-10-01T16:01:05.8819535Z Downloading anyio-4.15.1-py3-none-any.whl (132 kB)
+   437 | 2026-10-01T16:01:05.8862248Z Downloading async_generator-1.10-py3-none-any.whl (18 kB)
+   438 | 2026-10-01T16:01:05.8917625Z Downloading brotli-1.2.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.4 MB)
+   439 | 2026-10-01T16:01:05.8971047Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 289.9 MB/s  0:00:00
+   440 | 2026-10-01T16:01:05.8996993Z Downloading id-1.6.1-py3-none-any.whl (14 kB)
+   441 | 2026-10-01T16:01:05.9035400Z Downloading jaraco.classes-3.4.0-py3-none-any.whl (6.8 kB)
+   442 | 2026-10-01T16:01:05.9075971Z Downloading jaraco_context-6.1.2-py3-none-any.whl (7.9 kB)
+   443 | 2026-10-01T16:01:05.9114028Z Downloading backports.tarfile-1.2.0-py3-none-any.whl (30 kB)
+   444 | 2026-10-01T16:01:05.9159048Z Downloading jaraco_functools-4.6.0-py3-none-any.whl (11 kB)
+   445 | 2026-10-01T16:01:05.9197363Z Downloading more_itertools-11.1.0-py3-none-any.whl (72 kB)
+   446 | 2026-10-01T16:01:05.9237635Z Downloading outcome-1.3.0.post0-py2.py3-none-any.whl (10 kB)
+   447 | 2026-10-01T16:01:05.9278248Z Downloading pycparser-3.0-py3-none-any.whl (48 kB)
+   448 | 2026-10-01T16:01:05.9317301Z Downloading pyproject_hooks-1.3.3-py3-none-any.whl (10 kB)
+   449 | 2026-10-01T16:01:05.9356965Z Downloading sortedcontainers-2.4.0-py2.py3-none-any.whl (29 kB)
+   450 | 2026-10-01T16:01:06.1218838Z Building wheels for collected packages: httpx, mkautodoc
+   451 | 2026-10-01T16:01:06.1225212Z   Building editable for httpx (pyproject.toml): started
+   452 | 2026-10-01T16:01:06.1424289Z   Building editable for httpx (pyproject.toml): finished with status 'done'
+   453 | 2026-10-01T16:01:06.1427736Z   Created wheel for httpx: filename=httpx-1.0.0-py3-none-any.whl size=4837 sha256=769254f087a636b8113287d0a2daa84c86452e867615a09cce9c82e06980a3fe
+   454 | 2026-10-01T16:01:06.1428515Z   Stored in directory: /tmp/pip-ephem-wheel-cache-lon0tmi9/wheels/09/b3/62/87563ebb886ff0627837bad95ace6b504681b56331a8623096
+   455 | 2026-10-01T16:01:06.1442042Z   Building wheel for mkautodoc (pyproject.toml): started
+   456 | 2026-10-01T16:01:06.2637732Z   Building wheel for mkautodoc (pyproject.toml): finished with status 'done'
+   457 | 2026-10-01T16:01:06.2641077Z   Created wheel for mkautodoc: filename=mkautodoc-0.2.0-py3-none-any.whl size=4347 sha256=8c12e8fa177a18c36db4f277c528235c2eed4055dab5620bdcc3356fa589aab5
+   458 | 2026-10-01T16:01:06.2641843Z   Stored in directory: /home/runner/.cache/pip/wheels/51/20/90/f860709b9396f0cd0f17952c9332971e9bd6e9462747d06212
+   459 | 2026-10-01T16:01:06.2651911Z Successfully built httpx mkautodoc
+   460 | 2026-10-01T16:01:06.3928876Z Installing collected packages: sortedcontainers, paginate, brotli, zstandard, zipp, watchdog, urllib3, typing_extensions, tomli, socksio, sniffio, six, ruff, rfc3986, pyyaml, pyproject_hooks, pygments, pycparser, pluggy, platformdirs, pathspec, packaging, nh3, mypy_extensions, more-itertools, mkdocs-material-extensions, mergedeep, mdurl, markupsafe, markdown, jeepney, iniconfig, idna, hyperframe, hpack, h11, docutils, coverage, colorama, click, charset_normalizer, chardet, certifi, backrefs, backports.tarfile, babel, attrs, async-generator, uvicorn, requests, readme-renderer, pyyaml-env-tag, python-dateutil, pymdown-extensions, outcome, mypy, mkdocs-get-deps, mkautodoc, markdown-it-py, jinja2, jaraco.functools, jaraco.context, jaraco.classes, importlib-metadata, id, httpcore, h2, exceptiongroup, cffi, build, trio, rich, requests-toolbelt, pytest, ghp-import, cryptography, anyio, trustme, trio-typing, SecretStorage, mkdocs, httpx, mkdocs-material, keyring, twine
+   461 | 2026-10-01T16:01:10.9476218Z 
+   462 | 2026-10-01T16:01:10.9534107Z Successfully installed SecretStorage-3.5.0 anyio-4.15.1 async-generator-1.10 attrs-26.1.0 babel-2.18.0 backports.tarfile-1.2.0 backrefs-5.9 brotli-1.2.0 build-1.3.0 certifi-2026.7.22 cffi-2.1.1 chardet-5.2.0 charset_normalizer-3.5.2 click-8.2.1 colorama-0.4.6 coverage-7.10.6 cryptography-45.0.7 docutils-0.23 exceptiongroup-1.3.1 ghp-import-2.1.0 h11-0.16.0 h2-4.4.1 hpack-4.2.0 httpcore-1.0.9 httpx-1.0.0 hyperframe-6.1.0 id-1.6.1 idna-3.20 importlib-metadata-9.0.1 iniconfig-2.3.0 jaraco.classes-3.4.0 jaraco.context-6.1.2 jaraco.functools-4.6.0 jeepney-0.9.0 jinja2-3.1.6 keyring-25.7.0 markdown-3.10.3 markdown-it-py-4.2.0 markupsafe-3.0.3 mdurl-0.1.2 mergedeep-1.3.4 mkautodoc-0.2.0 mkdocs-1.6.1 mkdocs-get-deps-0.2.2 mkdocs-material-9.6.18 mkdocs-material-extensions-1.3.1 more-itertools-11.1.0 mypy-1.17.1 mypy_extensions-1.1.0 nh3-0.3.7 outcome-1.3.0.post0 packaging-26.3 paginate-0.5.7 pathspec-1.1.1 platformdirs-4.12.2 pluggy-1.6.0 pycparser-3.0 pygments-2.21.0 pymdown-extensions-10.21.3 pyproject_hooks-1.3.3 pytest-8.4.1 python-dateutil-2.9.0.post0 pyyaml-6.0.3 pyyaml-env-tag-1.1 readme-renderer-46.0 requests-2.34.2 requests-toolbelt-1.0.0 rfc3986-2.0.0 rich-14.3.4 ruff-0.12.11 six-1.17.0 sniffio-1.3.1 socksio-1.0.0 sortedcontainers-2.4.0 tomli-2.4.1 trio-0.31.0 trio-typing-0.10.0 trustme-1.2.1 twine-6.1.0 typing_extensions-4.16.0 urllib3-2.8.0 uvicorn-0.35.0 watchdog-6.0.0 zipp-4.1.0 zstandard-0.25.0
+   463 | 2026-10-01T16:01:11.0972812Z ##[group]Run scripts/check
+   464 | 2026-10-01T16:01:11.0972992Z [36;1mscripts/check[0m
+   465 | 2026-10-01T16:01:11.1022695Z shell: /usr/bin/bash -e {0}
+   466 | 2026-10-01T16:01:11.1022840Z env:
+   467 | 2026-10-01T16:01:11.1022992Z   pythonLocation: /opt/hostedtoolcache/Python/3.10.21/x64
+   468 | 2026-10-01T16:01:11.1023237Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.10.21/x64/lib/pkgconfig
+   469 | 2026-10-01T16:01:11.1023464Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.21/x64
+   470 | 2026-10-01T16:01:11.1023670Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.21/x64
+   471 | 2026-10-01T16:01:11.1023872Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.21/x64
+   472 | 2026-10-01T16:01:11.1024078Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.10.21/x64/lib
+   473 | 2026-10-01T16:01:11.1024256Z ##[endgroup]
+   474 | 2026-10-01T16:01:11.1090025Z + ./scripts/sync-version
+   475 | 2026-10-01T16:01:11.1103691Z grep: warning: ? at start of expression
+   476 | 2026-10-01T16:01:11.1104028Z grep: warning: ? at start of expression
+   477 | 2026-10-01T16:01:11.1104366Z grep: warning: ? at start of expression
+   478 | 2026-10-01T16:01:11.1119877Z grep: warning: ? at start of expression
+   479 | 2026-10-01T16:01:11.1120147Z grep: warning: ? at start of expression
+   480 | 2026-10-01T16:01:11.1120393Z grep: warning: ? at start of expression
+   481 | 2026-10-01T16:01:11.1124282Z CHANGELOG_VERSION: 0.28.1
+   482 | 2026-10-01T16:01:11.1124521Z VERSION: 1.0.0
+   483 | 2026-10-01T16:01:11.1124796Z Version in changelog does not match version in httpx/__version__.py!
+   484 | 2026-10-01T16:01:11.1135121Z ##[error]Process completed with exit code 1.
+   485 | 2026-10-01T16:01:11.1238946Z Post job cleanup.
+   486 | 2026-10-01T16:01:11.1749258Z [command]/usr/bin/git version
+   487 | 2026-10-01T16:01:11.1774771Z git version 2.55.0
+   488 | 2026-10-01T16:01:11.1795839Z Temporarily overriding HOME='/home/runner/work/_temp/0861f31f-a16e-48d7-83ff-8e3599b5b7a6' before making global git config changes
+   489 | 2026-10-01T16:01:11.1796748Z Adding repository directory to the temporary git global config as a safe directory
+   490 | 2026-10-01T16:01:11.1799222Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/httpx/httpx
+   491 | 2026-10-01T16:01:11.1824848Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+   492 | 2026-10-01T16:01:11.1848255Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+   493 | 2026-10-01T16:01:11.2010429Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+   494 | 2026-10-01T16:01:11.2033766Z http.https://github.com/.extraheader
+   495 | 2026-10-01T16:01:11.2040400Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+   496 | 2026-10-01T16:01:11.2063869Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+   497 | 2026-10-01T16:01:11.2223413Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+   498 | 2026-10-01T16:01:11.2244373Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+   499 | 2026-10-01T16:01:11.2508978Z Cleaning up orphan processes
+   500 | 2026-10-01T16:01:11.2707212Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

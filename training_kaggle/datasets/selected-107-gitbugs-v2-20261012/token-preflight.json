@@ -1,0 +1,2161 @@
+{
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "model_loaded": false,
+  "tokenizer_sha256": {
+    "config.json": "5beea1a4a34c62782bfb2f911c606741a3bab8f92d80a118fa053c28af12e8ba",
+    "tokenizer_config.json": "a62ff0a2472a0fa1b8eaabcb57c59b58afa42a22831dc141400b6e0cf2b65ce3",
+    "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+  },
+  "data_sha256": {
+    "train": "9be2cef4f3096b0ae24627f66dcdd2fa44d259ec097918ffd7f6d75302e44d7e",
+    "validation": "811ebb8bb2c9192df11c1aa60b263745648e37d0320ebe845ea6f863cde87d31",
+    "test": "3ded2272ee4229165cc73ef4a08cd8f9dfb606a78bfa50476aa509a2a0935ab7"
+  },
+  "rows": [
+    {
+      "sample_id": "cassandra:13409734",
+      "split": "train",
+      "prompt_tokens": 502,
+      "conversation_tokens": 590,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13571270",
+      "split": "train",
+      "prompt_tokens": 514,
+      "conversation_tokens": 602,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13352724",
+      "split": "train",
+      "prompt_tokens": 512,
+      "conversation_tokens": 600,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13425233",
+      "split": "train",
+      "prompt_tokens": 500,
+      "conversation_tokens": 588,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13554992",
+      "split": "train",
+      "prompt_tokens": 555,
+      "conversation_tokens": 643,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13547361",
+      "split": "train",
+      "prompt_tokens": 512,
+      "conversation_tokens": 600,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13434557",
+      "split": "train",
+      "prompt_tokens": 546,
+      "conversation_tokens": 634,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13424735",
+      "split": "train",
+      "prompt_tokens": 488,
+      "conversation_tokens": 576,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13400202",
+      "split": "train",
+      "prompt_tokens": 496,
+      "conversation_tokens": 584,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13301578",
+      "split": "train",
+      "prompt_tokens": 489,
+      "conversation_tokens": 577,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13409180",
+      "split": "train",
+      "prompt_tokens": 514,
+      "conversation_tokens": 602,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13454649",
+      "split": "train",
+      "prompt_tokens": 495,
+      "conversation_tokens": 583,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13560037",
+      "split": "train",
+      "prompt_tokens": 515,
+      "conversation_tokens": 603,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13559314",
+      "split": "train",
+      "prompt_tokens": 518,
+      "conversation_tokens": 606,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13385017",
+      "split": "train",
+      "prompt_tokens": 510,
+      "conversation_tokens": 598,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13312393",
+      "split": "train",
+      "prompt_tokens": 490,
+      "conversation_tokens": 578,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13462978",
+      "split": "train",
+      "prompt_tokens": 507,
+      "conversation_tokens": 595,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13599384",
+      "split": "train",
+      "prompt_tokens": 573,
+      "conversation_tokens": 661,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13358044",
+      "split": "train",
+      "prompt_tokens": 504,
+      "conversation_tokens": 592,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13424737",
+      "split": "train",
+      "prompt_tokens": 511,
+      "conversation_tokens": 599,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13372986",
+      "split": "train",
+      "prompt_tokens": 496,
+      "conversation_tokens": 584,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13535770",
+      "split": "train",
+      "prompt_tokens": 543,
+      "conversation_tokens": 631,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13556717",
+      "split": "train",
+      "prompt_tokens": 492,
+      "conversation_tokens": 580,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13371988",
+      "split": "train",
+      "prompt_tokens": 516,
+      "conversation_tokens": 604,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13503078",
+      "split": "train",
+      "prompt_tokens": 482,
+      "conversation_tokens": 570,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13528502",
+      "split": "train",
+      "prompt_tokens": 537,
+      "conversation_tokens": 625,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13530499",
+      "split": "train",
+      "prompt_tokens": 550,
+      "conversation_tokens": 638,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13403169",
+      "split": "train",
+      "prompt_tokens": 504,
+      "conversation_tokens": 592,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13562334",
+      "split": "train",
+      "prompt_tokens": 502,
+      "conversation_tokens": 590,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13440231",
+      "split": "train",
+      "prompt_tokens": 509,
+      "conversation_tokens": 597,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13530862",
+      "split": "train",
+      "prompt_tokens": 529,
+      "conversation_tokens": 617,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13473761",
+      "split": "train",
+      "prompt_tokens": 495,
+      "conversation_tokens": 583,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13376084",
+      "split": "train",
+      "prompt_tokens": 512,
+      "conversation_tokens": 600,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13330582",
+      "split": "train",
+      "prompt_tokens": 490,
+      "conversation_tokens": 578,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13483271",
+      "split": "train",
+      "prompt_tokens": 533,
+      "conversation_tokens": 621,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13303191",
+      "split": "train",
+      "prompt_tokens": 515,
+      "conversation_tokens": 603,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13367318",
+      "split": "train",
+      "prompt_tokens": 510,
+      "conversation_tokens": 598,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13363125",
+      "split": "train",
+      "prompt_tokens": 512,
+      "conversation_tokens": 600,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13325642",
+      "split": "train",
+      "prompt_tokens": 526,
+      "conversation_tokens": 614,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13357630",
+      "split": "train",
+      "prompt_tokens": 506,
+      "conversation_tokens": 594,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13575729",
+      "split": "train",
+      "prompt_tokens": 489,
+      "conversation_tokens": 577,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13561923",
+      "split": "train",
+      "prompt_tokens": 497,
+      "conversation_tokens": 585,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13495180",
+      "split": "train",
+      "prompt_tokens": 510,
+      "conversation_tokens": 598,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13559297",
+      "split": "train",
+      "prompt_tokens": 498,
+      "conversation_tokens": 586,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13396968",
+      "split": "train",
+      "prompt_tokens": 508,
+      "conversation_tokens": 596,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13592854",
+      "split": "train",
+      "prompt_tokens": 509,
+      "conversation_tokens": 597,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13543607",
+      "split": "train",
+      "prompt_tokens": 512,
+      "conversation_tokens": 600,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13481922",
+      "split": "train",
+      "prompt_tokens": 494,
+      "conversation_tokens": 582,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13581710",
+      "split": "train",
+      "prompt_tokens": 498,
+      "conversation_tokens": 586,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13594828",
+      "split": "train",
+      "prompt_tokens": 500,
+      "conversation_tokens": 588,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13559316",
+      "split": "train",
+      "prompt_tokens": 519,
+      "conversation_tokens": 607,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13443473",
+      "split": "train",
+      "prompt_tokens": 481,
+      "conversation_tokens": 569,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13279942",
+      "split": "train",
+      "prompt_tokens": 520,
+      "conversation_tokens": 608,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13383461",
+      "split": "train",
+      "prompt_tokens": 528,
+      "conversation_tokens": 616,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13341720",
+      "split": "train",
+      "prompt_tokens": 519,
+      "conversation_tokens": 607,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13329045",
+      "split": "train",
+      "prompt_tokens": 505,
+      "conversation_tokens": 593,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13533829",
+      "split": "train",
+      "prompt_tokens": 509,
+      "conversation_tokens": 597,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13500783",
+      "split": "train",
+      "prompt_tokens": 491,
+      "conversation_tokens": 579,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13374159",
+      "split": "train",
+      "prompt_tokens": 493,
+      "conversation_tokens": 581,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13558085",
+      "split": "train",
+      "prompt_tokens": 535,
+      "conversation_tokens": 623,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13277853",
+      "split": "train",
+      "prompt_tokens": 451,
+      "conversation_tokens": 539,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13482611",
+      "split": "train",
+      "prompt_tokens": 523,
+      "conversation_tokens": 611,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13362722",
+      "split": "train",
+      "prompt_tokens": 503,
+      "conversation_tokens": 591,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13559299",
+      "split": "train",
+      "prompt_tokens": 532,
+      "conversation_tokens": 620,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13318333",
+      "split": "train",
+      "prompt_tokens": 521,
+      "conversation_tokens": 609,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13308692",
+      "split": "train",
+      "prompt_tokens": 529,
+      "conversation_tokens": 617,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13398749",
+      "split": "train",
+      "prompt_tokens": 517,
+      "conversation_tokens": 605,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13559313",
+      "split": "train",
+      "prompt_tokens": 526,
+      "conversation_tokens": 614,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13424501",
+      "split": "train",
+      "prompt_tokens": 514,
+      "conversation_tokens": 602,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13599387",
+      "split": "train",
+      "prompt_tokens": 527,
+      "conversation_tokens": 615,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13577266",
+      "split": "train",
+      "prompt_tokens": 528,
+      "conversation_tokens": 616,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13432819",
+      "split": "train",
+      "prompt_tokens": 506,
+      "conversation_tokens": 594,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13362680",
+      "split": "train",
+      "prompt_tokens": 508,
+      "conversation_tokens": 596,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13409182",
+      "split": "train",
+      "prompt_tokens": 485,
+      "conversation_tokens": 573,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13560202",
+      "split": "train",
+      "prompt_tokens": 504,
+      "conversation_tokens": 592,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13534793",
+      "split": "train",
+      "prompt_tokens": 511,
+      "conversation_tokens": 599,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13412544",
+      "split": "train",
+      "prompt_tokens": 503,
+      "conversation_tokens": 591,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13553562",
+      "split": "train",
+      "prompt_tokens": 508,
+      "conversation_tokens": 596,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13551071",
+      "split": "train",
+      "prompt_tokens": 497,
+      "conversation_tokens": 585,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13543806",
+      "split": "train",
+      "prompt_tokens": 519,
+      "conversation_tokens": 607,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13341325",
+      "split": "train",
+      "prompt_tokens": 522,
+      "conversation_tokens": 610,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13561394",
+      "split": "train",
+      "prompt_tokens": 498,
+      "conversation_tokens": 586,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13556524",
+      "split": "train",
+      "prompt_tokens": 493,
+      "conversation_tokens": 581,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13319210",
+      "split": "train",
+      "prompt_tokens": 508,
+      "conversation_tokens": 596,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13418034",
+      "split": "train",
+      "prompt_tokens": 518,
+      "conversation_tokens": 606,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13540520",
+      "split": "train",
+      "prompt_tokens": 536,
+      "conversation_tokens": 624,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13305336",
+      "split": "train",
+      "prompt_tokens": 481,
+      "conversation_tokens": 569,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13362689",
+      "split": "train",
+      "prompt_tokens": 502,
+      "conversation_tokens": 590,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13346186",
+      "split": "train",
+      "prompt_tokens": 545,
+      "conversation_tokens": 633,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13559312",
+      "split": "train",
+      "prompt_tokens": 506,
+      "conversation_tokens": 594,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13342319",
+      "split": "train",
+      "prompt_tokens": 494,
+      "conversation_tokens": 582,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13345383",
+      "split": "train",
+      "prompt_tokens": 506,
+      "conversation_tokens": 594,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13552186",
+      "split": "train",
+      "prompt_tokens": 513,
+      "conversation_tokens": 601,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13362436",
+      "split": "train",
+      "prompt_tokens": 528,
+      "conversation_tokens": 616,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13579718",
+      "split": "train",
+      "prompt_tokens": 517,
+      "conversation_tokens": 605,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13530489",
+      "split": "train",
+      "prompt_tokens": 497,
+      "conversation_tokens": 585,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13426517",
+      "split": "train",
+      "prompt_tokens": 503,
+      "conversation_tokens": 591,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13565618",
+      "split": "train",
+      "prompt_tokens": 487,
+      "conversation_tokens": 575,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13560194",
+      "split": "train",
+      "prompt_tokens": 497,
+      "conversation_tokens": 585,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13338465",
+      "split": "train",
+      "prompt_tokens": 488,
+      "conversation_tokens": 576,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13541631",
+      "split": "train",
+      "prompt_tokens": 497,
+      "conversation_tokens": 585,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13446349",
+      "split": "train",
+      "prompt_tokens": 539,
+      "conversation_tokens": 627,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13502519",
+      "split": "train",
+      "prompt_tokens": 508,
+      "conversation_tokens": 596,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13290860",
+      "split": "train",
+      "prompt_tokens": 497,
+      "conversation_tokens": 585,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13566522",
+      "split": "train",
+      "prompt_tokens": 524,
+      "conversation_tokens": 612,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13439472",
+      "split": "train",
+      "prompt_tokens": 492,
+      "conversation_tokens": 580,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13559315",
+      "split": "train",
+      "prompt_tokens": 532,
+      "conversation_tokens": 620,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13409179",
+      "split": "train",
+      "prompt_tokens": 515,
+      "conversation_tokens": 603,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13584786",
+      "split": "train",
+      "prompt_tokens": 526,
+      "conversation_tokens": 614,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13560559",
+      "split": "train",
+      "prompt_tokens": 519,
+      "conversation_tokens": 607,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13296505",
+      "split": "train",
+      "prompt_tokens": 523,
+      "conversation_tokens": 611,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13481566",
+      "split": "train",
+      "prompt_tokens": 510,
+      "conversation_tokens": 598,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13557750",
+      "split": "train",
+      "prompt_tokens": 522,
+      "conversation_tokens": 610,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13302642",
+      "split": "train",
+      "prompt_tokens": 526,
+      "conversation_tokens": 614,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13530861",
+      "split": "train",
+      "prompt_tokens": 519,
+      "conversation_tokens": 607,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13554706",
+      "split": "train",
+      "prompt_tokens": 508,
+      "conversation_tokens": 596,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13425021",
+      "split": "train",
+      "prompt_tokens": 518,
+      "conversation_tokens": 606,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13519883",
+      "split": "train",
+      "prompt_tokens": 552,
+      "conversation_tokens": 640,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13525355",
+      "split": "train",
+      "prompt_tokens": 507,
+      "conversation_tokens": 595,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13317107",
+      "split": "train",
+      "prompt_tokens": 522,
+      "conversation_tokens": 610,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13443480",
+      "split": "train",
+      "prompt_tokens": 549,
+      "conversation_tokens": 637,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13549253",
+      "split": "train",
+      "prompt_tokens": 497,
+      "conversation_tokens": 585,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13474688",
+      "split": "train",
+      "prompt_tokens": 523,
+      "conversation_tokens": 611,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13409181",
+      "split": "train",
+      "prompt_tokens": 504,
+      "conversation_tokens": 592,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13519654",
+      "split": "train",
+      "prompt_tokens": 509,
+      "conversation_tokens": 597,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13445160",
+      "split": "train",
+      "prompt_tokens": 544,
+      "conversation_tokens": 632,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13556437",
+      "split": "train",
+      "prompt_tokens": 503,
+      "conversation_tokens": 591,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "cassandra:13330636",
+      "split": "train",
+      "prompt_tokens": 504,
+      "conversation_tokens": 592,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hadoop:13440545",
+      "split": "train",
+      "prompt_tokens": 536,
+      "conversation_tokens": 624,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hadoop:13319673",
+      "split": "train",
+      "prompt_tokens": 514,
+      "conversation_tokens": 602,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hadoop:13344467",
+      "split": "train",
+      "prompt_tokens": 521,
+      "conversation_tokens": 609,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hadoop:13289655",
+      "split": "train",
+      "prompt_tokens": 524,
+      "conversation_tokens": 612,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hadoop:13478606",
+      "split": "train",
+      "prompt_tokens": 495,
+      "conversation_tokens": 583,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hadoop:13473329",
+      "split": "train",
+      "prompt_tokens": 497,
+      "conversation_tokens": 585,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hadoop:13593745",
+      "split": "train",
+      "prompt_tokens": 516,
+      "conversation_tokens": 604,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hadoop:13386877",
+      "split": "train",
+      "prompt_tokens": 503,
+      "conversation_tokens": 591,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hadoop:13399825",
+      "split": "train",
+      "prompt_tokens": 509,
+      "conversation_tokens": 597,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hadoop:13548117",
+      "split": "train",
+      "prompt_tokens": 513,
+      "conversation_tokens": 601,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hadoop:13484520",
+      "split": "train",
+      "prompt_tokens": 530,
+      "conversation_tokens": 618,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hadoop:13415769",
+      "split": "train",
+      "prompt_tokens": 517,
+      "conversation_tokens": 605,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hadoop:13599787",
+      "split": "train",
+      "prompt_tokens": 504,
+      "conversation_tokens": 592,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hadoop:13481037",
+      "split": "train",
+      "prompt_tokens": 503,
+      "conversation_tokens": 591,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hadoop:13345117",
+      "split": "train",
+      "prompt_tokens": 499,
+      "conversation_tokens": 587,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hadoop:13314197",
+      "split": "train",
+      "prompt_tokens": 510,
+      "conversation_tokens": 598,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hadoop:13558876",
+      "split": "train",
+      "prompt_tokens": 498,
+      "conversation_tokens": 586,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hadoop:13401591",
+      "split": "train",
+      "prompt_tokens": 492,
+      "conversation_tokens": 580,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hadoop:13522853",
+      "split": "train",
+      "prompt_tokens": 491,
+      "conversation_tokens": 579,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hadoop:13288139",
+      "split": "train",
+      "prompt_tokens": 539,
+      "conversation_tokens": 627,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hadoop:13526196",
+      "split": "train",
+      "prompt_tokens": 503,
+      "conversation_tokens": 591,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hadoop:13339216",
+      "split": "train",
+      "prompt_tokens": 496,
+      "conversation_tokens": 584,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hadoop:13381356",
+      "split": "train",
+      "prompt_tokens": 484,
+      "conversation_tokens": 572,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hadoop:13365757",
+      "split": "train",
+      "prompt_tokens": 495,
+      "conversation_tokens": 583,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hadoop:13312586",
+      "split": "train",
+      "prompt_tokens": 486,
+      "conversation_tokens": 574,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hadoop:13337005",
+      "split": "train",
+      "prompt_tokens": 503,
+      "conversation_tokens": 591,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hadoop:13432745",
+      "split": "train",
+      "prompt_tokens": 501,
+      "conversation_tokens": 589,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hadoop:13348358",
+      "split": "train",
+      "prompt_tokens": 520,
+      "conversation_tokens": 608,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hadoop:13329652",
+      "split": "train",
+      "prompt_tokens": 518,
+      "conversation_tokens": 606,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hadoop:13502654",
+      "split": "train",
+      "prompt_tokens": 529,
+      "conversation_tokens": 617,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hadoop:13547000",
+      "split": "train",
+      "prompt_tokens": 502,
+      "conversation_tokens": 590,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hadoop:13436153",
+      "split": "train",
+      "prompt_tokens": 523,
+      "conversation_tokens": 611,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hadoop:13534114",
+      "split": "train",
+      "prompt_tokens": 520,
+      "conversation_tokens": 608,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hadoop:13595922",
+      "split": "train",
+      "prompt_tokens": 499,
+      "conversation_tokens": 587,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hadoop:13472056",
+      "split": "train",
+      "prompt_tokens": 519,
+      "conversation_tokens": 607,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hadoop:13472420",
+      "split": "train",
+      "prompt_tokens": 533,
+      "conversation_tokens": 621,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hadoop:13478452",
+      "split": "train",
+      "prompt_tokens": 499,
+      "conversation_tokens": 587,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hadoop:13345236",
+      "split": "train",
+      "prompt_tokens": 507,
+      "conversation_tokens": 595,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hadoop:13420488",
+      "split": "train",
+      "prompt_tokens": 515,
+      "conversation_tokens": 603,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hadoop:13352964",
+      "split": "train",
+      "prompt_tokens": 487,
+      "conversation_tokens": 575,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hadoop:13525876",
+      "split": "train",
+      "prompt_tokens": 513,
+      "conversation_tokens": 601,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hadoop:13353722",
+      "split": "train",
+      "prompt_tokens": 497,
+      "conversation_tokens": 585,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hadoop:13338162",
+      "split": "train",
+      "prompt_tokens": 514,
+      "conversation_tokens": 602,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hadoop:13427168",
+      "split": "train",
+      "prompt_tokens": 485,
+      "conversation_tokens": 573,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hadoop:13491808",
+      "split": "train",
+      "prompt_tokens": 510,
+      "conversation_tokens": 598,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hadoop:13479403",
+      "split": "train",
+      "prompt_tokens": 515,
+      "conversation_tokens": 603,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hadoop:13582872",
+      "split": "train",
+      "prompt_tokens": 515,
+      "conversation_tokens": 603,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hadoop:13451378",
+      "split": "train",
+      "prompt_tokens": 526,
+      "conversation_tokens": 614,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hadoop:13287276",
+      "split": "train",
+      "prompt_tokens": 507,
+      "conversation_tokens": 595,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hadoop:13357600",
+      "split": "train",
+      "prompt_tokens": 492,
+      "conversation_tokens": 580,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hadoop:13470812",
+      "split": "train",
+      "prompt_tokens": 512,
+      "conversation_tokens": 600,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hadoop:13581486",
+      "split": "train",
+      "prompt_tokens": 516,
+      "conversation_tokens": 604,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hadoop:13430997",
+      "split": "train",
+      "prompt_tokens": 496,
+      "conversation_tokens": 584,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hadoop:13580056",
+      "split": "train",
+      "prompt_tokens": 493,
+      "conversation_tokens": 581,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hadoop:13410294",
+      "split": "train",
+      "prompt_tokens": 499,
+      "conversation_tokens": 587,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hadoop:13429759",
+      "split": "train",
+      "prompt_tokens": 524,
+      "conversation_tokens": 612,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hadoop:13528626",
+      "split": "train",
+      "prompt_tokens": 522,
+      "conversation_tokens": 610,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hadoop:13472380",
+      "split": "train",
+      "prompt_tokens": 492,
+      "conversation_tokens": 580,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hadoop:13424270",
+      "split": "train",
+      "prompt_tokens": 492,
+      "conversation_tokens": 580,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hadoop:13474719",
+      "split": "train",
+      "prompt_tokens": 520,
+      "conversation_tokens": 608,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hadoop:13573172",
+      "split": "train",
+      "prompt_tokens": 498,
+      "conversation_tokens": 586,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hadoop:13358149",
+      "split": "train",
+      "prompt_tokens": 501,
+      "conversation_tokens": 589,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hadoop:13486472",
+      "split": "train",
+      "prompt_tokens": 516,
+      "conversation_tokens": 604,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hbase:13336690",
+      "split": "validation",
+      "prompt_tokens": 492,
+      "conversation_tokens": 580,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hbase:13290844",
+      "split": "validation",
+      "prompt_tokens": 501,
+      "conversation_tokens": 589,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hbase:13301873",
+      "split": "validation",
+      "prompt_tokens": 522,
+      "conversation_tokens": 610,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hbase:13529273",
+      "split": "validation",
+      "prompt_tokens": 523,
+      "conversation_tokens": 611,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hbase:13574948",
+      "split": "validation",
+      "prompt_tokens": 508,
+      "conversation_tokens": 596,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hbase:13338114",
+      "split": "validation",
+      "prompt_tokens": 495,
+      "conversation_tokens": 583,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hbase:13281448",
+      "split": "validation",
+      "prompt_tokens": 476,
+      "conversation_tokens": 564,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hbase:13302944",
+      "split": "validation",
+      "prompt_tokens": 517,
+      "conversation_tokens": 605,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hbase:13361437",
+      "split": "validation",
+      "prompt_tokens": 491,
+      "conversation_tokens": 579,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hbase:13578807",
+      "split": "validation",
+      "prompt_tokens": 494,
+      "conversation_tokens": 582,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hbase:13350793",
+      "split": "validation",
+      "prompt_tokens": 530,
+      "conversation_tokens": 618,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hbase:13429616",
+      "split": "validation",
+      "prompt_tokens": 506,
+      "conversation_tokens": 594,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hbase:13476491",
+      "split": "validation",
+      "prompt_tokens": 518,
+      "conversation_tokens": 606,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hbase:13541180",
+      "split": "validation",
+      "prompt_tokens": 478,
+      "conversation_tokens": 566,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hbase:13380399",
+      "split": "validation",
+      "prompt_tokens": 487,
+      "conversation_tokens": 575,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hbase:13312685",
+      "split": "validation",
+      "prompt_tokens": 490,
+      "conversation_tokens": 578,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hbase:13304768",
+      "split": "validation",
+      "prompt_tokens": 498,
+      "conversation_tokens": 586,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hbase:13367394",
+      "split": "validation",
+      "prompt_tokens": 516,
+      "conversation_tokens": 604,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hbase:13503684",
+      "split": "validation",
+      "prompt_tokens": 510,
+      "conversation_tokens": 598,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hbase:13333250",
+      "split": "validation",
+      "prompt_tokens": 503,
+      "conversation_tokens": 591,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hbase:13343407",
+      "split": "validation",
+      "prompt_tokens": 518,
+      "conversation_tokens": 606,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hbase:13304868",
+      "split": "validation",
+      "prompt_tokens": 508,
+      "conversation_tokens": 596,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hbase:13570296",
+      "split": "validation",
+      "prompt_tokens": 501,
+      "conversation_tokens": 589,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hbase:13293015",
+      "split": "validation",
+      "prompt_tokens": 486,
+      "conversation_tokens": 574,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hbase:13592448",
+      "split": "validation",
+      "prompt_tokens": 500,
+      "conversation_tokens": 588,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hbase:13469701",
+      "split": "validation",
+      "prompt_tokens": 486,
+      "conversation_tokens": 574,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hbase:13469093",
+      "split": "validation",
+      "prompt_tokens": 525,
+      "conversation_tokens": 613,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hbase:13298235",
+      "split": "validation",
+      "prompt_tokens": 518,
+      "conversation_tokens": 606,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hbase:13558181",
+      "split": "validation",
+      "prompt_tokens": 523,
+      "conversation_tokens": 611,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hbase:13363126",
+      "split": "validation",
+      "prompt_tokens": 478,
+      "conversation_tokens": 566,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hbase:13598011",
+      "split": "validation",
+      "prompt_tokens": 488,
+      "conversation_tokens": 576,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hbase:13344658",
+      "split": "validation",
+      "prompt_tokens": 512,
+      "conversation_tokens": 600,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hbase:13523883",
+      "split": "validation",
+      "prompt_tokens": 509,
+      "conversation_tokens": 597,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hbase:13415090",
+      "split": "validation",
+      "prompt_tokens": 520,
+      "conversation_tokens": 608,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hbase:13291666",
+      "split": "validation",
+      "prompt_tokens": 504,
+      "conversation_tokens": 592,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hbase:13350902",
+      "split": "validation",
+      "prompt_tokens": 509,
+      "conversation_tokens": 597,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hbase:13561742",
+      "split": "validation",
+      "prompt_tokens": 515,
+      "conversation_tokens": 603,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hbase:13515190",
+      "split": "validation",
+      "prompt_tokens": 520,
+      "conversation_tokens": 608,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hbase:13316116",
+      "split": "validation",
+      "prompt_tokens": 491,
+      "conversation_tokens": 579,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hbase:13362507",
+      "split": "validation",
+      "prompt_tokens": 498,
+      "conversation_tokens": 586,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hbase:13565124",
+      "split": "validation",
+      "prompt_tokens": 528,
+      "conversation_tokens": 616,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hbase:13342375",
+      "split": "validation",
+      "prompt_tokens": 484,
+      "conversation_tokens": 572,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hbase:13359258",
+      "split": "validation",
+      "prompt_tokens": 537,
+      "conversation_tokens": 625,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hbase:13523954",
+      "split": "validation",
+      "prompt_tokens": 496,
+      "conversation_tokens": 584,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hbase:13571563",
+      "split": "validation",
+      "prompt_tokens": 508,
+      "conversation_tokens": 596,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hbase:13341867",
+      "split": "validation",
+      "prompt_tokens": 490,
+      "conversation_tokens": 578,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hbase:13600492",
+      "split": "validation",
+      "prompt_tokens": 516,
+      "conversation_tokens": 604,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hbase:13594638",
+      "split": "validation",
+      "prompt_tokens": 499,
+      "conversation_tokens": 587,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hbase:13301011",
+      "split": "validation",
+      "prompt_tokens": 487,
+      "conversation_tokens": 575,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hbase:13352901",
+      "split": "validation",
+      "prompt_tokens": 502,
+      "conversation_tokens": 590,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "hbase:13493686",
+      "split": "validation",
+      "prompt_tokens": 486,
+      "conversation_tokens": 574,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "spark:13443175",
+      "split": "test",
+      "prompt_tokens": 491,
+      "conversation_tokens": 578,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "spark:13574509",
+      "split": "test",
+      "prompt_tokens": 494,
+      "conversation_tokens": 581,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "spark:13537739",
+      "split": "test",
+      "prompt_tokens": 491,
+      "conversation_tokens": 578,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "spark:13301439",
+      "split": "test",
+      "prompt_tokens": 472,
+      "conversation_tokens": 559,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "spark:13485195",
+      "split": "test",
+      "prompt_tokens": 495,
+      "conversation_tokens": 582,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "spark:13447414",
+      "split": "test",
+      "prompt_tokens": 490,
+      "conversation_tokens": 577,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "spark:13344267",
+      "split": "test",
+      "prompt_tokens": 477,
+      "conversation_tokens": 564,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "spark:13367534",
+      "split": "test",
+      "prompt_tokens": 482,
+      "conversation_tokens": 569,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "spark:13400791",
+      "split": "test",
+      "prompt_tokens": 521,
+      "conversation_tokens": 608,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "spark:13454983",
+      "split": "test",
+      "prompt_tokens": 480,
+      "conversation_tokens": 567,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "spark:13582053",
+      "split": "test",
+      "prompt_tokens": 487,
+      "conversation_tokens": 574,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "spark:13589845",
+      "split": "test",
+      "prompt_tokens": 498,
+      "conversation_tokens": 585,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "spark:13525401",
+      "split": "test",
+      "prompt_tokens": 472,
+      "conversation_tokens": 559,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "spark:13391768",
+      "split": "test",
+      "prompt_tokens": 495,
+      "conversation_tokens": 582,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "spark:13475730",
+      "split": "test",
+      "prompt_tokens": 488,
+      "conversation_tokens": 575,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "spark:13562653",
+      "split": "test",
+      "prompt_tokens": 485,
+      "conversation_tokens": 572,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "spark:13399507",
+      "split": "test",
+      "prompt_tokens": 517,
+      "conversation_tokens": 604,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "spark:13342897",
+      "split": "test",
+      "prompt_tokens": 511,
+      "conversation_tokens": 598,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "spark:13503879",
+      "split": "test",
+      "prompt_tokens": 480,
+      "conversation_tokens": 567,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "spark:13362276",
+      "split": "test",
+      "prompt_tokens": 470,
+      "conversation_tokens": 557,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "spark:13327305",
+      "split": "test",
+      "prompt_tokens": 484,
+      "conversation_tokens": 571,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "spark:13481084",
+      "split": "test",
+      "prompt_tokens": 512,
+      "conversation_tokens": 599,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "spark:13527183",
+      "split": "test",
+      "prompt_tokens": 481,
+      "conversation_tokens": 568,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "spark:13552341",
+      "split": "test",
+      "prompt_tokens": 488,
+      "conversation_tokens": 575,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "spark:13367531",
+      "split": "test",
+      "prompt_tokens": 499,
+      "conversation_tokens": 586,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "spark:13416957",
+      "split": "test",
+      "prompt_tokens": 497,
+      "conversation_tokens": 584,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "spark:13407897",
+      "split": "test",
+      "prompt_tokens": 515,
+      "conversation_tokens": 602,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "spark:13346977",
+      "split": "test",
+      "prompt_tokens": 484,
+      "conversation_tokens": 571,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "spark:13369237",
+      "split": "test",
+      "prompt_tokens": 488,
+      "conversation_tokens": 575,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "spark:13537136",
+      "split": "test",
+      "prompt_tokens": 499,
+      "conversation_tokens": 586,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "spark:13565815",
+      "split": "test",
+      "prompt_tokens": 484,
+      "conversation_tokens": 571,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "spark:13361755",
+      "split": "test",
+      "prompt_tokens": 528,
+      "conversation_tokens": 615,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "spark:13537149",
+      "split": "test",
+      "prompt_tokens": 479,
+      "conversation_tokens": 566,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "spark:13391479",
+      "split": "test",
+      "prompt_tokens": 514,
+      "conversation_tokens": 601,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "spark:13360286",
+      "split": "test",
+      "prompt_tokens": 503,
+      "conversation_tokens": 590,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "spark:13579953",
+      "split": "test",
+      "prompt_tokens": 498,
+      "conversation_tokens": 585,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "spark:13548366",
+      "split": "test",
+      "prompt_tokens": 509,
+      "conversation_tokens": 596,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "spark:13401539",
+      "split": "test",
+      "prompt_tokens": 498,
+      "conversation_tokens": 585,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "spark:13522879",
+      "split": "test",
+      "prompt_tokens": 504,
+      "conversation_tokens": 591,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "spark:13385497",
+      "split": "test",
+      "prompt_tokens": 469,
+      "conversation_tokens": 556,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "spark:13522145",
+      "split": "test",
+      "prompt_tokens": 497,
+      "conversation_tokens": 584,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "spark:13346505",
+      "split": "test",
+      "prompt_tokens": 492,
+      "conversation_tokens": 579,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "spark:13448678",
+      "split": "test",
+      "prompt_tokens": 515,
+      "conversation_tokens": 602,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "spark:13383192",
+      "split": "test",
+      "prompt_tokens": 467,
+      "conversation_tokens": 554,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "spark:13316931",
+      "split": "test",
+      "prompt_tokens": 500,
+      "conversation_tokens": 587,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "spark:13412901",
+      "split": "test",
+      "prompt_tokens": 481,
+      "conversation_tokens": 568,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "spark:13579939",
+      "split": "test",
+      "prompt_tokens": 482,
+      "conversation_tokens": 569,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "spark:13360989",
+      "split": "test",
+      "prompt_tokens": 476,
+      "conversation_tokens": 563,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "spark:13365275",
+      "split": "test",
+      "prompt_tokens": 492,
+      "conversation_tokens": 579,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "spark:13516200",
+      "split": "test",
+      "prompt_tokens": 479,
+      "conversation_tokens": 566,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "spark:13321192",
+      "split": "test",
+      "prompt_tokens": 485,
+      "conversation_tokens": 572,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "spark:13537907",
+      "split": "test",
+      "prompt_tokens": 494,
+      "conversation_tokens": 581,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "spark:13299963",
+      "split": "test",
+      "prompt_tokens": 471,
+      "conversation_tokens": 558,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "spark:13480641",
+      "split": "test",
+      "prompt_tokens": 492,
+      "conversation_tokens": 579,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "spark:13533856",
+      "split": "test",
+      "prompt_tokens": 480,
+      "conversation_tokens": 567,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "spark:13450870",
+      "split": "test",
+      "prompt_tokens": 484,
+      "conversation_tokens": 571,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "spark:13398147",
+      "split": "test",
+      "prompt_tokens": 480,
+      "conversation_tokens": 567,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "spark:13538042",
+      "split": "test",
+      "prompt_tokens": 484,
+      "conversation_tokens": 571,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "spark:13573074",
+      "split": "test",
+      "prompt_tokens": 492,
+      "conversation_tokens": 579,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "spark:13353488",
+      "split": "test",
+      "prompt_tokens": 483,
+      "conversation_tokens": 570,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "spark:13449019",
+      "split": "test",
+      "prompt_tokens": 473,
+      "conversation_tokens": 560,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "spark:13468509",
+      "split": "test",
+      "prompt_tokens": 487,
+      "conversation_tokens": 574,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "spark:13474625",
+      "split": "test",
+      "prompt_tokens": 471,
+      "conversation_tokens": 558,
+      "within_generation_budget": true
+    },
+    {
+      "sample_id": "spark:13339920",
+      "split": "test",
+      "prompt_tokens": 492,
+      "conversation_tokens": 579,
+      "within_generation_budget": true
+    }
+  ],
+  "max_prompt_tokens": 573,
+  "passed": true
+}

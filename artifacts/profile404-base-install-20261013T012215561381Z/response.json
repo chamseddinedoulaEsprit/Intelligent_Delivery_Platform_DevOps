@@ -1,0 +1,17 @@
+{
+  "model": "idp-qwen3-code-localization-base:q4_k_m",
+  "created_at": "2026-10-13T01:23:11.112046858Z",
+  "message": {
+    "role": "assistant",
+    "content": "{\n  \"authorizes_execution\": false,\n  \"decision\": \"descriptive\",\n  \"evidence_ids\": [\n    \"manual-integration-404\"\n  ],\n  \"explanation\": \"Le calcul fourni est descriptif et se base sur une intégration manuelle de fumée. Il indique que sur 2 tentatives, 1 a réussi et 1 a échoué, ce qui donne un taux d'échec de 50 %. La durée médiane est de 1,5 minute. Cependant, la preuve mentionne une limitation : l'absence de tendance en production. Aucune action n'est autorisée car le calcul est borné et ne contient pas de cause confirmée ou de prédiction.\",\n  \"next_check\": \"Vérifier les preuves et les limites du calcul avec un opérateur avant toute action.\",\n  \"task\": \"4.04\"\n}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 17149513316,
+  "load_duration": 9329410840,
+  "prompt_eval_count": 361,
+  "prompt_eval_cached_count": 0,
+  "prompt_eval_duration": 651138000,
+  "eval_count": 207,
+  "eval_duration": 7086282000
+}

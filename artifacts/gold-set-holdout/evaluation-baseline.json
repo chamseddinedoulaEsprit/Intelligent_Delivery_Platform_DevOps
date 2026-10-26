@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "idea_1_01": {
+    "n": 11,
+    "full": {
+      "hit_at_1": 0.0,
+      "hit_at_3": 0.0
+    },
+    "windows": {
+      "hit_at_1": 0.0,
+      "hit_at_3": 0.2727
+    },
+    "naive_error": {
+      "hit_at_1": 0.0909,
+      "hit_at_3": null
+    },
+    "limits": {
+      "full_rejected_over_12000_chars": 11,
+      "windows_unavailable": 0
+    },
+    "significance": "évaluation descriptive ; aucune causalité établie",
+    "hybrid": {
+      "hit_at_1": 0.3636,
+      "hit_at_3": 0.3636
+    },
+    "deduplicated": {
+      "n_groups": 8,
+      "full": {
+        "hit_at_1": 0.0,
+        "hit_at_3": 0.0
+      },
+      "windows": {
+        "hit_at_1": 0.0,
+        "hit_at_3": 0.2083
+      },
+      "naive_error": {
+        "hit_at_1": 0.125,
+        "hit_at_3": null
+      },
+      "hybrid": {
+        "hit_at_1": 0.25,
+        "hit_at_3": 0.25
+      }
+    }
+  },
+  "idea_1_07": {
+    "status": "non mesuré (N=0<10)",
+    "n": 0,
+    "recall_at_5": null
+  }
+}

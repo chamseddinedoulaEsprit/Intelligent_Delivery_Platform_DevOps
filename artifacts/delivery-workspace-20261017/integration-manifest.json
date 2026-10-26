@@ -1,0 +1,139 @@
+{
+  "activated": false,
+  "application_migrations_applied": false,
+  "existing_files": [
+    "devops_portal/portal/settings.py",
+    "devops_portal/portal/urls.py",
+    "devops_portal/templates/base.html"
+  ],
+  "files": {
+    "devops_portal/portal/settings.py": {
+      "before": "d4ea14918607ddf249ea427b514a9be6713799a9b867f61a98d56d4110439e80",
+      "after": "01acd89e4c6d835c206079217beb3901f9a4192ede41fd8e8c6c2505e58e8f9d"
+    },
+    "devops_portal/portal/urls.py": {
+      "before": "4549741b4ad7c4f0db423d8931a2212f638bf74f4aec34466c0c503c71c745e8",
+      "after": "4ce77f8af1a0f6f8658a07947b8f9b5972a88a37d38f909cb46129a5646048c8"
+    },
+    "devops_portal/templates/base.html": {
+      "before": "060a3af9e1236f743f49b2a560f2862a6ef1ff927fdfa7200e0560007b3009df",
+      "after": "d148ac274cb8df7b07f4cad0a08a32665a6b590baf931be098bf18d9a036dbea"
+    },
+    "devops_portal/delivery/__init__.py": {
+      "before": null,
+      "after": "6dea16d5a89a48a0732acd4076c18276f8a5863f00b2944116b2223a4e805ba7"
+    },
+    "devops_portal/delivery/apps.py": {
+      "before": null,
+      "after": "918a0de47ca976a8bcb816edcbd352edb059701afb6a22da7f656a2bc406630a"
+    },
+    "devops_portal/delivery/forms.py": {
+      "before": null,
+      "after": "038caa931408d39602c5e57eeee12db78136212d4798af21899ba3d4a1311fd9"
+    },
+    "devops_portal/delivery/management/__init__.py": {
+      "before": null,
+      "after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "devops_portal/delivery/management/commands/__init__.py": {
+      "before": null,
+      "after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "devops_portal/delivery/management/commands/delivery_worker.py": {
+      "before": null,
+      "after": "b0a4263db79f2eddbf2a23f308afe0416d95f68bd3110ae4ea9cb4aa65778e29"
+    },
+    "devops_portal/delivery/management/commands/seed_delivery_demo.py": {
+      "before": null,
+      "after": "7fb252ea28d2b7c6f5ed2fa9cb4714ba9451ce644aba5ac143bcbd85ad6a69dd"
+    },
+    "devops_portal/delivery/migrations/0001_evidence_workflow.py": {
+      "before": null,
+      "after": "ebdf6a5d5d1e56dde85c55b591a5f42032a6f682d7e8a139d4d9f66213ad654e"
+    },
+    "devops_portal/delivery/migrations/__init__.py": {
+      "before": null,
+      "after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "devops_portal/delivery/models.py": {
+      "before": null,
+      "after": "c03508bb2cda7d424da654415e9d51f0025e68db57b3fdf3accf7b9f4f199624"
+    },
+    "devops_portal/delivery/README.md": {
+      "before": null,
+      "after": "7358d1cb7cbe4b4b94373962eb9b60a2d6f25b616a1ca8a576c1deee3e881b56"
+    },
+    "devops_portal/delivery/registry.py": {
+      "before": null,
+      "after": "773e152f4eccaacddc234d771f241c5d362f4e8ed8ee3569a349031c5fd94b8b"
+    },
+    "devops_portal/delivery/review_settings.py": {
+      "before": null,
+      "after": "7e89fc30650cba178598a9089b61c83130c8e0909603700e732ac05b03e7ab38"
+    },
+    "devops_portal/delivery/review_urls.py": {
+      "before": null,
+      "after": "3465da7f685b357524f7c80dacb37474be7170298026a2ccbfceea1921a5a510"
+    },
+    "devops_portal/delivery/services/__init__.py": {
+      "before": null,
+      "after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "devops_portal/delivery/services/dispatch.py": {
+      "before": null,
+      "after": "e1a6768d814ac23edf2bf144e47a2993b3eb2b28f39ba2916a4589218b937064"
+    },
+    "devops_portal/delivery/services/evidence.py": {
+      "before": null,
+      "after": "73613ed21cbc250cd0e53a0a66ce5fa83c06b59f5b171e6d456382e411c74167"
+    },
+    "devops_portal/delivery/services/workspace.py": {
+      "before": null,
+      "after": "bad2d907d35a496938859b19c8eefc166b7f9940bdf31affcf4ad91a12daa699"
+    },
+    "devops_portal/delivery/templates/delivery/analytics.html": {
+      "before": null,
+      "after": "4b74ff2a992b677b536d528e01d48f24dcac3f3d63df2bae08be0ea058460305"
+    },
+    "devops_portal/delivery/templates/delivery/base.html": {
+      "before": null,
+      "after": "d8c31e41b18445bf041af6f06c46d75014221dc863aceb500f83cd12f71644c4"
+    },
+    "devops_portal/delivery/templates/delivery/create.html": {
+      "before": null,
+      "after": "bb59680048390e2c4eca59b7a73729a5510a92dab7dcd2816f2cfed46e5c5825"
+    },
+    "devops_portal/delivery/templates/delivery/dashboard.html": {
+      "before": null,
+      "after": "f9e580e4c05a705bf5b1f7352cbc2717e4317a23495bea15e3b9ddf3012e1fc9"
+    },
+    "devops_portal/delivery/templates/delivery/evidence.html": {
+      "before": null,
+      "after": "3828e22b485c73616321be95d9c4f05bd96d7cb54b269ccb09af8cd283e98d08"
+    },
+    "devops_portal/delivery/templates/delivery/notice.html": {
+      "before": null,
+      "after": "d5ca76cb9e205c57ebd6639648a048628de1f3b7cce90924858d1287e98cc72b"
+    },
+    "devops_portal/delivery/templates/delivery/objective.html": {
+      "before": null,
+      "after": "42e7fd634c0d6ab563bd8a34f85b7f7b9e17cc23f6f0f1b480109e4231e1bc15"
+    },
+    "devops_portal/delivery/templates/delivery/pipeline.html": {
+      "before": null,
+      "after": "c4bfa7bd1f9b599de204e494db0d5c1bbaad1b6cb7ebbab7da0dcd79e3af0ddb"
+    },
+    "devops_portal/delivery/tests.py": {
+      "before": null,
+      "after": "c54816d473fdff0e24b11a6063c215b69bb4b55f01e0897b3de05cc27880a509"
+    },
+    "devops_portal/delivery/urls.py": {
+      "before": null,
+      "after": "b79aea190169c4558d6031d2a959b8d898fafd6e83fe86908c9aa097f5a0486f"
+    },
+    "devops_portal/delivery/views.py": {
+      "before": null,
+      "after": "072021e48ac8a643ec6c02ace2e0ef633ca4158ade4162c4c07cf01e6f952ec2"
+    }
+  }
+}

@@ -1,0 +1,1 @@
+Private evaluation input for Kaggle HF localization notebook. Contains the frozen 8-row validation split, adapter config/weights, and license notices for validation projects. Patch-overlap targets are present only in validation metadata and must never be supplied to model prompts.

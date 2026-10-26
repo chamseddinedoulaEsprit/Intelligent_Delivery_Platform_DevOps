@@ -1,0 +1,1 @@
+{% extends 'delivery/base.html' %}{% block workspace %}<h1>Vérification nécessaire</h1><section><p>{{ message }}</p>{% if connect_backend %}<p><a href="{% url 'home' %}">Connexion backend — associer mon jeton personnel</a></p>{% endif %}<a href="{% url 'delivery:dashboard' %}">Retour à vos pipelines</a></section>{% endblock %}

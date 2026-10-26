@@ -1,0 +1,162 @@
+{
+  "repository": "C:\\Users\\chams\\OneDrive\\Bureau\\projetPIDEV\\Intelligent_Delivery_Platform_DevOps",
+  "created_at": "20261013T014526791142Z",
+  "retained": [
+    {
+      "path": "C:\\Users\\chams\\OneDrive\\Bureau\\projetPIDEV\\Intelligent_Delivery_Platform_DevOps\\training_kaggle\\results\\profile107-gguf-completed-v3-20261012\\ollama-profile107-gitbugs-v3-q4km\\idp-profile107-gitbugs-v3-q4_k_m.gguf",
+      "sha256": "6416a8b17de616dc9eeff9b2716dfe551fa84039020340de82fbd7fa6d69475c",
+      "bytes": 2497278816,
+      "mtime_ns": 1791816940301906200
+    },
+    {
+      "path": "C:\\Users\\chams\\OneDrive\\Bureau\\projetPIDEV\\Intelligent_Delivery_Platform_DevOps\\training_kaggle\\results\\profile305-gguf-completed-v1-20261012\\ollama-profile305-iac-v2-q4km\\idp-profile305-iac-v2-q4_k_m.gguf",
+      "sha256": "b185fd5dd74345417adf0b0c71de05849c08357abe67de79887b4b8d05198606",
+      "bytes": 2497278816,
+      "mtime_ns": 1791837423591798800
+    },
+    {
+      "path": "C:\\Users\\chams\\OneDrive\\Bureau\\projetPIDEV\\Intelligent_Delivery_Platform_DevOps\\training_kaggle\\results\\profile403-gguf-completed-v1-20261012\\ollama-profile403-nab-v1-q4km\\idp-profile403-nab-v1-q4_k_m.gguf",
+      "sha256": "7caca31c95a4db69d7c4afad4d24a866334061848d7e049fd084cd94c7cd08ef",
+      "bytes": 2497278816,
+      "mtime_ns": 1791834577861793700
+    },
+    {
+      "path": "C:\\Users\\chams\\OneDrive\\Bureau\\projetPIDEV\\Intelligent_Delivery_Platform_DevOps\\training_kaggle\\results\\qwen3-base-gguf-kaggle-output-v5-downloaded-20261012\\ollama-qwen3-base-q4km-rerun-v5\\qwen3-4b-instruct-2507-bf16-q4_k_m.gguf",
+      "sha256": "f7f98ed2ba0fd75e817b9d5de6cf592caf3da36f6e4d850c8cc907e388b5bdb5",
+      "bytes": 2497279040,
+      "mtime_ns": 1791789041340181600
+    }
+  ],
+  "remove": [
+    {
+      "path": "C:\\Users\\chams\\OneDrive\\Bureau\\projetPIDEV\\Intelligent_Delivery_Platform_DevOps\\training_kaggle\\results\\profile107-gguf-completed-v3-20261012\\ollama-profile107-gitbugs-v3-q4km\\idp-profile107-gitbugs-v3-q4_k_m.gguf.part-125829120-718691543",
+      "bytes": 592862424,
+      "sha256": "8b3cfff41d30f96d772f95ec8cee17b514e55dba845b2779ec3a4b8bba4fb74c",
+      "reason": "Exact byte range duplicated in retained complete GGUF",
+      "retained_source": "C:\\Users\\chams\\OneDrive\\Bureau\\projetPIDEV\\Intelligent_Delivery_Platform_DevOps\\training_kaggle\\results\\profile107-gguf-completed-v3-20261012\\ollama-profile107-gitbugs-v3-q4km\\idp-profile107-gitbugs-v3-q4_k_m.gguf",
+      "range_start": 125829120,
+      "range_length": 592862424
+    },
+    {
+      "path": "C:\\Users\\chams\\OneDrive\\Bureau\\projetPIDEV\\Intelligent_Delivery_Platform_DevOps\\training_kaggle\\results\\profile107-gguf-completed-v3-20261012\\ollama-profile107-gitbugs-v3-q4km\\idp-profile107-gitbugs-v3-q4_k_m.gguf.part-1311553968-1904416391",
+      "bytes": 592862424,
+      "sha256": "a836548a578c321fdd7dae32a1418d03545a0e85fb4ee1cbc50bb2eee6d6f86d",
+      "reason": "Exact byte range duplicated in retained complete GGUF",
+      "retained_source": "C:\\Users\\chams\\OneDrive\\Bureau\\projetPIDEV\\Intelligent_Delivery_Platform_DevOps\\training_kaggle\\results\\profile107-gguf-completed-v3-20261012\\ollama-profile107-gitbugs-v3-q4km\\idp-profile107-gitbugs-v3-q4_k_m.gguf",
+      "range_start": 1311553968,
+      "range_length": 592862424
+    },
+    {
+      "path": "C:\\Users\\chams\\OneDrive\\Bureau\\projetPIDEV\\Intelligent_Delivery_Platform_DevOps\\training_kaggle\\results\\profile107-gguf-completed-v3-20261012\\ollama-profile107-gitbugs-v3-q4km\\idp-profile107-gitbugs-v3-q4_k_m.gguf.part-1904416392-2497278815",
+      "bytes": 592862424,
+      "sha256": "55c9107b29d43751ba3fb784fe7c28d114d3779c2303b92846621dfdabe5e15a",
+      "reason": "Exact byte range duplicated in retained complete GGUF",
+      "retained_source": "C:\\Users\\chams\\OneDrive\\Bureau\\projetPIDEV\\Intelligent_Delivery_Platform_DevOps\\training_kaggle\\results\\profile107-gguf-completed-v3-20261012\\ollama-profile107-gitbugs-v3-q4km\\idp-profile107-gitbugs-v3-q4_k_m.gguf",
+      "range_start": 1904416392,
+      "range_length": 592862424
+    },
+    {
+      "path": "C:\\Users\\chams\\OneDrive\\Bureau\\projetPIDEV\\Intelligent_Delivery_Platform_DevOps\\training_kaggle\\results\\profile107-gguf-completed-v3-20261012\\ollama-profile107-gitbugs-v3-q4km\\idp-profile107-gitbugs-v3-q4_k_m.gguf.part-718691544-1311553967",
+      "bytes": 592862424,
+      "sha256": "cd7f2e30374efb9ad2794d92a8f52829595e4dff18ec67aad2b21335568268b9",
+      "reason": "Exact byte range duplicated in retained complete GGUF",
+      "retained_source": "C:\\Users\\chams\\OneDrive\\Bureau\\projetPIDEV\\Intelligent_Delivery_Platform_DevOps\\training_kaggle\\results\\profile107-gguf-completed-v3-20261012\\ollama-profile107-gitbugs-v3-q4km\\idp-profile107-gitbugs-v3-q4_k_m.gguf",
+      "range_start": 718691544,
+      "range_length": 592862424
+    },
+    {
+      "path": "C:\\Users\\chams\\OneDrive\\Bureau\\projetPIDEV\\Intelligent_Delivery_Platform_DevOps\\training_kaggle\\results\\profile107-gguf-completed-v3-20261012\\ollama-profile107-gitbugs-v3-q4km\\interrupted-download-prefix.bin",
+      "bytes": 125829120,
+      "sha256": "ffe38b4e23c9296875b3281e8ad9a3d62f4587b4a4a67795744d3b63d46ff095",
+      "reason": "Exact byte range duplicated in retained complete GGUF",
+      "retained_source": "C:\\Users\\chams\\OneDrive\\Bureau\\projetPIDEV\\Intelligent_Delivery_Platform_DevOps\\training_kaggle\\results\\profile107-gguf-completed-v3-20261012\\ollama-profile107-gitbugs-v3-q4km\\idp-profile107-gitbugs-v3-q4_k_m.gguf",
+      "range_start": 0,
+      "range_length": 125829120
+    },
+    {
+      "path": "C:\\Users\\chams\\OneDrive\\Bureau\\projetPIDEV\\Intelligent_Delivery_Platform_DevOps\\training_kaggle\\results\\profile305-gguf-completed-v1-20261012\\ollama-profile305-iac-v2-q4km\\idp-profile305-iac-v2-q4_k_m.gguf.part-0-624319703",
+      "bytes": 624319704,
+      "sha256": "eea4b567a5b23ccbbf93daa98310ec8af17d0cd7bd702f1c2f92f5bd697a87e7",
+      "reason": "Exact byte range duplicated in retained complete GGUF",
+      "retained_source": "C:\\Users\\chams\\OneDrive\\Bureau\\projetPIDEV\\Intelligent_Delivery_Platform_DevOps\\training_kaggle\\results\\profile305-gguf-completed-v1-20261012\\ollama-profile305-iac-v2-q4km\\idp-profile305-iac-v2-q4_k_m.gguf",
+      "range_start": 0,
+      "range_length": 624319704
+    },
+    {
+      "path": "C:\\Users\\chams\\OneDrive\\Bureau\\projetPIDEV\\Intelligent_Delivery_Platform_DevOps\\training_kaggle\\results\\profile305-gguf-completed-v1-20261012\\ollama-profile305-iac-v2-q4km\\idp-profile305-iac-v2-q4_k_m.gguf.part-1248639408-1872959111",
+      "bytes": 624319704,
+      "sha256": "0318c9f367fd30eaefaa9a6befdeac37299f4ce3f4c1b2df7f23fa56f0d78d33",
+      "reason": "Exact byte range duplicated in retained complete GGUF",
+      "retained_source": "C:\\Users\\chams\\OneDrive\\Bureau\\projetPIDEV\\Intelligent_Delivery_Platform_DevOps\\training_kaggle\\results\\profile305-gguf-completed-v1-20261012\\ollama-profile305-iac-v2-q4km\\idp-profile305-iac-v2-q4_k_m.gguf",
+      "range_start": 1248639408,
+      "range_length": 624319704
+    },
+    {
+      "path": "C:\\Users\\chams\\OneDrive\\Bureau\\projetPIDEV\\Intelligent_Delivery_Platform_DevOps\\training_kaggle\\results\\profile305-gguf-completed-v1-20261012\\ollama-profile305-iac-v2-q4km\\idp-profile305-iac-v2-q4_k_m.gguf.part-1872959112-2497278815",
+      "bytes": 624319704,
+      "sha256": "607acf5066e4dbb9cede1306ee5faa857f35bcc7fa1848b3538d3da4b49550a4",
+      "reason": "Exact byte range duplicated in retained complete GGUF",
+      "retained_source": "C:\\Users\\chams\\OneDrive\\Bureau\\projetPIDEV\\Intelligent_Delivery_Platform_DevOps\\training_kaggle\\results\\profile305-gguf-completed-v1-20261012\\ollama-profile305-iac-v2-q4km\\idp-profile305-iac-v2-q4_k_m.gguf",
+      "range_start": 1872959112,
+      "range_length": 624319704
+    },
+    {
+      "path": "C:\\Users\\chams\\OneDrive\\Bureau\\projetPIDEV\\Intelligent_Delivery_Platform_DevOps\\training_kaggle\\results\\profile305-gguf-completed-v1-20261012\\ollama-profile305-iac-v2-q4km\\idp-profile305-iac-v2-q4_k_m.gguf.part-624319704-1248639407",
+      "bytes": 624319704,
+      "sha256": "47c67c0336f5c23b9509d860698ee61a39f24c8ad1372515ebc2bc8c8b827ca2",
+      "reason": "Exact byte range duplicated in retained complete GGUF",
+      "retained_source": "C:\\Users\\chams\\OneDrive\\Bureau\\projetPIDEV\\Intelligent_Delivery_Platform_DevOps\\training_kaggle\\results\\profile305-gguf-completed-v1-20261012\\ollama-profile305-iac-v2-q4km\\idp-profile305-iac-v2-q4_k_m.gguf",
+      "range_start": 624319704,
+      "range_length": 624319704
+    },
+    {
+      "path": "C:\\Users\\chams\\OneDrive\\Bureau\\projetPIDEV\\Intelligent_Delivery_Platform_DevOps\\training_kaggle\\results\\profile403-gguf-completed-v1-20261012\\ollama-profile403-nab-v1-q4km\\idp-profile403-nab-v1-q4_k_m.gguf.part-0-624319703",
+      "bytes": 624319704,
+      "sha256": "3aec86bb9a32ad922d2b9ed2d38481121962c8fcd5238791426ac6a324e6726c",
+      "reason": "Exact byte range duplicated in retained complete GGUF",
+      "retained_source": "C:\\Users\\chams\\OneDrive\\Bureau\\projetPIDEV\\Intelligent_Delivery_Platform_DevOps\\training_kaggle\\results\\profile403-gguf-completed-v1-20261012\\ollama-profile403-nab-v1-q4km\\idp-profile403-nab-v1-q4_k_m.gguf",
+      "range_start": 0,
+      "range_length": 624319704
+    },
+    {
+      "path": "C:\\Users\\chams\\OneDrive\\Bureau\\projetPIDEV\\Intelligent_Delivery_Platform_DevOps\\training_kaggle\\results\\profile403-gguf-completed-v1-20261012\\ollama-profile403-nab-v1-q4km\\idp-profile403-nab-v1-q4_k_m.gguf.part-1248639408-1872959111",
+      "bytes": 624319704,
+      "sha256": "0fd23e0b12d129355c4e5faa0e96760c00c188f117b4b093c7ecdffdb2c82125",
+      "reason": "Exact byte range duplicated in retained complete GGUF",
+      "retained_source": "C:\\Users\\chams\\OneDrive\\Bureau\\projetPIDEV\\Intelligent_Delivery_Platform_DevOps\\training_kaggle\\results\\profile403-gguf-completed-v1-20261012\\ollama-profile403-nab-v1-q4km\\idp-profile403-nab-v1-q4_k_m.gguf",
+      "range_start": 1248639408,
+      "range_length": 624319704
+    },
+    {
+      "path": "C:\\Users\\chams\\OneDrive\\Bureau\\projetPIDEV\\Intelligent_Delivery_Platform_DevOps\\training_kaggle\\results\\profile403-gguf-completed-v1-20261012\\ollama-profile403-nab-v1-q4km\\idp-profile403-nab-v1-q4_k_m.gguf.part-1872959112-2497278815",
+      "bytes": 624319704,
+      "sha256": "a4c7fb0f3693c99b687927dfeb7b6bddb837318af7fe46433ef3569659e80ba4",
+      "reason": "Exact byte range duplicated in retained complete GGUF",
+      "retained_source": "C:\\Users\\chams\\OneDrive\\Bureau\\projetPIDEV\\Intelligent_Delivery_Platform_DevOps\\training_kaggle\\results\\profile403-gguf-completed-v1-20261012\\ollama-profile403-nab-v1-q4km\\idp-profile403-nab-v1-q4_k_m.gguf",
+      "range_start": 1872959112,
+      "range_length": 624319704
+    },
+    {
+      "path": "C:\\Users\\chams\\OneDrive\\Bureau\\projetPIDEV\\Intelligent_Delivery_Platform_DevOps\\training_kaggle\\results\\profile403-gguf-completed-v1-20261012\\ollama-profile403-nab-v1-q4km\\idp-profile403-nab-v1-q4_k_m.gguf.part-624319704-1248639407",
+      "bytes": 624319704,
+      "sha256": "537f53770c04c9d69e9d51fd1a16806fc64153fd9a6328a4a2b2eee82cc1dc0c",
+      "reason": "Exact byte range duplicated in retained complete GGUF",
+      "retained_source": "C:\\Users\\chams\\OneDrive\\Bureau\\projetPIDEV\\Intelligent_Delivery_Platform_DevOps\\training_kaggle\\results\\profile403-gguf-completed-v1-20261012\\ollama-profile403-nab-v1-q4km\\idp-profile403-nab-v1-q4_k_m.gguf",
+      "range_start": 624319704,
+      "range_length": 624319704
+    },
+    {
+      "path": "C:\\Users\\chams\\OneDrive\\Bureau\\projetPIDEV\\Intelligent_Delivery_Platform_DevOps\\training_kaggle\\results\\qwen3-base-gguf-kaggle-output-v3-20261012\\ollama-qwen3-base-q4km-rerun-v3\\qwen3-4b-instruct-2507-bf16-q4_k_m.gguf",
+      "bytes": 2497279040,
+      "sha256": "f7f98ed2ba0fd75e817b9d5de6cf592caf3da36f6e4d850c8cc907e388b5bdb5",
+      "reason": "Exact duplicate of retained canonical base GGUF",
+      "retained_source": "C:\\Users\\chams\\OneDrive\\Bureau\\projetPIDEV\\Intelligent_Delivery_Platform_DevOps\\training_kaggle\\results\\qwen3-base-gguf-kaggle-output-v5-downloaded-20261012\\ollama-qwen3-base-q4km-rerun-v5\\qwen3-4b-instruct-2507-bf16-q4_k_m.gguf"
+    }
+  ],
+  "skipped": [],
+  "files_to_remove": 14,
+  "bytes_to_remove": 9989115488,
+  "disk_free_before": 55280107520,
+  "preserved": "All logs, generations, manifests, protocols, datasets, adapters, environments and four canonical GGUFs",
+  "applied": false
+}

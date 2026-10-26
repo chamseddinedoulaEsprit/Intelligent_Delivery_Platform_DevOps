@@ -1,0 +1,88 @@
+{
+  "profiles": [
+    {
+      "profile_id": "1.01",
+      "data": null,
+      "missing": "Corpus non admis : LRTS; CI-Repair-Bench"
+    },
+    {
+      "profile_id": "1.02",
+      "data": null,
+      "missing": "Corpus non admis : LRTS; CI-Datasets"
+    },
+    {
+      "profile_id": "1.04",
+      "data": null,
+      "missing": "Corpus non admis : FlakeFlagger; IDoFT"
+    },
+    {
+      "profile_id": "1.07",
+      "data": "training_kaggle/datasets/selected-107-public-tool-v2-20261012",
+      "tool_distillation": true,
+      "token_preflight": "training_kaggle/datasets/selected-107-public-tool-v2-20261012/token-preflight-corrected.json",
+      "existing_package": "training_kaggle/submission-selected-107-public-tool-v3"
+    },
+    {
+      "profile_id": "2.01",
+      "data": null,
+      "missing": "Corpus non admis : internal action checks and policies"
+    },
+    {
+      "profile_id": "2.02",
+      "data": null,
+      "missing": "Corpus non admis : RCAEval; reviewed incident evidence"
+    },
+    {
+      "profile_id": "2.03",
+      "data": null,
+      "missing": "Corpus non admis : reviewed component/configuration evidence; RCAEval only for service task"
+    },
+    {
+      "profile_id": "2.08",
+      "data": null,
+      "missing": "Corpus non admis : internal admissible actions and outcomes"
+    },
+    {
+      "profile_id": "3.03",
+      "data": null,
+      "missing": "Corpus non admis : OSV; NVD; dated SBOM/scanner reports"
+    },
+    {
+      "profile_id": "3.04",
+      "data": null,
+      "missing": "Corpus non admis : versioned expected/observed configuration pairs"
+    },
+    {
+      "profile_id": "3.05",
+      "data": null,
+      "missing": "Corpus non admis : IaCSecBench; verified IaC fixtures"
+    },
+    {
+      "profile_id": "3.06",
+      "data": null,
+      "missing": "Corpus non admis : Defects4J coverage; same-revision changed/covered executable lines"
+    },
+    {
+      "profile_id": "4.02",
+      "data": null,
+      "missing": "Corpus non admis : actual versioned pipeline dependency graphs"
+    },
+    {
+      "profile_id": "4.03",
+      "data": null,
+      "missing": "Corpus non admis : NAB; internal CI metric histories"
+    },
+    {
+      "profile_id": "4.04",
+      "data": null,
+      "missing": "Corpus non admis : LRTS; CI-Datasets"
+    },
+    {
+      "profile_id": "4.09",
+      "data": null,
+      "missing": "Corpus non admis : actual DAGs and measured job durations"
+    }
+  ],
+  "scope": "16 selected profiles only",
+  "expert_validated": false
+}

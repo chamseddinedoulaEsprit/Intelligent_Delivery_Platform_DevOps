@@ -1,0 +1,1271 @@
+{
+  "1.01": [
+    {
+      "id": "failure",
+      "label": "Assertion dans un log",
+      "input": {
+        "log": "DÉMONSTRATION SYNTHÉTIQUE\nBuild started\nAssertionError: assertion failed\nTests failed\n"
+      },
+      "purpose": "Observer la suggestion de passage ; aucun diagnostic confirmé.",
+      "provenance": "synthetic_demonstration",
+      "not_training_data": true,
+      "not_performance_evaluation": true
+    },
+    {
+      "id": "dependency",
+      "label": "Échec de dépendance",
+      "input": {
+        "log": "DÉMONSTRATION SYNTHÉTIQUE\nResolving packages\nERROR: No matching distribution found for demo-package\nBuild stopped\n"
+      },
+      "purpose": "Tester un autre mécanisme textuel sans label appris de famille.",
+      "provenance": "synthetic_demonstration",
+      "not_training_data": true,
+      "not_performance_evaluation": true
+    },
+    {
+      "id": "missing",
+      "label": "Log absent",
+      "input": {
+        "log": ""
+      },
+      "purpose": "Vérifier needs_data sans inventer de passage.",
+      "provenance": "synthetic_demonstration",
+      "not_training_data": true,
+      "not_performance_evaluation": true
+    }
+  ],
+  "1.02": [
+    {
+      "id": "small",
+      "label": "Petit changement",
+      "input": {
+        "files_changed": 2,
+        "commit_size": 20,
+        "previous_failure_rate": 0.05,
+        "previous_duration": 120
+      },
+      "purpose": "Score exploratoire, pas une probabilité validée pour votre projet.",
+      "provenance": "synthetic_demonstration",
+      "not_training_data": true,
+      "not_performance_evaluation": true
+    },
+    {
+      "id": "large",
+      "label": "Changement plus important",
+      "input": {
+        "files_changed": 18,
+        "commit_size": 350,
+        "previous_failure_rate": 0.42,
+        "previous_duration": 620
+      },
+      "purpose": "Comparer des entrées ; ne pas supposer le sens ni la qualité du score.",
+      "provenance": "synthetic_demonstration",
+      "not_training_data": true,
+      "not_performance_evaluation": true
+    },
+    {
+      "id": "missing",
+      "label": "Données absentes",
+      "input": {},
+      "purpose": "Vérifier que le modèle ne prédit pas sans observations.",
+      "provenance": "synthetic_demonstration",
+      "not_training_data": true,
+      "not_performance_evaluation": true
+    }
+  ],
+  "1.04": [
+    {
+      "id": "mixed",
+      "label": "Reruns contradictoires",
+      "input": {
+        "decision_at": "2026-10-03T12:00:00Z",
+        "synthetic": true,
+        "test_attempts": [
+          {
+            "id": "demo-0",
+            "test_id": "demo_test",
+            "commit_id": "demo-commit",
+            "environment_id": "demo-env",
+            "artifact_id": "demo-artifact",
+            "seed": 42,
+            "order_id": "fixed",
+            "available_at": "2026-10-03T11:00:00Z",
+            "outcome": "pass",
+            "log": "Démonstration : test passed"
+          },
+          {
+            "id": "demo-1",
+            "test_id": "demo_test",
+            "commit_id": "demo-commit",
+            "environment_id": "demo-env",
+            "artifact_id": "demo-artifact",
+            "seed": 42,
+            "order_id": "fixed",
+            "available_at": "2026-10-03T11:00:00Z",
+            "outcome": "fail",
+            "log": "Démonstration : connection timeout"
+          },
+          {
+            "id": "demo-2",
+            "test_id": "demo_test",
+            "commit_id": "demo-commit",
+            "environment_id": "demo-env",
+            "artifact_id": "demo-artifact",
+            "seed": 42,
+            "order_id": "fixed",
+            "available_at": "2026-10-03T11:00:00Z",
+            "outcome": "pass",
+            "log": "Démonstration : test passed"
+          }
+        ]
+      },
+      "purpose": "Observer flaky_observed, causes non confirmées.",
+      "provenance": "synthetic_demonstration",
+      "not_training_data": true,
+      "not_performance_evaluation": true
+    },
+    {
+      "id": "stable",
+      "label": "Trois passages réussis",
+      "input": {
+        "decision_at": "2026-10-03T12:00:00Z",
+        "synthetic": true,
+        "test_attempts": [
+          {
+            "id": "demo-0",
+            "test_id": "demo_test",
+            "commit_id": "demo-commit",
+            "environment_id": "demo-env",
+            "artifact_id": "demo-artifact",
+            "seed": 42,
+            "order_id": "fixed",
+            "available_at": "2026-10-03T11:00:00Z",
+            "outcome": "pass",
+            "log": "Démonstration : test passed"
+          },
+          {
+            "id": "demo-1",
+            "test_id": "demo_test",
+            "commit_id": "demo-commit",
+            "environment_id": "demo-env",
+            "artifact_id": "demo-artifact",
+            "seed": 42,
+            "order_id": "fixed",
+            "available_at": "2026-10-03T11:00:00Z",
+            "outcome": "pass",
+            "log": "Démonstration : test passed"
+          },
+          {
+            "id": "demo-2",
+            "test_id": "demo_test",
+            "commit_id": "demo-commit",
+            "environment_id": "demo-env",
+            "artifact_id": "demo-artifact",
+            "seed": 42,
+            "order_id": "fixed",
+            "available_at": "2026-10-03T11:00:00Z",
+            "outcome": "pass",
+            "log": "Démonstration : test passed"
+          }
+        ]
+      },
+      "purpose": "Absence de contradiction observée, pas stabilité garantie.",
+      "provenance": "synthetic_demonstration",
+      "not_training_data": true,
+      "not_performance_evaluation": true
+    },
+    {
+      "id": "few",
+      "label": "Un seul essai",
+      "input": {
+        "decision_at": "2026-10-03T12:00:00Z",
+        "synthetic": true,
+        "test_attempts": [
+          {
+            "id": "demo-0",
+            "test_id": "demo_test",
+            "commit_id": "demo-commit",
+            "environment_id": "demo-env",
+            "artifact_id": "demo-artifact",
+            "seed": 42,
+            "order_id": "fixed",
+            "available_at": "2026-10-03T11:00:00Z",
+            "outcome": "pass",
+            "log": "Démonstration : test passed"
+          }
+        ]
+      },
+      "purpose": "Vérifier le minimum de trois reruns comparables.",
+      "provenance": "synthetic_demonstration",
+      "not_training_data": true,
+      "not_performance_evaluation": true
+    }
+  ],
+  "1.07": [
+    {
+      "id": "similar",
+      "label": "Incident proche",
+      "input": {
+        "decision_at": "2026-10-03T12:00:00Z",
+        "_fixture": true,
+        "provenance": "fictional_presentation_fixture",
+        "documents": [
+          {
+            "id": "historical-fixture",
+            "text": "Redis DB index is out of range configuration mismatch",
+            "resolution": "Check the approved Redis database index, then verify an isolated vote.",
+            "available_at": "2026-09-01T12:00:00Z",
+            "resolution_available_at": "2026-09-02T12:00:00Z"
+          }
+        ],
+        "query_text": "Redis DB index configuration"
+      },
+      "purpose": "Recherche dans l’historique fictif fourni.",
+      "provenance": "synthetic_demonstration",
+      "not_training_data": true,
+      "not_performance_evaluation": true
+    },
+    {
+      "id": "different",
+      "label": "Autre symptôme",
+      "input": {
+        "decision_at": "2026-10-03T12:00:00Z",
+        "_fixture": true,
+        "provenance": "fictional_presentation_fixture",
+        "documents": [
+          {
+            "id": "historical-fixture",
+            "text": "Redis DB index is out of range configuration mismatch",
+            "resolution": "Check the approved Redis database index, then verify an isolated vote.",
+            "available_at": "2026-09-01T12:00:00Z",
+            "resolution_available_at": "2026-09-02T12:00:00Z"
+          }
+        ],
+        "query_text": "TLS certificate expired during handshake"
+      },
+      "purpose": "Observer la pertinence limitée des correspondances.",
+      "provenance": "synthetic_demonstration",
+      "not_training_data": true,
+      "not_performance_evaluation": true
+    },
+    {
+      "id": "empty",
+      "label": "Historique vide",
+      "input": {
+        "decision_at": "2026-10-03T12:00:00Z",
+        "_fixture": true,
+        "provenance": "fictional_presentation_fixture",
+        "documents": [],
+        "query_text": "Redis DB index configuration"
+      },
+      "purpose": "Pas de correspondance inventée sans document.",
+      "provenance": "synthetic_demonstration",
+      "not_training_data": true,
+      "not_performance_evaluation": true
+    }
+  ],
+  "2.01": [
+    {
+      "id": "checked",
+      "label": "Contrôles fournis",
+      "input": {
+        "decision_at": "2026-10-03T12:00:00Z",
+        "action": {
+          "id": "restart-worker",
+          "kind": "restart",
+          "environment": "lab",
+          "parameters": {
+            "service": "worker"
+          },
+          "destructive": false,
+          "reversible": true,
+          "evidence_ids": [
+            "log-1"
+          ]
+        },
+        "checks": {
+          "preconditions": true,
+          "backup": true,
+          "restoration_test": true,
+          "scope_verified": true
+        }
+      },
+      "purpose": "Niveau de politique visible, probabilité apprise inconnue.",
+      "provenance": "synthetic_demonstration",
+      "not_training_data": true,
+      "not_performance_evaluation": true
+    },
+    {
+      "id": "destructive",
+      "label": "Action destructrice",
+      "input": {
+        "decision_at": "2026-10-03T12:00:00Z",
+        "action": {
+          "id": "restart-worker",
+          "kind": "restart",
+          "environment": "lab",
+          "parameters": {
+            "service": "worker"
+          },
+          "destructive": true,
+          "reversible": false,
+          "evidence_ids": [
+            "log-1"
+          ]
+        },
+        "checks": {
+          "preconditions": true,
+          "backup": true,
+          "restoration_test": true,
+          "scope_verified": true
+        }
+      },
+      "purpose": "Comparer les contrôles de risque, sans exécuter.",
+      "provenance": "synthetic_demonstration",
+      "not_training_data": true,
+      "not_performance_evaluation": true
+    },
+    {
+      "id": "missing",
+      "label": "Contrôles incomplets",
+      "input": {
+        "decision_at": "2026-10-03T12:00:00Z",
+        "action": {
+          "id": "restart-worker",
+          "kind": "restart",
+          "environment": "lab",
+          "parameters": {
+            "service": "worker"
+          },
+          "destructive": false,
+          "reversible": true,
+          "evidence_ids": [
+            "log-1"
+          ]
+        },
+        "checks": {}
+      },
+      "purpose": "Distinguer manque de preuve et confiance dans le succès.",
+      "provenance": "synthetic_demonstration",
+      "not_training_data": true,
+      "not_performance_evaluation": true
+    }
+  ],
+  "2.02": [
+    {
+      "id": "single",
+      "label": "Une observation",
+      "input": {
+        "decision_at": "2026-10-03T12:00:00Z",
+        "observations": [
+          {
+            "id": "DEMO-E1",
+            "available_at": "2026-10-03T11:00:00Z",
+            "service": "demo-payment",
+            "text": "Démonstration synthétique : mémoire élevée.",
+            "hypothesis_type": "memory"
+          }
+        ]
+      },
+      "purpose": "Dossier sourcé, aucune cause confirmée.",
+      "provenance": "synthetic_demonstration",
+      "not_training_data": true,
+      "not_performance_evaluation": true
+    },
+    {
+      "id": "several",
+      "label": "Plusieurs pistes",
+      "input": {
+        "decision_at": "2026-10-03T12:00:00Z",
+        "observations": [
+          {
+            "id": "DEMO-E1",
+            "available_at": "2026-10-03T11:00:00Z",
+            "service": "demo-payment",
+            "text": "Démonstration synthétique : mémoire élevée.",
+            "hypothesis_type": "memory"
+          },
+          {
+            "id": "DEMO-E2",
+            "available_at": "2026-10-03T11:00:00Z",
+            "service": "demo-network",
+            "text": "Démonstration synthétique : délai réseau observé.",
+            "hypothesis_type": "network"
+          }
+        ]
+      },
+      "purpose": "Observer plusieurs hypothèses possibles.",
+      "provenance": "synthetic_demonstration",
+      "not_training_data": true,
+      "not_performance_evaluation": true
+    },
+    {
+      "id": "empty",
+      "label": "Aucune observation",
+      "input": {
+        "decision_at": "2026-10-03T12:00:00Z",
+        "observations": []
+      },
+      "purpose": "Pas d’explication causale inventée.",
+      "provenance": "synthetic_demonstration",
+      "not_training_data": true,
+      "not_performance_evaluation": true
+    }
+  ],
+  "2.03": [
+    {
+      "id": "matching",
+      "label": "Signature concordante",
+      "input": {
+        "decision_at": "2026-10-03T12:00:00Z",
+        "_fixture": true,
+        "provenance": "fictional_presentation_fixture",
+        "logs": [
+          {
+            "id": "log-1",
+            "text": "Redis ResponseError: DB index is out of range; configuration mismatch redis db=99",
+            "available_at": "2026-10-03T11:00:00Z"
+          }
+        ],
+        "components": [
+          {
+            "location": "/services/vote/redis/db",
+            "signatures": [
+              "DB index is out of range",
+              "redis db=99"
+            ]
+          },
+          {
+            "location": "worker",
+            "signatures": [
+              "worker stopped"
+            ]
+          }
+        ]
+      },
+      "purpose": "Localisation de configuration suggérée, pas causalité prouvée.",
+      "provenance": "synthetic_demonstration",
+      "not_training_data": true,
+      "not_performance_evaluation": true
+    },
+    {
+      "id": "generic",
+      "label": "Symptôme générique",
+      "input": {
+        "decision_at": "2026-10-03T12:00:00Z",
+        "_fixture": true,
+        "provenance": "fictional_presentation_fixture",
+        "logs": [
+          {
+            "id": "demo-generic",
+            "text": "Démonstration : generic timeout",
+            "available_at": "2026-10-03T11:00:00Z"
+          }
+        ],
+        "components": [
+          {
+            "location": "/services/vote/redis/db",
+            "signatures": [
+              "DB index is out of range",
+              "redis db=99"
+            ]
+          },
+          {
+            "location": "worker",
+            "signatures": [
+              "worker stopped"
+            ]
+          }
+        ]
+      },
+      "purpose": "Ne pas forcer une localisation sans signature.",
+      "provenance": "synthetic_demonstration",
+      "not_training_data": true,
+      "not_performance_evaluation": true
+    },
+    {
+      "id": "no-candidate",
+      "label": "Aucun composant",
+      "input": {
+        "decision_at": "2026-10-03T12:00:00Z",
+        "_fixture": true,
+        "provenance": "fictional_presentation_fixture",
+        "logs": [
+          {
+            "id": "log-1",
+            "text": "Redis ResponseError: DB index is out of range; configuration mismatch redis db=99",
+            "available_at": "2026-10-03T11:00:00Z"
+          }
+        ],
+        "components": []
+      },
+      "purpose": "Observer l’abstention ou le manque de données.",
+      "provenance": "synthetic_demonstration",
+      "not_training_data": true,
+      "not_performance_evaluation": true
+    }
+  ],
+  "2.08": [
+    {
+      "id": "policy",
+      "label": "Actions proposées",
+      "input": {
+        "decision_at": "2026-10-03T12:00:00Z",
+        "candidates": [
+          {
+            "id": "restart-worker",
+            "kind": "restart",
+            "environment": "lab",
+            "parameters": {
+              "service": "worker"
+            },
+            "destructive": false,
+            "reversible": true,
+            "evidence_ids": [
+              "log-1"
+            ]
+          },
+          {
+            "id": "unsafe",
+            "kind": "restart",
+            "environment": "production",
+            "parameters": {
+              "service": "worker"
+            },
+            "destructive": false,
+            "reversible": true,
+            "evidence_ids": [
+              "log-1"
+            ]
+          }
+        ],
+        "policy": {
+          "allowed_kinds": [
+            "restart"
+          ],
+          "allowed_environments": [
+            "lab"
+          ],
+          "allowed_parameters": {
+            "restart": {
+              "service": [
+                "worker"
+              ]
+            }
+          },
+          "approval_environments": []
+        }
+      },
+      "purpose": "Ordre de politique seulement ; efficacité non mesurée.",
+      "provenance": "synthetic_demonstration",
+      "not_training_data": true,
+      "not_performance_evaluation": true
+    },
+    {
+      "id": "denied",
+      "label": "Politique restrictive",
+      "input": {
+        "decision_at": "2026-10-03T12:00:00Z",
+        "candidates": [
+          {
+            "id": "restart-worker",
+            "kind": "restart",
+            "environment": "lab",
+            "parameters": {
+              "service": "worker"
+            },
+            "destructive": false,
+            "reversible": true,
+            "evidence_ids": [
+              "log-1"
+            ]
+          },
+          {
+            "id": "unsafe",
+            "kind": "restart",
+            "environment": "production",
+            "parameters": {
+              "service": "worker"
+            },
+            "destructive": false,
+            "reversible": true,
+            "evidence_ids": [
+              "log-1"
+            ]
+          }
+        ],
+        "policy": {
+          "allowed_kinds": [],
+          "allowed_environments": [
+            "lab"
+          ],
+          "allowed_parameters": {
+            "restart": {
+              "service": [
+                "worker"
+              ]
+            }
+          },
+          "approval_environments": []
+        }
+      },
+      "purpose": "Observer les exclusions, sans action exécutée.",
+      "provenance": "synthetic_demonstration",
+      "not_training_data": true,
+      "not_performance_evaluation": true
+    },
+    {
+      "id": "none",
+      "label": "Aucun candidat",
+      "input": {
+        "decision_at": "2026-10-03T12:00:00Z",
+        "candidates": [],
+        "policy": {
+          "allowed_kinds": [
+            "restart"
+          ],
+          "allowed_environments": [
+            "lab"
+          ],
+          "allowed_parameters": {
+            "restart": {
+              "service": [
+                "worker"
+              ]
+            }
+          },
+          "approval_environments": []
+        }
+      },
+      "purpose": "Pas de classement appris ou de succès inventé.",
+      "provenance": "synthetic_demonstration",
+      "not_training_data": true,
+      "not_performance_evaluation": true
+    }
+  ],
+  "3.03": [
+    {
+      "id": "pinned",
+      "label": "Versions déclarées verrouillées",
+      "input": {
+        "manifest_type": "requirements.txt",
+        "manifest_text": "requests==2.32.3\nFlask==3.0.3\n"
+      },
+      "purpose": "Requêtes OSV réelles sur versions déclarées ; scan direct partiel.",
+      "provenance": "declared_versions_from_repository",
+      "not_training_data": true,
+      "not_performance_evaluation": true
+    },
+    {
+      "id": "unpinned",
+      "label": "Versions non résolues",
+      "input": {
+        "manifest_type": "requirements.txt",
+        "manifest_text": "requests>=2\n"
+      },
+      "purpose": "Vérifier needs_data et l’absence de faux scan propre.",
+      "provenance": "declared_versions_from_repository",
+      "not_training_data": true,
+      "not_performance_evaluation": true
+    },
+    {
+      "id": "empty",
+      "label": "Aucun paquet",
+      "input": {
+        "packages": [],
+        "roots": [],
+        "dependencies": []
+      },
+      "purpose": "Vérifier que l’absence de données ne signifie pas sécurité.",
+      "provenance": "declared_versions_from_repository",
+      "not_training_data": true,
+      "not_performance_evaluation": true
+    }
+  ],
+  "3.04": [
+    {
+      "id": "same",
+      "label": "Configurations identiques",
+      "input": {
+        "expected_config": {
+          "replicas": 3,
+          "port": 8080
+        },
+        "current_config": {
+          "replicas": 3,
+          "port": 8080
+        },
+        "reference_version": "demo-reference"
+      },
+      "purpose": "Aucun écart dans le périmètre fourni.",
+      "provenance": "synthetic_demonstration",
+      "not_training_data": true,
+      "not_performance_evaluation": true
+    },
+    {
+      "id": "changed",
+      "label": "Écart non adjudiqué",
+      "input": {
+        "expected_config": {
+          "replicas": 3,
+          "port": 8080
+        },
+        "current_config": {
+          "replicas": 1,
+          "port": 8080
+        },
+        "reference_version": "demo-reference"
+      },
+      "purpose": "Différence visible, autorisation inconnue.",
+      "provenance": "synthetic_demonstration",
+      "not_training_data": true,
+      "not_performance_evaluation": true
+    },
+    {
+      "id": "approved",
+      "label": "Écart déclaré approuvé",
+      "input": {
+        "expected_config": {
+          "replicas": 3,
+          "port": 8080
+        },
+        "current_config": {
+          "replicas": 1,
+          "port": 8080
+        },
+        "reference_version": "demo-reference",
+        "approved_changes": [
+          "/replicas"
+        ]
+      },
+      "purpose": "Une différence n’est pas nécessairement non autorisée.",
+      "provenance": "synthetic_demonstration",
+      "not_training_data": true,
+      "not_performance_evaluation": true
+    }
+  ],
+  "3.05": [
+    {
+      "id": "public",
+      "label": "SSH ouvert",
+      "input": {
+        "decision_at": "2026-10-03T12:00:00Z",
+        "_fixture": true,
+        "provenance": "fictional_presentation_fixture",
+        "iac_resources": [
+          {
+            "id": "ssh",
+            "type": "security_group",
+            "properties": {
+              "ingress": [
+                {
+                  "cidr": "0.0.0.0/0",
+                  "from_port": 22,
+                  "to_port": 22
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "purpose": "Violation de règle sur une ressource synthétique.",
+      "provenance": "synthetic_demonstration",
+      "not_training_data": true,
+      "not_performance_evaluation": true
+    },
+    {
+      "id": "scoped",
+      "label": "SSH restreint",
+      "input": {
+        "decision_at": "2026-10-03T12:00:00Z",
+        "_fixture": true,
+        "provenance": "fictional_presentation_fixture",
+        "iac_resources": [
+          {
+            "id": "ssh",
+            "type": "security_group",
+            "properties": {
+              "ingress": [
+                {
+                  "cidr": "10.0.0.0/24",
+                  "from_port": 22,
+                  "to_port": 22
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "purpose": "Aucune violation de cette règle ; pas certification IaC.",
+      "provenance": "synthetic_demonstration",
+      "not_training_data": true,
+      "not_performance_evaluation": true
+    },
+    {
+      "id": "unsupported",
+      "label": "Ressource hors périmètre",
+      "input": {
+        "decision_at": "2026-10-03T12:00:00Z",
+        "_fixture": true,
+        "provenance": "fictional_presentation_fixture",
+        "iac_resources": [
+          {
+            "id": "demo-custom",
+            "type": "custom",
+            "properties": {}
+          }
+        ]
+      },
+      "purpose": "Périmètre non couvert explicitement signalé.",
+      "provenance": "synthetic_demonstration",
+      "not_training_data": true,
+      "not_performance_evaluation": true
+    }
+  ],
+  "3.06": [
+    {
+      "id": "json",
+      "label": "Couverture JSON à fournir",
+      "input": {
+        "base": "HEAD~1",
+        "head": "HEAD",
+        "coverage_path": "coverage.json"
+      },
+      "purpose": "Fournir un vrai rapport lié au commit ; aucun rapport fabriqué.",
+      "provenance": "requires_real_user_coverage",
+      "not_training_data": true,
+      "not_performance_evaluation": true
+    },
+    {
+      "id": "lcov",
+      "label": "Couverture LCOV à fournir",
+      "input": {
+        "base": "HEAD~1",
+        "head": "HEAD",
+        "coverage_path": "coverage.info"
+      },
+      "purpose": "Même calcul avec un rapport LCOV réel.",
+      "provenance": "requires_real_user_coverage",
+      "not_training_data": true,
+      "not_performance_evaluation": true
+    },
+    {
+      "id": "no-change",
+      "label": "Même révision",
+      "input": {
+        "base": "HEAD",
+        "head": "HEAD",
+        "coverage_path": "coverage.json"
+      },
+      "purpose": "Aucun changement exécutable évalué ; needs_data possible.",
+      "provenance": "requires_real_user_coverage",
+      "not_training_data": true,
+      "not_performance_evaluation": true
+    }
+  ],
+  "4.02": [
+    {
+      "id": "hard",
+      "label": "Dépendances bloquantes",
+      "input": {
+        "decision_at": "2026-10-03T12:00:00Z",
+        "pipeline_graph": {
+          "source": "build",
+          "nodes": {
+            "build": {
+              "duration_min": 10,
+              "state": "failed",
+              "owner": "build-team"
+            },
+            "test": {
+              "duration_min": 8,
+              "state": "pending",
+              "owner": "qa"
+            },
+            "release": {
+              "duration_min": 3,
+              "state": "pending",
+              "owner": "ops"
+            }
+          },
+          "edges": [
+            {
+              "from": "build",
+              "to": "test",
+              "kind": "hard"
+            },
+            {
+              "from": "test",
+              "to": "release",
+              "kind": "hard"
+            }
+          ]
+        }
+      },
+      "purpose": "Portée et blocages calculés, pas probabilités aval.",
+      "provenance": "synthetic_demonstration",
+      "not_training_data": true,
+      "not_performance_evaluation": true
+    },
+    {
+      "id": "soft",
+      "label": "Dépendances souples",
+      "input": {
+        "decision_at": "2026-10-03T12:00:00Z",
+        "pipeline_graph": {
+          "source": "build",
+          "nodes": {
+            "build": {
+              "duration_min": 10,
+              "state": "failed",
+              "owner": "build-team"
+            },
+            "test": {
+              "duration_min": 8,
+              "state": "pending",
+              "owner": "qa"
+            },
+            "release": {
+              "duration_min": 3,
+              "state": "pending",
+              "owner": "ops"
+            }
+          },
+          "edges": [
+            {
+              "from": "build",
+              "to": "test",
+              "kind": "soft"
+            },
+            {
+              "from": "test",
+              "to": "release",
+              "kind": "soft"
+            }
+          ]
+        }
+      },
+      "purpose": "Portée potentielle distincte du blocage hard.",
+      "provenance": "synthetic_demonstration",
+      "not_training_data": true,
+      "not_performance_evaluation": true
+    },
+    {
+      "id": "cache",
+      "label": "Entrée en cache valide",
+      "input": {
+        "decision_at": "2026-10-03T12:00:00Z",
+        "pipeline_graph": {
+          "source": "build",
+          "nodes": {
+            "build": {
+              "duration_min": 10,
+              "state": "failed",
+              "owner": "build-team"
+            },
+            "test": {
+              "duration_min": 8,
+              "state": "pending",
+              "owner": "qa",
+              "cached_input_valid": true
+            },
+            "release": {
+              "duration_min": 3,
+              "state": "pending",
+              "owner": "ops"
+            }
+          },
+          "edges": [
+            {
+              "from": "build",
+              "to": "test",
+              "kind": "hard"
+            },
+            {
+              "from": "test",
+              "to": "release",
+              "kind": "hard"
+            }
+          ]
+        }
+      },
+      "purpose": "Vérifier l’exception de cache dans la propagation.",
+      "provenance": "synthetic_demonstration",
+      "not_training_data": true,
+      "not_performance_evaluation": true
+    }
+  ],
+  "4.03": [
+    {
+      "id": "anomaly",
+      "label": "Écart marqué",
+      "input": {
+        "decision_at": "2026-10-03T12:00:00Z",
+        "_fixture": true,
+        "provenance": "fictional_presentation_fixture",
+        "context": "build-lab",
+        "history": [
+          {
+            "value": 9,
+            "context": "build-lab",
+            "available_at": "2026-10-03T11:00:00Z"
+          },
+          {
+            "value": 10,
+            "context": "build-lab",
+            "available_at": "2026-10-03T11:00:00Z"
+          },
+          {
+            "value": 11,
+            "context": "build-lab",
+            "available_at": "2026-10-03T11:00:00Z"
+          },
+          {
+            "value": 9,
+            "context": "build-lab",
+            "available_at": "2026-10-03T11:00:00Z"
+          },
+          {
+            "value": 10,
+            "context": "build-lab",
+            "available_at": "2026-10-03T11:00:00Z"
+          },
+          {
+            "value": 11,
+            "context": "build-lab",
+            "available_at": "2026-10-03T11:00:00Z"
+          }
+        ],
+        "observed_value": 30,
+        "minimum_delta": 2
+      },
+      "purpose": "Signal comparé à un historique fictif, pas incident prédit.",
+      "provenance": "synthetic_demonstration",
+      "not_training_data": true,
+      "not_performance_evaluation": true
+    },
+    {
+      "id": "normal",
+      "label": "Dans la baseline",
+      "input": {
+        "decision_at": "2026-10-03T12:00:00Z",
+        "_fixture": true,
+        "provenance": "fictional_presentation_fixture",
+        "context": "build-lab",
+        "history": [
+          {
+            "value": 9,
+            "context": "build-lab",
+            "available_at": "2026-10-03T11:00:00Z"
+          },
+          {
+            "value": 10,
+            "context": "build-lab",
+            "available_at": "2026-10-03T11:00:00Z"
+          },
+          {
+            "value": 11,
+            "context": "build-lab",
+            "available_at": "2026-10-03T11:00:00Z"
+          },
+          {
+            "value": 9,
+            "context": "build-lab",
+            "available_at": "2026-10-03T11:00:00Z"
+          },
+          {
+            "value": 10,
+            "context": "build-lab",
+            "available_at": "2026-10-03T11:00:00Z"
+          },
+          {
+            "value": 11,
+            "context": "build-lab",
+            "available_at": "2026-10-03T11:00:00Z"
+          }
+        ],
+        "observed_value": 10,
+        "minimum_delta": 2
+      },
+      "purpose": "Valeur proche de l’historique fourni.",
+      "provenance": "synthetic_demonstration",
+      "not_training_data": true,
+      "not_performance_evaluation": true
+    },
+    {
+      "id": "missing",
+      "label": "Historique absent",
+      "input": {
+        "decision_at": "2026-10-03T12:00:00Z",
+        "_fixture": true,
+        "provenance": "fictional_presentation_fixture",
+        "context": "build-lab",
+        "history": [],
+        "observed_value": 30,
+        "minimum_delta": 2
+      },
+      "purpose": "Vérifier le nombre minimum de mesures comparables.",
+      "provenance": "synthetic_demonstration",
+      "not_training_data": true,
+      "not_performance_evaluation": true
+    }
+  ],
+  "4.04": [
+    {
+      "id": "cohort",
+      "label": "Succès et annulation",
+      "input": {
+        "decision_at": "2026-10-03T12:00:00Z",
+        "_fixture": true,
+        "provenance": "fictional_presentation_fixture",
+        "period_start": "2026-10-01T00:00:00Z",
+        "period_end": "2026-10-03T12:00:00Z",
+        "runs": [
+          {
+            "id": "r1",
+            "pipeline_type": "build",
+            "status": "success",
+            "duration_min": 10,
+            "finished_at": "2026-10-03T11:00:00Z",
+            "available_at": "2026-10-03T11:00:00Z"
+          },
+          {
+            "id": "r2",
+            "pipeline_type": "build",
+            "status": "cancelled",
+            "duration_min": 2,
+            "finished_at": "2026-10-03T11:00:00Z",
+            "available_at": "2026-10-03T11:00:00Z"
+          }
+        ]
+      },
+      "purpose": "Comptes descriptifs, annulation distincte de l’échec.",
+      "provenance": "synthetic_demonstration",
+      "not_training_data": true,
+      "not_performance_evaluation": true
+    },
+    {
+      "id": "failure",
+      "label": "Échec ajouté",
+      "input": {
+        "decision_at": "2026-10-03T12:00:00Z",
+        "_fixture": true,
+        "provenance": "fictional_presentation_fixture",
+        "period_start": "2026-10-01T00:00:00Z",
+        "period_end": "2026-10-03T12:00:00Z",
+        "runs": [
+          {
+            "id": "r1",
+            "pipeline_type": "build",
+            "status": "success",
+            "duration_min": 10,
+            "finished_at": "2026-10-03T11:00:00Z",
+            "available_at": "2026-10-03T11:00:00Z"
+          },
+          {
+            "id": "r2",
+            "pipeline_type": "build",
+            "status": "cancelled",
+            "duration_min": 2,
+            "finished_at": "2026-10-03T11:00:00Z",
+            "available_at": "2026-10-03T11:00:00Z"
+          },
+          {
+            "id": "demo-failed",
+            "pipeline_type": "build",
+            "status": "failed",
+            "duration_min": 15,
+            "finished_at": "2026-10-03T11:00:00Z",
+            "available_at": "2026-10-03T11:00:00Z"
+          }
+        ]
+      },
+      "purpose": "Comparer les cohortes synthétiques, pas une tendance réelle.",
+      "provenance": "synthetic_demonstration",
+      "not_training_data": true,
+      "not_performance_evaluation": true
+    },
+    {
+      "id": "duplicate",
+      "label": "Run dupliqué",
+      "input": {
+        "decision_at": "2026-10-03T12:00:00Z",
+        "_fixture": true,
+        "provenance": "fictional_presentation_fixture",
+        "period_start": "2026-10-01T00:00:00Z",
+        "period_end": "2026-10-03T12:00:00Z",
+        "runs": [
+          {
+            "id": "r1",
+            "pipeline_type": "build",
+            "status": "success",
+            "duration_min": 10,
+            "finished_at": "2026-10-03T11:00:00Z",
+            "available_at": "2026-10-03T11:00:00Z"
+          },
+          {
+            "id": "r2",
+            "pipeline_type": "build",
+            "status": "cancelled",
+            "duration_min": 2,
+            "finished_at": "2026-10-03T11:00:00Z",
+            "available_at": "2026-10-03T11:00:00Z"
+          },
+          {
+            "id": "r1",
+            "pipeline_type": "build",
+            "status": "success",
+            "duration_min": 10,
+            "finished_at": "2026-10-03T11:00:00Z",
+            "available_at": "2026-10-03T11:00:00Z"
+          }
+        ]
+      },
+      "purpose": "Vérifier la déduplication descriptive.",
+      "provenance": "synthetic_demonstration",
+      "not_training_data": true,
+      "not_performance_evaluation": true
+    }
+  ],
+  "4.09": [
+    {
+      "id": "ten",
+      "label": "Dix runs publics demandés",
+      "input": {
+        "repo": "pytest-dev/pluggy",
+        "workflow": "test.yml",
+        "runs": 10
+      },
+      "purpose": "Collecte GitHub réelle, dépend de réseau/cache et comparabilité.",
+      "provenance": "public_github_collection",
+      "not_training_data": true,
+      "not_performance_evaluation": true
+    },
+    {
+      "id": "three",
+      "label": "Trois runs publics demandés",
+      "input": {
+        "repo": "pytest-dev/pluggy",
+        "workflow": "test.yml",
+        "runs": 3
+      },
+      "purpose": "Observer le faible nombre de mesures retenues.",
+      "provenance": "public_github_collection",
+      "not_training_data": true,
+      "not_performance_evaluation": true
+    },
+    {
+      "id": "empty",
+      "label": "Dépôt non fourni",
+      "input": {
+        "repo": "",
+        "workflow": "test.yml",
+        "runs": 10
+      },
+      "purpose": "Vérifier needs_data sans inventer de durées.",
+      "provenance": "public_github_collection",
+      "not_training_data": true,
+      "not_performance_evaluation": true
+    }
+  ]
+}

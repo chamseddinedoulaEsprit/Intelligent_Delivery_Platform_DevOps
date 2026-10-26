@@ -1,0 +1,292 @@
+{
+  "cases_constructed": false,
+  "catalog_sha256": {
+    "Cli": "0f3d51162349d43e048f129007136df042bb52f4ee6897d62915e71b76fd3a54",
+    "Closure": "7b25d539024a20ad3a02f609a95a2555133964fa45dfd39b17922eecf89ea49f",
+    "Collections": "df6de352a657f3023e2044bf467e53e20a9e7f845cc7bcfeb1aa953082c6c895",
+    "Lang": "cb68d0b470c72142e77ee3b07398b4761218f0f00b2ef61bec0ff55fe0e0762a",
+    "Math": "b97c27418923cde4c6ecffb928c260dcd916345bee7329aa34660359dea99cde"
+  },
+  "date": "2026-10-11",
+  "generation_executed": false,
+  "historical_jsonl_inventory_count": 135,
+  "historical_jsonl_inventory_sha256": "17e64fc235debb6d012b64f86fc051a36d4ea85f06f29fa90bf747a33ac495d8",
+  "overlap_with_scanned_jsonl_identities": false,
+  "parents": [
+    {
+      "bug_id": 10,
+      "project": "Cli",
+      "role": "parent"
+    },
+    {
+      "bug_id": 11,
+      "project": "Cli",
+      "role": "parent"
+    },
+    {
+      "bug_id": 12,
+      "project": "Cli",
+      "role": "parent"
+    },
+    {
+      "bug_id": 13,
+      "project": "Cli",
+      "role": "parent"
+    },
+    {
+      "bug_id": 14,
+      "project": "Cli",
+      "role": "replacement_reserve"
+    },
+    {
+      "bug_id": 15,
+      "project": "Cli",
+      "role": "replacement_reserve"
+    },
+    {
+      "bug_id": 16,
+      "project": "Cli",
+      "role": "replacement_reserve"
+    },
+    {
+      "bug_id": 17,
+      "project": "Cli",
+      "role": "replacement_reserve"
+    },
+    {
+      "bug_id": 9,
+      "project": "Closure",
+      "role": "parent"
+    },
+    {
+      "bug_id": 10,
+      "project": "Closure",
+      "role": "parent"
+    },
+    {
+      "bug_id": 11,
+      "project": "Closure",
+      "role": "parent"
+    },
+    {
+      "bug_id": 12,
+      "project": "Closure",
+      "role": "parent"
+    },
+    {
+      "bug_id": 13,
+      "project": "Closure",
+      "role": "replacement_reserve"
+    },
+    {
+      "bug_id": 14,
+      "project": "Closure",
+      "role": "replacement_reserve"
+    },
+    {
+      "bug_id": 15,
+      "project": "Closure",
+      "role": "replacement_reserve"
+    },
+    {
+      "bug_id": 16,
+      "project": "Closure",
+      "role": "replacement_reserve"
+    },
+    {
+      "bug_id": 9,
+      "project": "Collections",
+      "role": "parent"
+    },
+    {
+      "bug_id": 10,
+      "project": "Collections",
+      "role": "parent"
+    },
+    {
+      "bug_id": 11,
+      "project": "Collections",
+      "role": "parent"
+    },
+    {
+      "bug_id": 12,
+      "project": "Collections",
+      "role": "parent"
+    },
+    {
+      "bug_id": 13,
+      "project": "Collections",
+      "role": "replacement_reserve"
+    },
+    {
+      "bug_id": 14,
+      "project": "Collections",
+      "role": "replacement_reserve"
+    },
+    {
+      "bug_id": 15,
+      "project": "Collections",
+      "role": "replacement_reserve"
+    },
+    {
+      "bug_id": 16,
+      "project": "Collections",
+      "role": "replacement_reserve"
+    },
+    {
+      "bug_id": 10,
+      "project": "Lang",
+      "role": "parent"
+    },
+    {
+      "bug_id": 11,
+      "project": "Lang",
+      "role": "parent"
+    },
+    {
+      "bug_id": 12,
+      "project": "Lang",
+      "role": "parent"
+    },
+    {
+      "bug_id": 13,
+      "project": "Lang",
+      "role": "parent"
+    },
+    {
+      "bug_id": 14,
+      "project": "Lang",
+      "role": "replacement_reserve"
+    },
+    {
+      "bug_id": 15,
+      "project": "Lang",
+      "role": "replacement_reserve"
+    },
+    {
+      "bug_id": 16,
+      "project": "Lang",
+      "role": "replacement_reserve"
+    },
+    {
+      "bug_id": 17,
+      "project": "Lang",
+      "role": "replacement_reserve"
+    },
+    {
+      "bug_id": 9,
+      "project": "Math",
+      "role": "parent"
+    },
+    {
+      "bug_id": 10,
+      "project": "Math",
+      "role": "parent"
+    },
+    {
+      "bug_id": 11,
+      "project": "Math",
+      "role": "parent"
+    },
+    {
+      "bug_id": 12,
+      "project": "Math",
+      "role": "parent"
+    },
+    {
+      "bug_id": 13,
+      "project": "Math",
+      "role": "replacement_reserve"
+    },
+    {
+      "bug_id": 14,
+      "project": "Math",
+      "role": "replacement_reserve"
+    },
+    {
+      "bug_id": 15,
+      "project": "Math",
+      "role": "replacement_reserve"
+    },
+    {
+      "bug_id": 16,
+      "project": "Math",
+      "role": "replacement_reserve"
+    }
+  ],
+  "patches_opened": false,
+  "projects": {
+    "Cli": [
+      [
+        10,
+        11,
+        12,
+        13
+      ],
+      [
+        14,
+        15,
+        16,
+        17
+      ]
+    ],
+    "Closure": [
+      [
+        9,
+        10,
+        11,
+        12
+      ],
+      [
+        13,
+        14,
+        15,
+        16
+      ]
+    ],
+    "Collections": [
+      [
+        9,
+        10,
+        11,
+        12
+      ],
+      [
+        13,
+        14,
+        15,
+        16
+      ]
+    ],
+    "Lang": [
+      [
+        10,
+        11,
+        12,
+        13
+      ],
+      [
+        14,
+        15,
+        16,
+        17
+      ]
+    ],
+    "Math": [
+      [
+        9,
+        10,
+        11,
+        12
+      ],
+      [
+        13,
+        14,
+        15,
+        16
+      ]
+    ]
+  },
+  "schema": "localization-abstention-parent-reservation-v1",
+  "selection_basis": "active bug IDs only, ascending eligible unused IDs per project; no source/trace/patch/model contents used for choice"
+}

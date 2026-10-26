@@ -1,0 +1,322 @@
+{
+  "schema": "localization-weak-run-diagnostic-v1",
+  "label_semantics": "weak patch-file overlap only; not causal localization",
+  "deterministic_saved_generation": true,
+  "new_model_inference": false,
+  "cases": [
+    "Chart-1",
+    "Chart-3",
+    "Chart-4",
+    "Chart-5",
+    "Chart-6",
+    "Chart-8",
+    "JxPath-5",
+    "Mockito-7"
+  ],
+  "base_raw_files": {
+    "name": "base",
+    "cases": 8,
+    "schema_valid": 4,
+    "valid_nonempty_evidence_ids": 4,
+    "nonempty_files_all_allowed": 8,
+    "patch_top1": 0.875,
+    "patch_top3": 0.875,
+    "patch_mrr": 0.875,
+    "scoring_policy": "ranked_files scored even when schema invalid"
+  },
+  "adapter_raw_files": {
+    "name": "weak_adapter",
+    "cases": 8,
+    "schema_valid": 3,
+    "valid_nonempty_evidence_ids": 2,
+    "nonempty_files_all_allowed": 8,
+    "patch_top1": 0.875,
+    "patch_top3": 1.0,
+    "patch_mrr": 0.9375,
+    "scoring_policy": "ranked_files scored even when schema invalid"
+  },
+  "base_schema_gated": {
+    "name": "base",
+    "cases": 8,
+    "schema_valid": 4,
+    "valid_nonempty_evidence_ids": 4,
+    "nonempty_files_all_allowed": 8,
+    "patch_top1": 0.5,
+    "patch_top3": 0.5,
+    "patch_mrr": 0.5,
+    "scoring_policy": "schema-invalid outputs count as no localization"
+  },
+  "adapter_schema_gated": {
+    "name": "weak_adapter",
+    "cases": 8,
+    "schema_valid": 3,
+    "valid_nonempty_evidence_ids": 2,
+    "nonempty_files_all_allowed": 8,
+    "patch_top1": 0.375,
+    "patch_top3": 0.375,
+    "patch_mrr": 0.375,
+    "scoring_policy": "schema-invalid outputs count as no localization"
+  },
+  "paired_patch_top1": {
+    "base_only_cases": [],
+    "adapter_only_cases": [],
+    "both_hit_cases": [
+      "Chart-3",
+      "Chart-4",
+      "Chart-5",
+      "Chart-6",
+      "Chart-8",
+      "JxPath-5",
+      "Mockito-7"
+    ],
+    "neither_cases": [
+      "Chart-1"
+    ],
+    "schema_gated_base_only_cases": [
+      "Chart-4"
+    ],
+    "schema_gated_adapter_only_cases": [],
+    "schema_gated_both_hit_cases": [
+      "Chart-6",
+      "JxPath-5",
+      "Mockito-7"
+    ],
+    "case_details": [
+      {
+        "incident_id": "Chart-1",
+        "base_patch_top1": false,
+        "adapter_patch_top1": false,
+        "pair": "neither",
+        "base_schema_gated_top1": false,
+        "adapter_schema_gated_top1": false
+      },
+      {
+        "incident_id": "Chart-3",
+        "base_patch_top1": true,
+        "adapter_patch_top1": true,
+        "pair": "both_hit",
+        "base_schema_gated_top1": false,
+        "adapter_schema_gated_top1": false
+      },
+      {
+        "incident_id": "Chart-4",
+        "base_patch_top1": true,
+        "adapter_patch_top1": true,
+        "pair": "both_hit",
+        "base_schema_gated_top1": true,
+        "adapter_schema_gated_top1": false
+      },
+      {
+        "incident_id": "Chart-5",
+        "base_patch_top1": true,
+        "adapter_patch_top1": true,
+        "pair": "both_hit",
+        "base_schema_gated_top1": false,
+        "adapter_schema_gated_top1": false
+      },
+      {
+        "incident_id": "Chart-6",
+        "base_patch_top1": true,
+        "adapter_patch_top1": true,
+        "pair": "both_hit",
+        "base_schema_gated_top1": true,
+        "adapter_schema_gated_top1": true
+      },
+      {
+        "incident_id": "Chart-8",
+        "base_patch_top1": true,
+        "adapter_patch_top1": true,
+        "pair": "both_hit",
+        "base_schema_gated_top1": false,
+        "adapter_schema_gated_top1": false
+      },
+      {
+        "incident_id": "JxPath-5",
+        "base_patch_top1": true,
+        "adapter_patch_top1": true,
+        "pair": "both_hit",
+        "base_schema_gated_top1": true,
+        "adapter_schema_gated_top1": true
+      },
+      {
+        "incident_id": "Mockito-7",
+        "base_patch_top1": true,
+        "adapter_patch_top1": true,
+        "pair": "both_hit",
+        "base_schema_gated_top1": true,
+        "adapter_schema_gated_top1": true
+      }
+    ],
+    "note": "only discordant cases distinguish systems; n=8 gives very low precision"
+  },
+  "candidate_order_baseline": {
+    "description": "first candidates in the supplied precomputed heuristic rank; this is a diagnostic baseline, not a BM25 run",
+    "top1": 0.875,
+    "top3": 1.0,
+    "mrr": 0.9375,
+    "top1_hit_count": 7,
+    "top3_hit_count": 8
+  },
+  "bm25_candidate_excerpt_baseline": {
+    "description": "Okapi BM25 ranks only supplied source excerpts; query is local failure trace plus failing test names; no patch metadata is used",
+    "parameters": {
+      "k1": 1.5,
+      "b": 0.75,
+      "tokenizer": "lowercase identifiers/numbers regex",
+      "tie_break": "file path lexical"
+    },
+    "top1": 0.75,
+    "top3": 1.0,
+    "mrr": 0.875,
+    "per_case": [
+      {
+        "incident_id": "Chart-1",
+        "ranked_files": [
+          "source/org/jfree/chart/LegendItemCollection.java",
+          "source/org/jfree/chart/renderer/category/AbstractCategoryItemRenderer.java"
+        ],
+        "top1_hit": false,
+        "reciprocal_rank": 0.5,
+        "scores": {
+          "source/org/jfree/chart/LegendItemCollection.java": 0.0,
+          "source/org/jfree/chart/renderer/category/AbstractCategoryItemRenderer.java": 0.0
+        }
+      },
+      {
+        "incident_id": "Chart-3",
+        "ranked_files": [
+          "source/org/jfree/data/time/TimeSeries.java"
+        ],
+        "top1_hit": true,
+        "reciprocal_rank": 1.0,
+        "scores": {
+          "source/org/jfree/data/time/TimeSeries.java": 2.802098108296567
+        }
+      },
+      {
+        "incident_id": "Chart-4",
+        "ranked_files": [
+          "source/org/jfree/chart/axis/NumberAxis.java",
+          "source/org/jfree/chart/plot/XYPlot.java"
+        ],
+        "top1_hit": false,
+        "reciprocal_rank": 0.5,
+        "scores": {
+          "source/org/jfree/chart/plot/XYPlot.java": 0.0,
+          "source/org/jfree/chart/axis/NumberAxis.java": 5.486249282452634
+        }
+      },
+      {
+        "incident_id": "Chart-5",
+        "ranked_files": [
+          "source/org/jfree/data/xy/XYSeries.java"
+        ],
+        "top1_hit": true,
+        "reciprocal_rank": 1.0,
+        "scores": {
+          "source/org/jfree/data/xy/XYSeries.java": 3.698769502951468
+        }
+      },
+      {
+        "incident_id": "Chart-6",
+        "ranked_files": [
+          "source/org/jfree/chart/util/ShapeList.java"
+        ],
+        "top1_hit": true,
+        "reciprocal_rank": 1.0,
+        "scores": {
+          "source/org/jfree/chart/util/ShapeList.java": 0.5753641449035617
+        }
+      },
+      {
+        "incident_id": "Chart-8",
+        "ranked_files": [
+          "source/org/jfree/data/time/Week.java"
+        ],
+        "top1_hit": true,
+        "reciprocal_rank": 1.0,
+        "scores": {
+          "source/org/jfree/data/time/Week.java": 0.5753641449035617
+        }
+      },
+      {
+        "incident_id": "JxPath-5",
+        "ranked_files": [
+          "src/java/org/apache/commons/jxpath/ri/model/NodePointer.java"
+        ],
+        "top1_hit": true,
+        "reciprocal_rank": 1.0,
+        "scores": {
+          "src/java/org/apache/commons/jxpath/ri/model/NodePointer.java": 9.014038270155796
+        }
+      },
+      {
+        "incident_id": "Mockito-7",
+        "ranked_files": [
+          "src/org/mockito/internal/util/reflection/GenericMetadataSupport.java"
+        ],
+        "top1_hit": true,
+        "reciprocal_rank": 1.0,
+        "scores": {
+          "src/org/mockito/internal/util/reflection/GenericMetadataSupport.java": 3.495773062217095
+        }
+      }
+    ],
+    "limitations": "per-incident candidate set is tiny; one-candidate cases are trivial; lexical evidence does not imply causality"
+  },
+  "fail_closed_guardrail_simulation": {
+    "description": "keep schema-valid responses; turn invalid outputs into explicit abstentions; do not invent citations",
+    "base": {
+      "valid": 8,
+      "abstentions": 4,
+      "patch_hits": 4,
+      "patch_top1": 0.5
+    },
+    "weak_adapter": {
+      "valid": 8,
+      "abstentions": 5,
+      "patch_hits": 3,
+      "patch_top1": 0.375
+    },
+    "note": "offline transformation of archived generations, not a new model run; 100% schema compliance is obtained by abstaining on invalid outputs, while weak-label localization stays unchanged"
+  },
+  "strict_file_evidence_guard": {
+    "description": "run the new fail-closed guard on archived outputs; candidate files must cite their mapped candidate evidence ID",
+    "base": {
+      "accepted": 4,
+      "rejected": 4,
+      "abstentions": 4,
+      "patch_hits": 4,
+      "rejection_reasons": {
+        "unsupported_candidate": 4
+      },
+      "conforming_responses_after_guard": 8,
+      "patch_top1": 0.5
+    },
+    "weak_adapter": {
+      "accepted": 2,
+      "rejected": 6,
+      "abstentions": 6,
+      "patch_hits": 2,
+      "rejection_reasons": {
+        "unsupported_candidate": 5,
+        "candidate_evidence_not_cited:src/java/org/apache/commons/jxpath/ri/model/NodePointer.java": 1
+      },
+      "conforming_responses_after_guard": 8,
+      "patch_top1": 0.25
+    },
+    "note": "rejected model outputs become explicit abstentions; acceptance is contract-level only, not semantic evidence validation"
+  },
+  "uniform_random_reference_expected": {
+    "description": "expectation under uniformly random ordering of each example's candidate list; analytic, not sampled",
+    "top1": 0.625,
+    "top3": 1.0,
+    "mrr": 0.8125
+  },
+  "limitations": [
+    "BM25 here is an intentionally small candidate-excerpt lexical baseline, not a repository-wide code search index.",
+    "Candidate-order baseline evaluates candidate generation/ranking supplied to the model, not causal truth.",
+    "Repeated stochastic generations were not run: archived evaluator uses do_sample=false; rerunning deterministic decoding is not an independent sample.",
+    "Citation IDs can be checked for membership, but this does not establish semantic support."
+  ]
+}

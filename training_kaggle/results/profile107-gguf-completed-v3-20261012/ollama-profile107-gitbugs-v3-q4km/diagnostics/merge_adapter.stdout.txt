@@ -1,0 +1,1 @@
+Verified adapter merged on CPU into bf16 base; original NF4 evaluation is not equivalent.

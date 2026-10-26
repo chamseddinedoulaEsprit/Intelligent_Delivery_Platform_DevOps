@@ -1,0 +1,259 @@
+{
+  "base": {
+    "cases": 64,
+    "schema_valid": 56,
+    "accepted": 56,
+    "rejected_by_guard": 8,
+    "model_abstained": 53,
+    "candidate_accepted": 3,
+    "decision_exact": 3,
+    "evidence_ids_exact": 1
+  },
+  "adapter": {
+    "cases": 64,
+    "schema_valid": 49,
+    "accepted": 49,
+    "rejected_by_guard": 15,
+    "model_abstained": 0,
+    "candidate_accepted": 49,
+    "decision_exact": 49,
+    "evidence_ids_exact": 25
+  },
+  "profile_id": "1.07",
+  "expert_validated": false,
+  "promotion": "not_performed",
+  "semantic_review": "not_performed",
+  "discordant_decisions": [
+    {
+      "sample_id": "spark:13443175",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "spark:13574509",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "spark:13301439",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "spark:13485195",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "spark:13344267",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "spark:13454983",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "spark:13582053",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "spark:13589845",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "spark:13525401",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "spark:13391768",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "spark:13562653",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "spark:13399507",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "spark:13342897",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "spark:13503879",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "spark:13362276",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "spark:13481084",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "spark:13527183",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "spark:13552341",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "spark:13367531",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "spark:13346977",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "spark:13369237",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "spark:13565815",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "spark:13361755",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "spark:13391479",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "spark:13360286",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "spark:13548366",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "spark:13401539",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "spark:13346505",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "spark:13448678",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "spark:13383192",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "spark:13316931",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "spark:13412901",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "spark:13579939",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "spark:13360989",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "spark:13365275",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "spark:13516200",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "spark:13321192",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "spark:13537907",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "spark:13299963",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "spark:13480641",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "spark:13533856",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "spark:13450870",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "spark:13353488",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "spark:13449019",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "spark:13468509",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "spark:13339920",
+      "base": false,
+      "adapter": true
+    }
+  ],
+  "limitation": "Decision and existing-reference counts do not validate explanation relevance or business efficacy."
+}

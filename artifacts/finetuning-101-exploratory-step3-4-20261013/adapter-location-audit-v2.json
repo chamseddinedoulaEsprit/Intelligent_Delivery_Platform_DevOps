@@ -1,0 +1,26 @@
+{
+  "searched": [
+    "artifacts",
+    "training_kaggle/results"
+  ],
+  "errors": [],
+  "user_supplied_path": "unknown: user says no idea",
+  "old_multitask_adapter_excluded": true,
+  "test_opened": false,
+  "substring_matches_not_profile_identity": [
+    "training_kaggle/results\\profile305-contract-v2-completed-20261012\\idp-profile-3-05-20261012T194648Z\\smoke\\adapter",
+    "training_kaggle/results\\profile305-contract-v2-completed-20261012\\idp-profile-3-05-20261012T194648Z\\train\\adapter",
+    "training_kaggle/results\\profile305-public-completed-v1-20261012\\idp-profile-3-05-20261012T192147Z\\smoke\\adapter",
+    "training_kaggle/results\\profile305-public-completed-v1-20261012\\idp-profile-3-05-20261012T192147Z\\train\\adapter",
+    "training_kaggle/results\\profile404-contract-v2-completed-20261013\\idp-profile-4-04-20261013T000755Z\\smoke\\adapter",
+    "training_kaggle/results\\profile404-contract-v2-completed-20261013\\idp-profile-4-04-20261013T000755Z\\train\\adapter",
+    "training_kaggle/results\\profile404-public-completed-v1-20261012\\idp-profile-4-04-20261012T192529Z\\smoke\\adapter",
+    "training_kaggle/results\\profile404-public-completed-v1-20261012\\idp-profile-4-04-20261012T192529Z\\train\\adapter",
+    "training_kaggle/results\\selected-107-attempt3-diagnosis-20261012\\idp-profile-1-07-20261012T111719Z\\smoke\\adapter",
+    "training_kaggle/results\\selected-107-attempt3-diagnosis-20261012\\idp-profile-1-07-20261012T111719Z\\train\\adapter",
+    "training_kaggle/results\\selected-real-source-completed-20261012\\idp-remaining-15-20261012T135949Z\\4.03\\results\\smoke\\adapter",
+    "training_kaggle/results\\selected-real-source-completed-20261012\\idp-remaining-15-20261012T135949Z\\4.03\\results\\train\\adapter"
+  ],
+  "profile101_adapter_directories_found": [],
+  "method": "Path components explicitly naming profile 1.01; date substring 101 is not identity"
+}

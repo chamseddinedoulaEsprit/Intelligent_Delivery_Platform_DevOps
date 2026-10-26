@@ -1,0 +1,42 @@
+[
+  {
+    "file": "src/main/java/org/jsoup/select/QueryParser.java",
+    "method": "findElements",
+    "line": 196,
+    "rank": 1,
+    "heuristic": "stack_frame_order",
+    "confidence": null,
+    "code_excerpt": "        else if (tq.matchChomp(\":last-child\"))\n        \tevals.add(new Evaluator.IsLastChild());\n        else if (tq.matchChomp(\":first-of-type\"))\n        \tevals.add(new Evaluator.IsFirstOfType());\n        else if (tq.matchChomp(\":last-of-type\"))\n        \tevals.add(new Evaluator.IsLastOfType());\n        else if (tq.matchChomp(\":only-child\"))\n        \tevals.add(new Evaluator.IsOnlyChild());\n        else if (tq.matchChomp(\":only-of-type\"))\n        \tevals.add(new Evaluator.IsOnlyOfType());\n        else if (tq.matchChomp(\":empty\"))\n        \tevals.add(new Evaluator.IsEmpty());\n        else if (tq.matchChomp(\":root\"))\n        \tevals.add(new Evaluator.IsRoot());\n\t\telse // unhandled\n            throw new Selector.SelectorParseException(\"Could not parse query '%s': unexpected token at '%s'\", query, tq.remainder());\n\n    }\n\n    private void byId() {\n        String id = tq.consumeCssIdentifier();\n        Validate.notEmpty(id);\n        evals.add(new Evaluator.Id(id));\n    }\n\n    private void byClass() {\n        String className = tq.consumeCssIdentifier();\n        Validate.notEmpty(className);\n        evals.add(new Evaluator.Class(className.trim().toLowerCase()));\n    }\n",
+    "source_sha256": "86b1c92aceda910506f412ce65570a6975798896a22d8f66a95551eab3ffae65"
+  },
+  {
+    "file": "src/main/java/org/jsoup/select/QueryParser.java",
+    "method": "parse",
+    "line": 65,
+    "rank": 2,
+    "heuristic": "stack_frame_order",
+    "confidence": null,
+    "code_excerpt": "            evals.add(new StructuralEvaluator.Root());\n            combinator(tq.consume());\n        } else {\n            findElements();\n        }\n\n        while (!tq.isEmpty()) {\n            // hierarchy and extras\n            boolean seenWhite = tq.consumeWhitespace();\n\n            if (tq.matchesAny(combinators)) {\n                combinator(tq.consume());\n            } else if (seenWhite) {\n                combinator(' ');\n            } else { // E.class, E#id, E[attr] etc. AND\n                findElements(); // take next el, #. etc off queue\n            }\n        }\n\n        if (evals.size() == 1)\n            return evals.get(0);\n\n        return new CombiningEvaluator.And(evals);\n    }\n\n    private void combinator(char combinator) {\n        tq.consumeWhitespace();\n        String subQuery = consumeSubQuery(); // support multi > childs\n\n        Evaluator rootEval; // the new topmost evaluator\n        Evaluator currentEval; // the evaluator the new eval will be combined to. could be root, or rightmost or.",
+    "source_sha256": "86b1c92aceda910506f412ce65570a6975798896a22d8f66a95551eab3ffae65"
+  },
+  {
+    "file": "src/main/java/org/jsoup/select/Selector.java",
+    "method": "select",
+    "line": 106,
+    "rank": 3,
+    "heuristic": "stack_frame_order",
+    "confidence": null,
+    "code_excerpt": "        Validate.notNull(root);\n\n        this.evaluator = evaluator;\n        this.root = root;\n    }\n\n    /**\n     * Find elements matching selector.\n     *\n     * @param query CSS selector\n     * @param root  root element to descend into\n     * @return matching elements, empty if none\n     * @throws Selector.SelectorParseException (unchecked) on an invalid CSS query.\n     */\n    public static Elements select(String query, Element root) {\n        return new Selector(query, root).select();\n    }\n\n    /**\n     * Find elements matching selector.\n     *\n     * @param evaluator CSS selector\n     * @param root root element to descend into\n     * @return matching elements, empty if none\n     */\n    public static Elements select(Evaluator evaluator, Element root) {\n        return new Selector(evaluator, root).select();\n    }\n\n    /**\n     * Find elements matching selector.",
+    "source_sha256": "1f8339fc49ba986dd235a2191710251ad6c92f89b65745e7a596734908089eda"
+  },
+  {
+    "file": "src/main/java/org/jsoup/nodes/Element.java",
+    "method": "select",
+    "line": 286,
+    "rank": 4,
+    "heuristic": "stack_frame_order",
+    "confidence": null,
+    "code_excerpt": "     * </p>\n     * <ul>\n     * <li>{@code el.select(\"a[href]\")} - finds links ({@code a} tags with {@code href} attributes)\n     * <li>{@code el.select(\"a[href*=example.com]\")} - finds links pointing to example.com (loosely)\n     * </ul>\n     * <p>\n     * See the query syntax documentation in {@link org.jsoup.select.Selector}.\n     * </p>\n     * \n     * @param cssQuery a {@link Selector} CSS-like query\n     * @return elements that match the query (empty if none match)\n     * @see org.jsoup.select.Selector\n     * @throws Selector.SelectorParseException (unchecked) on an invalid CSS query.\n     */\n    public Elements select(String cssQuery) {\n        return Selector.select(cssQuery, this);\n    }\n    \n    /**\n     * Add a node child node to this element.\n     * \n     * @param child node to add.\n     * @return this element, so that you can add more child nodes or elements.\n     */\n    public Element appendChild(Node child) {\n        Validate.notNull(child);\n\n        // was - Node#addChildren(child). short-circuits an array create and a loop.\n        reparentChild(child);\n        ensureChildNodes();\n        childNodes.add(child);",
+    "source_sha256": "2703cd1c80bd5af03322268cfdf093b47a8f507a0697e85ed81900a29a851dfd"
+  }
+]

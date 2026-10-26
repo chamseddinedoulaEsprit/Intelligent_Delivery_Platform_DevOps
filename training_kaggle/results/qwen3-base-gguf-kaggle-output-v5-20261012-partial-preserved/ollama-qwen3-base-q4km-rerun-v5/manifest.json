@@ -1,0 +1,15 @@
+{
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "architecture": "Qwen3ForCausalLM",
+  "llama_cpp_repo": "https://github.com/ggml-org/llama.cpp.git",
+  "llama_cpp_commit": "a9d27ac693ff0a1d3cba449c912c2b891904a4c7",
+  "conversion_dtype": "bf16",
+  "quantization": "Q4_K_M",
+  "adapter_included": false,
+  "gguf_file": "qwen3-4b-instruct-2507-bf16-q4_k_m.gguf",
+  "gguf_bytes": 2497279040,
+  "gguf_sha256": "f7f98ed2ba0fd75e817b9d5de6cf592caf3da36f6e4d850c8cc907e388b5bdb5",
+  "smoke_test_returncode": 0,
+  "created_utc": "2026-10-11T23:55:06Z"
+}

@@ -1,0 +1,44 @@
+{
+  "profile_id": "1.07",
+  "name": "Similar Incident Retrieval",
+  "specialist_method": "temporal_tfidf",
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "seed": 42,
+  "max_length": 2048,
+  "max_new_tokens": 512,
+  "rank": 8,
+  "alpha": 16,
+  "epochs": 2,
+  "learning_rate": 0.0001,
+  "smoke_steps": 2,
+  "quantization": "NF4 double quantization",
+  "compute_dtype": "float16",
+  "source_candidates": [
+    "postmortems.app",
+    "internal incidents"
+  ],
+  "status": "prepared_not_submitted",
+  "expert_validated": false,
+  "training_role": "French evidence-grounded advisory response; specialist calculation remains external",
+  "allowed_decisions": [
+    "needs_data",
+    "retrieved"
+  ],
+  "replacement_for": null,
+  "replacement_reason": null,
+  "tool_distillation": true,
+  "supervision": "public_source_tool_interpretation_not_human_review",
+  "data_sha256": {
+    "train": "d47dd33784a6f621d4d8c8881b4b7cd310131ab202c8ccf3a440e1cf7c4f01f1",
+    "validation": "b1ca5d67a2820ad8a9b4e90e5a96c5023e546dc623613c3dae91853496761479",
+    "test": "12f1051564c79140d9fffd888bd241a4c4fb20560a4fdde04e3a58bbe1ca6802"
+  },
+  "rows": {
+    "train": 170,
+    "validation": 40,
+    "test": 27
+  },
+  "training_executed": false,
+  "notebook_sha256": "b6529596ebf8b5af2a3ba13491a923e87098bcf6334512d319e9ecd0fcba7715"
+}

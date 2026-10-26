@@ -1,0 +1,828 @@
+--- a/devops_portal/console/presentation.py
++++ b/devops_portal/console/presentation.py
+@@ -1,4 +1,24 @@
+ """Display existing results without changing their conclusions or validators."""
++import re
++from .result_contract import engine_details, legacy_rows
++
++
++def explicit_log_signals(log):
++    """Separate literal error markers from the unchanged statistical ranking."""
++    if not isinstance(log, str):
++        return []
++    lines = log[:196608].splitlines()
++    hits = []
++    for index, line in enumerate(lines):
++        if re.match(r'^\s*(?:[\w.]*Error\b|[\w.]*Exception\b|ERROR\b|FATAL\b|FAILED\b)', line):
++            start, end = max(0, index - 1), min(len(lines), index + 2)
++            hits.append({'start_line': start + 1, 'end_line': end,
++                         'excerpt': '\n'.join(lines[start:end])})
++            if len(hits) == 3:
++                break
++    return hits
++
++
+ def cards(results):
+     output = []
+     for idea, job in results.items():
+@@ -7,11 +27,10 @@
+         result = job.get('result') or {}
+         card = {'id': idea, 'state': job.get('state'), 'error': job.get('error'), 'job_id': job.get('job_id'), 'summary': '', 'evidence': [], 'candidates': [], 'source': 'Règles / calcul', 'model': ''}
+         if isinstance(result, dict):
+-            validation = result.get('validation', {})
+-            card['source'] = 'Explication IA' if validation.get('source') == 'llm' else 'Règles / calcul / gabarit'
++            card.update(engine_details(result, idea))
+             card['status'] = {'ok': 'Analyse disponible', 'needs_data': 'Données à compléter', 'error': 'Erreur à examiner'}.get(result.get('status'), result.get('status', ''))
+-            analysis = result.get('analysis') or {}
+-            facts = result.get('facts') or {}
++            analysis = result.get('analysis') if isinstance(result.get('analysis'), dict) else {}
++            facts = result.get('facts') if isinstance(result.get('facts'), dict) else {}
+             card['facts'] = [{'name': name, 'value': facts[key]} for key, name in {
+                 'failure_probability': 'Score exploratoire (non validé sur votre projet)',
+                 'risk_level': 'Niveau de risque', 'observed_status': 'Observation des reruns',
+@@ -20,22 +39,29 @@
+                 'findings': 'Constats', 'changes': 'Changements', 'policy': 'Contrôles de politique',
+                 'limitations': 'Limites du calcul', 'main_factors': 'Facteurs disponibles',
+             }.items() if key in facts]
+-            card['summary'] = analysis.get('summary') or analysis.get('message') or analysis.get('pr_risk_summary') or ''
++            card['summary'] = analysis.get('summary') or analysis.get('message') or analysis.get('pr_risk_summary') or analysis.get('explanation') or ''
+             card['caveats'] = analysis.get('caveats', [])
+             card['candidates'] = facts.get('candidates', []) if idea == '1.01' else []
+             card['evidence'] = result.get('evidence_ids', [])
+-            card['model'] = result.get('model', '')
+             if idea == '1.01':
+-                card['notice'] = 'Suggestion de passage uniquement · F1 validation 0,507 / CV 0,250. Aucun diagnostic confirmé.'
++                card['notice'] = 'Suggestion de passage uniquement · F1 validation 0,507 / CV 0,250. Le score classe les passages ; il ne mesure pas la certitude du diagnostic.'
++                card['log_signals'] = explicit_log_signals(facts.get('log'))
++            if idea == '2.02':
++                card['no_conclusion'] = (result.get('status') == 'ok' and not facts.get('candidate_services')
++                    and not facts.get('candidate_types') and not analysis.get('root_cause_service')
++                    and not analysis.get('root_cause_type'))
++                card['observations'] = [x['statement'] for x in facts.get('observations', [])
++                    if isinstance(x, dict) and isinstance(x.get('statement'), str)][:10]
++                if card['no_conclusion']:
++                    card['summary'] = 'Traitement terminé, aucune cause identifiée. Les observations disponibles sont affichées ci-dessous ; aucune hypothèse n’est inventée.'
+             if idea == '1.04':
+                 card['notice'] = 'Causes possibles non confirmées ; les résultats de reruns ne prouvent pas une cause.'
+             if idea == '1.02':
+                 card['notice'] = 'Modèle exploratoire inférieur à la baseline historique : AP 0,524 contre 0,730.'
+-            legacy = result.get('results', [])
++            legacy = legacy_rows(result, idea)
+             if legacy:
+                 row = legacy[0]
+                 card['status'] = row.get('status')
+-                card['model'] = row.get('profile', '')
+                 proposal = row.get('proposal') or {}
+                 card['summary'] = proposal.get('reason') or row.get('error') or 'Consultez les résultats et contrôles détaillés.'
+         output.append(card)
+--- /dev/null
++++ b/devops_portal/console/result_contract.py
+@@ -0,0 +1,67 @@
++"""Read reported execution metadata; never infer an LLM call from configuration."""
++import math
++
++
++def legacy_rows(payload, analyzer):
++    rows = payload.get('results')
++    if not isinstance(rows, list):
++        return []
++    return [r for r in rows if isinstance(r, dict) and r.get('idea') == analyzer]
++
++
++def engine_details(payload, analyzer):
++    payload = payload if isinstance(payload, dict) else {}
++    validation = payload.get('validation')
++    validation = validation if isinstance(validation, dict) else {}
++    facts = payload.get('facts')
++    facts = facts if isinstance(facts, dict) else {}
++    rows = legacy_rows(payload, analyzer)
++    row = rows[0] if len(rows) == 1 else {}
++    response = row.get('response')
++    response = response if isinstance(response, dict) else {}
++    source = validation.get('source')
++    if row.get('execution_kind') == 'real_ollama' and row.get('model_called') is not False:
++        source = 'llm'
++    fallback = source == 'template_fallback' or row.get('rejected_by_guard') is True
++    label = ('Règles automatiques — repli' if fallback else
++             'Explication IA' if source == 'llm' else
++             'Règles / calcul / gabarit' if source == 'rules' else
++             'Moteur non communiqué par le backend')
++    model = response.get('model') or row.get('profile') or payload.get('model') or validation.get('model')
++    model = model[:160] if isinstance(model, str) else ''
++    if analyzer == '1.01' and facts.get('model_sha256') and not facts.get('fallback_reason'):
++        model = model or 'TF-IDF-lignes + régression logistique'
++        if source == 'rules':
++            label = 'Modèle classique — sans explication LLM'
++    latency = row.get('duration_seconds', payload.get('duration_seconds'))
++    if isinstance(latency, bool) or not isinstance(latency, (int, float)) or not math.isfinite(latency) or latency < 0:
++        latency = None
++    review = bool(row.get('human_review_required') or row.get('status') == 'review_required')
++    return {'source': label, 'model': model, 'latency_s': latency,
++            'review_required': review, 'engine': (label + ' · ' + (model or 'modèle non communiqué par le backend'))[:160]}
++
++
++def result_error(payload, analyzer):
++    """Reject explicit failed controls, including the legacy nested contract."""
++    if payload.get('authorizes_execution') is True:
++        return 'execution_contract_refused'
++    if 'validation' in payload:
++        validation = payload['validation']
++        if not isinstance(validation, dict) or any(validation.get(k) is False for k in ('schema_ok', 'references_ok', 'numbers_ok')):
++            return 'backend_validation_failed'
++    if 'results' in payload:
++        rows = legacy_rows(payload, analyzer)
++        if len(rows) != 1 or not isinstance(payload['results'], list) or len(payload['results']) != 1:
++            return 'backend_contract_missing'
++        row = rows[0]
++        if row.get('authorizes_execution') is True:
++            return 'execution_contract_refused'
++        if row.get('status') not in ('review_required', 'completed', 'ok', 'needs_data'):
++            return 'backend_result_rejected'
++        verification = row.get('verification', {})
++        if not isinstance(verification, dict) or any(verification.get(k) is False for k in (
++                'format_valid', 'reference_valid', 'decision_agreement')) or row.get('rejected_by_guard') is True:
++            return 'backend_validation_failed'
++    elif payload.get('status') not in ('ok', 'needs_data', 'error'):
++        return 'backend_contract_missing'
++    return ''
+--- a/devops_portal/console/worker_lock.py
++++ b/devops_portal/console/worker_lock.py
+@@ -4,8 +4,10 @@
+ from django.conf import settings
+ 
+ @contextmanager
+-def worker_lock():
+-    with (settings.RUNTIME / 'worker.lock').open('a+b') as handle:
++def worker_lock(name='worker.lock'):
++    if name not in ('worker.lock', 'delivery-worker.lock'):
++        raise ValueError('invalid_worker_lock_name')
++    with (settings.RUNTIME / name).open('a+b') as handle:
+         handle.seek(0)
+         handle.write(b'0')
+         handle.flush()
+--- /dev/null
++++ b/devops_portal/delivery/management/commands/check_local_readiness.py
+@@ -0,0 +1,59 @@
++"""Local checks only: no token, submission, migration or replay of a job."""
++from datetime import timedelta
++import json
++from urllib.parse import urlsplit
++from urllib.request import ProxyHandler, HTTPRedirectHandler, build_opener
++
++from django.conf import settings
++from django.core.management.base import BaseCommand, CommandError
++from django.db import connection
++from django.db.migrations.executor import MigrationExecutor
++from django.utils import timezone
++from console.models import WorkflowRun
++from delivery.models import ExecutionTicket
++
++
++class NoRedirect(HTTPRedirectHandler):
++    def redirect_request(self, req, fp, code, msg, headers, newurl):
++        return None
++
++
++def backend_health(url):
++    parsed = urlsplit(url)
++    if (parsed.scheme != 'http' or parsed.hostname not in ('127.0.0.1', 'localhost', '::1')
++            or parsed.username or parsed.password or parsed.path not in ('', '/') or parsed.query or parsed.fragment):
++        return 'unsupported_local_url'
++    try:
++        opener = build_opener(ProxyHandler({}), NoRedirect())
++        with opener.open(url.rstrip('/') + '/health/live', timeout=4) as response:
++            if response.geturl() != url.rstrip('/') + '/health/live':
++                return 'unexpected_redirect'
++            data = json.loads(response.read(4096))
++            return 'alive' if response.status == 200 and data.get('status') == 'alive' else 'unexpected_response'
++    except Exception:
++        return 'unavailable'
++
++
++class Command(BaseCommand):
++    help = 'Read local readiness without credentials, migrations or replaying work.'
++
++    def add_arguments(self, parser):
++        parser.add_argument('--network', action='store_true', help='GET local 8005 health only, no token.')
++
++    def handle(self, *args, **options):
++        executor = MigrationExecutor(connection)
++        plan = executor.migration_plan(executor.loader.graph.leaf_nodes())
++        report = {'scope': 'local_windows_demo', 'prototype': True, 'pending_migrations': len(plan),
++                  'network_checked': options['network'], 'backend': 'not_checked',
++                  'authorization': 'personal_session_not_inspected', 'worker_process_liveness': 'not_checked'}
++        if plan:
++            self.stdout.write(json.dumps(report))
++            raise CommandError('Pending migrations: review separately; none applied.')
++        cutoff = timezone.now() - timedelta(minutes=15)
++        report['old_simulation_tickets'] = ExecutionTicket.objects.filter(status__in=('QUEUED', 'RUNNING'), updated_at__lt=cutoff).count()
++        report['old_analysis_runs'] = WorkflowRun.objects.filter(state__in=('planning', 'queued', 'running'), created__lt=cutoff).count()
++        if options['network']:
++            report['backend'] = backend_health(settings.IDP_API)
++        self.stdout.write(json.dumps(report, sort_keys=True))
++        if (options['network'] and report['backend'] != 'alive') or report['old_simulation_tickets'] or report['old_analysis_runs']:
++            raise CommandError('Local checks need attention. Inspect workers/existing runs; never replay an ambiguous POST.')
+--- a/devops_portal/delivery/management/commands/delivery_worker.py
++++ b/devops_portal/delivery/management/commands/delivery_worker.py
+@@ -1,6 +1,7 @@
+ import time
+ from django.core.management.base import BaseCommand
+ from delivery.services.workspace import work_once
++from console.worker_lock import worker_lock
+ 
+ 
+ class Command(BaseCommand):
+@@ -8,8 +9,9 @@
+     def add_arguments(self, parser):
+         parser.add_argument('--once', action='store_true')
+     def handle(self, *args, **options):
+-        while True:
+-            work_once()
+-            if options['once']:
+-                return
+-            time.sleep(1)
++        with worker_lock('delivery-worker.lock'):
++            while True:
++                work_once()
++                if options['once']:
++                    return
++                time.sleep(1)
+--- a/devops_portal/delivery/services/dispatch.py
++++ b/devops_portal/delivery/services/dispatch.py
+@@ -7,6 +7,7 @@
+ from console.identity import owner_for_user
+ from console.models import WorkflowRun as BackendRun
+ from console.services import Backend
++from console.result_contract import engine_details, result_error
+ from workflow.services.pipelines import owned_pipeline
+ from delivery.models import AnalysisRun, Artifact, InterventionProposal, encoded
+ from delivery.registry import SPECS
+@@ -42,6 +43,10 @@
+         item = candidates.first()
+         if item is None:
+             missing.append('Fournir ' + kind + ' pour ce commit et cette exécution.')
++            if spec.identifier == '4.03' and kind == 'METRIC_SERIES':
++                missing.append('La collecte automatique exige trois exécutions antérieures de même dépôt, mode, manifest, statut et parcours de jobs. Une exécution interrompue n’est pas comparée à un parcours complet.')
++            if spec.identifier == '4.09' and kind == 'JOB_TIMINGS':
++                missing.append('Des jobs non exécutés n’ont pas de durée mesurée. Le chemin critique complet reste indisponible ; aucune durée n’est remplacée par zéro.')
+             continue
+         if hashlib.sha256(encoded(item.payload)).hexdigest() != item.sha256:
+             missing.append('Intégrité de la preuve refusée : ' + kind)
+@@ -144,20 +149,12 @@
+                 row.result = {}
+             else:
+                 row.result = payload
+-                legacy = payload.get('results', [])
+-                failed = entry.get('state') != 'completed' or payload.get('status') == 'error' or any(
+-                    r.get('status') in ('blocked', 'error', 'failed') for r in legacy if isinstance(r, dict))
++                contract_error = result_error(payload, row.analyzer)
++                failed = entry.get('state') != 'completed' or payload.get('status') == 'error' or bool(contract_error)
+                 row.status = 'FAILED' if failed else 'NEEDS_DATA' if payload.get('status') == 'needs_data' else 'SUCCEEDED'
+-                validation = payload.get('validation') or {}
+-                if row.status == 'SUCCEEDED' and (not isinstance(validation, dict) or
+-                    any(validation.get(k) is False for k in ('schema_ok', 'references_ok', 'numbers_ok'))):
+-                    row.status, row.error_code = 'FAILED', 'backend_validation_failed'
+-                if not isinstance(validation, dict):
+-                    validation = {}
+-                if not payload.get('status') and not legacy:
+-                    row.status, row.error_code = 'FAILED', 'backend_contract_missing'
+-                source = validation.get('source', 'non renseigné')
+-                model = payload.get('model') or validation.get('model')
+-                row.engine_observed = (str(source) + ' · ' + (str(model) if model else 'modèle non communiqué par le backend'))[:160]
++                row.error_code = contract_error
++                if contract_error == 'execution_contract_refused':
++                    row.result = {}
++                row.engine_observed = engine_details(payload, row.analyzer)['engine']
+     row.save()
+     return row
+--- a/devops_portal/delivery/services/evidence.py
++++ b/devops_portal/delivery/services/evidence.py
+@@ -1,6 +1,7 @@
+ """Evidence collection from stored measurements and the secure Git reader."""
+ import hashlib
+ import re
++from datetime import timedelta
+ from statistics import median
+ from django.core.exceptions import ValidationError
+ from django.utils import timezone
+@@ -77,11 +78,21 @@
+                                 'commit_sha': run.commit.sha, 'output_truncated': job.output_truncated}},
+                 job=job, producer='bounded_pipeline_runner', origin=origin, observed_at=job.finished_at)
+         if job.status in ('FAILED', 'TIMED_OUT'):
+-            # Facts only: an exit code and an exact bounded excerpt are not a causal label.
+-            put(run, 'OBSERVATIONS', {'observations': [{'id': 'job-' + str(job.pk),
+-                'statement': 'Job ' + job.job_key + ' : ' + job.status + '; exit_code=' + str(job.exit_code) + '. ' + job.stderr[:2000],
+-                'observed_at': job.finished_at.isoformat(), 'available_at': job.finished_at.isoformat()}],
+-                'decision_at': job.finished_at.isoformat()}, job=job, producer='bounded_pipeline_runner',
++            # unittest can write its entire traceback to stdout. Keep streams and exact
++            # line bounds separate, with a bounded excerpt, without inferring a cause.
++            observations = [{'id': 'job-' + str(job.pk), 'statement':
++                'Job ' + job.job_key + ' : ' + job.status + '; exit_code=' + str(job.exit_code) + '.',
++                'observed_at': job.finished_at.isoformat(), 'available_at': job.finished_at.isoformat()}]
++            for stream in ('stdout', 'stderr'):
++                text = getattr(job, stream)
++                if text:
++                    excerpt = text[:3000]
++                    observations.append({'id': 'job-' + str(job.pk) + '-' + stream,
++                        'statement': excerpt, 'stream': stream, 'start_line': 1,
++                        'end_line': len(excerpt.splitlines()), 'excerpt_truncated': len(text) > len(excerpt),
++                        'observed_at': job.finished_at.isoformat(), 'available_at': job.finished_at.isoformat()})
++            put(run, 'OBSERVATIONS', {'observations': observations,
++                'decision_at': job.finished_at.isoformat()}, job=job, producer='bounded_pipeline_runner_v2',
+                 origin=origin, observed_at=job.finished_at)
+             emit(run, 'job_failed', 'job_failed:' + str(job.pk), job)
+         if job.stage == 'TESTS' and job.finished_at:
+@@ -95,22 +106,37 @@
+             producer='bounded_pipeline_runner', origin=origin, observed_at=run.finished_at)
+     history = list(PipelineRun.objects.filter(repository=run.repository, mode=run.mode,
+         manifest_sha256=run.manifest_sha256, finished_at__lte=run.finished_at,
+-        started_at__isnull=False, status__in=PIPELINE_TERMINAL).order_by('-finished_at')[:100])
++        started_at__isnull=False, status__in=PIPELINE_TERMINAL).prefetch_related('jobs').order_by('-finished_at')[:100])
+     rows = [{'id': str(r.pk), 'pipeline_type': run.manifest_sha256, 'status':
+              {'SUCCEEDED': 'success', 'CANCELLED': 'cancelled'}.get(r.status, 'failed'),
+              'duration_min': (r.finished_at-r.started_at).total_seconds()/60,
+              'finished_at': r.finished_at.isoformat(), 'available_at': r.finished_at.isoformat()} for r in history]
+     if rows:
++        previous_report = run.evidence.filter(kind='PIPELINE_HISTORY', producer='same_repo_mode_manifest_history_v2').first()
++        reported_at = previous_report.observed_at if previous_report else timezone.now()
++        if reported_at <= run.finished_at:
++            raise ValidationError('report_collection_must_follow_pipeline_completion')
+         put(run, 'PIPELINE_HISTORY', {'runs': rows, 'period_start': min(r.started_at for r in history).isoformat(),
+-            'period_end': run.finished_at.isoformat(), 'decision_at': run.finished_at.isoformat()},
+-            producer='same_repo_mode_manifest_history', origin=origin, observed_at=run.finished_at)
+-    prior = [r for r in history if r.pk != run.pk and r.finished_at < run.started_at]
++            # Backend period is [start, end). This is an interval boundary, NOT
++            # an invented completion time. Decision uses the real collection time.
++            'period_end': (run.finished_at + timedelta(microseconds=1)).isoformat(), 'decision_at': reported_at.isoformat()},
++            producer='same_repo_mode_manifest_history_v2', origin=origin, observed_at=reported_at)
++    def execution_shape(item):
++        return sorted((j.job_key, j.command_id, j.attempt, j.status) for j in item.jobs.all())
++
++    shape = execution_shape(run)
++    prior = [r for r in history if r.pk != run.pk and r.finished_at < run.started_at
++             and r.status == run.status and execution_shape(r) == shape]
+     if run.started_at and len(prior) >= 3:
+-        put(run, 'METRIC_SERIES', {'context': run.manifest_sha256, 'history': [
+-            {'value': (r.finished_at-r.started_at).total_seconds(), 'context': run.manifest_sha256,
++        cohort = hashlib.sha256(encoded([str(run.repository_id), run.mode, run.manifest_sha256, run.status, shape])).hexdigest()
++        put(run, 'METRIC_SERIES', {'context': cohort, 'history': [
++            {'value': (r.finished_at-r.started_at).total_seconds(), 'context': cohort,
+              'available_at': r.finished_at.isoformat()} for r in prior],
+             'observed_value': (run.finished_at-run.started_at).total_seconds(),
+-            'decision_at': run.finished_at.isoformat()}, producer='same_cohort_history', origin=origin, observed_at=run.finished_at)
++            'decision_at': run.finished_at.isoformat(), 'metadata': {'unit': 'seconds', 'cohort_size': len(prior),
++                'matching': 'repository, mode, manifest, terminal status, commands, attempts and job statuses',
++                'limitations': 'Machine load and unrecorded environment changes are not controlled.'}},
++            producer='same_execution_shape_history_v2', origin=origin, observed_at=run.finished_at)
+     emit(run, 'pipeline_completed', 'pipeline_completed')
+     emit(run, 'release_requested', 'release_review')  # Advisory safety review, no deployment.
+ 
+--- a/devops_portal/delivery/templates/delivery/notice.html
++++ b/devops_portal/delivery/templates/delivery/notice.html
+@@ -1 +1 @@
+-{% extends 'delivery/base.html' %}{% block workspace %}<h1>Vérification nécessaire</h1><section><p>{{ message }}</p><a href="{% url 'delivery:dashboard' %}">Retour à vos pipelines</a></section>{% endblock %}
++{% extends 'delivery/base.html' %}{% block workspace %}<h1>Vérification nécessaire</h1><section><p>{{ message }}</p>{% if connect_backend %}<p><a href="{% url 'home' %}">Connexion backend — associer mon jeton personnel</a></p>{% endif %}<a href="{% url 'delivery:dashboard' %}">Retour à vos pipelines</a></section>{% endblock %}
+--- a/devops_portal/delivery/templates/delivery/pipeline.html
++++ b/devops_portal/delivery/templates/delivery/pipeline.html
+@@ -11,12 +11,20 @@
+ {% for row in jobs %}<details><summary>{{ row.job.job_key }} · {{ row.label }} · tentative {{ row.job.attempt }}</summary><p>Code de sortie : {{ row.job.exit_code|default_if_none:'non exécuté' }} · {{ row.job.skip_reason }} {{ row.job.error_summary }}</p>{% if row.job.output_truncated %}<p class="warning">Sortie tronquée : budget dépassé.</p>{% endif %}<pre>{{ row.job.stdout }}
+ {{ row.job.stderr }}</pre></details>{% endfor %}</section>
+ <section id="investigation"><h2>Que s’est-il passé et que vérifier ?</h2><p>Les événements sélectionnent les analyses ; leurs prérequis sont vérifiés avant tout appel. Les causes restent des hypothèses.</p>
+-{% for item in rows %}<article class="card"><small>{{ item.objective }} · {{ item.row.event.kind }}</small><h3>{{ item.row.analyzer }} — {{ item.title }}</h3><p><span class="badge">{{ item.label }}</span> · {{ item.row.engine_observed }}</p><p class="muted">{{ item.limit }}</p>
++{% if not backend_connected %}<p class="warning">Aucun jeton backend associé à cette session. <a href="{% url 'home' %}">Associer mon autorisation personnelle</a> pour demander une analyse. Les projets et résultats existants restent consultables.</p>{% endif %}
++{% for item in rows %}<article class="card"><small>{{ item.objective }} · {{ item.row.event.kind }}</small><h3>{{ item.row.analyzer }} — {{ item.title }}</h3><p><span class="badge">{{ item.label }}</span> · {% if item.row.result %}{{ item.card.engine }}{% else %}{{ item.row.engine_observed }}{% endif %}</p><p class="muted">{{ item.limit }}</p>
+ {% for missing in item.row.missing %}<p class="warning">{{ missing }}</p>{% endfor %}
+-{% if item.row.status == 'READY' %}<form method="post" action="{% url 'delivery:submit' item.row.pk %}">{% csrf_token %}<button>Demander cette analyse</button></form>{% endif %}
++{% if item.row.status == 'READY' %}{% if backend_connected %}<form method="post" action="{% url 'delivery:submit' item.row.pk %}">{% csrf_token %}<button>Demander cette analyse</button></form>{% else %}<a href="{% url 'home' %}">Connecter le backend pour analyser</a>{% endif %}{% endif %}
+ {% if item.row.status == 'QUEUED' or item.row.status == 'RUNNING' %}<p>Analyse en attente du worker backend ou en cours. Actualisez les résultats pour suivre son avancement.</p>{% endif %}
+ {% if item.row.error_code %}<p class="warning">Analyse non disponible : {{ item.row.error_code }}. Vérifiez l’autorisation et le service backend ; ne relancez pas une soumission dont le résultat est incertain.</p>{% endif %}
+-{% if item.row.result %}<strong>{{ item.card.source }}</strong><p>{{ item.card.summary }}</p>{% for fact in item.card.facts %}<p><strong>{{ fact.name }} :</strong> {{ fact.value }}</p>{% endfor %}{% for candidate in item.card.candidates %}<p>Lignes {{ candidate.start_line }}–{{ candidate.end_line }} · score {{ candidate.score|floatformat:3 }}</p><pre>{{ candidate.excerpt }}</pre>{% endfor %}{% for caveat in item.card.caveats %}<p class="muted">{{ caveat }}</p>{% endfor %}<details><summary>Résultat complet et contrôles du backend</summary><pre>{{ item.row.result }}</pre></details>{% endif %}
++{% if item.row.result %}<strong>{{ item.card.source }}</strong>
++{% if item.card.latency_s != None %}<p>Durée de l’analyse backend : {{ item.card.latency_s|floatformat:2 }} s (distincte de la durée du pipeline).</p>{% endif %}
++<p>{{ item.card.summary }}</p>{% if item.card.notice %}<p class="warning">{{ item.card.notice }}</p>{% endif %}
++{% for fact in item.card.facts %}<p><strong>{{ fact.name }} :</strong> {{ fact.value }}</p>{% endfor %}
++{% if item.card.observations %}<h4>Observations fournies à l’analyse</h4>{% for observation in item.card.observations %}<pre>{{ observation }}</pre>{% endfor %}{% endif %}
++{% if item.card.log_signals %}<h4>Messages d’erreur explicites du log</h4><p>Repérage textuel par règles, présenté séparément du classement statistique. Ces extraits ne prouvent pas une cause.</p>{% for signal in item.card.log_signals %}<p>Lignes {{ signal.start_line }}–{{ signal.end_line }}</p><pre>{{ signal.excerpt }}</pre>{% endfor %}{% endif %}
++{% if item.card.candidates %}<h4>Classement original du modèle de passages</h4>{% for candidate in item.card.candidates %}<p>Lignes {{ candidate.start_line }}–{{ candidate.end_line }} · score de classement {{ candidate.score|floatformat:3 }}</p><pre>{{ candidate.excerpt }}</pre>{% endfor %}{% endif %}
++{% for caveat in item.card.caveats %}<p class="muted">{{ caveat }}</p>{% endfor %}<details><summary>Résultat complet et contrôles du backend</summary><pre>{{ item.row.result }}</pre></details>{% endif %}
+ <div class="proofs">{% for id in item.row.evidence_ids %}<a href="{% url 'delivery:evidence' id %}">Preuve {{ forloop.counter }}</a>{% endfor %}</div></article>{% empty %}<p>Aucune analyse préparée pour le moment. Les événements apparaissent lorsque les données sont collectées.</p>{% endfor %}</section>
+ <section id="proofs"><h2>Faits et preuves traçables</h2>{% for item in evidence %}<p><a href="{% url 'delivery:evidence' item.pk %}">{{ item.kind }}</a> · {{ item.origin }} · {{ item.producer }}<br><span class="small-id">SHA256 {{ item.sha256 }}</span></p>{% empty %}<p>Aucune preuve collectée.</p>{% endfor %}<details><summary>Importer un rapport disponible</summary><p>JSON public uniquement. Indiquez la date réelle et signalez les données synthétiques. Un import utilisateur n’est pas une preuve vérifiée indépendamment.</p><form method="post" action="{% url 'delivery:upload' run.pk %}">{% csrf_token %}{{ evidence_form.as_p }}<button>Enregistrer la preuve</button></form></details></section>
+ <section id="actions"><h2>Propositions d’intervention</h2><p>Aucune proposition n’autorise ni ne déclenche une exécution. Les contrôles 2.01 et 2.08 sont consultatifs.</p>{% for item in interventions %}<p>{{ item.title }} — revue humaine requise · <a href="{% url 'delivery:evidence' item.action_artifact_id %}">Preuve de la proposition</a></p>{% empty %}<p>Aucune intervention proposée.</p>{% endfor %}<details><summary>Soumettre une proposition à l’analyse</summary><form method="post" action="{% url 'delivery:intervention' run.pk %}">{% csrf_token %}{{ proposal_form.as_p }}<button>Enregistrer sans exécuter</button></form></details></section>
+--- /dev/null
++++ b/devops_portal/delivery/test_readiness.py
+@@ -0,0 +1,248 @@
++"""Local readiness regression tests. Git demos are synthetic; HTTP is mocked.
++
++No LogChunks evaluation partition is read and no live database is opened.
++"""
++from copy import deepcopy
++from datetime import timedelta
++from io import StringIO
++from pathlib import Path
++from tempfile import TemporaryDirectory
++from unittest import TestCase as UnitTestCase
++from unittest.mock import patch
++import json
++
++from django.core.management import call_command, CommandError
++from django.test import TestCase, override_settings
++from django.utils import timezone
++from console.presentation import cards, explicit_log_signals
++from console.result_contract import engine_details, result_error
++from console.worker_lock import worker_lock
++from console.services import BackendError
++from delivery.models import AnalysisRun
++from delivery.services.dispatch import sync_analysis
++from delivery.services.evidence import collect_finished
++from delivery.management.commands.check_local_readiness import backend_health
++from delivery import tests as existing
++
++
++def legacy(idea='4.04'):
++    return {'authorizes_execution': False, 'results': [{'idea': idea, 'status': 'review_required',
++        'execution_kind': 'real_ollama', 'profile': 'reported-model', 'duration_seconds': 25.04,
++        'authorizes_execution': False, 'human_review_required': True,
++        'verification': {'format_valid': True, 'reference_valid': True, 'decision_agreement': True},
++        'proposal': {'reason': 'Measured summary'}}]}
++
++
++class MetadataTests(UnitTestCase):
++    def test_legacy_llm_and_latency_are_not_lost(self):
++        card = cards({'4.04': {'result': legacy()}})[0]
++        self.assertEqual(card['source'], 'Explication IA')
++        self.assertEqual(card['model'], 'reported-model')
++        self.assertEqual(card['latency_s'], 25.04)
++        self.assertTrue(card['review_required'])
++
++    def test_configured_profile_alone_does_not_prove_execution(self):
++        data = legacy()
++        del data['results'][0]['execution_kind']
++        self.assertNotEqual(engine_details(data, '4.04')['source'], 'Explication IA')
++
++    def test_rejected_llm_is_visible_as_fallback(self):
++        data = legacy()
++        data['results'][0]['rejected_by_guard'] = True
++        self.assertIn('repli', engine_details(data, '4.04')['source'])
++        self.assertEqual(result_error(data, '4.04'), 'backend_validation_failed')
++
++    def test_wrong_analyzer_is_not_displayed_as_observed_engine(self):
++        self.assertEqual(result_error(legacy('4.03'), '4.04'), 'backend_contract_missing')
++        self.assertEqual(engine_details(legacy('4.03'), '4.04')['model'], '')
++
++    def test_nested_failed_guards_and_execution_are_rejected(self):
++        for field in ('format_valid', 'reference_valid', 'decision_agreement'):
++            data = legacy()
++            data['results'][0]['verification'][field] = False
++            self.assertEqual(result_error(data, '4.04'), 'backend_validation_failed')
++        data = legacy()
++        data['results'][0]['authorizes_execution'] = True
++        self.assertEqual(result_error(data, '4.04'), 'execution_contract_refused')
++
++    def test_malformed_legacy_fails_closed(self):
++        for value in (None, 'invalid', {}, [None], [], [{'idea': '4.04', 'status': 'unknown'}]):
++            self.assertTrue(result_error({'results': value}, '4.04'))
++
++    def test_invalid_hybrid_guards_are_rejected(self):
++        for value in ('invalid', [], None, {'references_ok': False}, {'numbers_ok': False}):
++            self.assertEqual(result_error({'status': 'ok', 'validation': value}, '1.01'), 'backend_validation_failed')
++
++    def test_literal_signals_preserve_statistical_ranking(self):
++        log = 'test start\nFile test_app.py\n  assert add(2,3) == 5\nAssertionError: -1 != 5\nRan 1 test\n'
++        payload = {'status': 'ok', 'facts': {'log': log, 'model_sha256': 'a'*64,
++            'candidates': [{'excerpt': 'File test_app.py', 'score': .99, 'start_line': 2, 'end_line': 2}]},
++            'validation': {'source': 'rules'}}
++        original = deepcopy(payload)
++        card = cards({'1.01': {'result': payload}})[0]
++        self.assertEqual(payload, original)
++        self.assertEqual(card['candidates'], original['facts']['candidates'])
++        self.assertIn('sans explication LLM', card['source'])
++        self.assertIn('AssertionError', card['log_signals'][0]['excerpt'])
++        for signal in card['log_signals']:
++            self.assertEqual(signal['excerpt'], '\n'.join(log.splitlines()[signal['start_line']-1:signal['end_line']]))
++
++    def test_no_invented_error_marker(self):
++        self.assertEqual(explicit_log_signals('A passing test\nRan 1 test\nOK'), [])
++        self.assertLessEqual(len(explicit_log_signals('ERROR: x\n'*50000)), 3)
++
++    def test_empty_root_cause_is_not_a_diagnosis(self):
++        card = cards({'2.02': {'result': {'status': 'ok', 'analysis': {}, 'facts': {
++            'candidate_services': [], 'candidate_types': [], 'observations': [{'statement': 'AssertionError'}]}}}})[0]
++        self.assertTrue(card['no_conclusion'])
++        self.assertIn('aucune cause', card['summary'])
++        self.assertEqual(card['observations'], ['AssertionError'])
++
++    def test_remote_health_urls_not_requested(self):
++        with patch('delivery.management.commands.check_local_readiness.build_opener') as opener:
++            self.assertEqual(backend_health('https://example.com'), 'unsupported_local_url')
++            self.assertEqual(backend_health('http://user:password@localhost:8005'), 'unsupported_local_url')
++            opener.assert_not_called()
++
++    def test_health_failure_does_not_leak_exception_content(self):
++        with patch('delivery.management.commands.check_local_readiness.build_opener', side_effect=RuntimeError('sensitive details')):
++            self.assertEqual(backend_health('http://127.0.0.1:8005'), 'unavailable')
++
++    def test_worker_lock_has_a_closed_allowlist(self):
++        with self.assertRaises(ValueError):
++            with worker_lock('../not-allowed'):
++                self.fail('Unsafe lock accepted')
++
++    def test_duplicate_delivery_worker_is_refused(self):
++        with TemporaryDirectory() as directory, override_settings(RUNTIME=Path(directory)):
++            with worker_lock('delivery-worker.lock'):
++                with self.assertRaises(OSError):
++                    with worker_lock('delivery-worker.lock'):
++                        self.fail('Second worker lock acquired')
++
++
++class ReadinessIntegrationTests(TestCase):
++    # Reuse existing real Git fixture setup and journey helpers, not its test methods.
++    @classmethod
++    def setUpClass(cls):
++        super().setUpClass()
++        cls.fixture = TemporaryDirectory()
++        cls.addClassCleanup(cls.fixture.cleanup)
++        cls.fixture_path = Path(cls.fixture.name) / 'source'
++        cls.shas = existing.build_fixture(cls.fixture_path)
++    setUpTestData = classmethod(existing.WorkspaceTests.setUpTestData.__func__)
++    setUp = existing.WorkspaceTests.setUp
++    new = existing.WorkspaceTests.new
++    finish = existing.WorkspaceTests.finish
++    ready = existing.WorkspaceTests.ready
++    authorize = existing.WorkspaceTests.authorize
++
++    def test_observations_include_actual_stdout_failure(self):
++        run = self.finish()
++        artifact = run.evidence.get(kind='OBSERVATIONS')
++        observations = artifact.payload['observations']
++        self.assertTrue(any('AssertionError: -1 != 5' in o['statement'] for o in observations))
++        job = run.jobs.get(job_key='tests')
++        for observation in observations:
++            if 'stream' in observation:
++                self.assertTrue(getattr(job, observation['stream']).startswith(observation['statement']))
++        self.assertEqual(artifact.producer, 'bounded_pipeline_runner_v2')
++
++    def test_current_run_included_in_backend_cohort_and_collection_idempotent(self):
++        from delivery_agents.operations import compute
++        run = self.finish()
++        artifact = run.evidence.get(kind='PIPELINE_HISTORY')
++        result = compute('4.04', artifact.payload)
++        cohort = result['data']['cohorts'][run.manifest_sha256]
++        self.assertEqual(cohort['count'], 1)
++        self.assertEqual(cohort['statuses']['failed'], 1)
++        self.assertEqual(result['data']['other_counts'].get('outside_period', 0), 0)
++        count = run.evidence.count()
++        collect_finished(self.alice, run.pk)
++        self.assertEqual(run.evidence.count(), count)
++
++    def test_anomaly_does_not_compare_aborted_to_complete_runs(self):
++        for _ in range(3): self.finish(healthy=True)
++        failed = self.finish()
++        self.assertFalse(failed.evidence.filter(kind='METRIC_SERIES').exists())
++        self.assertIn('trois exécutions', ' '.join(AnalysisRun.objects.get(event__pipeline=failed, analyzer='4.03').missing))
++        healthy = self.finish(healthy=True)
++        metrics = healthy.evidence.get(kind='METRIC_SERIES').payload
++        self.assertEqual(len(metrics['history']), 3)
++        self.assertEqual(metrics['metadata']['cohort_size'], 3)
++        self.assertTrue(all(x['available_at'] < healthy.started_at.isoformat() for x in metrics['history']))
++
++    def test_absent_authorization_has_direct_link_and_no_submission(self):
++        row = self.ready()
++        with patch('console.services.Backend.catalog') as catalog:
++            response = self.client.post(f'/workspace/analyses/{row.pk}/submit/')
++        self.assertEqual(response.status_code, 403)
++        self.assertContains(response, 'Aucune autorisation backend utilisable', status_code=403)
++        self.assertContains(response, 'Connexion backend', status_code=403)
++        catalog.assert_not_called()
++
++    def test_backend_failures_have_distinct_messages(self):
++        row = self.ready()
++        self.authorize()
++        for code, status, text in [('backend_unavailable', None, 'ne répond pas'),
++                ('backend_unauthorized', 401, 'refuse le jeton'),
++                ('backend_operator_role_required', 403, 'refuse cette opération'),
++                ('backend_rate_limited', 429, 'limite temporairement')]:
++            with self.subTest(code=code), patch('console.services.Backend.catalog', side_effect=BackendError(code, status)):
++                response = self.client.post(f'/workspace/analyses/{row.pk}/submit/')
++                self.assertContains(response, text, status_code=status or 503)
++                self.assertNotContains(response, existing.TOKEN, status_code=status or 503)
++        row.refresh_from_db()
++        self.assertIsNone(row.backend_run_id)
++
++    def test_llm_metadata_rendered_for_existing_stored_results_without_rewrite(self):
++        run = self.finish()
++        row = AnalysisRun.objects.get(event__pipeline=run, analyzer='4.04')
++        row.result, row.status = legacy(), 'SUCCEEDED'
++        row.save()
++        before = row.updated_at
++        response = self.client.get(f'/workspace/pipelines/{run.pk}/')
++        self.assertContains(response, 'Explication IA')
++        self.assertContains(response, 'reported-model')
++        self.assertContains(response, 'revue humaine requise')
++        row.refresh_from_db()
++        self.assertEqual(row.updated_at, before)
++
++    def test_lack_of_cause_and_untrusted_observations_render_safely(self):
++        run = self.finish()
++        row = AnalysisRun.objects.get(event__pipeline=run, analyzer='2.02')
++        row.status = 'SUCCEEDED'
++        row.result = {'status': 'ok', 'facts': {'candidate_services': [], 'candidate_types': [],
++            'observations': [{'statement': '<script>alert(1)</script>'}]}, 'validation': {'source': 'rules'}}
++        row.save()
++        response = self.client.get(f'/workspace/pipelines/{run.pk}/')
++        self.assertContains(response, 'aucune cause identifiée')
++        self.assertContains(response, '&lt;script&gt;')
++        self.assertNotContains(response, '<script>alert(1)</script>')
++
++    def test_nested_guard_failure_cannot_be_marked_succeeded(self):
++        from console.models import WorkflowRun
++        from console.identity import owner_for_user
++        run = self.finish()
++        row = AnalysisRun.objects.get(event__pipeline=run, analyzer='4.04')
++        data = legacy()
++        data['results'][0]['verification']['reference_valid'] = False
++        row.backend_run = WorkflowRun.objects.create(owner=owner_for_user(self.alice), stage='ci', mode='demo',
++            state='completed', results={'4.04': {'state': 'completed', 'result': data}})
++        row.status = 'QUEUED'
++        row.save()
++        sync_analysis(row)
++        self.assertEqual(row.status, 'FAILED')
++        self.assertEqual(row.error_code, 'backend_validation_failed')
++
++    def test_readiness_does_not_call_network_by_default(self):
++        stdout = StringIO()
++        with patch('delivery.management.commands.check_local_readiness.backend_health') as health:
++            call_command('check_local_readiness', stdout=stdout)
++        health.assert_not_called()
++        self.assertEqual(json.loads(stdout.getvalue())['authorization'], 'personal_session_not_inspected')
++
++    def test_readiness_reports_unavailable_backend(self):
++        with patch('delivery.management.commands.check_local_readiness.backend_health', return_value='unavailable'):
++            with self.assertRaises(CommandError):
++                call_command('check_local_readiness', network=True, stdout=StringIO())
+--- a/devops_portal/delivery/views.py
++++ b/devops_portal/delivery/views.py
+@@ -31,8 +31,8 @@
+     return {'objectives': OBJECTIVES.items(), **kwargs}
+ 
+ 
+-def notice(request, text, status=400):
+-    return render(request, 'delivery/notice.html', context(message=text), status=status)
++def notice(request, text, status=400, connect=False):
++    return render(request, 'delivery/notice.html', context(message=text, connect_backend=connect), status=status)
+ 
+ 
+ @django_identity
+@@ -76,14 +76,15 @@
+     for row in AnalysisRun.objects.filter(event__pipeline=run).select_related('event').order_by('analyzer', 'created_at'):
+         spec = SPECS[row.analyzer]
+         rendered = cards({row.analyzer: {'state': row.status, 'result': row.result}})[0]
+-        if row.result and not isinstance(row.result.get('validation'), dict):
+-            rendered['source'] = 'Moteur non communiqué par le backend'
+         rows.append({'row': row, 'title': title(row.analyzer), 'objective': OBJECTIVES[spec.objective],
+-                     'label': LABELS[row.status], 'limit': spec.limit, 'card': rendered})
++                     'label': ('Terminé — aucune cause identifiée' if row.status == 'SUCCEEDED' and rendered.get('no_conclusion')
++                               else 'Terminé — revue humaine requise' if row.status == 'SUCCEEDED' and rendered.get('review_required')
++                               else LABELS[row.status]), 'limit': spec.limit, 'card': rendered})
+     return render(request, 'delivery/pipeline.html', context(run=run, status=LABELS[run.status], jobs=jobs, rows=rows,
+         evidence=run.evidence.order_by('-created_at')[:100], evidence_form=EvidenceForm(initial={'observed_at': timezone.now()}),
+         proposal_form=ProposalForm(), interventions=run.interventions.all(), events=run.events.order_by('created_at'),
+-        ticket=ExecutionTicket.objects.filter(pipeline=run).first()))
++        ticket=ExecutionTicket.objects.filter(pipeline=run).first(),
++        backend_connected=bool(request.session.get('backend_authorization'))))
+ 
+ 
+ @django_identity
+@@ -147,8 +148,15 @@
+                            event__pipeline__repository__project__owner_key__isnull=True)
+     try:
+         submit_analysis(request.user, request.session, pk)
+-    except (AuthorizationUnavailable, BackendError):
+-        return notice(request, 'Autorisation backend absente, expirée ou service indisponible. Vos projets restent accessibles. Connectez votre jeton depuis l’accueil.', status=403)
++    except AuthorizationUnavailable:
++        return notice(request, 'Aucune autorisation backend utilisable dans cette session. Associez votre jeton personnel depuis Connexion backend. Vos projets restent accessibles.', status=403, connect=True)
++    except BackendError as exc:
++        message = {
++            401: 'Le serveur 8005 refuse le jeton : il est invalide, expiré ou révoqué. Associez un jeton personnel valide.',
++            403: 'Le serveur 8005 refuse cette opération pour votre autorisation. Un rôle autorisé par le backend est nécessaire ; aucun droit n’est accordé localement.',
++            429: 'Le serveur 8005 limite temporairement les requêtes. Attendez avant de réessayer ; aucune analyse n’a été soumise par cette demande.',
++        }.get(exc.status_code, 'Le serveur d’analyse 8005 ne répond pas correctement. Vérifiez le service avant de réessayer. Votre connexion Django et vos projets restent accessibles.')
++        return notice(request, message, status=exc.portal_status, connect=exc.status_code in (401, 403))
+     except (ValidationError, ValueError):
+         return notice(request, 'Analyse non lancée : complétez les preuves indiquées ou vérifiez le contenu fourni.')
+     return redirect('delivery:pipeline', pk=row.event.pipeline_id)
+--- /dev/null
++++ b/devops_portal/README-local-demo.md
+@@ -0,0 +1,90 @@
++# Démonstration locale Windows — prototype consultatif
++
++Cible choisie : un seul PC Windows, portail lié à `127.0.0.1:8006` et backend
++Ubuntu/WSL sur `127.0.0.1:8005`. Ce guide n'autorise pas une exposition publique.
++Le serveur Django de développement reste réservé à cette démonstration.
++
++## Démarrage après application validée du diff
++
++Depuis la racine du projet :
++
++```powershell
++wsl.exe -d Ubuntu --cd /mnt/c/Users/chams/OneDrive/Bureau/projetPIDEV/Intelligent_Delivery_Platform_DevOps -- .venv-wsl/bin/python -B -m model_workflow.start_presentation_service
++& .\devops_portal\.venv\Scripts\python.exe -B .\devops_portal\manage.py check_local_readiness --network
++.\devops_portal\start_local.ps1
++```
++
++Le lanceur refuse un port 8006 déjà utilisé. Ne pas lancer un second portail
++par-dessus le premier. Il ne migre plus la base automatiquement et démarre
++les deux workers. Chaque worker dispose de son verrou local distinct.
++Un échec de la vérification des migrations exige une décision séparée.
++Aucune installation n'est nécessaire pour ce lot.
++
++Dans le navigateur, se connecter avec son compte Django, puis associer son
++jeton personnel sur la page « Connexion backend ». La connexion Django ne
++donne aucun rôle 8005. Un jeton viewer ne devient pas operator. Une reconnexion
++Django nécessite de réassocier l'autorisation backend.
++
++Le diagnostic local ne lit pas les jetons. Il contrôle les migrations en
++attente, les demandes anciennes et, avec `--network`, la santé du backend.
++Il ne prouve ni la présence des processus workers ni la validité d'un jeton.
++Les demandes de plus de 15 minutes sont signalées, jamais rejouées.
++
++## Recette manuelle
++
++1. Conserver un exemplaire local de la base via l'API SQLite backup et vérifier
++   `PRAGMA integrity_check`. Ne pas partager cette sauvegarde : elle contient
++   les sessions serveur. Ne pas écraser la base ouverte pour tester une restauration.
++2. Utiliser un dépôt créé par `seed_delivery_demo --username <compte>`.
++   Les commits `healthy`, `regression`, `fixed` doivent donner respectivement
++   SUCCEEDED, FAILED, SUCCEEDED. Ne pas modifier leurs fichiers pour simuler
++   un autre commit : le runner lit le SHA sélectionné.
++3. Sur `regression`, vérifier l'assertion exacte dans JOB_LOG et OBSERVATIONS,
++   et les étapes suivantes SKIPPED. Les messages « build »/« delivery » de cette
++   fixture restent des opérations de démonstration, pas un build applicatif
++   complet ni un déploiement.
++4. Exécuter 1.01 : les indices textuels explicites et les candidats TF-IDF sont
++   séparés. Le score TF-IDF n'est pas une probabilité de diagnostic.
++5. Exécuter 2.02 : si aucune cause n'est proposée, l'écran doit le dire. Les
++   logs supplémentaires ne garantissent pas que l'analyseur produira une cause.
++6. Exécuter 4.04 : le run courant doit être inclus dans un NOUVEAU rapport.
++   Les anciennes preuves/réponses restent inchangées. Les annulations sont
++   séparées des échecs pour le taux d'échec.
++7. Pour 4.03, produire au moins trois runs antérieurs de même statut et parcours
++   de jobs avant le run à analyser. Un run interrompu n'est pas comparé aux
++   runs complets. Le contexte matériel n'étant pas mesuré, cette comparaison
++   reste exploratoire.
++8. Vérifier 4.09 sur un run complet : pas de durées inventées pour les jobs
++   SKIPPED d'un run en échec. Un seul échantillon demeure peu fiable.
++9. Vérifier les badges IA à partir des réponses effectivement enregistrées,
++   le modèle et la latence d'analyse distincte de la durée du pipeline.
++10. Tester une session sans jeton, un jeton refusé, une indisponibilité backend
++    et l'accès d'un autre compte aux ressources du premier. Vérifier les liens
++    et l'absence de secrets dans les captures et logs.
++
++## Reproduction des tests sur le code appliqué
++
++```powershell
++& .\devops_portal\.venv\Scripts\python.exe -B .\devops_portal\manage.py test workflow console delivery --settings=delivery.review_settings -v 2
++& .\devops_portal\.venv\Scripts\python.exe -B .\devops_portal\manage.py makemigrations --check --dry-run --settings=delivery.review_settings
++```
++
++Les tests réseau sont simulés explicitement. Ils ne qualifient pas Ollama,
++les modèles ou les permissions réelles du backend. La recette navigateur
++avec le jeton personnel reste nécessaire après application.
++
++## Limites conservées
++
++- Les données absentes restent absentes : couverture, reruns comparables,
++  historique d'incidents, dépendances et IaC nécessitent leurs vraies preuves.
++- Le connecteur 3.06 reste désactivé. Ce lot n'autorise aucun chemin client
++  envoyé au backend et n'ouvre pas le test fermé de 21 exemples 1.01.
++- Aucune garantie nouvelle de précision des modèles ; aucun fine-tuning.
++- Une analyse interrompue ou un POST ambigu exige une inspection du job
++  existant. Aucun mécanisme ne resoumet automatiquement une analyse.
++- Les anciens résultats n'ont pas été recalculés et leur statut en base n'a
++  pas été réécrit. Les métadonnées d'affichage peuvent être relues sans mutation.
++- Production multi-utilisateur : serveur WSGI approprié, HTTPS, stockage de
++  secrets, anti-bruteforce, politique de sauvegarde/restauration, supervision,
++  déploiement automatisé et tests sur données réelles restent un chantier
++  distinct. Ne pas exposer ce prototype directement sur Internet.
+--- a/devops_portal/start_local.ps1
++++ b/devops_portal/start_local.ps1
+@@ -3,12 +3,18 @@
+ $portalPython = Join-Path $portalRoot '.venv/Scripts/python.exe'
+ $portalManage = Join-Path $portalRoot 'manage.py'
+ if (-not (Test-Path -LiteralPath $portalPython)) { throw 'Create the virtual environment using README.md first.' }
+-& $portalPython $portalManage migrate --noinput
+-if ($LASTEXITCODE -ne 0) { throw 'Migration failed' }
++# Read-only migration check. Applying a migration needs a reviewed decision.
++& $portalPython -B $portalManage migrate --check
++if ($LASTEXITCODE -ne 0) { throw 'Pending migrations: review and back up SQLite before applying them separately.' }
++& $portalPython -B $portalManage check
++if ($LASTEXITCODE -ne 0) { throw 'Django system check failed.' }
+ $portalSocket = New-Object System.Net.Sockets.TcpClient
+ try { $portalSocket.Connect('127.0.0.1', 8006); $portalInUse = $true } catch { $portalInUse = $false } finally { $portalSocket.Dispose() }
+ if ($portalInUse) { throw 'Port 8006 is already used. No second server started.' }
+ # The worker itself holds an OS lock; querying other processes is unnecessary.
+ Start-Process -FilePath $portalPython -ArgumentList ('"' + $portalManage + '" runserver 127.0.0.1:8006 --noreload') -WorkingDirectory $portalRoot -WindowStyle Hidden -RedirectStandardOutput (Join-Path $portalRoot 'runtime/server.out.log') -RedirectStandardError (Join-Path $portalRoot 'runtime/server.err.log')
+ Start-Process -FilePath $portalPython -ArgumentList ('"' + $portalManage + '" portal_worker') -WorkingDirectory $portalRoot -WindowStyle Hidden -RedirectStandardOutput (Join-Path $portalRoot 'runtime/worker.out.log') -RedirectStandardError (Join-Path $portalRoot 'runtime/worker.err.log')
++Start-Process -FilePath $portalPython -ArgumentList ('"' + $portalManage + '" delivery_worker') -WorkingDirectory $portalRoot -WindowStyle Hidden -RedirectStandardOutput (Join-Path $portalRoot 'runtime/delivery-worker.out.log') -RedirectStandardError (Join-Path $portalRoot 'runtime/delivery-worker.err.log')
++& $portalPython -B $portalManage check_local_readiness --network
++if ($LASTEXITCODE -ne 0) { Write-Warning 'Some services or execution states need attention. No credentials are associated automatically.' }
+ Write-Output 'Local prototype: http://127.0.0.1:8006 ; logs: devops_portal/runtime/'

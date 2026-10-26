@@ -1,0 +1,81 @@
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Found 41 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: staticfiles
+  Apply all migrations: auth, ci_integration, console, contenttypes, delivery, prototype_lab, sessions, supervisor, workflow
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0001_initial... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying workflow.0001_initial... OK
+  Applying workflow.0002_pipeline_runs... OK
+  Applying ci_integration.0001_initial... OK
+  Applying console.0001_initial... OK
+  Applying delivery.0001_evidence_workflow... OK
+  Applying delivery.0002_alter_artifact_kind... OK
+  Applying prototype_lab.0001_initial... OK
+  Applying sessions.0001_initial... OK
+  Applying supervisor.0001_initial... OK
+  Applying workflow.0003_alter_jobrun_command_id...test_anonymous_denied (prototype_lab.tests.LabTests.test_anonymous_denied) ... ok
+test_csrf_enforced (prototype_lab.tests.LabTests.test_csrf_enforced) ... ok
+test_dashboard_read_only (prototype_lab.tests.LabTests.test_dashboard_read_only) ... ok
+test_details_six_requirements (prototype_lab.tests.LabTests.test_details_six_requirements) ... ok
+test_drift_boolean_mapping_passes_existing_guard (prototype_lab.tests.LabTests.test_drift_boolean_mapping_passes_existing_guard) ... ok
+test_exact_selected_ids (prototype_lab.tests.LabTests.test_exact_selected_ids) ... ok
+test_existing_registry_preserved (prototype_lab.tests.LabTests.test_existing_registry_preserved) ... ok
+test_invalid_coverage_lines_refused (prototype_lab.tests.LabTests.test_invalid_coverage_lines_refused) ... ok
+test_invalid_output_rejected (prototype_lab.tests.LabTests.test_invalid_output_rejected) ... ok
+test_main_portal_cannot_enable_helper (prototype_lab.tests.LabTests.test_main_portal_cannot_enable_helper) ... ok
+test_memory_retrieval_owner_scoped (prototype_lab.tests.LabTests.test_memory_retrieval_owner_scoped) ... ok
+test_missing_1_01 (prototype_lab.tests.LabTests.test_missing_1_01) ... ok
+test_missing_1_02 (prototype_lab.tests.LabTests.test_missing_1_02) ... ok
+test_missing_1_04 (prototype_lab.tests.LabTests.test_missing_1_04) ... ok
+test_missing_1_07 (prototype_lab.tests.LabTests.test_missing_1_07) ... ok
+test_missing_2_01 (prototype_lab.tests.LabTests.test_missing_2_01) ... ok
+test_missing_2_02 (prototype_lab.tests.LabTests.test_missing_2_02) ... ok
+test_missing_2_03 (prototype_lab.tests.LabTests.test_missing_2_03) ... ok
+test_missing_2_08 (prototype_lab.tests.LabTests.test_missing_2_08) ... ok
+test_missing_3_03 (prototype_lab.tests.LabTests.test_missing_3_03) ... ok
+test_missing_3_04 (prototype_lab.tests.LabTests.test_missing_3_04) ... ok
+test_missing_3_05 (prototype_lab.tests.LabTests.test_missing_3_05) ... ok
+test_missing_3_06 (prototype_lab.tests.LabTests.test_missing_3_06) ... ok
+test_missing_4_02 (prototype_lab.tests.LabTests.test_missing_4_02) ... ok
+test_missing_4_03 (prototype_lab.tests.LabTests.test_missing_4_03) ... ok
+test_missing_4_04 (prototype_lab.tests.LabTests.test_missing_4_04) ... ok
+test_missing_4_09 (prototype_lab.tests.LabTests.test_missing_4_09) ... ok
+test_missing_input_blocked (prototype_lab.tests.LabTests.test_missing_input_blocked) ... ok
+test_model_page_does_not_infer (prototype_lab.tests.LabTests.test_model_page_does_not_infer) ... ok
+test_no_permission_refused (prototype_lab.tests.LabTests.test_no_permission_refused) ... ok
+test_ordinary_get_never_runs (prototype_lab.tests.LabTests.test_ordinary_get_never_runs) ... ok
+test_other_owner_cannot_read (prototype_lab.tests.LabTests.test_other_owner_cannot_read) ... ok
+test_pages_work (prototype_lab.tests.LabTests.test_pages_work) ... ok
+test_partial_does_not_promote_missing_probability (prototype_lab.tests.LabTests.test_partial_does_not_promote_missing_probability) ... ok
+test_process_timeout_visible (prototype_lab.tests.LabTests.test_process_timeout_visible) ... ok
+test_profiles_four_models_four_roles (prototype_lab.tests.LabTests.test_profiles_four_models_four_roles) ... ok
+test_replaced_idea_not_in_current_lab (prototype_lab.tests.LabTests.test_replaced_idea_not_in_current_lab) ... ok
+test_replacement_engines_do_not_submit_or_train (prototype_lab.tests.LabTests.test_replacement_engines_do_not_submit_or_train) ... ok
+test_result_and_replay (prototype_lab.tests.LabTests.test_result_and_replay) ... ok
+test_unknown_command_rejected (prototype_lab.tests.LabTests.test_unknown_command_rejected) ... ok
+test_unknown_quote_refused (prototype_lab.tests.LabTests.test_unknown_quote_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 41 tests in 2.018s
+
+OK
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+ OK
+System check identified no issues (0 silenced).

@@ -1,0 +1,7 @@
+{
+  "error": "RuntimeError: Prompt Compress-1 is 4725>4096; refusing truncation",
+  "rows_generated": 0,
+  "stage": "preflight",
+  "status": "failed",
+  "traceback": "Traceback (most recent call last):\n  File \"/kaggle/working/training_kaggle/evaluate_localization_ranking_test_hf.py\", line 138, in run\n    raise RuntimeError(f\"Prompt {row['incident_id']} is {length}>{MAX_PROMPT_TOKENS}; refusing truncation\")\nRuntimeError: Prompt Compress-1 is 4725>4096; refusing truncation\n"
+}

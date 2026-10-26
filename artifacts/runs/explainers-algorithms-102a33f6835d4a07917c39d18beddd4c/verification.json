@@ -1,0 +1,25 @@
+﻿{
+    "unittest_exit":  0,
+    "javascript_exit":  0,
+    "network_calls_in_tests":  "mocked",
+    "real_llm_evaluation":  "not executed",
+    "integration_diff":  "not applied",
+    "hashes":  [
+                   {
+                       "path":  "delivery_agents/operations.py",
+                       "sha256":  "E8C5BC0C70FFEEC0547DB4545A7C0E2321133AC52B7E6FE52BB38B523D16F04A"
+                   },
+                   {
+                       "path":  "model_workflow/server.py",
+                       "sha256":  "7750C8AF39B6D232940950DB8A6463DB19721464ECD5A9E5DB0DA7706E5501A7"
+                   },
+                   {
+                       "path":  "model_workflow/dashboard.html",
+                       "sha256":  "2BD944C99675E6C357CFFA97CF1E59A6F77E455873AC0F7C71D8031F5EB8BD94"
+                   },
+                   {
+                       "path":  "artifacts/explainers-integration-proposed.diff",
+                       "sha256":  "110F28FEF291FDE9AF0B82E3530F75E20EBC94B47BED8B6579511F4BF65475D3"
+                   }
+               ]
+}

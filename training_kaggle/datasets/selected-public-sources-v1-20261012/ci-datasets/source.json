@@ -1,0 +1,23 @@
+{
+  "source": "ci-datasets",
+  "repository": "elbaum/CI-Datasets",
+  "profiles": [
+    "1.02",
+    "4.04"
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "40689b9c2b91c88fa145b7e5ba14e98081bb89ff60baafbd082162c589672cca",
+      "bytes": 8809,
+      "url": "https://raw.githubusercontent.com/elbaum/CI-Datasets/3cc6324c9732266a8469fae29ecc53f951fccff8/README.md"
+    }
+  ],
+  "training_approved": false,
+  "human_review": "not_performed",
+  "revision": "3cc6324c9732266a8469fae29ecc53f951fccff8",
+  "commit_date": "2018-04-18T20:54:28Z",
+  "license_spdx": null,
+  "matching_files": 1,
+  "status": "snapshot_acquired_not_admitted"
+}

@@ -1,0 +1,16 @@
+{
+  "date": "2026-10-13",
+  "profile_id": "1.01",
+  "task": "extraction du passage decisif uniquement",
+  "status": "exploratoire",
+  "model_status": "prototype",
+  "counts": {"train": 112, "val": 20, "test": 21},
+  "position_bias": {"last_decile": 69, "total": 153},
+  "claims_policy": "Le resultat ne pourra jamais etre qualifie de demontre.",
+  "training_authorized": false,
+  "execution_authorized": false,
+  "test_reserved_for_single_final_evaluation": true,
+  "historical_synthetic_corpus_reused": false,
+  "profile104": "ARRET : aucune source admissible (licence ou cible manquante)",
+  "mode": "addendum additif ; aucun ancien registre modifie"
+}

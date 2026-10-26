@@ -1,0 +1,140 @@
+{
+  "base-generations": {
+    "rows": 18,
+    "errors": {
+      "unknown_or_duplicate_files": 4,
+      "unsupported_candidate": 2
+    },
+    "invalid_cases": [
+      {
+        "incident_id": "JxPath-1",
+        "errors": [
+          "unknown_or_duplicate_files"
+        ]
+      },
+      {
+        "incident_id": "JxPath-2",
+        "errors": [
+          "unknown_or_duplicate_files",
+          "unsupported_candidate"
+        ]
+      },
+      {
+        "incident_id": "JxPath-7",
+        "errors": [
+          "unknown_or_duplicate_files"
+        ]
+      },
+      {
+        "incident_id": "JxPath-8",
+        "errors": [
+          "unknown_or_duplicate_files",
+          "unsupported_candidate"
+        ]
+      }
+    ]
+  },
+  "rcaeval-generations": {
+    "rows": 18,
+    "errors": {
+      "invalid_json": 1,
+      "unsupported_candidate": 5,
+      "unknown_or_duplicate_files": 1
+    },
+    "invalid_cases": [
+      {
+        "incident_id": "Chart-3",
+        "errors": [
+          "invalid_json"
+        ]
+      },
+      {
+        "incident_id": "Chart-4",
+        "errors": [
+          "unsupported_candidate"
+        ]
+      },
+      {
+        "incident_id": "Chart-5",
+        "errors": [
+          "unsupported_candidate"
+        ]
+      },
+      {
+        "incident_id": "Chart-7",
+        "errors": [
+          "unsupported_candidate"
+        ]
+      },
+      {
+        "incident_id": "Chart-8",
+        "errors": [
+          "unsupported_candidate"
+        ]
+      },
+      {
+        "incident_id": "JxPath-1",
+        "errors": [
+          "unknown_or_duplicate_files"
+        ]
+      },
+      {
+        "incident_id": "JxPath-7",
+        "errors": [
+          "unsupported_candidate"
+        ]
+      }
+    ]
+  },
+  "synthetic-generations": {
+    "rows": 18,
+    "errors": {
+      "unsupported_candidate": 2,
+      "unknown_or_duplicate_files": 5
+    },
+    "invalid_cases": [
+      {
+        "incident_id": "Chart-4",
+        "errors": [
+          "unsupported_candidate"
+        ]
+      },
+      {
+        "incident_id": "Chart-5",
+        "errors": [
+          "unsupported_candidate"
+        ]
+      },
+      {
+        "incident_id": "JxPath-1",
+        "errors": [
+          "unknown_or_duplicate_files"
+        ]
+      },
+      {
+        "incident_id": "JxPath-2",
+        "errors": [
+          "unknown_or_duplicate_files"
+        ]
+      },
+      {
+        "incident_id": "JxPath-6",
+        "errors": [
+          "unknown_or_duplicate_files"
+        ]
+      },
+      {
+        "incident_id": "JxPath-7",
+        "errors": [
+          "unknown_or_duplicate_files"
+        ]
+      },
+      {
+        "incident_id": "JxPath-8",
+        "errors": [
+          "unknown_or_duplicate_files"
+        ]
+      }
+    ]
+  }
+}

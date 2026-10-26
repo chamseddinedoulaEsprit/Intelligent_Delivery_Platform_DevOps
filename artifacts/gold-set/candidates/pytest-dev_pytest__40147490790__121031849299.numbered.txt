@@ -1,0 +1,599 @@
+     1 | ﻿2026-10-25T00:38:41.0488876Z Current runner version: '2.338.0'
+     2 | 2026-10-25T00:38:41.0524572Z ##[group]Runner Image Provisioner
+     3 | 2026-10-25T00:38:41.0526059Z Hosted Compute Agent
+     4 | 2026-10-25T00:38:41.0527529Z Version: 20261021.618
+     5 | 2026-10-25T00:38:41.0528758Z Commit: 21505ad2541d5be6135ed84fc33697146cf75b8e
+     6 | 2026-10-25T00:38:41.0530142Z Build Date: 2026-10-21T00:45:21Z
+     7 | 2026-10-25T00:38:41.0531316Z Worker ID: {262b8f68-3053-4459-a7c9-447144f42052}
+     8 | 2026-10-25T00:38:41.0532474Z Region: eastus2
+     9 | 2026-10-25T00:38:41.0533396Z Cloud: Azure
+    10 | 2026-10-25T00:38:41.0534359Z ##[endgroup]
+    11 | 2026-10-25T00:38:41.0537050Z ##[group]Operating System
+    12 | 2026-10-25T00:38:41.0538307Z Ubuntu
+    13 | 2026-10-25T00:38:41.0539214Z 26.04.1
+    14 | 2026-10-25T00:38:41.0540130Z LTS
+    15 | 2026-10-25T00:38:41.0541187Z ##[endgroup]
+    16 | 2026-10-25T00:38:41.0542152Z ##[group]Runner Image
+    17 | 2026-10-25T00:38:41.0543420Z Image: ubuntu-26.04
+    18 | 2026-10-25T00:38:41.0544410Z Version: 20261012.163.1
+    19 | 2026-10-25T00:38:41.0546919Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261012.163/images/ubuntu/Ubuntu2604-Readme.md
+    20 | 2026-10-25T00:38:41.0549849Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261012.163
+    21 | 2026-10-25T00:38:41.0551602Z ##[endgroup]
+    22 | 2026-10-25T00:38:41.0553368Z ##[group]GITHUB_TOKEN Permissions
+    23 | 2026-10-25T00:38:41.0556616Z Metadata: read
+    24 | 2026-10-25T00:38:41.0557728Z ##[endgroup]
+    25 | 2026-10-25T00:38:41.0561369Z Secret source: Actions
+    26 | 2026-10-25T00:38:41.0563004Z Cache mode: write
+    27 | 2026-10-25T00:38:41.0564505Z Prepare workflow directory
+    28 | 2026-10-25T00:38:41.1061984Z Prepare all required actions
+    29 | 2026-10-25T00:38:41.1140465Z Getting action download info
+    30 | 2026-10-25T00:38:41.3405307Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+    31 | 2026-10-25T00:38:41.4434950Z Download action repository 'pytest-dev/pytest@0f54d41bedf00505bb1ac2c724abf96ba6dcf48d' (SHA:0f54d41bedf00505bb1ac2c724abf96ba6dcf48d)
+    32 | 2026-10-25T00:38:42.0353575Z Getting action download info
+    33 | 2026-10-25T00:38:42.1256323Z Download action repository 'astral-sh/setup-uv@11f9893b081a58869d3b5fccaea48c9e9e46f990' (SHA:11f9893b081a58869d3b5fccaea48c9e9e46f990)
+    34 | 2026-10-25T00:38:42.3344189Z Complete job name: doc-check-links
+    35 | 2026-10-25T00:38:42.4222636Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+    36 | 2026-10-25T00:38:42.4223723Z with:
+    37 | 2026-10-25T00:38:42.4224152Z   fetch-depth: 0
+    38 | 2026-10-25T00:38:42.4224619Z   persist-credentials: false
+    39 | 2026-10-25T00:38:42.4225165Z   repository: pytest-dev/pytest
+    40 | 2026-10-25T00:38:42.4229092Z   token: ***
+    41 | 2026-10-25T00:38:42.4229553Z   ssh-strict: true
+    42 | 2026-10-25T00:38:42.4229990Z   ssh-user: git
+    43 | 2026-10-25T00:38:42.4230411Z   clean: true
+    44 | 2026-10-25T00:38:42.4230848Z   sparse-checkout-cone-mode: true
+    45 | 2026-10-25T00:38:42.4231381Z   fetch-tags: false
+    46 | 2026-10-25T00:38:42.4231834Z   show-progress: true
+    47 | 2026-10-25T00:38:42.4232291Z   lfs: false
+    48 | 2026-10-25T00:38:42.4232705Z   submodules: false
+    49 | 2026-10-25T00:38:42.4233149Z   set-safe-directory: true
+    50 | 2026-10-25T00:38:42.4233652Z   allow-unsafe-pr-checkout: false
+    51 | 2026-10-25T00:38:42.4234464Z ##[endgroup]
+    52 | 2026-10-25T00:38:42.5192797Z Syncing repository: pytest-dev/pytest
+    53 | 2026-10-25T00:38:42.5194924Z ##[group]Getting Git version info
+    54 | 2026-10-25T00:38:42.5196114Z Working directory is '/home/runner/work/pytest/pytest'
+    55 | 2026-10-25T00:38:42.5197789Z [command]/usr/bin/git version
+    56 | 2026-10-25T00:38:42.5209610Z git version 2.55.0
+    57 | 2026-10-25T00:38:42.5230449Z ##[endgroup]
+    58 | 2026-10-25T00:38:42.5240722Z Temporarily overriding HOME='/home/runner/work/_temp/15c3cca9-3226-4114-a271-f1254f130fb8' before making global git config changes
+    59 | 2026-10-25T00:38:42.5242351Z Adding repository directory to the temporary git global config as a safe directory
+    60 | 2026-10-25T00:38:42.5244917Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/pytest/pytest
+    61 | 2026-10-25T00:38:42.5298441Z Deleting the contents of '/home/runner/work/pytest/pytest'
+    62 | 2026-10-25T00:38:42.5301191Z ##[group]Determining repository object format
+    63 | 2026-10-25T00:38:42.5303124Z ##[endgroup]
+    64 | 2026-10-25T00:38:42.5304604Z ##[group]Initializing the repository
+    65 | 2026-10-25T00:38:42.5306490Z [command]/usr/bin/git init /home/runner/work/pytest/pytest
+    66 | 2026-10-25T00:38:42.5417379Z hint: Using 'master' as the name for the initial branch. This default branch name
+    67 | 2026-10-25T00:38:42.5419324Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+    68 | 2026-10-25T00:38:42.5421225Z hint: to use in all of your new repositories, which will suppress this warning,
+    69 | 2026-10-25T00:38:42.5422720Z hint: call:
+    70 | 2026-10-25T00:38:42.5423324Z hint:
+    71 | 2026-10-25T00:38:42.5424573Z hint: 	git config --global init.defaultBranch <name>
+    72 | 2026-10-25T00:38:42.5425770Z hint:
+    73 | 2026-10-25T00:38:42.5426990Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+    74 | 2026-10-25T00:38:42.5428147Z hint: 'development'. The just-created branch can be renamed via this command:
+    75 | 2026-10-25T00:38:42.5429194Z hint:
+    76 | 2026-10-25T00:38:42.5430104Z hint: 	git branch -m <name>
+    77 | 2026-10-25T00:38:42.5431180Z hint:
+    78 | 2026-10-25T00:38:42.5432702Z hint: Disable this message with "git config set advice.defaultBranchName false"
+    79 | 2026-10-25T00:38:42.5434696Z Initialized empty Git repository in /home/runner/work/pytest/pytest/.git/
+    80 | 2026-10-25T00:38:42.5438158Z [command]/usr/bin/git remote add origin https://github.com/pytest-dev/pytest
+    81 | 2026-10-25T00:38:42.5479078Z ##[endgroup]
+    82 | 2026-10-25T00:38:42.5480730Z ##[group]Disabling automatic garbage collection
+    83 | 2026-10-25T00:38:42.5482466Z [command]/usr/bin/git config --local gc.auto 0
+    84 | 2026-10-25T00:38:42.5514639Z ##[endgroup]
+    85 | 2026-10-25T00:38:42.5516908Z ##[group]Setting up auth
+    86 | 2026-10-25T00:38:42.5518235Z Removing SSH command configuration
+    87 | 2026-10-25T00:38:42.5521051Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+    88 | 2026-10-25T00:38:42.5554091Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+    89 | 2026-10-25T00:38:42.5942548Z Removing HTTP extra header
+    90 | 2026-10-25T00:38:42.5948313Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+    91 | 2026-10-25T00:38:42.5982684Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+    92 | 2026-10-25T00:38:42.6240421Z Removing includeIf entries pointing to credentials config files
+    93 | 2026-10-25T00:38:42.6245909Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+    94 | 2026-10-25T00:38:42.6280350Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+    95 | 2026-10-25T00:38:42.6551885Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-045aa0db-ac45-4190-916f-1222de562576.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+    96 | 2026-10-25T00:38:42.6591568Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/pytest/pytest/.git.path /home/runner/work/_temp/git-credentials-045aa0db-ac45-4190-916f-1222de562576.config
+    97 | 2026-10-25T00:38:42.6625170Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/pytest/pytest/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-045aa0db-ac45-4190-916f-1222de562576.config
+    98 | 2026-10-25T00:38:42.6660252Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-045aa0db-ac45-4190-916f-1222de562576.config
+    99 | 2026-10-25T00:38:42.6692230Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-045aa0db-ac45-4190-916f-1222de562576.config
+   100 | 2026-10-25T00:38:42.6722348Z ##[endgroup]
+   101 | 2026-10-25T00:38:42.6723356Z ##[group]Fetching the repository
+   102 | 2026-10-25T00:38:42.6728435Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+   103 | 2026-10-25T00:38:46.2970260Z From https://github.com/pytest-dev/pytest
+   104 | 2026-10-25T00:38:46.2973171Z  * [new branch]          4.6.x             -> origin/4.6.x
+   105 | 2026-10-25T00:38:46.2974544Z  * [new branch]          5.3.x             -> origin/5.3.x
+   106 | 2026-10-25T00:38:46.2975895Z  * [new branch]          5.4.x             -> origin/5.4.x
+   107 | 2026-10-25T00:38:46.2977428Z  * [new branch]          6.0.x             -> origin/6.0.x
+   108 | 2026-10-25T00:38:46.2978732Z  * [new branch]          6.1.x             -> origin/6.1.x
+   109 | 2026-10-25T00:38:46.2979983Z  * [new branch]          6.2.x             -> origin/6.2.x
+   110 | 2026-10-25T00:38:46.2981167Z  * [new branch]          7.0.x             -> origin/7.0.x
+   111 | 2026-10-25T00:38:46.2982424Z  * [new branch]          7.1.x             -> origin/7.1.x
+   112 | 2026-10-25T00:38:46.2983664Z  * [new branch]          7.2.x             -> origin/7.2.x
+   113 | 2026-10-25T00:38:46.2984903Z  * [new branch]          7.3.x             -> origin/7.3.x
+   114 | 2026-10-25T00:38:46.2986423Z  * [new branch]          7.4.x             -> origin/7.4.x
+   115 | 2026-10-25T00:38:46.2987593Z  * [new branch]          8.0.x             -> origin/8.0.x
+   116 | 2026-10-25T00:38:46.2988901Z  * [new branch]          8.1.x             -> origin/8.1.x
+   117 | 2026-10-25T00:38:46.2990030Z  * [new branch]          8.2.x             -> origin/8.2.x
+   118 | 2026-10-25T00:38:46.2991477Z  * [new branch]          8.3.x             -> origin/8.3.x
+   119 | 2026-10-25T00:38:46.2992145Z  * [new branch]          8.4.x             -> origin/8.4.x
+   120 | 2026-10-25T00:38:46.2993230Z  * [new branch]          9.0.x             -> origin/9.0.x
+   121 | 2026-10-25T00:38:46.2994328Z  * [new branch]          9.1.x             -> origin/9.1.x
+   122 | 2026-10-25T00:38:46.2995567Z  * [new branch]          claude/callinfo-duration-8dkzw2 -> origin/claude/callinfo-duration-8dkzw2
+   123 | 2026-10-25T00:38:46.2997581Z  * [new branch]          claude/project-thread-4etye4 -> origin/claude/project-thread-4etye4
+   124 | 2026-10-25T00:38:46.2999107Z  * [new branch]          claude/project-thread-9jcf91 -> origin/claude/project-thread-9jcf91
+   125 | 2026-10-25T00:38:46.3000482Z  * [new branch]          claude/project-thread-bvvq6z -> origin/claude/project-thread-bvvq6z
+   126 | 2026-10-25T00:38:46.3002201Z  * [new branch]          claude/project-thread-eoi3d6 -> origin/claude/project-thread-eoi3d6
+   127 | 2026-10-25T00:38:46.3003491Z  * [new branch]          claude/project-thread-pe7mtw -> origin/claude/project-thread-pe7mtw
+   128 | 2026-10-25T00:38:46.3004410Z  * [new branch]          claude/project-thread-rxvgna -> origin/claude/project-thread-rxvgna
+   129 | 2026-10-25T00:38:46.3005210Z  * [new branch]          claude/project-thread-zeq5mi -> origin/claude/project-thread-zeq5mi
+   130 | 2026-10-25T00:38:46.3006097Z  * [new branch]          claude/pytest11-deprecations-ws7d1o -> origin/claude/pytest11-deprecations-ws7d1o
+   131 | 2026-10-25T00:38:46.3007428Z  * [new branch]          copilot/fix-pytest-with-python-lazy-imports -> origin/copilot/fix-pytest-with-python-lazy-imports
+   132 | 2026-10-25T00:38:46.3008417Z  * [new branch]          expose-fixturedef -> origin/expose-fixturedef
+   133 | 2026-10-25T00:38:46.3009448Z  * [new branch]          feat/13617-deselected-reason -> origin/feat/13617-deselected-reason
+   134 | 2026-10-25T00:38:46.3010157Z  * [new branch]          fix/ellipsis      -> origin/fix/ellipsis
+   135 | 2026-10-25T00:38:46.3010780Z  * [new branch]          fix/runners       -> origin/fix/runners
+   136 | 2026-10-25T00:38:46.3011423Z  * [new branch]          graingert-patch-1 -> origin/graingert-patch-1
+   137 | 2026-10-25T00:38:46.3012024Z  * [new branch]          main              -> origin/main
+   138 | 2026-10-25T00:38:46.3012668Z  * [new branch]          module-pytest     -> origin/module-pytest
+   139 | 2026-10-25T00:38:46.3013710Z  * [new branch]          patchback/backports/9.1.x/c7f9e75c5d3b04bf96e8389a9eac6d98da2be8f4/pr-14284 -> origin/patchback/backports/9.1.x/c7f9e75c5d3b04bf96e8389a9eac6d98da2be8f4/pr-14284
+   140 | 2026-10-25T00:38:46.3014797Z  * [new branch]          report_xfails     -> origin/report_xfails
+   141 | 2026-10-25T00:38:46.3015409Z  * [new branch]          stop-iteration    -> origin/stop-iteration
+   142 | 2026-10-25T00:38:46.3016642Z  * [new branch]          update-plugin-list/patch-420cf37a3 -> origin/update-plugin-list/patch-420cf37a3
+   143 | 2026-10-25T00:38:46.3017699Z  * [new branch]          update-plugin-list/patch-df87db7b0 -> origin/update-plugin-list/patch-df87db7b0
+   144 | 2026-10-25T00:38:46.3018596Z  * [new branch]          update-plugin-list/patch-efc013416 -> origin/update-plugin-list/patch-efc013416
+   145 | 2026-10-25T00:38:46.3019303Z  * [new branch]          wip_fix_capfd     -> origin/wip_fix_capfd
+   146 | 2026-10-25T00:38:46.3019966Z  * [new tag]             1.0.0             -> 1.0.0
+   147 | 2026-10-25T00:38:46.3020485Z  * [new tag]             1.0.0b3           -> 1.0.0b3
+   148 | 2026-10-25T00:38:46.3021066Z  * [new tag]             1.0.0b6           -> 1.0.0b6
+   149 | 2026-10-25T00:38:46.3021560Z  * [new tag]             1.0.0b8           -> 1.0.0b8
+   150 | 2026-10-25T00:38:46.3022025Z  * [new tag]             1.0.0b9           -> 1.0.0b9
+   151 | 2026-10-25T00:38:46.3092659Z  * [new tag]             1.0.1             -> 1.0.1
+   152 | 2026-10-25T00:38:46.3093500Z  * [new tag]             1.0.2             -> 1.0.2
+   153 | 2026-10-25T00:38:46.3094226Z  * [new tag]             1.1.0             -> 1.1.0
+   154 | 2026-10-25T00:38:46.3094721Z  * [new tag]             1.1.1             -> 1.1.1
+   155 | 2026-10-25T00:38:46.3095162Z  * [new tag]             1.2.0             -> 1.2.0
+   156 | 2026-10-25T00:38:46.3095580Z  * [new tag]             1.2.1             -> 1.2.1
+   157 | 2026-10-25T00:38:46.3095996Z  * [new tag]             1.3.0             -> 1.3.0
+   158 | 2026-10-25T00:38:46.3096710Z  * [new tag]             1.3.1             -> 1.3.1
+   159 | 2026-10-25T00:38:46.3097118Z  * [new tag]             1.3.2             -> 1.3.2
+   160 | 2026-10-25T00:38:46.3097815Z  * [new tag]             1.3.3             -> 1.3.3
+   161 | 2026-10-25T00:38:46.3098526Z  * [new tag]             1.3.4             -> 1.3.4
+   162 | 2026-10-25T00:38:46.3099210Z  * [new tag]             2.0.0             -> 2.0.0
+   163 | 2026-10-25T00:38:46.3099919Z  * [new tag]             2.0.1             -> 2.0.1
+   164 | 2026-10-25T00:38:46.3100425Z  * [new tag]             2.0.2             -> 2.0.2
+   165 | 2026-10-25T00:38:46.3100857Z  * [new tag]             2.0.3             -> 2.0.3
+   166 | 2026-10-25T00:38:46.3101268Z  * [new tag]             2.1.0             -> 2.1.0
+   167 | 2026-10-25T00:38:46.3104174Z  * [new tag]             2.1.2             -> 2.1.2
+   168 | 2026-10-25T00:38:46.3104788Z  * [new tag]             2.1.3             -> 2.1.3
+   169 | 2026-10-25T00:38:46.3105282Z  * [new tag]             2.2.0             -> 2.2.0
+   170 | 2026-10-25T00:38:46.3105698Z  * [new tag]             2.2.1             -> 2.2.1
+   171 | 2026-10-25T00:38:46.3106106Z  * [new tag]             2.2.2             -> 2.2.2
+   172 | 2026-10-25T00:38:46.3106925Z  * [new tag]             2.2.3             -> 2.2.3
+   173 | 2026-10-25T00:38:46.3107343Z  * [new tag]             2.2.4             -> 2.2.4
+   174 | 2026-10-25T00:38:46.3107756Z  * [new tag]             2.3.0             -> 2.3.0
+   175 | 2026-10-25T00:38:46.3108203Z  * [new tag]             2.3.1             -> 2.3.1
+   176 | 2026-10-25T00:38:46.3108619Z  * [new tag]             2.3.2             -> 2.3.2
+   177 | 2026-10-25T00:38:46.3109063Z  * [new tag]             2.3.3             -> 2.3.3
+   178 | 2026-10-25T00:38:46.3109512Z  * [new tag]             2.3.4             -> 2.3.4
+   179 | 2026-10-25T00:38:46.3109959Z  * [new tag]             2.3.5             -> 2.3.5
+   180 | 2026-10-25T00:38:46.3110425Z  * [new tag]             2.4.0             -> 2.4.0
+   181 | 2026-10-25T00:38:46.3110840Z  * [new tag]             2.4.1             -> 2.4.1
+   182 | 2026-10-25T00:38:46.3111244Z  * [new tag]             2.4.2             -> 2.4.2
+   183 | 2026-10-25T00:38:46.3111655Z  * [new tag]             2.5.0             -> 2.5.0
+   184 | 2026-10-25T00:38:46.3112058Z  * [new tag]             2.5.1             -> 2.5.1
+   185 | 2026-10-25T00:38:46.3112467Z  * [new tag]             2.5.2             -> 2.5.2
+   186 | 2026-10-25T00:38:46.3112866Z  * [new tag]             2.6.0             -> 2.6.0
+   187 | 2026-10-25T00:38:46.3113265Z  * [new tag]             2.6.1             -> 2.6.1
+   188 | 2026-10-25T00:38:46.3113664Z  * [new tag]             2.6.2             -> 2.6.2
+   189 | 2026-10-25T00:38:46.3114087Z  * [new tag]             2.6.3             -> 2.6.3
+   190 | 2026-10-25T00:38:46.3114481Z  * [new tag]             2.6.4             -> 2.6.4
+   191 | 2026-10-25T00:38:46.3115060Z  * [new tag]             2.7.0             -> 2.7.0
+   192 | 2026-10-25T00:38:46.3115481Z  * [new tag]             2.7.1             -> 2.7.1
+   193 | 2026-10-25T00:38:46.3115898Z  * [new tag]             2.7.2             -> 2.7.2
+   194 | 2026-10-25T00:38:46.3116583Z  * [new tag]             2.7.3             -> 2.7.3
+   195 | 2026-10-25T00:38:46.3117049Z  * [new tag]             2.8.0             -> 2.8.0
+   196 | 2026-10-25T00:38:46.3117464Z  * [new tag]             2.8.1             -> 2.8.1
+   197 | 2026-10-25T00:38:46.3117870Z  * [new tag]             2.8.2             -> 2.8.2
+   198 | 2026-10-25T00:38:46.3118288Z  * [new tag]             2.8.3             -> 2.8.3
+   199 | 2026-10-25T00:38:46.3118694Z  * [new tag]             2.8.4             -> 2.8.4
+   200 | 2026-10-25T00:38:46.3119102Z  * [new tag]             2.8.5             -> 2.8.5
+   201 | 2026-10-25T00:38:46.3119501Z  * [new tag]             2.8.6             -> 2.8.6
+   202 | 2026-10-25T00:38:46.3119912Z  * [new tag]             2.8.7             -> 2.8.7
+   203 | 2026-10-25T00:38:46.3120349Z  * [new tag]             2.9.0             -> 2.9.0
+   204 | 2026-10-25T00:38:46.3120754Z  * [new tag]             2.9.1             -> 2.9.1
+   205 | 2026-10-25T00:38:46.3121169Z  * [new tag]             2.9.2             -> 2.9.2
+   206 | 2026-10-25T00:38:46.3121573Z  * [new tag]             3.0.0             -> 3.0.0
+   207 | 2026-10-25T00:38:46.3122000Z  * [new tag]             3.0.1             -> 3.0.1
+   208 | 2026-10-25T00:38:46.3122414Z  * [new tag]             3.0.2             -> 3.0.2
+   209 | 2026-10-25T00:38:46.3122900Z  * [new tag]             3.0.3             -> 3.0.3
+   210 | 2026-10-25T00:38:46.3123392Z  * [new tag]             3.0.4             -> 3.0.4
+   211 | 2026-10-25T00:38:46.3123812Z  * [new tag]             3.0.5             -> 3.0.5
+   212 | 2026-10-25T00:38:46.3124332Z  * [new tag]             3.0.6             -> 3.0.6
+   213 | 2026-10-25T00:38:46.3124743Z  * [new tag]             3.0.7             -> 3.0.7
+   214 | 2026-10-25T00:38:46.3125180Z  * [new tag]             3.1.0             -> 3.1.0
+   215 | 2026-10-25T00:38:46.3125581Z  * [new tag]             3.1.1             -> 3.1.1
+   216 | 2026-10-25T00:38:46.3125995Z  * [new tag]             3.1.2             -> 3.1.2
+   217 | 2026-10-25T00:38:46.3126788Z  * [new tag]             3.1.3             -> 3.1.3
+   218 | 2026-10-25T00:38:46.3127517Z  * [new tag]             3.10.0            -> 3.10.0
+   219 | 2026-10-25T00:38:46.3127962Z  * [new tag]             3.10.1            -> 3.10.1
+   220 | 2026-10-25T00:38:46.3128386Z  * [new tag]             3.2.0             -> 3.2.0
+   221 | 2026-10-25T00:38:46.3128831Z  * [new tag]             3.2.1             -> 3.2.1
+   222 | 2026-10-25T00:38:46.3129394Z  * [new tag]             3.2.2             -> 3.2.2
+   223 | 2026-10-25T00:38:46.3129831Z  * [new tag]             3.2.3             -> 3.2.3
+   224 | 2026-10-25T00:38:46.3130248Z  * [new tag]             3.2.4             -> 3.2.4
+   225 | 2026-10-25T00:38:46.3130662Z  * [new tag]             3.2.5             -> 3.2.5
+   226 | 2026-10-25T00:38:46.3131309Z  * [new tag]             3.3.0             -> 3.3.0
+   227 | 2026-10-25T00:38:46.3132070Z  * [new tag]             3.3.1             -> 3.3.1
+   228 | 2026-10-25T00:38:46.3132855Z  * [new tag]             3.3.2             -> 3.3.2
+   229 | 2026-10-25T00:38:46.3133658Z  * [new tag]             3.4.0             -> 3.4.0
+   230 | 2026-10-25T00:38:46.3134454Z  * [new tag]             3.4.1             -> 3.4.1
+   231 | 2026-10-25T00:38:46.3135202Z  * [new tag]             3.4.2             -> 3.4.2
+   232 | 2026-10-25T00:38:46.3135899Z  * [new tag]             3.5.0             -> 3.5.0
+   233 | 2026-10-25T00:38:46.3136892Z  * [new tag]             3.5.1             -> 3.5.1
+   234 | 2026-10-25T00:38:46.3137595Z  * [new tag]             3.6.0             -> 3.6.0
+   235 | 2026-10-25T00:38:46.3138303Z  * [new tag]             3.6.1             -> 3.6.1
+   236 | 2026-10-25T00:38:46.3139047Z  * [new tag]             3.6.2             -> 3.6.2
+   237 | 2026-10-25T00:38:46.3139861Z  * [new tag]             3.6.3             -> 3.6.3
+   238 | 2026-10-25T00:38:46.3140806Z  * [new tag]             3.6.4             -> 3.6.4
+   239 | 2026-10-25T00:38:46.3141524Z  * [new tag]             3.7.0             -> 3.7.0
+   240 | 2026-10-25T00:38:46.3142251Z  * [new tag]             3.7.1             -> 3.7.1
+   241 | 2026-10-25T00:38:46.3143209Z  * [new tag]             3.7.2             -> 3.7.2
+   242 | 2026-10-25T00:38:46.3143892Z  * [new tag]             3.7.3             -> 3.7.3
+   243 | 2026-10-25T00:38:46.3144579Z  * [new tag]             3.7.4             -> 3.7.4
+   244 | 2026-10-25T00:38:46.3145266Z  * [new tag]             3.8.0             -> 3.8.0
+   245 | 2026-10-25T00:38:46.3145919Z  * [new tag]             3.8.1             -> 3.8.1
+   246 | 2026-10-25T00:38:46.3146930Z  * [new tag]             3.8.2             -> 3.8.2
+   247 | 2026-10-25T00:38:46.3147647Z  * [new tag]             3.9.0             -> 3.9.0
+   248 | 2026-10-25T00:38:46.3148352Z  * [new tag]             3.9.1             -> 3.9.1
+   249 | 2026-10-25T00:38:46.3149069Z  * [new tag]             3.9.2             -> 3.9.2
+   250 | 2026-10-25T00:38:46.3150038Z  * [new tag]             3.9.3             -> 3.9.3
+   251 | 2026-10-25T00:38:46.3150673Z  * [new tag]             4.0.0             -> 4.0.0
+   252 | 2026-10-25T00:38:46.3151113Z  * [new tag]             4.0.1             -> 4.0.1
+   253 | 2026-10-25T00:38:46.3151530Z  * [new tag]             4.0.2             -> 4.0.2
+   254 | 2026-10-25T00:38:46.3151969Z  * [new tag]             4.1.0             -> 4.1.0
+   255 | 2026-10-25T00:38:46.3152383Z  * [new tag]             4.1.1             -> 4.1.1
+   256 | 2026-10-25T00:38:46.3152812Z  * [new tag]             4.2.0             -> 4.2.0
+   257 | 2026-10-25T00:38:46.3153221Z  * [new tag]             4.2.1             -> 4.2.1
+   258 | 2026-10-25T00:38:46.3153630Z  * [new tag]             4.3.0             -> 4.3.0
+   259 | 2026-10-25T00:38:46.3154023Z  * [new tag]             4.3.1             -> 4.3.1
+   260 | 2026-10-25T00:38:46.3154450Z  * [new tag]             4.4.0             -> 4.4.0
+   261 | 2026-10-25T00:38:46.3154867Z  * [new tag]             4.4.1             -> 4.4.1
+   262 | 2026-10-25T00:38:46.3155292Z  * [new tag]             4.4.2             -> 4.4.2
+   263 | 2026-10-25T00:38:46.3155689Z  * [new tag]             4.5.0             -> 4.5.0
+   264 | 2026-10-25T00:38:46.3156573Z  * [new tag]             4.6.0             -> 4.6.0
+   265 | 2026-10-25T00:38:46.3157256Z  * [new tag]             4.6.1             -> 4.6.1
+   266 | 2026-10-25T00:38:46.3158009Z  * [new tag]             4.6.10            -> 4.6.10
+   267 | 2026-10-25T00:38:46.3158754Z  * [new tag]             4.6.11            -> 4.6.11
+   268 | 2026-10-25T00:38:46.3159376Z  * [new tag]             4.6.2             -> 4.6.2
+   269 | 2026-10-25T00:38:46.3159806Z  * [new tag]             4.6.3             -> 4.6.3
+   270 | 2026-10-25T00:38:46.3160233Z  * [new tag]             4.6.4             -> 4.6.4
+   271 | 2026-10-25T00:38:46.3160672Z  * [new tag]             4.6.5             -> 4.6.5
+   272 | 2026-10-25T00:38:46.3161094Z  * [new tag]             4.6.6             -> 4.6.6
+   273 | 2026-10-25T00:38:46.3161518Z  * [new tag]             4.6.7             -> 4.6.7
+   274 | 2026-10-25T00:38:46.3161918Z  * [new tag]             4.6.8             -> 4.6.8
+   275 | 2026-10-25T00:38:46.3162329Z  * [new tag]             4.6.9             -> 4.6.9
+   276 | 2026-10-25T00:38:46.3162736Z  * [new tag]             5.0.0             -> 5.0.0
+   277 | 2026-10-25T00:38:46.3163127Z  * [new tag]             5.0.1             -> 5.0.1
+   278 | 2026-10-25T00:38:46.3163521Z  * [new tag]             5.1.0             -> 5.1.0
+   279 | 2026-10-25T00:38:46.3163920Z  * [new tag]             5.1.1             -> 5.1.1
+   280 | 2026-10-25T00:38:46.3164326Z  * [new tag]             5.1.2             -> 5.1.2
+   281 | 2026-10-25T00:38:46.3164729Z  * [new tag]             5.1.3             -> 5.1.3
+   282 | 2026-10-25T00:38:46.3165127Z  * [new tag]             5.2.0             -> 5.2.0
+   283 | 2026-10-25T00:38:46.3165531Z  * [new tag]             5.2.1             -> 5.2.1
+   284 | 2026-10-25T00:38:46.3165971Z  * [new tag]             5.2.2             -> 5.2.2
+   285 | 2026-10-25T00:38:46.3166681Z  * [new tag]             5.2.3             -> 5.2.3
+   286 | 2026-10-25T00:38:46.3167224Z  * [new tag]             5.2.4             -> 5.2.4
+   287 | 2026-10-25T00:38:46.3167659Z  * [new tag]             5.3.0             -> 5.3.0
+   288 | 2026-10-25T00:38:46.3168064Z  * [new tag]             5.3.1             -> 5.3.1
+   289 | 2026-10-25T00:38:46.3168469Z  * [new tag]             5.3.2             -> 5.3.2
+   290 | 2026-10-25T00:38:46.3168905Z  * [new tag]             5.3.3             -> 5.3.3
+   291 | 2026-10-25T00:38:46.3169647Z  * [new tag]             5.3.4             -> 5.3.4
+   292 | 2026-10-25T00:38:46.3170704Z  * [new tag]             5.3.5             -> 5.3.5
+   293 | 2026-10-25T00:38:46.3171492Z  * [new tag]             5.4.0             -> 5.4.0
+   294 | 2026-10-25T00:38:46.3172279Z  * [new tag]             5.4.1             -> 5.4.1
+   295 | 2026-10-25T00:38:46.3173040Z  * [new tag]             5.4.2             -> 5.4.2
+   296 | 2026-10-25T00:38:46.3173764Z  * [new tag]             5.4.3             -> 5.4.3
+   297 | 2026-10-25T00:38:46.3174465Z  * [new tag]             6.0.0             -> 6.0.0
+   298 | 2026-10-25T00:38:46.3175169Z  * [new tag]             6.0.0rc1          -> 6.0.0rc1
+   299 | 2026-10-25T00:38:46.3175877Z  * [new tag]             6.0.1             -> 6.0.1
+   300 | 2026-10-25T00:38:46.3176916Z  * [new tag]             6.0.2             -> 6.0.2
+   301 | 2026-10-25T00:38:46.3177704Z  * [new tag]             6.1.0             -> 6.1.0
+   302 | 2026-10-25T00:38:46.3178468Z  * [new tag]             6.1.1             -> 6.1.1
+   303 | 2026-10-25T00:38:46.3179162Z  * [new tag]             6.1.2             -> 6.1.2
+   304 | 2026-10-25T00:38:46.3179913Z  * [new tag]             6.2.0             -> 6.2.0
+   305 | 2026-10-25T00:38:46.3180635Z  * [new tag]             6.2.0.dev0        -> 6.2.0.dev0
+   306 | 2026-10-25T00:38:46.3181345Z  * [new tag]             6.2.1             -> 6.2.1
+   307 | 2026-10-25T00:38:46.3182025Z  * [new tag]             6.2.2             -> 6.2.2
+   308 | 2026-10-25T00:38:46.3182683Z  * [new tag]             6.2.3             -> 6.2.3
+   309 | 2026-10-25T00:38:46.3183404Z  * [new tag]             6.2.4             -> 6.2.4
+   310 | 2026-10-25T00:38:46.3184073Z  * [new tag]             6.2.5             -> 6.2.5
+   311 | 2026-10-25T00:38:46.3184752Z  * [new tag]             6.3.0.dev0        -> 6.3.0.dev0
+   312 | 2026-10-25T00:38:46.3185439Z  * [new tag]             7.0.0             -> 7.0.0
+   313 | 2026-10-25T00:38:46.3186128Z  * [new tag]             7.0.0.dev0        -> 7.0.0.dev0
+   314 | 2026-10-25T00:38:46.3187397Z  * [new tag]             7.0.0.post1       -> 7.0.0.post1
+   315 | 2026-10-25T00:38:46.3187903Z  * [new tag]             7.0.0rc1          -> 7.0.0rc1
+   316 | 2026-10-25T00:38:46.3188323Z  * [new tag]             7.0.1             -> 7.0.1
+   317 | 2026-10-25T00:38:46.3188752Z  * [new tag]             7.1.0             -> 7.1.0
+   318 | 2026-10-25T00:38:46.3189167Z  * [new tag]             7.1.0.dev0        -> 7.1.0.dev0
+   319 | 2026-10-25T00:38:46.3189781Z  * [new tag]             7.1.1             -> 7.1.1
+   320 | 2026-10-25T00:38:46.3190201Z  * [new tag]             7.1.2             -> 7.1.2
+   321 | 2026-10-25T00:38:46.3190611Z  * [new tag]             7.1.3             -> 7.1.3
+   322 | 2026-10-25T00:38:46.3191019Z  * [new tag]             7.2.0             -> 7.2.0
+   323 | 2026-10-25T00:38:46.3191431Z  * [new tag]             7.2.0.dev0        -> 7.2.0.dev0
+   324 | 2026-10-25T00:38:46.3191854Z  * [new tag]             7.2.1             -> 7.2.1
+   325 | 2026-10-25T00:38:46.3192253Z  * [new tag]             7.2.2             -> 7.2.2
+   326 | 2026-10-25T00:38:46.3192667Z  * [new tag]             7.3.0             -> 7.3.0
+   327 | 2026-10-25T00:38:46.3193254Z  * [new tag]             7.3.1             -> 7.3.1
+   328 | 2026-10-25T00:38:46.3193914Z  * [new tag]             7.3.2             -> 7.3.2
+   329 | 2026-10-25T00:38:46.3194660Z  * [new tag]             7.4.0             -> 7.4.0
+   330 | 2026-10-25T00:38:46.3195321Z  * [new tag]             7.4.0.dev0        -> 7.4.0.dev0
+   331 | 2026-10-25T00:38:46.3195775Z  * [new tag]             7.4.1             -> 7.4.1
+   332 | 2026-10-25T00:38:46.3196419Z  * [new tag]             7.4.2             -> 7.4.2
+   333 | 2026-10-25T00:38:46.3196844Z  * [new tag]             7.4.3             -> 7.4.3
+   334 | 2026-10-25T00:38:46.3197260Z  * [new tag]             7.4.4             -> 7.4.4
+   335 | 2026-10-25T00:38:46.3197656Z  * [new tag]             8.0.0             -> 8.0.0
+   336 | 2026-10-25T00:38:46.3198091Z  * [new tag]             8.0.0.dev0        -> 8.0.0.dev0
+   337 | 2026-10-25T00:38:46.3198509Z  * [new tag]             8.0.0rc1          -> 8.0.0rc1
+   338 | 2026-10-25T00:38:46.3198948Z  * [new tag]             8.0.0rc2          -> 8.0.0rc2
+   339 | 2026-10-25T00:38:46.3199354Z  * [new tag]             8.0.1             -> 8.0.1
+   340 | 2026-10-25T00:38:46.3199783Z  * [new tag]             8.0.2             -> 8.0.2
+   341 | 2026-10-25T00:38:46.3200193Z  * [new tag]             8.1.0             -> 8.1.0
+   342 | 2026-10-25T00:38:46.3200797Z  * [new tag]             8.1.0.dev0        -> 8.1.0.dev0
+   343 | 2026-10-25T00:38:46.3201212Z  * [new tag]             8.1.1             -> 8.1.1
+   344 | 2026-10-25T00:38:46.3201621Z  * [new tag]             8.1.2             -> 8.1.2
+   345 | 2026-10-25T00:38:46.3202022Z  * [new tag]             8.2.0             -> 8.2.0
+   346 | 2026-10-25T00:38:46.3202452Z  * [new tag]             8.2.0.dev0        -> 8.2.0.dev0
+   347 | 2026-10-25T00:38:46.3202879Z  * [new tag]             8.2.1             -> 8.2.1
+   348 | 2026-10-25T00:38:46.3203274Z  * [new tag]             8.2.2             -> 8.2.2
+   349 | 2026-10-25T00:38:46.3203692Z  * [new tag]             8.3.0             -> 8.3.0
+   350 | 2026-10-25T00:38:46.3204121Z  * [new tag]             8.3.0.dev0        -> 8.3.0.dev0
+   351 | 2026-10-25T00:38:46.3204533Z  * [new tag]             8.3.1             -> 8.3.1
+   352 | 2026-10-25T00:38:46.3204924Z  * [new tag]             8.3.2             -> 8.3.2
+   353 | 2026-10-25T00:38:46.3205324Z  * [new tag]             8.3.3             -> 8.3.3
+   354 | 2026-10-25T00:38:46.3205740Z  * [new tag]             8.3.4             -> 8.3.4
+   355 | 2026-10-25T00:38:46.3206364Z  * [new tag]             8.3.5             -> 8.3.5
+   356 | 2026-10-25T00:38:46.3206835Z  * [new tag]             8.4.0             -> 8.4.0
+   357 | 2026-10-25T00:38:46.3207260Z  * [new tag]             8.4.0.dev0        -> 8.4.0.dev0
+   358 | 2026-10-25T00:38:46.3207716Z  * [new tag]             8.4.1             -> 8.4.1
+   359 | 2026-10-25T00:38:46.3208138Z  * [new tag]             8.4.2             -> 8.4.2
+   360 | 2026-10-25T00:38:46.3208548Z  * [new tag]             8.5.0.dev0        -> 8.5.0.dev0
+   361 | 2026-10-25T00:38:46.3208977Z  * [new tag]             9.0.0             -> 9.0.0
+   362 | 2026-10-25T00:38:46.3209380Z  * [new tag]             9.0.1             -> 9.0.1
+   363 | 2026-10-25T00:38:46.3209771Z  * [new tag]             9.0.2             -> 9.0.2
+   364 | 2026-10-25T00:38:46.3210182Z  * [new tag]             9.0.3             -> 9.0.3
+   365 | 2026-10-25T00:38:46.3210579Z  * [new tag]             9.1.0             -> 9.1.0
+   366 | 2026-10-25T00:38:46.3210989Z  * [new tag]             9.1.0.dev0        -> 9.1.0.dev0
+   367 | 2026-10-25T00:38:46.3211408Z  * [new tag]             9.1.1             -> 9.1.1
+   368 | 2026-10-25T00:38:46.3211983Z  * [new tag]             9.2.0.dev0        -> 9.2.0.dev0
+   369 | 2026-10-25T00:38:46.3212431Z  * [new tag]             v7.4.3            -> v7.4.3
+   370 | 2026-10-25T00:38:46.3213691Z [command]/usr/bin/git branch --list --remote origin/main
+   371 | 2026-10-25T00:38:46.3214123Z   origin/main
+   372 | 2026-10-25T00:38:46.3214895Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+   373 | 2026-10-25T00:38:46.3215365Z 0f54d41bedf00505bb1ac2c724abf96ba6dcf48d
+   374 | 2026-10-25T00:38:46.3216612Z ##[endgroup]
+   375 | 2026-10-25T00:38:46.3217143Z ##[group]Determining the checkout info
+   376 | 2026-10-25T00:38:46.3217646Z ##[endgroup]
+   377 | 2026-10-25T00:38:46.3218006Z [command]/usr/bin/git sparse-checkout disable
+   378 | 2026-10-25T00:38:46.3218968Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+   379 | 2026-10-25T00:38:46.3219947Z ##[group]Checking out the ref
+   380 | 2026-10-25T00:38:46.3220478Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+   381 | 2026-10-25T00:38:46.3813119Z Switched to a new branch 'main'
+   382 | 2026-10-25T00:38:46.3814347Z branch 'main' set up to track 'origin/main'.
+   383 | 2026-10-25T00:38:46.3826727Z ##[endgroup]
+   384 | 2026-10-25T00:38:46.3875483Z [command]/usr/bin/git log -1 --format=%H
+   385 | 2026-10-25T00:38:46.3901551Z 0f54d41bedf00505bb1ac2c724abf96ba6dcf48d
+   386 | 2026-10-25T00:38:46.3911278Z ##[group]Removing auth
+   387 | 2026-10-25T00:38:46.3911779Z Removing SSH command configuration
+   388 | 2026-10-25T00:38:46.3914507Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+   389 | 2026-10-25T00:38:46.3947278Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+   390 | 2026-10-25T00:38:46.4209469Z Removing HTTP extra header
+   391 | 2026-10-25T00:38:46.4213114Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+   392 | 2026-10-25T00:38:46.4245911Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+   393 | 2026-10-25T00:38:46.4506070Z Removing includeIf entries pointing to credentials config files
+   394 | 2026-10-25T00:38:46.4510308Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+   395 | 2026-10-25T00:38:46.4536897Z includeif.gitdir:/home/runner/work/pytest/pytest/.git.path
+   396 | 2026-10-25T00:38:46.4537828Z includeif.gitdir:/home/runner/work/pytest/pytest/.git/worktrees/*.path
+   397 | 2026-10-25T00:38:46.4538866Z includeif.gitdir:/github/workspace/.git.path
+   398 | 2026-10-25T00:38:46.4539797Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+   399 | 2026-10-25T00:38:46.4547009Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/pytest/pytest/.git.path
+   400 | 2026-10-25T00:38:46.4570651Z /home/runner/work/_temp/git-credentials-045aa0db-ac45-4190-916f-1222de562576.config
+   401 | 2026-10-25T00:38:46.4581477Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/pytest/pytest/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-045aa0db\-ac45\-4190\-916f\-1222de562576\.config
+   402 | 2026-10-25T00:38:46.4617233Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/pytest/pytest/.git/worktrees/*.path
+   403 | 2026-10-25T00:38:46.4641098Z /home/runner/work/_temp/git-credentials-045aa0db-ac45-4190-916f-1222de562576.config
+   404 | 2026-10-25T00:38:46.4650522Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/pytest/pytest/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-045aa0db\-ac45\-4190\-916f\-1222de562576\.config
+   405 | 2026-10-25T00:38:46.4689224Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+   406 | 2026-10-25T00:38:46.4713109Z /github/runner_temp/git-credentials-045aa0db-ac45-4190-916f-1222de562576.config
+   407 | 2026-10-25T00:38:46.4722191Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-045aa0db\-ac45\-4190\-916f\-1222de562576\.config
+   408 | 2026-10-25T00:38:46.4760701Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+   409 | 2026-10-25T00:38:46.4783186Z /github/runner_temp/git-credentials-045aa0db-ac45-4190-916f-1222de562576.config
+   410 | 2026-10-25T00:38:46.4792500Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-045aa0db\-ac45\-4190\-916f\-1222de562576\.config
+   411 | 2026-10-25T00:38:46.4828760Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+   412 | 2026-10-25T00:38:46.5112216Z Removing credentials config '/home/runner/work/_temp/git-credentials-045aa0db-ac45-4190-916f-1222de562576.config'
+   413 | 2026-10-25T00:38:46.5117999Z ##[endgroup]
+   414 | 2026-10-25T00:38:46.5361076Z ##[group]Run pytest-dev/pytest/.github/actions/setup-tox@0f54d41bedf00505bb1ac2c724abf96ba6dcf48d
+   415 | 2026-10-25T00:38:46.5361672Z with:
+   416 | 2026-10-25T00:38:46.5361926Z   python-version: 3.13
+   417 | 2026-10-25T00:38:46.5362201Z   enable-cache: true
+   418 | 2026-10-25T00:38:46.5362463Z ##[endgroup]
+   419 | 2026-10-25T00:38:46.5418563Z ##[start-action display=Install uv;id=__self.__astral-sh_setup-uv]
+   420 | 2026-10-25T00:38:46.5539528Z ##[group]Run astral-sh/setup-uv@11f9893b081a58869d3b5fccaea48c9e9e46f990
+   421 | 2026-10-25T00:38:46.5539957Z with:
+   422 | 2026-10-25T00:38:46.5540200Z   enable-cache: true
+   423 | 2026-10-25T00:38:46.5540481Z   activate-environment: false
+   424 | 2026-10-25T00:38:46.5540773Z   no-project: false
+   425 | 2026-10-25T00:38:46.5541083Z   working-directory: /home/runner/work/pytest/pytest
+   426 | 2026-10-25T00:38:46.5543697Z   github-token: ***
+   427 | 2026-10-25T00:38:46.5544328Z   cache-dependency-glob: **/*requirements*.txt
+   428 | **/*requirements*.in
+   429 | **/*constraints*.txt
+   430 | **/*constraints*.in
+   431 | **/pyproject.toml
+   432 | **/uv.lock
+   433 | **/*.py.lock
+   434 | 
+   435 | 2026-10-25T00:38:46.5545032Z   restore-cache: true
+   436 | 2026-10-25T00:38:46.5545300Z   save-cache: true
+   437 | 2026-10-25T00:38:46.5545732Z   prune-cache: true
+   438 | 2026-10-25T00:38:46.5545997Z   cache-python: false
+   439 | 2026-10-25T00:38:46.5546461Z   ignore-nothing-to-cache: false
+   440 | 2026-10-25T00:38:46.5546793Z   ignore-empty-workdir: false
+   441 | 2026-10-25T00:38:46.5547107Z   download-from-astral-mirror: true
+   442 | 2026-10-25T00:38:46.5547432Z   add-problem-matchers: true
+   443 | 2026-10-25T00:38:46.5547714Z   quiet: false
+   444 | 2026-10-25T00:38:46.5547969Z   resolution-strategy: highest
+   445 | 2026-10-25T00:38:46.5548256Z ##[endgroup]
+   446 | 2026-10-25T00:38:46.7509960Z Trying to find version for uv in: /home/runner/work/pytest/pytest/uv.toml
+   447 | 2026-10-25T00:38:46.7510908Z Could not find file: /home/runner/work/pytest/pytest/uv.toml
+   448 | 2026-10-25T00:38:46.7511724Z Trying to find version for uv in: /home/runner/work/pytest/pytest/pyproject.toml
+   449 | 2026-10-25T00:38:46.7529898Z Could not determine uv version from uv.toml or pyproject.toml. Falling back to latest.
+   450 | 2026-10-25T00:38:46.7533185Z Fetching manifest data from https://raw.githubusercontent.com/astral-sh/versions/main/v1/uv.ndjson ...
+   451 | 2026-10-25T00:38:46.8249979Z Downloading uv from "https://releases.astral.sh/github/uv/releases/download/0.13.5/uv-x86_64-unknown-linux-gnu.tar.gz" ...
+   452 | 2026-10-25T00:38:46.9898972Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/f9eb81e5-5d7c-4bae-acdd-ca68d23e08f6 -f /home/runner/work/_temp/53133e26-ae75-4214-887f-f33fe5f36a0d
+   453 | 2026-10-25T00:38:47.2142407Z Added /home/runner/.local/bin to the path
+   454 | 2026-10-25T00:38:47.2148136Z Added /opt/hostedtoolcache/uv/0.13.5/x86_64 to the path
+   455 | 2026-10-25T00:38:47.2150396Z Set UV_PYTHON_INSTALL_DIR to /home/runner/work/_temp/uv-python-dir
+   456 | 2026-10-25T00:38:47.2151328Z Added /home/runner/work/_temp/uv-python-dir to the path
+   457 | 2026-10-25T00:38:47.2172891Z Set UV_CACHE_DIR to /home/runner/work/_temp/setup-uv-cache
+   458 | 2026-10-25T00:38:47.2173298Z Successfully installed uv version 0.13.5
+   459 | 2026-10-25T00:38:47.2788011Z Searching files using cache dependency glob: /home/runner/work/pytest/pytest/**/*requirements*.txt,/home/runner/work/pytest/pytest/**/*requirements*.in,/home/runner/work/pytest/pytest/**/*constraints*.txt,/home/runner/work/pytest/pytest/**/*constraints*.in,/home/runner/work/pytest/pytest/**/pyproject.toml,/home/runner/work/pytest/pytest/**/uv.lock,/home/runner/work/pytest/pytest/**/*.py.lock
+   460 | 2026-10-25T00:38:47.3702948Z /home/runner/work/pytest/pytest/doc/en/broken-dep-constraints.txt
+   461 | 2026-10-25T00:38:47.3845506Z /home/runner/work/pytest/pytest/doc/en/requirements.txt
+   462 | 2026-10-25T00:38:47.3856812Z /home/runner/work/pytest/pytest/pyproject.toml
+   463 | 2026-10-25T00:38:47.4102503Z /home/runner/work/pytest/pytest/testing/plugins_integration/requirements.txt
+   464 | 2026-10-25T00:38:47.4154073Z /home/runner/work/pytest/pytest/uv.lock
+   465 | 2026-10-25T00:38:47.4162481Z Found 5 files to hash.
+   466 | 2026-10-25T00:38:47.4239818Z Trying to restore cache from GitHub Actions cache with key: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-26.04-3.14.4-pruned-ca7eeeff91de6701a636f458a3dcabd48679510c6ea31a4e2eee8868245797db
+   467 | 2026-10-25T00:38:47.4782870Z No GitHub Actions cache found for key: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-26.04-3.14.4-pruned-ca7eeeff91de6701a636f458a3dcabd48679510c6ea31a4e2eee8868245797db
+   468 | 2026-10-25T00:38:47.5913617Z ##[end-action id=__self.__astral-sh_setup-uv;outcome=success;conclusion=success;duration_ms=1049]
+   469 | 2026-10-25T00:38:47.5918422Z ##[start-action display=Install tox;id=__self.__run]
+   470 | 2026-10-25T00:38:47.5948661Z ##[group]Run if [ -n "$PYTHON_VERSION" ]; then
+   471 | 2026-10-25T00:38:47.5949077Z [36;1mif [ -n "$PYTHON_VERSION" ]; then[0m
+   472 | 2026-10-25T00:38:47.5949487Z [36;1m  uv tool install --python "$PYTHON_VERSION" tox --with tox-uv[0m
+   473 | 2026-10-25T00:38:47.5949856Z [36;1melse[0m
+   474 | 2026-10-25T00:38:47.5950081Z [36;1m  uv tool install tox --with tox-uv[0m
+   475 | 2026-10-25T00:38:47.5950354Z [36;1mfi[0m
+   476 | 2026-10-25T00:38:47.6108618Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+   477 | 2026-10-25T00:38:47.6108977Z env:
+   478 | 2026-10-25T00:38:47.6109279Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+   479 | 2026-10-25T00:38:47.6109893Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+   480 | 2026-10-25T00:38:47.6110213Z   PYTHON_VERSION: 3.13
+   481 | 2026-10-25T00:38:47.6130969Z ##[endgroup]
+   482 | 2026-10-25T00:38:47.7798637Z Downloading cpython-3.13.17-linux-x86_64-gnu (download) (33.7MiB)
+   483 | 2026-10-25T00:38:48.3388522Z  Downloaded cpython-3.13.17-linux-x86_64-gnu (download)
+   484 | 2026-10-25T00:38:48.5939853Z Resolved 15 packages in 111ms
+   485 | 2026-10-25T00:38:48.6242688Z Downloading uv (16.4MiB)
+   486 | 2026-10-25T00:38:48.6319253Z Downloading virtualenv (5.3MiB)
+   487 | 2026-10-25T00:38:48.6796763Z  Downloaded virtualenv
+   488 | 2026-10-25T00:38:48.7569966Z  Downloaded uv
+   489 | 2026-10-25T00:38:48.7572170Z Prepared 15 packages in 161ms
+   490 | 2026-10-25T00:38:48.7657624Z Installed 15 packages in 8ms
+   491 | 2026-10-25T00:38:48.7658094Z  + cachetools==7.2.4
+   492 | 2026-10-25T00:38:48.7658460Z  + colorama==0.4.6
+   493 | 2026-10-25T00:38:48.7658810Z  + distlib==0.4.4
+   494 | 2026-10-25T00:38:48.7659266Z  + filelock==4.2.4
+   495 | 2026-10-25T00:38:48.7659649Z  + packaging==26.3
+   496 | 2026-10-25T00:38:48.7667168Z  + platformdirs==4.13.5
+   497 | 2026-10-25T00:38:48.7667610Z  + pluggy==1.7.0
+   498 | 2026-10-25T00:38:48.7668008Z  + pyproject-api==1.12.0
+   499 | 2026-10-25T00:38:48.7668427Z  + python-discovery==1.6.4
+   500 | 2026-10-25T00:38:48.7668879Z  + tomli-w==1.2.0
+   501 | 2026-10-25T00:38:48.7669223Z  + tox==4.67.1
+   502 | 2026-10-25T00:38:48.7669545Z  + tox-uv==1.37.0
+   503 | 2026-10-25T00:38:48.7669890Z  + tox-uv-bare==1.37.0
+   504 | 2026-10-25T00:38:48.7670245Z  + uv==0.13.5
+   505 | 2026-10-25T00:38:48.7670576Z  + virtualenv==21.14.13
+   506 | 2026-10-25T00:38:48.7670965Z Installed 1 executable: tox
+   507 | 2026-10-25T00:38:48.7742505Z ##[end-action id=__self.__run;outcome=success;conclusion=success;duration_ms=1182]
+   508 | 2026-10-25T00:38:48.7778353Z ##[group]Run tox -e docs-checklinks
+   509 | 2026-10-25T00:38:48.7778698Z [36;1mtox -e docs-checklinks[0m
+   510 | 2026-10-25T00:38:48.7838294Z shell: /usr/bin/bash -e {0}
+   511 | 2026-10-25T00:38:48.7838551Z env:
+   512 | 2026-10-25T00:38:48.7838831Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+   513 | 2026-10-25T00:38:48.7839235Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+   514 | 2026-10-25T00:38:48.7839552Z ##[endgroup]
+   515 | 2026-10-25T00:38:49.6737299Z docs-checklinks: venv> /home/runner/.local/share/uv/tools/tox/bin/uv venv -p /home/runner/.local/share/uv/tools/tox/bin/python --allow-existing '--prompt=pytest[docs-checklinks]' --python-preference system /home/runner/work/pytest/pytest/.tox/docs-checklinks
+   516 | 2026-10-25T00:38:49.7272299Z docs-checklinks: install_deps> /home/runner/.local/share/uv/tools/tox/bin/uv pip install -r /home/runner/work/pytest/pytest/doc/en/requirements.txt
+   517 | 2026-10-25T00:38:50.2959886Z .pkg: venv> /home/runner/.local/share/uv/tools/tox/bin/uv venv -p /home/runner/.local/share/uv/tools/tox/bin/python --allow-existing '--prompt=pytest[.pkg]' --python-preference system /home/runner/work/pytest/pytest/.tox/.pkg
+   518 | 2026-10-25T00:38:50.3107568Z .pkg: install_requires> /home/runner/.local/share/uv/tools/tox/bin/uv pip install 'setuptools-scm[toml]>=10.1' 'setuptools>=77'
+   519 | 2026-10-25T00:38:50.6002536Z .pkg: _optional_hooks> python /home/runner/.local/share/uv/tools/tox/lib/python3.13/site-packages/pyproject_api/_backend.py True setuptools.build_meta
+   520 | 2026-10-25T00:38:50.9478147Z .pkg: get_requires_for_build_wheel> python /home/runner/.local/share/uv/tools/tox/lib/python3.13/site-packages/pyproject_api/_backend.py True setuptools.build_meta
+   521 | 2026-10-25T00:38:51.5236395Z .pkg: get_requires_for_build_editable> python /home/runner/.local/share/uv/tools/tox/lib/python3.13/site-packages/pyproject_api/_backend.py True setuptools.build_meta
+   522 | 2026-10-25T00:38:51.9110000Z .pkg: freeze> /home/runner/.local/share/uv/tools/tox/bin/uv --color never pip freeze
+   523 | 2026-10-25T00:38:51.9194996Z .pkg: packaging==26.3,setuptools==84.2.1,setuptools-scm==10.3.4,vcs-versioning==2.6.0
+   524 | 2026-10-25T00:38:51.9200152Z .pkg: build_editable> python /home/runner/.local/share/uv/tools/tox/lib/python3.13/site-packages/pyproject_api/_backend.py True setuptools.build_meta
+   525 | 2026-10-25T00:38:52.4075550Z docs-checklinks: install_package_deps> /home/runner/.local/share/uv/tools/tox/bin/uv pip install 'colorama>=0.4; sys_platform == "win32"' 'exceptiongroup>=1; python_version < "3.11"' 'iniconfig>=2' 'packaging>=24' 'pluggy<2,>=1.6' 'pygments>=2.15' 'tomli>=2; python_version < "3.11"'
+   526 | 2026-10-25T00:38:52.5550146Z docs-checklinks: install_package> /home/runner/.local/share/uv/tools/tox/bin/uv pip install --reinstall --no-deps pytest@/home/runner/work/pytest/pytest/.tox/.tmp/package/1/pytest-9.2.0.dev403+g0f54d41be-0.editable-py3-none-any.whl
+   527 | 2026-10-25T00:38:52.6078135Z docs-checklinks: freeze> /home/runner/.local/share/uv/tools/tox/bin/uv --color never pip freeze
+   528 | 2026-10-25T00:38:52.6174422Z docs-checklinks: accessible-pygments==0.0.5,alabaster==1.0.0,babel==2.18.0,beautifulsoup4==4.15.0,certifi==2026.10.23,charset-normalizer==3.5.2,click==8.5.0,docutils==0.23,furo==2025.12.19,idna==3.20,imagesize==2.0.1,iniconfig==2.3.1,jinja2==3.1.6,markupsafe==3.0.4,packaging==26.3,pluggy==1.7.0,pygments==2.21.0,pygments-pytest==2.5.0,pytest @ file:///home/runner/work/pytest/pytest/.tox/.tmp/package/1/pytest-9.2.0.dev403+g0f54d41be-0.editable-py3-none-any.whl,requests==2.34.2,roman-numerals==4.1.0,snowballstemmer==3.1.1,soupsieve==3.0.4,sphinx==9.2.0,sphinx-basic-ng==1.0.0b2,sphinx-inline-tabs==2025.12.21.14,sphinx-issues==6.0.0,sphinx-removed-in==0.2.3,sphinxcontrib-applehelp==2.0.0,sphinxcontrib-devhelp==2.0.0,sphinxcontrib-htmlhelp==2.1.0,sphinxcontrib-jsmath==2.0.0,sphinxcontrib-qthelp==2.0.0,sphinxcontrib-serializinghtml==2.0.0,sphinxcontrib-svg2pdfconverter==2.1.0,sphinxcontrib-towncrier==0.5.0a0,sphinxcontrib-trio==1.2.0,towncrier==26.9.0,typing-extensions==4.16.0,urllib3==2.8.0
+   529 | 2026-10-25T00:38:52.6180665Z docs-checklinks: commands[0] /home/runner/work/pytest/pytest/doc/en> sphinx-build -W -q --keep-going -b linkcheck . _build
+   530 | 2026-10-25T00:39:07.2001711Z [91m/home/runner/work/pytest/pytest/doc/en/adopt.rst:56: WARNING: broken link: fixture.html ()[39;49;00m
+   531 | 2026-10-25T00:39:07.2003387Z [91m/home/runner/work/pytest/pytest/doc/en/adopt.rst:55: WARNING: broken link: assert.html ()[39;49;00m
+   532 | 2026-10-25T00:39:07.4439433Z [91m/home/runner/work/pytest/pytest/doc/en/announce/sprint2016.rst:7: WARNING: broken link: http://igg.me/at/pytest-sprint/x/4034848 (403 Client Error: Forbidden for url: https://www.indiegogo.com/s/pytest-sprint)[39;49;00m
+   533 | 2026-10-25T00:39:07.7549520Z [91m/home/runner/work/pytest/pytest/doc/en/talks.rst:88: WARNING: broken link: http://bruynooghe.blogspot.com/2010/06/pytest-test-generators-and-cached-setup.html (404 Client Error: Not Found for url: http://bruynooghe.blogspot.com/2010/06/pytest-test-generators-and-cached-setup.html)[39;49;00m
+   534 | 2026-10-25T00:39:07.8292738Z [91m/home/runner/work/pytest/pytest/doc/en/talks.rst:103: WARNING: broken link: http://bruynooghe.blogspot.com/2009/12/skipping-slow-test-by-default-in-pytest.html (404 Client Error: Not Found for url: http://bruynooghe.blogspot.com/2009/12/skipping-slow-test-by-default-in-pytest.html)[39;49;00m
+   535 | 2026-10-25T00:39:08.4551401Z [91m/home/runner/work/pytest/pytest/doc/en/announce/release-2.2.0.rst:12: WARNING: broken link: http://pytest.org/en/stable/example/how-to/parametrize.html (404 Client Error: Not Found for url: https://pytest.org/en/stable/example/how-to/parametrize.html)[39;49;00m
+   536 | 2026-10-25T00:39:10.2010704Z [91m/home/runner/work/pytest/pytest/doc/en/announce/release-2.3.0.rst:80: WARNING: broken link: http://stackoverflow.com/questions/11105828/in-py-test-when-i-explicitly-skip-a-test-that-is-marked-as-xfail-how-can-i-get (403 Client Error: Forbidden for url: https://stackoverflow.com/questions/11105828/in-py-test-when-i-explicitly-skip-a-test-that-is-marked-as-xfail-how-can-i-get)[39;49;00m
+   537 | 2026-10-25T00:39:14.9384460Z [91m/home/runner/work/pytest/pytest/doc/en/adopt.rst:55: WARNING: broken link: https://bitbucket.org/hpk42/pycmd/overview (404 Client Error: Not Found for url: https://bitbucket.org/hpk42/pycmd/overview)[39;49;00m
+   538 | 2026-10-25T00:39:15.3510925Z [91m/home/runner/work/pytest/pytest/doc/en/announce/release-2.6.0.rst:21: WARNING: broken link: https://bitbucket.org/pytest-dev/pytest/issues?status=new&status=open&sort=-votes (404 Client Error: Not Found for url: https://bitbucket.org/pytest-dev/pytest/issues?status=new&status=open&sort=-votes)[39;49;00m
+   539 | 2026-10-25T00:39:15.8844979Z [91m/home/runner/work/pytest/pytest/doc/en/explanation/goodpractices.rst:112: WARNING: broken link: https://blog.ionelmc.ro/2014/05/25/python-packaging/#the-structure> (Anchor 'the-structure%3E' not found)[39;49;00m
+   540 | 2026-10-25T00:39:18.5349852Z [91m/home/runner/work/pytest/pytest/doc/en/talks.rst:59: WARNING: broken link: https://daniel.roygreenfeld.com/pytest-no-boilerplate-testing.html (HTTPSConnectionPool(host='daniel.roygreenfeld.com', port=443): Max retries exceeded with url: /pytest-no-boilerplate-testing.html (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1032)'))))[39;49;00m
+   541 | 2026-10-25T00:39:18.6717058Z [91m/home/runner/work/pytest/pytest/doc/en/changelog.rst:3032: WARNING: broken link: https://devguide.python.org/#status-of-python-branches (Anchor 'status-of-python-branches' not found)[39;49;00m
+   542 | 2026-10-25T00:39:19.0435554Z [91m/home/runner/work/pytest/pytest/doc/en/explanation/flaky.rst:132: WARNING: broken link: https://dl.acm.org/doi/pdf/10.1145/3510457.3513037 (403 Client Error: Forbidden for url: https://dl.acm.org/doi/pdf/10.1145/3510457.3513037)[39;49;00m
+   543 | 2026-10-25T00:39:19.4324228Z [91m/home/runner/work/pytest/pytest/doc/en/announce/release-2.3.0.rst:97: WARNING: broken link: https://docs.pytest.org/en/6.0.1/faq.html (404 Client Error: Not Found for url: https://docs.pytest.org/en/6.0.1/faq.html)[39;49;00m
+   544 | 2026-10-25T00:39:20.0297074Z [91m/home/runner/work/pytest/pytest/doc/en/announce/release-8.0.0rc2.rst:22: WARNING: broken link: https://docs.pytest.org/en/release-8.0.0rc2/changelog.html (404 Client Error: Not Found for url: https://docs.pytest.org/en/release-8.0.0rc2/changelog.html)[39;49;00m
+   545 | 2026-10-25T00:39:29.9744952Z [91m/home/runner/work/pytest/pytest/doc/en/changelog.rst:8719: WARNING: broken link: https://github.com/Frozenball/pytest-sugar/issues/122 (404 Client Error: Not Found for url: https://github.com/Frozenball/pytest-sugar/issues/122)[39;49;00m
+   546 | 2026-10-25T00:39:31.9582650Z [91m/home/runner/work/pytest/pytest/doc/en/reference/reference.rst:174: WARNING: broken link: https://github.com/asottile/re-assert#re_assertmatchespattern-str-args-kwargs (Anchor 're_assertmatchespattern-str-args-kwargs' not found)[39;49;00m
+   547 | 2026-10-25T00:39:37.2036509Z [91m/home/runner/work/pytest/pytest/doc/en/explanation/goodpractices.rst:303: WARNING: broken link: https://github.com/pytest-dev/pytest-runner#deprecation-notice (Anchor 'deprecation-notice' not found)[39;49;00m
+   548 | 2026-10-25T00:39:37.5810710Z [91m/home/runner/work/pytest/pytest/doc/en/contact.rst:37: WARNING: timeout   http://lists.idyll.org/listinfo/testing-in-pythonHTTPConnectionPool(host='lists.idyll.org', port=80): Max retries exceeded with url: /listinfo/testing-in-python (Caused by ConnectTimeoutError(<HTTPConnection(host='lists.idyll.org', port=80) at 0x7d8dc65de850>, 'Connection to lists.idyll.org timed out. (connect timeout=30)'))[39;49;00m
+   549 | 2026-10-25T00:39:37.8798768Z [91m/home/runner/work/pytest/pytest/doc/en/announce/release-2.0.3.rst:27: WARNING: timeout   http://lists.idyll.org/pipermail/testing-in-python/2011-March/003928.htmlHTTPConnectionPool(host='lists.idyll.org', port=80): Max retries exceeded with url: /pipermail/testing-in-python/2011-March/003928.html (Caused by ConnectTimeoutError(<HTTPConnection(host='lists.idyll.org', port=80) at 0x7d8dc4438050>, 'Connection to lists.idyll.org timed out. (connect timeout=30)'))[39;49;00m
+   550 | 2026-10-25T00:39:38.8228519Z [91m/home/runner/work/pytest/pytest/doc/en/history.rst:108: WARNING: broken link: https://github.com/pytest-dev/pytest/blob/main/doc/en/changelog.rst#091 (Anchor '091' not found)[39;49;00m
+   551 | 2026-10-25T00:39:41.1993504Z [91m/home/runner/work/pytest/pytest/doc/en/changelog.rst:1766: WARNING: broken link: https://github.com/python/cpython/blob/51aefc5bf907ddffaaf083ded0de773adcdf08c8/Lib/unittest/case.py#L419-L426 (Anchor 'L419-L426' not found)[39;49;00m
+   552 | 2026-10-25T00:40:05.2379296Z [91m/home/runner/work/pytest/pytest/doc/en/contact.rst:25: WARNING: broken link: https://matrix.to/#/#pytest:matrix.org (Anchor '/%23pytest%3Amatrix.org' not found)[39;49;00m
+   553 | 2026-10-25T00:40:05.4712865Z [91m/home/runner/work/pytest/pytest/doc/en/adopt.rst:13: WARNING: broken link: https://mail.python.org/mailman/listinfo/pytest-dev (404 Client Error: Not Found for url: https://mail.python.org/mailman3/lists/pytest-dev.python.org/)[39;49;00m
+   554 | 2026-10-25T00:40:06.4513439Z [91m/home/runner/work/pytest/pytest/doc/en/history.rst:112: WARNING: broken link: https://holgerkrekel.net/2009/08/04/pylib-1-0-0-released-the-testing-with-python-innovations-continue/ (404 Client Error: Not Found for url: https://holgerkrekel.net/2009/08/04/pylib-1-0-0-released-the-testing-with-python-innovations-continue/)[39;49;00m
+   555 | 2026-10-25T00:40:06.7245713Z [91m/home/runner/work/pytest/pytest/doc/en/changelog.rst:7422: WARNING: broken link: https://peps.python.org/pep-0506/#recommended-filter-settings-for-test-runners (Anchor 'recommended-filter-settings-for-test-runners' not found)[39;49;00m
+   556 | 2026-10-25T00:40:08.2086915Z [91m/home/runner/work/pytest/pytest/doc/en/history.rst:99: WARNING: broken link: https://pypi.org/project/py/0.8.0-alpha2/#history (Anchor 'history' not found)[39;49;00m
+   557 | 2026-10-25T00:40:34.5769567Z [91m/home/runner/work/pytest/pytest/doc/en/contributing.rst:149: WARNING: broken link: https://tox.readthedocs.io/en/latest/config.html#configuration-discovery (Anchor 'configuration-discovery' not found)[39;49;00m
+   558 | 2026-10-25T00:40:35.4709091Z [91m/home/runner/work/pytest/pytest/doc/en/contact.rst:22: WARNING: broken link: https://web.libera.chat/#pytest (Anchor 'pytest' not found)[39;49;00m
+   559 | 2026-10-25T00:40:35.6725673Z [91m/home/runner/work/pytest/pytest/doc/en/explanation/flaky.rst:128: WARNING: timeout   https://mediatum.ub.tum.de/doc/1730194/1730194.pdfHTTPSConnectionPool(host='mediatum.ub.tum.de', port=443): Read timed out. (read timeout=30)[39;49;00m
+   560 | 2026-10-25T00:40:35.7708026Z [91m/home/runner/work/pytest/pytest/doc/en/talks.rst:8: WARNING: broken link: https://www.packtpub.com/web-development/pytest-quick-start-guide (403 Client Error: Forbidden for url: https://www.packtpub.com/web-development/pytest-quick-start-guide)[39;49;00m
+   561 | 2026-10-25T00:40:36.0023603Z [91m/home/runner/work/pytest/pytest/doc/en/how-to/output.rst:624: WARNING: broken link: https://www.ibm.com/support/knowledgecenter/en/SSQ2R2_14.1.0/com.ibm.rsar.analysis.codereview.cobol.doc/topics/cac_useresults_junit.html (403 Client Error: Forbidden for url: https://www.ibm.com/docs/en/SSQ2R2_14.1.0/com.ibm.rsar.analysis.codereview.cobol.doc/topics/cac_useresults_junit.html)[39;49;00m
+   562 | 2026-10-25T00:40:36.1441252Z [91m/home/runner/work/pytest/pytest/doc/en/explanation/flaky.rst:159: WARNING: broken link: https://www.uber.com/blog/flaky-tests-overhaul/ (406 Client Error: Not Acceptable for url: https://www.uber.com/blog/flaky-tests-overhaul/)[39;49;00m
+   563 | 2026-10-25T00:40:36.2216591Z [91m/home/runner/work/pytest/pytest/doc/en/explanation/flaky.rst:159: WARNING: broken link: https://www.uber.com/blog/handling-flaky-tests-java/ (406 Client Error: Not Acceptable for url: https://www.uber.com/blog/handling-flaky-tests-java/)[39;49;00m
+   564 | 2026-10-25T00:40:39.0143654Z [91m/home/runner/work/pytest/pytest/doc/en/adopt.rst:57: WARNING: broken link: mark.html ()[39;49;00m
+   565 | 2026-10-25T00:40:39.0150255Z [91m/home/runner/work/pytest/pytest/doc/en/talks.rst:83: WARNING: broken link: monkeypatch.html ()[39;49;00m
+   566 | 2026-10-25T00:40:39.0152069Z [91m/home/runner/work/pytest/pytest/doc/en/talks.rst:87: WARNING: broken link: parametrize.html#test-generators ()[39;49;00m
+   567 | 2026-10-25T00:40:39.0153811Z [91m/home/runner/work/pytest/pytest/doc/en/talks.rst:105: WARNING: broken link: plugins.html ()[39;49;00m
+   568 | 2026-10-25T00:40:39.0155396Z [91m/home/runner/work/pytest/pytest/doc/en/adopt.rst:47: WARNING: broken link: unittest.html ()[39;49;00m
+   569 | 2026-10-25T00:40:39.0157188Z [91m/home/runner/work/pytest/pytest/doc/en/changelog.rst:2819: WARNING: broken link: with-setup-nose ()[39;49;00m
+   570 | 2026-10-25T00:40:39.0158932Z [91m/home/runner/work/pytest/pytest/doc/en/adopt.rst:59: WARNING: broken link: xdist.html ()[39;49;00m
+   571 | 2026-10-25T00:40:39.0159766Z [91m/home/runner/work/pytest/pytest/doc/en/adopt.rst:56: WARNING: broken link: xunit_setup.html ()[39;49;00m
+   572 | 2026-10-25T00:48:18.2009249Z [91m/home/runner/work/pytest/pytest/doc/en/history.rst:120: WARNING: broken link: http://web.archive.org/web/20091005181132/https://codespeak.net/py/dist/test/plugin/index.html (429 Client Error: Too Many Requests for url: http://web.archive.org/web/20091005181132/https://codespeak.net/py/dist/test/plugin/index.html)[39;49;00m
+   573 | 2026-10-25T00:48:18.2373391Z [91m/home/runner/work/pytest/pytest/doc/en/explanation/flaky.rst:144: WARNING: broken link: https://web.archive.org/web/20221201011103/https://testandcode.com/50 (429 Client Error: Too Many Requests for url: https://web.archive.org/web/20221201011103/https://testandcode.com/50)[39;49;00m
+   574 | 2026-10-25T00:48:18.3420651Z [91m/home/runner/work/pytest/pytest/doc/en/history.rst:120: WARNING: broken link: http://web.archive.org/web/20091012022829/http://codespeak.net/py/dist/test/plugin/how-to/monkeypatch.html (429 Client Error: Too Many Requests for url: http://web.archive.org/web/20091012022829/http://codespeak.net/py/dist/test/plugin/how-to/monkeypatch.html)[39;49;00m
+   575 | 2026-10-25T00:48:18.4200193Z [91m/home/runner/work/pytest/pytest/doc/en/explanation/flaky.rst:70: WARNING: broken link: https://web.archive.org/web/20200313031602/https://blogs.dropbox.com/tech/2016/03/open-sourcing-pytest-tools/ (429 Client Error: Too Many Requests for url: https://web.archive.org/web/20200313031602/https://blogs.dropbox.com/tech/2016/03/open-sourcing-pytest-tools/)[39;49;00m
+   576 | 2026-10-25T00:50:51.1683288Z [91m/home/runner/work/pytest/pytest/doc/en/changelog.rst:1484: WARNING: broken link: https://github.com/sponsors/zachsnickers (404 Client Error: Not Found for url: https://github.com/sponsors/zachsnickers)[39;49;00m
+   577 | 2026-10-25T00:51:53.6160002Z docs-checklinks: exit 1 (781.00 seconds) /home/runner/work/pytest/pytest/doc/en> sphinx-build -W -q --keep-going -b linkcheck . _build pid=2682
+   578 | 2026-10-25T00:51:53.6177895Z   docs-checklinks: FAIL code 1 (783.95=setup[2.95]+cmd[781.00] seconds)
+   579 | 2026-10-25T00:51:53.6178369Z   evaluation failed :( (784.04 seconds)
+   580 | 2026-10-25T00:51:53.6527886Z ##[error]Process completed with exit code 1.
+   581 | 2026-10-25T00:51:53.6621753Z Post job cleanup.
+   582 | 2026-10-25T00:51:53.6625228Z ##[start-action display=Install uv;id=__279232de-1742-428f-89fb-38c1576eb40a.__astral-sh_setup-uv]
+   583 | 2026-10-25T00:51:53.6628713Z ##[end-action id=__279232de-1742-428f-89fb-38c1576eb40a.__astral-sh_setup-uv;outcome=skipped;conclusion=skipped;duration_ms=0]
+   584 | 2026-10-25T00:51:53.6692053Z Post job cleanup.
+   585 | 2026-10-25T00:51:53.7521813Z [command]/usr/bin/git version
+   586 | 2026-10-25T00:51:53.7570682Z git version 2.55.0
+   587 | 2026-10-25T00:51:53.7650592Z Temporarily overriding HOME='/home/runner/work/_temp/beb16918-16ef-4d4b-9965-b89c7bb43362' before making global git config changes
+   588 | 2026-10-25T00:51:53.7651941Z Adding repository directory to the temporary git global config as a safe directory
+   589 | 2026-10-25T00:51:53.7653018Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/pytest/pytest
+   590 | 2026-10-25T00:51:53.7653949Z Removing SSH command configuration
+   591 | 2026-10-25T00:51:53.7654892Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+   592 | 2026-10-25T00:51:53.7691256Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+   593 | 2026-10-25T00:51:53.7961401Z Removing HTTP extra header
+   594 | 2026-10-25T00:51:53.7966640Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+   595 | 2026-10-25T00:51:53.8002833Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+   596 | 2026-10-25T00:51:53.8269369Z Removing includeIf entries pointing to credentials config files
+   597 | 2026-10-25T00:51:53.8275379Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+   598 | 2026-10-25T00:51:53.8308321Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+   599 | 2026-10-25T00:51:53.8722171Z Cleaning up orphan processes

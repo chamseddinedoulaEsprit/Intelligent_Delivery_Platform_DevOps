@@ -1,0 +1,13 @@
+{
+  "backend": {
+    "http_status": 200
+  },
+  "ollama": {
+    "http_status": 200,
+    "model_tags": [
+      "idp-qwen3-iac-305:contract-v2-q4_k_m",
+      "idp-qwen3-anomaly-403:nab-v1-q4_k_m",
+      "idp-qwen3-incident-retrieval-107:gitbugs-v3-q4_k_m"
+    ]
+  }
+}

@@ -1,0 +1,200 @@
+{
+  "schema_version": "localization-weak-patch-v1",
+  "source_dataset": "Defects4J",
+  "source_revision": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+  "counts": {
+    "train": {
+      "input_rows": 74,
+      "admitted_weak_rows": 38
+    },
+    "validation": {
+      "input_rows": 18,
+      "admitted_weak_rows": 8
+    }
+  },
+  "train_projects": [
+    "Cli",
+    "Codec",
+    "Collections",
+    "Csv",
+    "Gson",
+    "JacksonCore",
+    "JacksonXml",
+    "Lang",
+    "Math"
+  ],
+  "validation_projects": [
+    "Chart",
+    "JxPath",
+    "Mockito"
+  ],
+  "license_files_copied": [
+    {
+      "project": "Chart",
+      "source_path": "licence-LGPL.txt",
+      "corpus_path": "licenses\\Chart\\licence-LGPL.txt",
+      "sha256": "a190dc9c8043755d90f8b0a75fa66b9e42d4af4c980bf5ddc633f0124db3cee7"
+    },
+    {
+      "project": "Cli",
+      "source_path": "LICENSE.txt",
+      "corpus_path": "licenses\\Cli\\LICENSE.txt",
+      "sha256": "c95bae1d1ce0235ecccd3560b772ec1efb97f348a79f0fbe0a634f0c2ccefe2c"
+    },
+    {
+      "project": "Cli",
+      "source_path": "NOTICE.txt",
+      "corpus_path": "licenses\\Cli\\NOTICE.txt",
+      "sha256": "c53634c960163f00ba0b0147cc3dee5caf0e6a47bc9909a2fe94b7adcf5d983e"
+    },
+    {
+      "project": "Codec",
+      "source_path": "LICENSE-header.txt",
+      "corpus_path": "licenses\\Codec\\LICENSE-header.txt",
+      "sha256": "f3e1685fbf34acaee2870f7e6866a29e6074116d10f3366139eb16b06b20d901"
+    },
+    {
+      "project": "Codec",
+      "source_path": "LICENSE.txt",
+      "corpus_path": "licenses\\Codec\\LICENSE.txt",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "project": "Codec",
+      "source_path": "NOTICE.txt",
+      "corpus_path": "licenses\\Codec\\NOTICE.txt",
+      "sha256": "7dcb6b0b0dbcab02b0f63c1a280e66772ea02bad62fb61739d6987deef8ec245"
+    },
+    {
+      "project": "Collections",
+      "source_path": "LICENSE.txt",
+      "corpus_path": "licenses\\Collections\\LICENSE.txt",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "project": "Collections",
+      "source_path": "NOTICE.txt",
+      "corpus_path": "licenses\\Collections\\NOTICE.txt",
+      "sha256": "c53634c960163f00ba0b0147cc3dee5caf0e6a47bc9909a2fe94b7adcf5d983e"
+    },
+    {
+      "project": "Csv",
+      "source_path": "LICENSE-header.txt",
+      "corpus_path": "licenses\\Csv\\LICENSE-header.txt",
+      "sha256": "610a754f03e8838e1bdf8fc2f905cddae41d97142c54bf90e01f5582f8b5f7ba"
+    },
+    {
+      "project": "Csv",
+      "source_path": "LICENSE.txt",
+      "corpus_path": "licenses\\Csv\\LICENSE.txt",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "project": "Csv",
+      "source_path": "NOTICE.txt",
+      "corpus_path": "licenses\\Csv\\NOTICE.txt",
+      "sha256": "954c8ead937ea6e27d639790573d92561ec7c9fd0d468463e0c211e1ff2b132a"
+    },
+    {
+      "project": "Gson",
+      "source_path": "gson\\LICENSE",
+      "corpus_path": "licenses\\Gson\\gson\\LICENSE",
+      "sha256": "58f619eb6aacb547b44796eda1264a22fd9f269910074a0cae1791d727a5c5f3"
+    },
+    {
+      "project": "JacksonCore",
+      "source_path": "src\\main\\resources\\META-INF\\LICENSE",
+      "corpus_path": "licenses\\JacksonCore\\src\\main\\resources\\META-INF\\LICENSE",
+      "sha256": "ad819feaca26ebefb84db3be5de18acdb20b3b41d5652aadee0c7c150fa32d89"
+    },
+    {
+      "project": "JacksonCore",
+      "source_path": "src\\main\\resources\\META-INF\\NOTICE",
+      "corpus_path": "licenses\\JacksonCore\\src\\main\\resources\\META-INF\\NOTICE",
+      "sha256": "a91bdf9a76f27b157f0c4952f66739af7d37a9bab9bca757518777cf8cbeb1c0"
+    },
+    {
+      "project": "JacksonXml",
+      "source_path": "src\\main\\resources\\META-INF\\LICENSE",
+      "corpus_path": "licenses\\JacksonXml\\src\\main\\resources\\META-INF\\LICENSE",
+      "sha256": "d2706a35658d83c27d7d5f357f5ba63877fd8694a3f6aee48b87036a41118c8a"
+    },
+    {
+      "project": "JacksonXml",
+      "source_path": "src\\main\\resources\\META-INF\\NOTICE",
+      "corpus_path": "licenses\\JacksonXml\\src\\main\\resources\\META-INF\\NOTICE",
+      "sha256": "41c338db0adac3ea540c53845bd4cec40d437e843b22c84ae08375a4d6442543"
+    },
+    {
+      "project": "JxPath",
+      "source_path": "LICENSE.txt",
+      "corpus_path": "licenses\\JxPath\\LICENSE.txt",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "project": "JxPath",
+      "source_path": "NOTICE.txt",
+      "corpus_path": "licenses\\JxPath\\NOTICE.txt",
+      "sha256": "827d3e821bef778593295e7de174c52e40989881ec3e0e6f57a19d878b351655"
+    },
+    {
+      "project": "Lang",
+      "source_path": "LICENSE.txt",
+      "corpus_path": "licenses\\Lang\\LICENSE.txt",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "project": "Lang",
+      "source_path": "NOTICE.txt",
+      "corpus_path": "licenses\\Lang\\NOTICE.txt",
+      "sha256": "3b1830189d4da56ebc6e43f32a96b92caa3392cdc0c5ba4af7c399f81696545d"
+    },
+    {
+      "project": "Math",
+      "source_path": "license-header.txt",
+      "corpus_path": "licenses\\Math\\license-header.txt",
+      "sha256": "610a754f03e8838e1bdf8fc2f905cddae41d97142c54bf90e01f5582f8b5f7ba"
+    },
+    {
+      "project": "Math",
+      "source_path": "LICENSE.txt",
+      "corpus_path": "licenses\\Math\\LICENSE.txt",
+      "sha256": "6976c88ee62b19950a70022bd8fbcc51f576fd9d7753fb3b8d10a485c624a389"
+    },
+    {
+      "project": "Math",
+      "source_path": "NOTICE.txt",
+      "corpus_path": "licenses\\Math\\NOTICE.txt",
+      "sha256": "d016929b952c4b2025e85f05043980e66316576deb226a37d33bf44a85ef1032"
+    },
+    {
+      "project": "Mockito",
+      "source_path": "LICENSE",
+      "corpus_path": "licenses\\Mockito\\LICENSE",
+      "sha256": "fc37ea05c14706d13ec54d477a5c8c456aec1a5393779c683404b0151d04d7d7"
+    },
+    {
+      "project": "Mockito",
+      "source_path": "NOTICE",
+      "corpus_path": "licenses\\Mockito\\NOTICE",
+      "sha256": "3c823338af79f4b8e83b79d728b233c7c191c6785932860ccc0b10af876a4941"
+    }
+  ],
+  "excluded_rows": 46,
+  "excluded_reasons": {
+    "no_unique_patch_overlap": 46
+  },
+  "selection_rule": "exactly one distinct patched file intersects supplied candidates; no negative labels from absent overlaps",
+  "ranking_semantics": "single weak patch-overlap target; not causal ground truth or a human relevance judgment",
+  "ambiguous_reproductions_excluded": [
+    "JacksonCore-1",
+    "Lang-8",
+    "Math-2"
+  ],
+  "expert_validated": false,
+  "causal_validated": false,
+  "training_approved": false,
+  "human_reviewed": false,
+  "train_sha256": "3b134e0e5948a2dcc29916ab6a6ba58211d308171dbe674ac6deceadcede3c6a",
+  "validation_sha256": "71b9db791af55811b06a9de8df725d84d2954bc1f6d312f032deda6b0e29b8f8"
+}

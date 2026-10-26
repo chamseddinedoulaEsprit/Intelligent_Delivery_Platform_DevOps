@@ -1,0 +1,8 @@
+{
+  "profile_id": "2.01",
+  "returncode": 1,
+  "status": "failed",
+  "supervision": "synthetic_contract_curriculum_not_domain_training",
+  "expert_validated": false,
+  "activated": false
+}

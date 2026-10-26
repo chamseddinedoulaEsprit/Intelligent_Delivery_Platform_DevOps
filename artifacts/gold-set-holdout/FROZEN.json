@@ -1,0 +1,29 @@
+{
+  "frozen_at": "2026-10-25",
+  "sha256": {
+    "artifacts/agentic-orchestrator-production-review/isolated-copy/devops_portal/ci_integration/hybrid_excerpt.py": "f3c24e3bf06fce61b68f5f8650a36b740169b9ee06a4370b38b96b4ddad34c81",
+    "artifacts/agentic-orchestrator-production-review/isolated-copy/devops_portal/ci_integration/log_windows.py": "c2882e068545e85fc00a9c0047b38e2e10ae5f937f0961682eb596a3638f10f3",
+    "artifacts/gold-set/measure.py": "f677444e0b843f14f4e464841ba55a09027207b011b68ecb97a2de71ce7442bb"
+  },
+  "history": [
+    {
+      "date": "2026-10-25",
+      "file": "artifacts/agentic-orchestrator-production-review/isolated-copy/devops_portal/ci_integration/hybrid_excerpt.py",
+      "previous_sha256": "aa128f5e4b268397c218f49e50d15bc6b2e6c08629724cf03c0ab5a9c3592a85",
+      "reason": "v1.0.1 : correctif de robustesse, règles inchangées ; scores stricts figés observés, aucun score hold-out v1.0.1 vu"
+    },
+    {
+      "date": "2026-10-25",
+      "file": "artifacts/gold-set/measure.py",
+      "previous_sha256": "3cdfb86b6b66b5ff7ce373e113dfb6c116fa4dd0544055bb2133dfdb0cc28636",
+      "reason": "ajout mode strict, aucun score hold-out vu"
+    },
+    {
+      "date": "2026-10-25",
+      "file": "artifacts/gold-set/measure.py",
+      "previous_sha256": "922497752b1b4243cf874082866abd521c5f23440a7de95794eb7d6e7a1cc93a",
+      "reason": "correctif harnais : ligne vide finale, splitlines vs split",
+      "holdout_before_fix": "aucun score hold-out vu avant le correctif"
+    }
+  ]
+}

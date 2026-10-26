@@ -1,0 +1,23 @@
+{
+  "total_candidates": 86,
+  "statuses": {
+    "reproduced": 74,
+    "timeout": 12
+  },
+  "review_packets": 74,
+  "rows_without_code_candidates": 45,
+  "patch_location_metrics": {
+    "rows": 74,
+    "top1": 0.22972972972972974,
+    "top3": 0.3108108108108108,
+    "mrr": 0.26576576576576577
+  },
+  "approved_rows": 0,
+  "training_executed": false,
+  "expert_validated": false,
+  "limitations": [
+    "Metrics concern patch locations, not causal correctness",
+    "Snapshot of completed executions, not a final 134-case benchmark",
+    "Stack-frame-order candidate generation can miss faulty code"
+  ]
+}

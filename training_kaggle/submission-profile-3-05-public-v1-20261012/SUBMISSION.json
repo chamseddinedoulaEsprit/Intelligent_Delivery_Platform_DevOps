@@ -1,0 +1,19 @@
+{
+  "submitted_at": "2026-10-12T19:21:01.186845+00:00",
+  "kernel_id": "chamsdl/idp-profile-3-05-qlora-v1",
+  "command": [
+    "kaggle",
+    "kernels",
+    "push",
+    "-p",
+    "training_kaggle\\submission-profile-3-05-public-v1-20261012",
+    "--accelerator",
+    "NvidiaTeslaT4"
+  ],
+  "status": "push_returned_success_execution_not_verified",
+  "training_executed": "unknown",
+  "expert_validated": false,
+  "returncode": 0,
+  "stdout": "Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.1), please consider upgrading to the latest version (2.2.2)\nYour kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.\nKernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/chamsdl/idp-profile-3-05-qlora\n",
+  "stderr": ""
+}

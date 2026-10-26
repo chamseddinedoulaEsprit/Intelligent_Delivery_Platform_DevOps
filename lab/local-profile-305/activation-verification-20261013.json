@@ -1,0 +1,23 @@
+{
+  "profile": "3.05",
+  "verified_at_utc": "2026-10-12T23:57:47Z",
+  "ollama_tag": "idp-qwen3-iac-305:contract-v2-q4_k_m",
+  "ollama_digest": "deb195c4ea854608e1ca128e2c59a2cd192228452790f87a9d173cf03d191661",
+  "gguf_sha256": "b185fd5dd74345417adf0b0c71de05849c08357abe67de79887b4b8d05198606",
+  "application_service_http_status": 200,
+  "application_service_port": 8005,
+  "orchestration_smoke": {
+    "command": ".venv-wsl/bin/python -m model_workflow.smoke_profile_305_local",
+    "status": "review_required",
+    "model_called": true,
+    "generated_tokens": 208,
+    "stop_reason": "stop",
+    "rejected_by_guard": false
+  },
+  "unit_tests": "python -m unittest model_workflow.test_profile_305 -q: 4 passed",
+  "limitations": [
+    "The smoke input is a fictional test case, not a production incident.",
+    "The local BF16-merged Q4_K_M model is not equivalent to the Hugging Face NF4 evaluation.",
+    "No advantage over the base model or expert performance has been established."
+  ]
+}

@@ -1,0 +1,4 @@
+Operations to perform:
+  Target specific migration: 0001_initial, from supervisor
+Running migrations:
+  Applying supervisor.0001_initial... OK

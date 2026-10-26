@@ -1,0 +1,70 @@
+{
+  "profile_id": "1.07",
+  "name": "Similar Incident Retrieval",
+  "specialist_method": "temporal_tfidf",
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "seed": 42,
+  "max_length": 2048,
+  "max_new_tokens": 512,
+  "rank": 8,
+  "alpha": 16,
+  "epochs": 2,
+  "learning_rate": 0.0001,
+  "smoke_steps": 2,
+  "quantization": "NF4 double quantization",
+  "compute_dtype": "float16",
+  "source_candidates": [
+    "postmortems.app",
+    "internal incidents"
+  ],
+  "status": "prepared_not_submitted",
+  "expert_validated": false,
+  "training_role": "French evidence-grounded advisory response; specialist calculation remains external",
+  "allowed_decisions": [
+    "needs_data",
+    "retrieved"
+  ],
+  "replacement_for": null,
+  "replacement_reason": null,
+  "tool_distillation": false,
+  "benchmark": "gitbugs_duplicate_links",
+  "trainer_amp_fp16": false,
+  "supervision": "real_bug_reports_with_dataset_duplicate_links_templated_explanations",
+  "data_sha256": {
+    "train": "9be2cef4f3096b0ae24627f66dcdd2fa44d259ec097918ffd7f6d75302e44d7e",
+    "validation": "811ebb8bb2c9192df11c1aa60b263745648e37d0320ebe845ea6f863cde87d31",
+    "test": "3ded2272ee4229165cc73ef4a08cd8f9dfb606a78bfa50476aa509a2a0935ab7"
+  },
+  "stage": "train",
+  "gpu": "Tesla T4",
+  "peak_allocated_bytes": 5018063360,
+  "peak_reserved_bytes": 5760876544,
+  "gradient_checks": 24,
+  "adapter_weights_changed": true,
+  "training_metrics": {
+    "train_runtime": 889.0816,
+    "train_samples_per_second": 0.43,
+    "train_steps_per_second": 0.027,
+    "total_flos": 4990854193115136.0,
+    "train_loss": 1.361071082452933,
+    "epoch": 2.0
+  },
+  "global_step": 24,
+  "semantic_review": "not_performed",
+  "packages": {
+    "torch": "2.11.0+cu128",
+    "transformers": "4.56.2",
+    "peft": "0.17.1",
+    "bitsandbytes": "0.47.0",
+    "datasets": "4.0.0",
+    "jsonschema": "4.26.0"
+  },
+  "validation_metrics": {
+    "eval_loss": 0.7726812362670898,
+    "eval_runtime": 36.8999,
+    "eval_samples_per_second": 1.382,
+    "eval_steps_per_second": 1.382,
+    "epoch": 2.0
+  }
+}

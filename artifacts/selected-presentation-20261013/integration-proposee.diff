@@ -1,0 +1,48 @@
+--- a/model_workflow/server.py
++++ b/model_workflow/server.py
+@@ -24,6 +24,9 @@
+ from hybrid_analyzers.api_extension import HybridHandlerMixin, execute_hybrid_analysis
+ from pipeline_prototypes.application_extension import ROUTES as SEVEN_ROUTES, ASSET as SEVEN_ASSET, handle_post as seven_post, handle_asset as seven_asset, execute as execute_seven
+ 
++from .selected_portfolio import attach_catalog
++from .selected_presentation_extension import ASSET as SELECTED_ASSET, serve_script
++
+ class Runtime(AnalysisRuntimeMixin, BaseRuntime):
+     def __init__(self,directory,campaign=None):
+         self.campaign=Path(campaign).resolve() if campaign else None
+@@ -42,7 +45,7 @@
+                 fixture.update(model_version=inputs[aid]['model_version'],decision_at=utc())
+             rows.append({**profile(aid),'legacy_profile':old_profile(aid),'example':inputs.get(aid,example(aid)), 'fixture_example':fixture,
+                          'provenance':provenance.get(aid,{'kind':'fictional_presentation_fixture'})})
+-        return rows
++        return attach_catalog(rows)
+     def submit(self,owner,payload):
+         if self.shutting_down:raise RuntimeError('Service stopping')
+         if not isinstance(payload,dict) or set(payload)-{'id','data','suite','mode'}:raise ContractError('Unknown fields')
+@@ -155,12 +158,14 @@
+ 
+     def do_GET(self):
+         path=urlsplit(self.path).path
++        if path==SELECTED_ASSET:
++            return serve_script(self)
+         if path==SEVEN_ASSET:
+             return seven_asset(self)
+         if path=='/analysis/assets/hybrid-dashboard.js':
+             return HybridHandlerMixin.do_GET(self)
+         if path=='/':
+-            raw=(ROOT/'model_workflow/dashboard.html').read_bytes()
++            raw=(ROOT/'model_workflow/selected_dashboard.html').read_bytes()
+             self.send_response(200);self.send_header('Content-Type','text/html; charset=utf-8')
+             self.send_header('Content-Length',str(len(raw)))
+             self.send_header('Content-Security-Policy',"default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'")
+--- a/tests_hybrid/test_presentation_integration.py
++++ b/tests_hybrid/test_presentation_integration.py
+@@ -72,7 +72,7 @@
+         handler = PresentationHarness(self.runtime, '/', {})
+         handler.do_GET()
+         self.assertEqual(handler.status_code, 200)
+-        self.assertIn(b'/analysis/assets/hybrid-dashboard.js', handler.wfile.getvalue())
++        self.assertIn(b'/analysis/assets/selected-dashboard.js', handler.wfile.getvalue())
+         self.assertNotIn(b'mountAnalyses(document.body, api)', handler.wfile.getvalue())
+         self.assertIn("'self'", handler.response_headers['Content-Security-Policy'])
+         handler = PresentationHarness(self.runtime, '/analysis/assets/hybrid-dashboard.js', {})

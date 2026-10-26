@@ -1,0 +1,49 @@
+{
+  "profile_id": "3.05",
+  "name": "IaC Misconfiguration Detection",
+  "specialist_method": "iac_static_rules",
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "seed": 42,
+  "max_length": 2048,
+  "max_new_tokens": 512,
+  "rank": 8,
+  "alpha": 16,
+  "epochs": 2,
+  "learning_rate": 0.0001,
+  "smoke_steps": 2,
+  "quantization": "NF4 double quantization",
+  "compute_dtype": "float16",
+  "source_candidates": [
+    "IaCSecBench",
+    "verified IaC fixtures"
+  ],
+  "status": "prepared_not_submitted",
+  "expert_validated": false,
+  "training_role": "French evidence-grounded advisory response; specialist calculation remains external",
+  "allowed_decisions": [
+    "needs_data",
+    "misconfiguration",
+    "unknown",
+    "no_scoped_violation"
+  ],
+  "replacement_for": null,
+  "replacement_reason": null,
+  "tool_distillation": false,
+  "benchmark": "public_tool_source",
+  "trainer_amp_fp16": false,
+  "supervision": "published_authored_iac_fixtures_tool_interpretation",
+  "split_unit": "upstream_fixture_family",
+  "data_sha256": {
+    "train": "ce86ec5d7b6720bf46e43641eda39978d0f6f29aef7514fa0b7d66d8c83e579f",
+    "validation": "a5636dd47a2413dd28c435f719a91dbdbb6dda5ee0e4ee14f00d05c0b339cb11",
+    "test": "26dc3b5657dd0c275f752b4e0b53fab2c93987d88b239a6f7a68badde36fca76"
+  },
+  "rows": {
+    "train": 18,
+    "validation": 13,
+    "test": 2
+  },
+  "training_executed": false,
+  "notebook_sha256": "1131e28a4faece5912a5829fc38caf1a69213782d04091995ec0f4dff6d84650"
+}

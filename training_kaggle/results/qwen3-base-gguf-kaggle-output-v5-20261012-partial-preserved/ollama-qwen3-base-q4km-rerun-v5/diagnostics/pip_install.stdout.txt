@@ -1,0 +1,204 @@
+Looking in indexes: https://pypi.org/simple, https://download.pytorch.org/whl/cpu, https://download.pytorch.org/whl/cpu, https://download.pytorch.org/whl/cpu
+Requirement already satisfied: huggingface_hub in /usr/local/lib/python3.13/dist-packages (1.29.0)
+Collecting numpy~=2.2.6 (from -r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-convert_legacy_llama.txt (line 1))
+  Downloading numpy-2.2.6-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (62 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.0/62.0 kB 1.9 MB/s eta 0:00:00
+Requirement already satisfied: sentencepiece<0.3.0,>=0.1.98 in /usr/local/lib/python3.13/dist-packages (from -r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-convert_legacy_llama.txt (line 2)) (0.2.2)
+Collecting transformers==4.57.6 (from -r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-convert_legacy_llama.txt (line 4))
+  Downloading transformers-4.57.6-py3-none-any.whl.metadata (43 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 44.0/44.0 kB 2.0 MB/s eta 0:00:00
+Collecting gguf>=0.1.0 (from -r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-convert_legacy_llama.txt (line 6))
+  Downloading gguf-0.19.0-py3-none-any.whl.metadata (4.1 kB)
+Collecting protobuf<5.0.0,>=4.21.0 (from -r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-convert_legacy_llama.txt (line 7))
+  Downloading protobuf-4.25.9-cp37-abi3-manylinux2014_x86_64.whl.metadata (541 bytes)
+Requirement already satisfied: torch==2.11.0 in /usr/local/lib/python3.13/dist-packages (from -r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-convert_hf_to_gguf.txt (line 5)) (2.11.0+cu128)
+Collecting aiohttp~=3.9.3 (from -r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-tool_bench.txt (line 1))
+  Downloading aiohttp-3.9.5.tar.gz (7.5 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.5/7.5 MB 62.5 MB/s eta 0:00:00
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting pytest~=8.3.3 (from -r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-tool_bench.txt (line 2))
+  Downloading pytest-8.3.5-py3-none-any.whl.metadata (7.6 kB)
+Requirement already satisfied: matplotlib~=3.10.0 in /usr/local/lib/python3.13/dist-packages (from -r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-tool_bench.txt (line 3)) (3.10.0)
+Collecting openai~=2.14.0 (from -r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-tool_bench.txt (line 5))
+  Downloading openai-2.14.0-py3-none-any.whl.metadata (29 kB)
+Collecting pandas~=2.2.3 (from -r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-tool_bench.txt (line 6))
+  Downloading pandas-2.2.3-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (89 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 89.9/89.9 kB 4.5 MB/s eta 0:00:00
+Collecting prometheus-client~=0.20.0 (from -r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-tool_bench.txt (line 7))
+  Downloading prometheus_client-0.20.0-py3-none-any.whl.metadata (1.8 kB)
+Collecting requests~=2.32.3 (from -r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-tool_bench.txt (line 8))
+  Downloading requests-2.32.5-py3-none-any.whl.metadata (4.9 kB)
+Collecting wget~=3.2 (from -r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-tool_bench.txt (line 9))
+  Downloading wget-3.2.zip (10 kB)
+  Preparing metadata (setup.py): started
+  Preparing metadata (setup.py): finished with status 'done'
+Collecting typer~=0.24.1 (from -r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-tool_bench.txt (line 10))
+  Downloading typer-0.24.2-py3-none-any.whl.metadata (15 kB)
+Requirement already satisfied: seaborn~=0.13.2 in /usr/local/lib/python3.13/dist-packages (from -r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-tool_bench.txt (line 11)) (0.13.2)
+Requirement already satisfied: filelock in /usr/local/lib/python3.13/dist-packages (from transformers==4.57.6->-r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-convert_legacy_llama.txt (line 4)) (3.32.5)
+Collecting huggingface_hub
+  Downloading huggingface_hub-0.36.2-py3-none-any.whl.metadata (15 kB)
+Requirement already satisfied: packaging>=20.0 in /usr/local/lib/python3.13/dist-packages (from transformers==4.57.6->-r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-convert_legacy_llama.txt (line 4)) (26.3)
+Requirement already satisfied: pyyaml>=5.1 in /usr/local/lib/python3.13/dist-packages (from transformers==4.57.6->-r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-convert_legacy_llama.txt (line 4)) (6.0.3)
+Requirement already satisfied: regex!=2019.12.17 in /usr/local/lib/python3.13/dist-packages (from transformers==4.57.6->-r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-convert_legacy_llama.txt (line 4)) (2025.11.3)
+Collecting tokenizers<=0.23.0,>=0.22.0 (from transformers==4.57.6->-r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-convert_legacy_llama.txt (line 4))
+  Downloading tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (7.3 kB)
+Requirement already satisfied: safetensors>=0.4.3 in /usr/local/lib/python3.13/dist-packages (from transformers==4.57.6->-r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-convert_legacy_llama.txt (line 4)) (0.8.0)
+Requirement already satisfied: tqdm>=4.27 in /usr/local/lib/python3.13/dist-packages (from transformers==4.57.6->-r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-convert_legacy_llama.txt (line 4)) (4.67.3)
+Requirement already satisfied: typing-extensions>=4.10.0 in /usr/local/lib/python3.13/dist-packages (from torch==2.11.0->-r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-convert_hf_to_gguf.txt (line 5)) (4.16.0)
+Requirement already satisfied: setuptools<82 in /usr/local/lib/python3.13/dist-packages (from torch==2.11.0->-r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-convert_hf_to_gguf.txt (line 5)) (81.0.0)
+Requirement already satisfied: sympy>=1.13.3 in /usr/local/lib/python3.13/dist-packages (from torch==2.11.0->-r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-convert_hf_to_gguf.txt (line 5)) (1.14.0)
+Requirement already satisfied: networkx>=2.5.1 in /usr/local/lib/python3.13/dist-packages (from torch==2.11.0->-r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-convert_hf_to_gguf.txt (line 5)) (3.6.1)
+Requirement already satisfied: jinja2 in /usr/local/lib/python3.13/dist-packages (from torch==2.11.0->-r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-convert_hf_to_gguf.txt (line 5)) (3.1.6)
+Requirement already satisfied: fsspec>=0.8.5 in /usr/local/lib/python3.13/dist-packages (from torch==2.11.0->-r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-convert_hf_to_gguf.txt (line 5)) (2025.12.0)
+Requirement already satisfied: cuda-toolkit==12.8.1 in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==12.8.1; platform_system == "Linux"->torch==2.11.0->-r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-convert_hf_to_gguf.txt (line 5)) (12.8.1)
+Requirement already satisfied: cuda-bindings<13,>=12.9.4 in /usr/local/lib/python3.13/dist-packages (from torch==2.11.0->-r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-convert_hf_to_gguf.txt (line 5)) (12.9.7)
+Requirement already satisfied: nvidia-cudnn-cu12==9.19.0.56 in /usr/local/lib/python3.13/dist-packages (from torch==2.11.0->-r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-convert_hf_to_gguf.txt (line 5)) (9.19.0.56)
+Requirement already satisfied: nvidia-cusparselt-cu12==0.7.1 in /usr/local/lib/python3.13/dist-packages (from torch==2.11.0->-r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-convert_hf_to_gguf.txt (line 5)) (0.7.1)
+Requirement already satisfied: nvidia-nccl-cu12==2.28.9 in /usr/local/lib/python3.13/dist-packages (from torch==2.11.0->-r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-convert_hf_to_gguf.txt (line 5)) (2.28.9)
+Requirement already satisfied: nvidia-nvshmem-cu12==3.4.5 in /usr/local/lib/python3.13/dist-packages (from torch==2.11.0->-r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-convert_hf_to_gguf.txt (line 5)) (3.4.5)
+Requirement already satisfied: triton==3.6.0 in /usr/local/lib/python3.13/dist-packages (from torch==2.11.0->-r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-convert_hf_to_gguf.txt (line 5)) (3.6.0)
+Requirement already satisfied: nvidia-cublas-cu12==12.8.4.1.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==12.8.1; platform_system == "Linux"->torch==2.11.0->-r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-convert_hf_to_gguf.txt (line 5)) (12.8.4.1)
+Requirement already satisfied: nvidia-cuda-runtime-cu12==12.8.90.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==12.8.1; platform_system == "Linux"->torch==2.11.0->-r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-convert_hf_to_gguf.txt (line 5)) (12.8.90)
+Requirement already satisfied: nvidia-cufft-cu12==11.3.3.83.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==12.8.1; platform_system == "Linux"->torch==2.11.0->-r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-convert_hf_to_gguf.txt (line 5)) (11.3.3.83)
+Requirement already satisfied: nvidia-cufile-cu12==1.13.1.3.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==12.8.1; platform_system == "Linux"->torch==2.11.0->-r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-convert_hf_to_gguf.txt (line 5)) (1.13.1.3)
+Requirement already satisfied: nvidia-cuda-cupti-cu12==12.8.90.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==12.8.1; platform_system == "Linux"->torch==2.11.0->-r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-convert_hf_to_gguf.txt (line 5)) (12.8.90)
+Requirement already satisfied: nvidia-curand-cu12==10.3.9.90.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==12.8.1; platform_system == "Linux"->torch==2.11.0->-r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-convert_hf_to_gguf.txt (line 5)) (10.3.9.90)
+Requirement already satisfied: nvidia-cusolver-cu12==11.7.3.90.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==12.8.1; platform_system == "Linux"->torch==2.11.0->-r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-convert_hf_to_gguf.txt (line 5)) (11.7.3.90)
+Requirement already satisfied: nvidia-cusparse-cu12==12.5.8.93.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==12.8.1; platform_system == "Linux"->torch==2.11.0->-r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-convert_hf_to_gguf.txt (line 5)) (12.5.8.93)
+Requirement already satisfied: nvidia-nvjitlink-cu12==12.8.93.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==12.8.1; platform_system == "Linux"->torch==2.11.0->-r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-convert_hf_to_gguf.txt (line 5)) (12.8.93)
+Requirement already satisfied: nvidia-cuda-nvrtc-cu12==12.8.93.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==12.8.1; platform_system == "Linux"->torch==2.11.0->-r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-convert_hf_to_gguf.txt (line 5)) (12.8.93)
+Requirement already satisfied: nvidia-nvtx-cu12==12.8.90.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==12.8.1; platform_system == "Linux"->torch==2.11.0->-r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-convert_hf_to_gguf.txt (line 5)) (12.8.90)
+Requirement already satisfied: hf-xet<2.0.0,>=1.1.3 in /usr/local/lib/python3.13/dist-packages (from huggingface_hub) (1.6.0)
+Requirement already satisfied: aiosignal>=1.1.2 in /usr/local/lib/python3.13/dist-packages (from aiohttp~=3.9.3->-r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-tool_bench.txt (line 1)) (1.4.0)
+Requirement already satisfied: attrs>=17.3.0 in /usr/local/lib/python3.13/dist-packages (from aiohttp~=3.9.3->-r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-tool_bench.txt (line 1)) (26.1.0)
+Requirement already satisfied: frozenlist>=1.1.1 in /usr/local/lib/python3.13/dist-packages (from aiohttp~=3.9.3->-r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-tool_bench.txt (line 1)) (1.8.0)
+Requirement already satisfied: multidict<7.0,>=4.5 in /usr/local/lib/python3.13/dist-packages (from aiohttp~=3.9.3->-r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-tool_bench.txt (line 1)) (6.7.1)
+Requirement already satisfied: yarl<2.0,>=1.0 in /usr/local/lib/python3.13/dist-packages (from aiohttp~=3.9.3->-r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-tool_bench.txt (line 1)) (1.24.5)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.13/dist-packages (from pytest~=8.3.3->-r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-tool_bench.txt (line 2)) (2.3.0)
+Requirement already satisfied: pluggy<2,>=1.5 in /usr/local/lib/python3.13/dist-packages (from pytest~=8.3.3->-r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-tool_bench.txt (line 2)) (1.6.0)
+Requirement already satisfied: contourpy>=1.0.1 in /usr/local/lib/python3.13/dist-packages (from matplotlib~=3.10.0->-r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-tool_bench.txt (line 3)) (1.3.3)
+Requirement already satisfied: cycler>=0.10 in /usr/local/lib/python3.13/dist-packages (from matplotlib~=3.10.0->-r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-tool_bench.txt (line 3)) (0.12.1)
+Requirement already satisfied: fonttools>=4.22.0 in /usr/local/lib/python3.13/dist-packages (from matplotlib~=3.10.0->-r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-tool_bench.txt (line 3)) (4.64.0)
+Requirement already satisfied: kiwisolver>=1.3.1 in /usr/local/lib/python3.13/dist-packages (from matplotlib~=3.10.0->-r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-tool_bench.txt (line 3)) (1.5.1)
+Requirement already satisfied: pillow>=8 in /usr/local/lib/python3.13/dist-packages (from matplotlib~=3.10.0->-r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-tool_bench.txt (line 3)) (12.3.0)
+Requirement already satisfied: pyparsing>=2.3.1 in /usr/local/lib/python3.13/dist-packages (from matplotlib~=3.10.0->-r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-tool_bench.txt (line 3)) (3.3.2)
+Requirement already satisfied: python-dateutil>=2.7 in /usr/local/lib/python3.13/dist-packages (from matplotlib~=3.10.0->-r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-tool_bench.txt (line 3)) (2.9.0.post0)
+Requirement already satisfied: anyio<5,>=3.5.0 in /usr/local/lib/python3.13/dist-packages (from openai~=2.14.0->-r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-tool_bench.txt (line 5)) (4.14.2)
+Requirement already satisfied: distro<2,>=1.7.0 in /usr/local/lib/python3.13/dist-packages (from openai~=2.14.0->-r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-tool_bench.txt (line 5)) (1.9.0)
+Requirement already satisfied: httpx<1,>=0.23.0 in /usr/local/lib/python3.13/dist-packages (from openai~=2.14.0->-r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-tool_bench.txt (line 5)) (0.28.1)
+Requirement already satisfied: jiter<1,>=0.10.0 in /usr/local/lib/python3.13/dist-packages (from openai~=2.14.0->-r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-tool_bench.txt (line 5)) (0.10.0)
+Requirement already satisfied: pydantic<3,>=1.9.0 in /usr/local/lib/python3.13/dist-packages (from openai~=2.14.0->-r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-tool_bench.txt (line 5)) (2.13.5)
+Requirement already satisfied: sniffio in /usr/local/lib/python3.13/dist-packages (from openai~=2.14.0->-r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-tool_bench.txt (line 5)) (1.3.1)
+Requirement already satisfied: pytz>=2020.1 in /usr/local/lib/python3.13/dist-packages (from pandas~=2.2.3->-r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-tool_bench.txt (line 6)) (2025.2)
+Requirement already satisfied: tzdata>=2022.7 in /usr/local/lib/python3.13/dist-packages (from pandas~=2.2.3->-r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-tool_bench.txt (line 6)) (2026.3)
+Requirement already satisfied: charset_normalizer<4,>=2 in /usr/local/lib/python3.13/dist-packages (from requests~=2.32.3->-r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-tool_bench.txt (line 8)) (3.4.9)
+Requirement already satisfied: idna<4,>=2.5 in /usr/local/lib/python3.13/dist-packages (from requests~=2.32.3->-r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-tool_bench.txt (line 8)) (3.19)
+Requirement already satisfied: urllib3<3,>=1.21.1 in /usr/local/lib/python3.13/dist-packages (from requests~=2.32.3->-r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-tool_bench.txt (line 8)) (2.8.0)
+Requirement already satisfied: certifi>=2017.4.17 in /usr/local/lib/python3.13/dist-packages (from requests~=2.32.3->-r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-tool_bench.txt (line 8)) (2026.7.22)
+Requirement already satisfied: click>=8.2.1 in /usr/local/lib/python3.13/dist-packages (from typer~=0.24.1->-r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-tool_bench.txt (line 10)) (8.5.0)
+Requirement already satisfied: shellingham>=1.3.0 in /usr/local/lib/python3.13/dist-packages (from typer~=0.24.1->-r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-tool_bench.txt (line 10)) (1.5.4)
+Requirement already satisfied: rich>=12.3.0 in /usr/local/lib/python3.13/dist-packages (from typer~=0.24.1->-r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-tool_bench.txt (line 10)) (13.9.4)
+Requirement already satisfied: annotated-doc>=0.0.2 in /usr/local/lib/python3.13/dist-packages (from typer~=0.24.1->-r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-tool_bench.txt (line 10)) (0.0.5)
+Requirement already satisfied: cuda-pathfinder~=1.1 in /usr/local/lib/python3.13/dist-packages (from cuda-bindings<13,>=12.9.4->torch==2.11.0->-r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-convert_hf_to_gguf.txt (line 5)) (1.8.0)
+Requirement already satisfied: httpcore==1.* in /usr/local/lib/python3.13/dist-packages (from httpx<1,>=0.23.0->openai~=2.14.0->-r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-tool_bench.txt (line 5)) (1.0.9)
+Requirement already satisfied: h11>=0.16 in /usr/local/lib/python3.13/dist-packages (from httpcore==1.*->httpx<1,>=0.23.0->openai~=2.14.0->-r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-tool_bench.txt (line 5)) (0.16.0)
+Requirement already satisfied: annotated-types>=0.6.0 in /usr/local/lib/python3.13/dist-packages (from pydantic<3,>=1.9.0->openai~=2.14.0->-r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-tool_bench.txt (line 5)) (0.8.0)
+Requirement already satisfied: pydantic-core==2.46.5 in /usr/local/lib/python3.13/dist-packages (from pydantic<3,>=1.9.0->openai~=2.14.0->-r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-tool_bench.txt (line 5)) (2.46.5)
+Requirement already satisfied: typing-inspection>=0.4.2 in /usr/local/lib/python3.13/dist-packages (from pydantic<3,>=1.9.0->openai~=2.14.0->-r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-tool_bench.txt (line 5)) (0.4.4)
+Requirement already satisfied: six>=1.5 in /usr/local/lib/python3.13/dist-packages (from python-dateutil>=2.7->matplotlib~=3.10.0->-r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-tool_bench.txt (line 3)) (1.17.0)
+Requirement already satisfied: markdown-it-py>=2.2.0 in /usr/local/lib/python3.13/dist-packages (from rich>=12.3.0->typer~=0.24.1->-r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-tool_bench.txt (line 10)) (4.2.0)
+Requirement already satisfied: pygments<3.0.0,>=2.13.0 in /usr/local/lib/python3.13/dist-packages (from rich>=12.3.0->typer~=0.24.1->-r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-tool_bench.txt (line 10)) (2.21.0)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in /usr/local/lib/python3.13/dist-packages (from sympy>=1.13.3->torch==2.11.0->-r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-convert_hf_to_gguf.txt (line 5)) (1.3.0)
+Requirement already satisfied: propcache>=0.2.1 in /usr/local/lib/python3.13/dist-packages (from yarl<2.0,>=1.0->aiohttp~=3.9.3->-r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-tool_bench.txt (line 1)) (0.5.2)
+Requirement already satisfied: MarkupSafe>=2.0 in /usr/local/lib/python3.13/dist-packages (from jinja2->torch==2.11.0->-r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-convert_hf_to_gguf.txt (line 5)) (3.0.3)
+Requirement already satisfied: mdurl~=0.1 in /usr/local/lib/python3.13/dist-packages (from markdown-it-py>=2.2.0->rich>=12.3.0->typer~=0.24.1->-r /tmp/idp-qwen3-llama.cpp/./requirements/requirements-tool_bench.txt (line 10)) (0.1.2)
+Downloading transformers-4.57.6-py3-none-any.whl (12.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.0/12.0 MB 98.2 MB/s eta 0:00:00
+Downloading huggingface_hub-0.36.2-py3-none-any.whl (566 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 566.4/566.4 kB 21.8 MB/s eta 0:00:00
+Downloading numpy-2.2.6-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (16.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.5/16.5 MB 85.4 MB/s eta 0:00:00
+Downloading gguf-0.19.0-py3-none-any.whl (118 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 118.5/118.5 kB 6.9 MB/s eta 0:00:00
+Downloading protobuf-4.25.9-cp37-abi3-manylinux2014_x86_64.whl (295 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 295.2/295.2 kB 13.8 MB/s eta 0:00:00
+Downloading pytest-8.3.5-py3-none-any.whl (343 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 343.6/343.6 kB 17.2 MB/s eta 0:00:00
+Downloading openai-2.14.0-py3-none-any.whl (1.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.1/1.1 MB 44.5 MB/s eta 0:00:00
+Downloading pandas-2.2.3-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (12.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.7/12.7 MB 100.8 MB/s eta 0:00:00
+Downloading prometheus_client-0.20.0-py3-none-any.whl (54 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 54.5/54.5 kB 3.4 MB/s eta 0:00:00
+Downloading requests-2.32.5-py3-none-any.whl (64 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 64.7/64.7 kB 2.3 MB/s eta 0:00:00
+Downloading typer-0.24.2-py3-none-any.whl (55 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 56.0/56.0 kB 2.9 MB/s eta 0:00:00
+Downloading tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.3/3.3 MB 81.7 MB/s eta 0:00:00
+Building wheels for collected packages: aiohttp, wget
+  Building wheel for aiohttp (pyproject.toml): started
+  Building wheel for aiohttp (pyproject.toml): finished with status 'done'
+  Created wheel for aiohttp: filename=aiohttp-3.9.5-cp313-cp313-linux_x86_64.whl size=1201442 sha256=e0a538b526b49ab0efbf1eb4704dbf2b904c7753729a201bc54977b71780c013
+  Stored in directory: /root/.cache/pip/wheels/db/56/97/21e908bcd785edbe5da61989a649959a1c68b9217dcb8740a9
+  Building wheel for wget (setup.py): started
+  Building wheel for wget (setup.py): finished with status 'done'
+  Created wheel for wget: filename=wget-3.2-py3-none-any.whl size=9683 sha256=73650478bcc7593055955d4bc33c3184d31d1f9576914001e7b63de90919f780
+  Stored in directory: /root/.cache/pip/wheels/8a/b8/04/0c88fb22489b0c049bee4e977c5689c7fe597d6c4b0e7d0b6a
+Successfully built aiohttp wget
+Installing collected packages: wget, requests, pytest, protobuf, prometheus-client, numpy, pandas, huggingface_hub, gguf, aiohttp, typer, tokenizers, openai, transformers
+  Attempting uninstall: requests
+    Found existing installation: requests 2.34.2
+    Uninstalling requests-2.34.2:
+      Successfully uninstalled requests-2.34.2
+  Attempting uninstall: pytest
+    Found existing installation: pytest 8.4.2
+    Uninstalling pytest-8.4.2:
+      Successfully uninstalled pytest-8.4.2
+  Attempting uninstall: protobuf
+    Found existing installation: protobuf 5.29.5
+    Uninstalling protobuf-5.29.5:
+      Successfully uninstalled protobuf-5.29.5
+  Attempting uninstall: prometheus-client
+    Found existing installation: prometheus_client 0.26.0
+    Uninstalling prometheus_client-0.26.0:
+      Successfully uninstalled prometheus_client-0.26.0
+  Attempting uninstall: numpy
+    Found existing installation: numpy 2.1.3
+    Uninstalling numpy-2.1.3:
+      Successfully uninstalled numpy-2.1.3
+  Attempting uninstall: pandas
+    Found existing installation: pandas 2.3.3
+    Uninstalling pandas-2.3.3:
+      Successfully uninstalled pandas-2.3.3
+  Attempting uninstall: huggingface_hub
+    Found existing installation: huggingface_hub 1.29.0
+    Uninstalling huggingface_hub-1.29.0:
+      Successfully uninstalled huggingface_hub-1.29.0
+  Attempting uninstall: aiohttp
+    Found existing installation: aiohttp 3.14.3
+    Uninstalling aiohttp-3.14.3:
+      Successfully uninstalled aiohttp-3.14.3
+  Attempting uninstall: typer
+    Found existing installation: typer 0.27.2
+    Uninstalling typer-0.27.2:
+      Successfully uninstalled typer-0.27.2
+  Attempting uninstall: tokenizers
+    Found existing installation: tokenizers 0.23.1
+    Uninstalling tokenizers-0.23.1:
+      Successfully uninstalled tokenizers-0.23.1
+  Attempting uninstall: openai
+    Found existing installation: openai 2.54.0
+    Uninstalling openai-2.54.0:
+      Successfully uninstalled openai-2.54.0
+  Attempting uninstall: transformers
+    Found existing installation: transformers 5.16.1
+    Uninstalling transformers-5.16.1:
+      Successfully uninstalled transformers-5.16.1
+Successfully installed aiohttp-3.9.5 gguf-0.19.0 huggingface_hub-0.36.2 numpy-2.2.6 openai-2.14.0 pandas-2.2.3 prometheus-client-0.20.0 protobuf-4.25.9 pytest-8.3.5 requests-2.32.5 tokenizers-0.22.2 transformers-4.57.6 typer-0.24.2 wget-3.2

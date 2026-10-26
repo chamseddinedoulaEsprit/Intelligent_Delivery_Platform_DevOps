@@ -1,0 +1,13 @@
+{
+  "id": "chamsdl/idp-qwen3-localization-ranking-test-v1",
+  "title": "IDP Qwen Localization Ranking Test v1",
+  "code_file": "evaluation.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": []
+}

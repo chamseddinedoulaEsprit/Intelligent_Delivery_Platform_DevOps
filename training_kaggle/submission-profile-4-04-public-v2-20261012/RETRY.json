@@ -1,0 +1,7 @@
+{
+  "previous_package": "training_kaggle\\submission-profile-4-04-public-v1-20261012",
+  "previous_error": "HTTP 400 SaveKernel; title/id slug mismatch warning",
+  "change": "Align metadata id with title; notebook and training configuration unchanged",
+  "cause_confirmed": false,
+  "notebook_sha256": "4ee350621bcfbbaf4b79964d790e69cf0604d98ce22a1388c8d42f884c073027"
+}

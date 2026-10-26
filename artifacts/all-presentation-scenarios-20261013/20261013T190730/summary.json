@@ -1,0 +1,45 @@
+{
+  "executed": 48,
+  "expected": 48,
+  "counts": {
+    "tasks_completed": 48,
+    "results_ok": 12,
+    "results_needs_data": 21,
+    "results_review_required": 13,
+    "results_blocked": 2
+  },
+  "events": [
+    {
+      "idea": "1.07",
+      "scenario": "different",
+      "issue": "model_specialist_disagreement"
+    },
+    {
+      "idea": "1.07",
+      "scenario": "empty",
+      "issue": "blocked",
+      "reason": "retrieved_requires_document_reference"
+    },
+    {
+      "idea": "2.03",
+      "scenario": "generic",
+      "issue": "model_specialist_disagreement"
+    },
+    {
+      "idea": "2.03",
+      "scenario": "no-candidate",
+      "issue": "model_specialist_disagreement"
+    },
+    {
+      "idea": "4.04",
+      "scenario": "cohort",
+      "issue": "blocked",
+      "reason": "unknown_evidence_reference"
+    }
+  ],
+  "rendered": 48,
+  "display_errors": [],
+  "browser_visual_check_performed": false,
+  "fine_tuning_performed": false,
+  "independent_evaluation": false
+}

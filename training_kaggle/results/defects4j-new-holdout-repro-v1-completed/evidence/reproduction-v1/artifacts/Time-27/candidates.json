@@ -1,0 +1,22 @@
+[
+  {
+    "file": "src/main/java/org/joda/time/format/PeriodFormatter.java",
+    "method": "parseMutablePeriod",
+    "line": 326,
+    "rank": 1,
+    "heuristic": "stack_frame_order",
+    "confidence": null,
+    "code_excerpt": "     * @return parsed value in a MutablePeriod object\n     * @throws IllegalArgumentException if any field is out of range\n     */\n    public MutablePeriod parseMutablePeriod(String text) {\n        checkParser();\n        \n        MutablePeriod period = new MutablePeriod(0, iParseType);\n        int newPos = getParser().parseInto(period, text, 0, iLocale);\n        if (newPos >= 0) {\n            if (newPos >= text.length()) {\n                return period;\n            }\n        } else {\n            newPos = ~newPos;\n        }\n        throw new IllegalArgumentException(FormatUtils.createErrorMessage(text, newPos));\n    }\n\n    /**\n     * Checks whether parsing is supported.\n     * \n     * @throws UnsupportedOperationException if parsing is not supported\n     */\n    private void checkParser() {\n        if (iParser == null) {\n            throw new UnsupportedOperationException(\"Parsing not supported\");\n        }\n    }\n\n}",
+    "source_sha256": "03715f9261cbcb5f5508c961dc03689f0cb664d91f6e457ed398ece8103e3986"
+  },
+  {
+    "file": "src/main/java/org/joda/time/format/PeriodFormatter.java",
+    "method": "parsePeriod",
+    "line": 304,
+    "rank": 2,
+    "heuristic": "stack_frame_order",
+    "confidence": null,
+    "code_excerpt": "        checkPeriod(period);\n        \n        return getParser().parseInto(period, text, position, iLocale);\n    }\n\n    /**\n     * Parses a period from the given text, returning a new Period.\n     *\n     * @param text  text to parse\n     * @return parsed value in a Period object\n     * @throws IllegalArgumentException if any field is out of range\n     */\n    public Period parsePeriod(String text) {\n        checkParser();\n        \n        return parseMutablePeriod(text).toPeriod();\n    }\n\n    /**\n     * Parses a period from the given text, returning a new MutablePeriod.\n     *\n     * @param text  text to parse\n     * @return parsed value in a MutablePeriod object\n     * @throws IllegalArgumentException if any field is out of range\n     */\n    public MutablePeriod parseMutablePeriod(String text) {\n        checkParser();\n        \n        MutablePeriod period = new MutablePeriod(0, iParseType);\n        int newPos = getParser().parseInto(period, text, 0, iLocale);\n        if (newPos >= 0) {",
+    "source_sha256": "03715f9261cbcb5f5508c961dc03689f0cb664d91f6e457ed398ece8103e3986"
+  }
+]

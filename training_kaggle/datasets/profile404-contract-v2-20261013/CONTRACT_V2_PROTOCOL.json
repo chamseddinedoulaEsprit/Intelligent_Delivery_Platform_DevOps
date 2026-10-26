@@ -1,0 +1,16 @@
+{
+  "protocol_sha256": "96855db3eaceda743c07c2ee7b1a25f7d3059167c125932b6ce2b88e4a11a4b8",
+  "source_dataset": "training_kaggle\\datasets\\selected-next-public-v3-20261012\\4.04",
+  "contract_revision": "profile404-format-v2",
+  "next_check": "Vérifier les preuves et les limites du calcul avec un opérateur avant toute action.",
+  "rows": {
+    "train": 30,
+    "validation": 60,
+    "test": 57
+  },
+  "source_files_unchanged": true,
+  "user_content_and_targets_unchanged": true,
+  "test_status": "diagnostic_only_after_observed_failure",
+  "guard_changed": false,
+  "generation_parameters_changed": false
+}

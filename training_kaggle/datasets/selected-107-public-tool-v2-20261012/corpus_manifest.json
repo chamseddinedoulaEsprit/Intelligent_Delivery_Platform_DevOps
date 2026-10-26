@@ -1,0 +1,212 @@
+{
+  "profile_id": "1.07",
+  "rows": {
+    "train": 170,
+    "validation": 40,
+    "test": 27
+  },
+  "parent_documents": 196,
+  "company_groups": 91,
+  "excluded_metadata": [
+    {
+      "path": "data/04f5afd8-09fc-4314-9c60-7f942faca125.md",
+      "reason": "missing_title_url_or_company"
+    },
+    {
+      "path": "data/06ceee47-94f1-400b-bf58-7482d740d5e6.md",
+      "reason": "missing_title_url_or_company"
+    },
+    {
+      "path": "data/0afb9162-9810-4b29-b5f3-d2f41508aede.md",
+      "reason": "missing_title_url_or_company"
+    },
+    {
+      "path": "data/160d35a4-38ac-49da-a261-97d12c86203c.md",
+      "reason": "missing_title_url_or_company"
+    },
+    {
+      "path": "data/23713fc8-675d-4de9-9127-7950f10c6131.md",
+      "reason": "missing_title_url_or_company"
+    },
+    {
+      "path": "data/24049f4d-af54-4622-b0fd-a291117c7bc9.md",
+      "reason": "missing_title_url_or_company"
+    },
+    {
+      "path": "data/2552ccf5-4e03-40b1-a1fa-354a34bfa5fe.md",
+      "reason": "missing_title_url_or_company"
+    },
+    {
+      "path": "data/31abfad1-00e1-4a22-8236-eff74c4e5d3e.md",
+      "reason": "missing_title_url_or_company"
+    },
+    {
+      "path": "data/3ec87435-3fcc-4edb-bf72-e80bb09d901f.md",
+      "reason": "missing_title_url_or_company"
+    },
+    {
+      "path": "data/49e932a9-67eb-443d-9c33-1c6fa32b0d14.md",
+      "reason": "missing_title_url_or_company"
+    },
+    {
+      "path": "data/4ad169d7-0a29-4e67-8900-87b593d18d18.md",
+      "reason": "missing_title_url_or_company"
+    },
+    {
+      "path": "data/54e5ebdd-70a7-475a-bff4-a1e8e45367f2.md",
+      "reason": "missing_title_url_or_company"
+    },
+    {
+      "path": "data/61a94672-b57c-4aaf-8f8e-9004d5a533d2.md",
+      "reason": "missing_title_url_or_company"
+    },
+    {
+      "path": "data/6958b648-d8f4-4965-9f5c-82dfbb54417a.md",
+      "reason": "missing_title_url_or_company"
+    },
+    {
+      "path": "data/6d1c63bd-3529-4120-8a00-18ee6647f3f0.md",
+      "reason": "missing_title_url_or_company"
+    },
+    {
+      "path": "data/7562d257-0f9d-4f6a-b7e0-69c3649f79f4.md",
+      "reason": "missing_title_url_or_company"
+    },
+    {
+      "path": "data/79613fc4-6dc8-4496-a3fd-f4ce96c5b950.md",
+      "reason": "missing_title_url_or_company"
+    },
+    {
+      "path": "data/7c9f5931-6497-43cd-b72a-a3f4a5e42e3d.md",
+      "reason": "missing_title_url_or_company"
+    },
+    {
+      "path": "data/7d5ab17c-e367-4135-9c88-53f0f2df0073.md",
+      "reason": "missing_title_url_or_company"
+    },
+    {
+      "path": "data/7e14860a-fced-4a66-9fdf-40f702ceeccd.md",
+      "reason": "missing_title_url_or_company"
+    },
+    {
+      "path": "data/848f9263-fe81-4bbc-b0d2-cc1671bb88a5.md",
+      "reason": "missing_title_url_or_company"
+    },
+    {
+      "path": "data/86780dab-14b8-4d08-bc8f-b2f6f4a63226.md",
+      "reason": "missing_title_url_or_company"
+    },
+    {
+      "path": "data/877d5b8a-e9d5-4186-a8b6-26406e9499d9.md",
+      "reason": "missing_title_url_or_company"
+    },
+    {
+      "path": "data/89343366-6546-45b3-89c1-f04466e4cb05.md",
+      "reason": "missing_title_url_or_company"
+    },
+    {
+      "path": "data/8aab8820-3db3-4827-b1b9-9702bddbafb1.md",
+      "reason": "missing_title_url_or_company"
+    },
+    {
+      "path": "data/8d9c6ffe-67d1-4a6b-8363-7c69182b4199.md",
+      "reason": "missing_title_url_or_company"
+    },
+    {
+      "path": "data/909573e3-5677-481d-beb6-3c5c09bf8867.md",
+      "reason": "missing_title_url_or_company"
+    },
+    {
+      "path": "data/9332c0d7-bec4-427c-8689-267bdc5840fa.md",
+      "reason": "missing_title_url_or_company"
+    },
+    {
+      "path": "data/98374d95-2925-48bc-b585-1c8e6f952921.md",
+      "reason": "missing_title_url_or_company"
+    },
+    {
+      "path": "data/9de8424e-a58a-4c21-857d-4244d8675dcf.md",
+      "reason": "missing_title_url_or_company"
+    },
+    {
+      "path": "data/9e37c7fa-26e9-4154-8e12-1d8688906edf.md",
+      "reason": "missing_title_url_or_company"
+    },
+    {
+      "path": "data/9f912643-516f-4592-8d71-f70c68984c73.md",
+      "reason": "missing_title_url_or_company"
+    },
+    {
+      "path": "data/a0ea0064-ca6d-438a-b8f0-0404dcd1d91c.md",
+      "reason": "missing_title_url_or_company"
+    },
+    {
+      "path": "data/a416646e-c970-4111-9ed0-370eecd286fc.md",
+      "reason": "missing_title_url_or_company"
+    },
+    {
+      "path": "data/a532970a-0625-4ac3-8d3d-852108d2eb6b.md",
+      "reason": "missing_title_url_or_company"
+    },
+    {
+      "path": "data/a9c1fb57-921d-4362-806a-2d6de86afba7.md",
+      "reason": "missing_title_url_or_company"
+    },
+    {
+      "path": "data/ab8222cd-d25f-4ad7-8ab4-c06412d4aac6.md",
+      "reason": "missing_title_url_or_company"
+    },
+    {
+      "path": "data/c1ebc88f-48ec-4ffc-896d-085dc548bbff.md",
+      "reason": "missing_title_url_or_company"
+    },
+    {
+      "path": "data/cdaefaac-7057-4389-989d-4ef123aa5e20.md",
+      "reason": "missing_title_url_or_company"
+    },
+    {
+      "path": "data/d3aadf01-9b38-47a1-95c2-399391827dc0.md",
+      "reason": "missing_title_url_or_company"
+    },
+    {
+      "path": "data/dfdcb1b4-10b2-45d5-92c5-6b4a4e52ca43.md",
+      "reason": "missing_title_url_or_company"
+    },
+    {
+      "path": "data/e78185fe-c16e-4f5f-9c44-785b99850ff5.md",
+      "reason": "missing_title_url_or_company"
+    },
+    {
+      "path": "data/e83c06be-7df9-484d-8de6-342ae21d87c4.md",
+      "reason": "missing_title_url_or_company"
+    },
+    {
+      "path": "data/ecd98ce8-09ec-47d7-be67-d3edfad9fead.md",
+      "reason": "missing_title_url_or_company"
+    },
+    {
+      "path": "data/edaa981d-2a23-4aab-8c09-1c20c899fb2f.md",
+      "reason": "missing_title_url_or_company"
+    },
+    {
+      "path": "data/f6bbc0ef-8355-46ba-aba6-86fd4f312bd7.md",
+      "reason": "missing_title_url_or_company"
+    }
+  ],
+  "source_revision": "8d8ae84553f3b2f02bc3c6aed6e4f78c3faa2c15",
+  "supervision": "synthetic_public_tool_interpretation",
+  "human_review": "not_performed",
+  "expert_validated": false,
+  "limitations": [
+    "Title-derived queries are easy and not real user queries.",
+    "Company strings may contain aliases; no independent organization-identity audit.",
+    "No human semantic relevance judgments; labels are tool decisions, not incident cause.",
+    "Templates shared across splits; no real-incident generalization claim.",
+    "GPL source index metadata used; original linked articles are not copied."
+  ],
+  "sha256": {
+    "train": "d47dd33784a6f621d4d8c8881b4b7cd310131ab202c8ccf3a440e1cf7c4f01f1",
+    "validation": "b1ca5d67a2820ad8a9b4e90e5a96c5023e546dc623613c3dae91853496761479",
+    "test": "12f1051564c79140d9fffd888bd241a4c4fb20560a4fdde04e3a58bbe1ca6802"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "/health/": {
+    "http_status": 200
+  },
+  "/": {
+    "http_status": 200,
+    "login_page_present": true
+  },
+  "/workspace/": {
+    "http_status": 403
+  }
+}

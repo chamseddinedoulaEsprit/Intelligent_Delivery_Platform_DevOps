@@ -1,0 +1,12 @@
+{
+  "schema": "localization-ranking-addendum-3-hashes-v1",
+  "date": "2026-10-10",
+  "sha256": {
+    "addendum_3": "1b703eaa37d918b6a503907e569e8ac73aa8c53889ba93f01975b437edb47306",
+    "prompt_length_report": "ae7ac82b3eeebd90cd4e7b1ed0b96cc57135bee4301034bcc4224534f7aa1386",
+    "24_input_construction_protocol": "c77178c3d38a36c11fee0d4250d2068c36db2d8bc27fd50eb7d474efbbc285ac",
+    "24_budget_length_audit": "09d8f04d8956b3af60dedd9ef49b19cc1ed3595c05566e46396e921073b6d363",
+    "24_reproduction_queue": "349e8d9d1758b6c27a3ca1bd25baa5dfeb0a0c1eb6d469ba53eaa4dc19bd1a78",
+    "frozen18_inputs": "7e2491fc712e523f724a4cd62b5fd4bd692004de9ca5d2b1c14b133907f1c350"
+  }
+}

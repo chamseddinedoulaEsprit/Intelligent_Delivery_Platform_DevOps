@@ -1,0 +1,14 @@
+flowchart TD
+    U[Utilisateur autorisé] -->|POST explicite| S[Supervisor déterministe]
+    S --> P[Pipeline observé et propriétaire]
+    P --> E[Preuves et reçus de collecte]
+    E --> V[Contrats, provenance et SHA-256]
+    V --> A{Capacité admissible ?}
+    A -->|non| W[WAITING_DATA / BLOCKED]
+    A -->|oui| R[Étapes par rôle BO1 à BO4]
+    R --> T[Outils en liste fermée]
+    T --> G[Résultat historique ou calcul autorisé]
+    G --> Q[Évaluateur indépendant]
+    Q -->|admis| H[Synthèse consultative]
+    Q -->|refusé| W
+    H --> X[Revue humaine]

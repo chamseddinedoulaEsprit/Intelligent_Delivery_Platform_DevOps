@@ -1,0 +1,16 @@
+{
+  "split": "validation",
+  "planned_cases": 24,
+  "available_inputs": 18,
+  "statuses": {
+    "reproduced": 18,
+    "timeout": 4,
+    "not_reproduced": 1,
+    "pending_execution": 1
+  },
+  "training_approved": false,
+  "sha256": {
+    "training_kaggle\\datasets\\defects4j-validation-evidence-v1\\validation-inputs.jsonl": "f0a2387b1c51ec710a56b718bd102ac797685b09263fc6c6d655e57883b4060f",
+    "training_kaggle\\datasets\\defects4j-validation-evidence-v1\\review_packets.jsonl": "75e3e210cb3dcabd1b788e889134e4c7791f59ecb9c9c956bc6b6b879aa1b9e4"
+  }
+}

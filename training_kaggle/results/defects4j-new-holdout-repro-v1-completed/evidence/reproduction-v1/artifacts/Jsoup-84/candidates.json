@@ -1,0 +1,42 @@
+[
+  {
+    "file": "src/main/java/org/jsoup/helper/W3CDom.java",
+    "method": "head",
+    "line": 92,
+    "rank": 1,
+    "heuristic": "stack_frame_order",
+    "confidence": null,
+    "code_excerpt": "        public W3CBuilder(Document doc) {\n            this.doc = doc;\n            this.namespacesStack.push(new HashMap<String, String>());\n        }\n\n        public void head(org.jsoup.nodes.Node source, int depth) {\n            namespacesStack.push(new HashMap<>(namespacesStack.peek())); // inherit from above on the stack\n            if (source instanceof org.jsoup.nodes.Element) {\n                org.jsoup.nodes.Element sourceEl = (org.jsoup.nodes.Element) source;\n\n                String prefix = updateNamespaces(sourceEl);\n                String namespace = namespacesStack.peek().get(prefix);\n                String tagName = sourceEl.tagName();\n\n                Element el = \n                    doc.createElementNS(namespace, tagName);\n                copyAttributes(sourceEl, el);\n                if (dest == null) { // sets up the root\n                    doc.appendChild(el);\n                } else {\n                    dest.appendChild(el);\n                }\n                dest = el; // descend\n            } else if (source instanceof org.jsoup.nodes.TextNode) {\n                org.jsoup.nodes.TextNode sourceText = (org.jsoup.nodes.TextNode) source;\n                Text text = doc.createTextNode(sourceText.getWholeText());\n                dest.appendChild(text);\n            } else if (source instanceof org.jsoup.nodes.Comment) {\n                org.jsoup.nodes.Comment sourceComment = (org.jsoup.nodes.Comment) source;\n                Comment comment = doc.createComment(sourceComment.getData());\n                dest.appendChild(comment);",
+    "source_sha256": "6b2c9216509b3d1ee94121634354d0e63ae8c37a4de42db0644dfb99e19c6cf9"
+  },
+  {
+    "file": "src/main/java/org/jsoup/select/NodeTraversor.java",
+    "method": "traverse",
+    "line": 45,
+    "rank": 2,
+    "heuristic": "stack_frame_order",
+    "confidence": null,
+    "code_excerpt": "     */\n    public void traverse(Node root) {\n        traverse(visitor, root);\n    }\n\n    /**\n     * Start a depth-first traverse of the root and all of its descendants.\n     * @param visitor Node visitor.\n     * @param root the root node point to traverse.\n     */\n    public static void traverse(NodeVisitor visitor, Node root) {\n        Node node = root;\n        int depth = 0;\n        \n        while (node != null) {\n            visitor.head(node, depth);\n            if (node.childNodeSize() > 0) {\n                node = node.childNode(0);\n                depth++;\n            } else {\n                while (node.nextSibling() == null && depth > 0) {\n                    visitor.tail(node, depth);\n                    node = node.parentNode();\n                    depth--;\n                }\n                visitor.tail(node, depth);\n                if (node == root)\n                    break;\n                node = node.nextSibling();\n            }\n        }",
+    "source_sha256": "151713d1fbcc6eefc09cd719e16e76159faa758a427282d3c0e66ffe0ac24735"
+  },
+  {
+    "file": "src/main/java/org/jsoup/helper/W3CDom.java",
+    "method": "convert",
+    "line": 63,
+    "rank": 3,
+    "heuristic": "stack_frame_order",
+    "confidence": null,
+    "code_excerpt": "        }\n    }\n\n    /**\n     * Converts a jsoup document into the provided W3C Document. If required, you can set options on the output document\n     * before converting.\n     * @param in jsoup doc\n     * @param out w3c doc\n     * @see org.jsoup.helper.W3CDom#fromJsoup(org.jsoup.nodes.Document)\n     */\n    public void convert(org.jsoup.nodes.Document in, Document out) {\n        if (!StringUtil.isBlank(in.location()))\n            out.setDocumentURI(in.location());\n\n        org.jsoup.nodes.Element rootEl = in.child(0); // skip the #root node\n        NodeTraversor.traverse(new W3CBuilder(out), rootEl);\n    }\n\n    /**\n     * Implements the conversion by walking the input.\n     */\n    protected static class W3CBuilder implements NodeVisitor {\n        private static final String xmlnsKey = \"xmlns\";\n        private static final String xmlnsPrefix = \"xmlns:\";\n\n        private final Document doc;\n        private final Stack<HashMap<String, String>> namespacesStack = new Stack<>(); // stack of namespaces, prefix => urn\n        private Element dest;\n\n        public W3CBuilder(Document doc) {\n            this.doc = doc;",
+    "source_sha256": "6b2c9216509b3d1ee94121634354d0e63ae8c37a4de42db0644dfb99e19c6cf9"
+  },
+  {
+    "file": "src/main/java/org/jsoup/helper/W3CDom.java",
+    "method": "fromJsoup",
+    "line": 44,
+    "rank": 4,
+    "heuristic": "stack_frame_order",
+    "confidence": null,
+    "code_excerpt": "    protected DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();\n\n    /**\n     * Convert a jsoup Document to a W3C Document.\n     * @param in jsoup doc\n     * @return w3c doc\n     */\n    public Document fromJsoup(org.jsoup.nodes.Document in) {\n        Validate.notNull(in);\n        DocumentBuilder builder;\n        try {\n        \t//set the factory to be namespace-aware\n        \tfactory.setNamespaceAware(true);\n            builder = factory.newDocumentBuilder();\n            Document out = builder.newDocument();\n            convert(in, out);\n            return out;\n        } catch (ParserConfigurationException e) {\n            throw new IllegalStateException(e);\n        }\n    }\n\n    /**\n     * Converts a jsoup document into the provided W3C Document. If required, you can set options on the output document\n     * before converting.\n     * @param in jsoup doc\n     * @param out w3c doc\n     * @see org.jsoup.helper.W3CDom#fromJsoup(org.jsoup.nodes.Document)\n     */\n    public void convert(org.jsoup.nodes.Document in, Document out) {\n        if (!StringUtil.isBlank(in.location()))",
+    "source_sha256": "6b2c9216509b3d1ee94121634354d0e63ae8c37a4de42db0644dfb99e19c6cf9"
+  }
+]

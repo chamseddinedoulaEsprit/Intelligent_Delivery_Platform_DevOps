@@ -1,0 +1,13 @@
+# Sprint 3c — independent advisory judge and human calibration
+- Status: implemented in the isolated review copy; no judge inference on the calibration set.
+- Judge: `isolated-copy/devops_portal/supervisor/judge.py`; tests: `supervisor/test_judge.py`.
+- BO1/BO3/BO4 authors use the BO2 model as judge; BO2 uses the BO1 model; local Ollama endpoint validation is mandatory.
+- Output is schema-checked JSON with FAITHFUL, MINOR_ERROR or UNFAITHFUL; transport/format failure gives NOT_JUDGED.
+- The judge is consultative and does not change deterministic guardrail decisions or authorize execution.
+- Calibration files: `artifacts/judge-calibration/make_calibration_set.py`, `calibration-facts.json`, `calibration.csv`, `CALIBRATION_GUIDE.md`, `judge_measure.py`, `test_judge_measure.py`.
+- Dataset: 30 previously accepted explanations matched by run identity and result SHA-256 to engine facts in a temporary read-only copy of the demo database.
+- Profile counts: BO1/developer 8, BO2/investigation 8, BO3/security 7, BO4/delivery 7; human labels currently 0/30.
+- Tests: Supervisor 70 run, 70 OK; calibration measurement 3 run, 3 OK.
+- Predeclared decision: judge usable only if Cohen kappa >= 0.6 and no human UNFAITHFUL case is judged FAITHFUL; fewer than 15 human labels are refused.
+- ACTION USER: label `artifacts/judge-calibration/calibration.csv` with `CALIBRATION_GUIDE.md` (about 30 minutes), then run `judge_measure.py`.
+- Limits: no human calibration score or model quality claim yet; no judge call was made for these 30 cases.

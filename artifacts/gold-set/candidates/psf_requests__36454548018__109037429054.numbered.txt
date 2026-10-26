@@ -1,0 +1,272 @@
+     1 | ﻿2026-09-28T16:55:55.0224923Z Current runner version: '2.337.0'
+     2 | 2026-09-28T16:55:55.0245467Z ##[group]Runner Image Provisioner
+     3 | 2026-09-28T16:55:55.0246206Z Hosted Compute Agent
+     4 | 2026-09-28T16:55:55.0246725Z Version: 20260828.587
+     5 | 2026-09-28T16:55:55.0247300Z Commit: abac92662cab4cc7352de4f9f9d2e2419aad9c29
+     6 | 2026-09-28T16:55:55.0247895Z Build Date: 2026-08-28T16:44:25Z
+     7 | 2026-09-28T16:55:55.0248792Z Worker ID: {90ece995-0b66-4c90-8e04-63ff71f2e075}
+     8 | 2026-09-28T16:55:55.0249392Z Azure Region: centralus
+     9 | 2026-09-28T16:55:55.0249882Z ##[endgroup]
+    10 | 2026-09-28T16:55:55.0250986Z ##[group]Operating System
+    11 | 2026-09-28T16:55:55.0251487Z Ubuntu
+    12 | 2026-09-28T16:55:55.0251953Z 24.04.5
+    13 | 2026-09-28T16:55:55.0252375Z LTS
+    14 | 2026-09-28T16:55:55.0252794Z ##[endgroup]
+    15 | 2026-09-28T16:55:55.0253278Z ##[group]Runner Image
+    16 | 2026-09-28T16:55:55.0253804Z Image: ubuntu-24.04
+    17 | 2026-09-28T16:55:55.0254318Z Version: 20260920.314.1
+    18 | 2026-09-28T16:55:55.0255353Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20260920.314/images/ubuntu/Ubuntu2404-Readme.md
+    19 | 2026-09-28T16:55:55.0256611Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20260920.314
+    20 | 2026-09-28T16:55:55.0257395Z ##[endgroup]
+    21 | 2026-09-28T16:55:55.0258805Z ##[group]GITHUB_TOKEN Permissions
+    22 | 2026-09-28T16:55:55.0260750Z Contents: read
+    23 | 2026-09-28T16:55:55.0261276Z Metadata: read
+    24 | 2026-09-28T16:55:55.0261728Z ##[endgroup]
+    25 | 2026-09-28T16:55:55.0263513Z Secret source: Dependabot
+    26 | 2026-09-28T16:55:55.0264418Z Cache mode: write
+    27 | 2026-09-28T16:55:55.0265153Z Prepare workflow directory
+    28 | 2026-09-28T16:55:55.1313537Z Prepare all required actions
+    29 | 2026-09-28T16:55:55.1374376Z Getting action download info
+    30 | 2026-09-28T16:55:55.4714839Z Download action repository 'actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0' (SHA:9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0)
+    31 | 2026-09-28T16:55:55.9572837Z Download action repository 'actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97' (SHA:5fda3b95a4ea91299a34e894583c3862153e4b97)
+    32 | 2026-09-28T16:55:56.5371907Z Complete job name: lint
+    33 | 2026-09-28T16:55:56.6069123Z ##[group]Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+    34 | 2026-09-28T16:55:56.6070721Z with:
+    35 | 2026-09-28T16:55:56.6071630Z   persist-credentials: false
+    36 | 2026-09-28T16:55:56.6072850Z   repository: psf/requests
+    37 | 2026-09-28T16:55:56.6080414Z   token: ***
+    38 | 2026-09-28T16:55:56.6081251Z   ssh-strict: true
+    39 | 2026-09-28T16:55:56.6082079Z   ssh-user: git
+    40 | 2026-09-28T16:55:56.6082935Z   clean: true
+    41 | 2026-09-28T16:55:56.6083796Z   sparse-checkout-cone-mode: true
+    42 | 2026-09-28T16:55:56.6084790Z   fetch-depth: 1
+    43 | 2026-09-28T16:55:56.6085684Z   fetch-tags: false
+    44 | 2026-09-28T16:55:56.6086525Z   show-progress: true
+    45 | 2026-09-28T16:55:56.6087405Z   lfs: false
+    46 | 2026-09-28T16:55:56.6088284Z   submodules: false
+    47 | 2026-09-28T16:55:56.6089162Z   set-safe-directory: true
+    48 | 2026-09-28T16:55:56.6090163Z   allow-unsafe-pr-checkout: false
+    49 | 2026-09-28T16:55:56.6091451Z ##[endgroup]
+    50 | 2026-09-28T16:55:56.6990341Z Syncing repository: psf/requests
+    51 | 2026-09-28T16:55:56.6993131Z ##[group]Getting Git version info
+    52 | 2026-09-28T16:55:56.6994641Z Working directory is '/home/runner/work/requests/requests'
+    53 | 2026-09-28T16:55:56.6996675Z [command]/usr/bin/git version
+    54 | 2026-09-28T16:55:56.7066900Z git version 2.55.0
+    55 | 2026-09-28T16:55:56.7082853Z ##[endgroup]
+    56 | 2026-09-28T16:55:56.7091178Z Temporarily overriding HOME='/home/runner/work/_temp/0f5d736d-ead7-4248-8c90-3b8756c452ef' before making global git config changes
+    57 | 2026-09-28T16:55:56.7093993Z Adding repository directory to the temporary git global config as a safe directory
+    58 | 2026-09-28T16:55:56.7096361Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/requests/requests
+    59 | 2026-09-28T16:55:56.7136162Z Deleting the contents of '/home/runner/work/requests/requests'
+    60 | 2026-09-28T16:55:56.7138973Z ##[group]Determining repository object format
+    61 | 2026-09-28T16:55:56.7140847Z ##[endgroup]
+    62 | 2026-09-28T16:55:56.7142456Z ##[group]Initializing the repository
+    63 | 2026-09-28T16:55:56.7144046Z [command]/usr/bin/git init /home/runner/work/requests/requests
+    64 | 2026-09-28T16:55:56.7318369Z hint: Using 'master' as the name for the initial branch. This default branch name
+    65 | 2026-09-28T16:55:56.7321266Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+    66 | 2026-09-28T16:55:56.7323704Z hint: to use in all of your new repositories, which will suppress this warning,
+    67 | 2026-09-28T16:55:56.7325106Z hint: call:
+    68 | 2026-09-28T16:55:56.7326219Z hint:
+    69 | 2026-09-28T16:55:56.7327416Z hint: 	git config --global init.defaultBranch <name>
+    70 | 2026-09-28T16:55:56.7328715Z hint:
+    71 | 2026-09-28T16:55:56.7329861Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+    72 | 2026-09-28T16:55:56.7331933Z hint: 'development'. The just-created branch can be renamed via this command:
+    73 | 2026-09-28T16:55:56.7333325Z hint:
+    74 | 2026-09-28T16:55:56.7334146Z hint: 	git branch -m <name>
+    75 | 2026-09-28T16:55:56.7335053Z hint:
+    76 | 2026-09-28T16:55:56.7336308Z hint: Disable this message with "git config set advice.defaultBranchName false"
+    77 | 2026-09-28T16:55:56.7338568Z Initialized empty Git repository in /home/runner/work/requests/requests/.git/
+    78 | 2026-09-28T16:55:56.7341687Z [command]/usr/bin/git remote add origin https://github.com/psf/requests
+    79 | 2026-09-28T16:55:56.7372532Z ##[endgroup]
+    80 | 2026-09-28T16:55:56.7374481Z ##[group]Disabling automatic garbage collection
+    81 | 2026-09-28T16:55:56.7375782Z [command]/usr/bin/git config --local gc.auto 0
+    82 | 2026-09-28T16:55:56.7398865Z ##[endgroup]
+    83 | 2026-09-28T16:55:56.7400403Z ##[group]Setting up auth
+    84 | 2026-09-28T16:55:56.7401552Z Removing SSH command configuration
+    85 | 2026-09-28T16:55:56.7402977Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+    86 | 2026-09-28T16:55:56.7425142Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+    87 | 2026-09-28T16:55:56.7723114Z Removing HTTP extra header
+    88 | 2026-09-28T16:55:56.7726708Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+    89 | 2026-09-28T16:55:56.7753586Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+    90 | 2026-09-28T16:55:56.7906284Z Removing includeIf entries pointing to credentials config files
+    91 | 2026-09-28T16:55:56.7910064Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+    92 | 2026-09-28T16:55:56.7936794Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+    93 | 2026-09-28T16:55:56.8095137Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-ae1a6c60-dcb4-42eb-9fb0-0d682ee25de5.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+    94 | 2026-09-28T16:55:56.8122190Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/requests/requests/.git.path /home/runner/work/_temp/git-credentials-ae1a6c60-dcb4-42eb-9fb0-0d682ee25de5.config
+    95 | 2026-09-28T16:55:56.8146792Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/requests/requests/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-ae1a6c60-dcb4-42eb-9fb0-0d682ee25de5.config
+    96 | 2026-09-28T16:55:56.8173802Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-ae1a6c60-dcb4-42eb-9fb0-0d682ee25de5.config
+    97 | 2026-09-28T16:55:56.8197860Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-ae1a6c60-dcb4-42eb-9fb0-0d682ee25de5.config
+    98 | 2026-09-28T16:55:56.8217746Z ##[endgroup]
+    99 | 2026-09-28T16:55:56.8219416Z ##[group]Fetching the repository
+   100 | 2026-09-28T16:55:56.8223803Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +56b943471a2df56657b0a7cce6245c009c256c81:refs/remotes/origin/dependabot/pre_commit/pre-commit-d501b75439
+   101 | 2026-09-28T16:55:57.5283752Z From https://github.com/psf/requests
+   102 | 2026-09-28T16:55:57.5285044Z  * [new ref]         56b943471a2df56657b0a7cce6245c009c256c81 -> origin/dependabot/pre_commit/pre-commit-d501b75439
+   103 | 2026-09-28T16:55:57.5295186Z [command]/usr/bin/git branch --list --remote origin/dependabot/pre_commit/pre-commit-d501b75439
+   104 | 2026-09-28T16:55:57.5315276Z   origin/dependabot/pre_commit/pre-commit-d501b75439
+   105 | 2026-09-28T16:55:57.5321743Z [command]/usr/bin/git rev-parse refs/remotes/origin/dependabot/pre_commit/pre-commit-d501b75439
+   106 | 2026-09-28T16:55:57.5339574Z 56b943471a2df56657b0a7cce6245c009c256c81
+   107 | 2026-09-28T16:55:57.5341582Z ##[endgroup]
+   108 | 2026-09-28T16:55:57.5342602Z ##[group]Determining the checkout info
+   109 | 2026-09-28T16:55:57.5343622Z ##[endgroup]
+   110 | 2026-09-28T16:55:57.5346770Z [command]/usr/bin/git sparse-checkout disable
+   111 | 2026-09-28T16:55:57.5423452Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+   112 | 2026-09-28T16:55:57.5443488Z ##[group]Checking out the ref
+   113 | 2026-09-28T16:55:57.5447461Z [command]/usr/bin/git checkout --progress --force -B dependabot/pre_commit/pre-commit-d501b75439 refs/remotes/origin/dependabot/pre_commit/pre-commit-d501b75439
+   114 | 2026-09-28T16:55:57.5630680Z Switched to a new branch 'dependabot/pre_commit/pre-commit-d501b75439'
+   115 | 2026-09-28T16:55:57.5635442Z branch 'dependabot/pre_commit/pre-commit-d501b75439' set up to track 'origin/dependabot/pre_commit/pre-commit-d501b75439'.
+   116 | 2026-09-28T16:55:57.5640028Z ##[endgroup]
+   117 | 2026-09-28T16:55:57.5670414Z [command]/usr/bin/git log -1 --format=%H
+   118 | 2026-09-28T16:55:57.5688950Z 56b943471a2df56657b0a7cce6245c009c256c81
+   119 | 2026-09-28T16:55:57.5695025Z ##[group]Removing auth
+   120 | 2026-09-28T16:55:57.5695770Z Removing SSH command configuration
+   121 | 2026-09-28T16:55:57.5698941Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+   122 | 2026-09-28T16:55:57.5721847Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+   123 | 2026-09-28T16:55:57.5878380Z Removing HTTP extra header
+   124 | 2026-09-28T16:55:57.5881699Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+   125 | 2026-09-28T16:55:57.5902434Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+   126 | 2026-09-28T16:55:57.6053664Z Removing includeIf entries pointing to credentials config files
+   127 | 2026-09-28T16:55:57.6055821Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+   128 | 2026-09-28T16:55:57.6075409Z includeif.gitdir:/home/runner/work/requests/requests/.git.path
+   129 | 2026-09-28T16:55:57.6076283Z includeif.gitdir:/home/runner/work/requests/requests/.git/worktrees/*.path
+   130 | 2026-09-28T16:55:57.6077090Z includeif.gitdir:/github/workspace/.git.path
+   131 | 2026-09-28T16:55:57.6077595Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+   132 | 2026-09-28T16:55:57.6080824Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/requests/requests/.git.path
+   133 | 2026-09-28T16:55:57.6096195Z /home/runner/work/_temp/git-credentials-ae1a6c60-dcb4-42eb-9fb0-0d682ee25de5.config
+   134 | 2026-09-28T16:55:57.6102562Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/requests/requests/.git.path /home/runner/work/_temp/git-credentials-ae1a6c60-dcb4-42eb-9fb0-0d682ee25de5.config
+   135 | 2026-09-28T16:55:57.6134670Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/requests/requests/.git/worktrees/*.path
+   136 | 2026-09-28T16:55:57.6151148Z /home/runner/work/_temp/git-credentials-ae1a6c60-dcb4-42eb-9fb0-0d682ee25de5.config
+   137 | 2026-09-28T16:55:57.6159807Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/requests/requests/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-ae1a6c60-dcb4-42eb-9fb0-0d682ee25de5.config
+   138 | 2026-09-28T16:55:57.6182683Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+   139 | 2026-09-28T16:55:57.6200292Z /github/runner_temp/git-credentials-ae1a6c60-dcb4-42eb-9fb0-0d682ee25de5.config
+   140 | 2026-09-28T16:55:57.6209671Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-ae1a6c60-dcb4-42eb-9fb0-0d682ee25de5.config
+   141 | 2026-09-28T16:55:57.6269522Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+   142 | 2026-09-28T16:55:57.6286389Z /github/runner_temp/git-credentials-ae1a6c60-dcb4-42eb-9fb0-0d682ee25de5.config
+   143 | 2026-09-28T16:55:57.6291658Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-ae1a6c60-dcb4-42eb-9fb0-0d682ee25de5.config
+   144 | 2026-09-28T16:55:57.6315807Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+   145 | 2026-09-28T16:55:57.6465981Z Removing credentials config '/home/runner/work/_temp/git-credentials-ae1a6c60-dcb4-42eb-9fb0-0d682ee25de5.config'
+   146 | 2026-09-28T16:55:57.6473720Z ##[endgroup]
+   147 | 2026-09-28T16:55:57.6682854Z ##[group]Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+   148 | 2026-09-28T16:55:57.6683404Z with:
+   149 | 2026-09-28T16:55:57.6683774Z   python-version: 3.x
+   150 | 2026-09-28T16:55:57.6684149Z   check-latest: false
+   151 | 2026-09-28T16:55:57.6686635Z   token: ***
+   152 | 2026-09-28T16:55:57.6686986Z   update-environment: true
+   153 | 2026-09-28T16:55:57.6687410Z   allow-prereleases: false
+   154 | 2026-09-28T16:55:57.6687816Z   freethreaded: false
+   155 | 2026-09-28T16:55:57.6688345Z ##[endgroup]
+   156 | 2026-09-28T16:55:57.7690277Z ##[group]Installed versions
+   157 | 2026-09-28T16:55:57.7764665Z Successfully set up CPython (3.14.7)
+   158 | 2026-09-28T16:55:57.7765814Z ##[endgroup]
+   159 | 2026-09-28T16:55:57.7867567Z ##[group]Run python -m pip install pre-commit==4.6.0
+   160 | 2026-09-28T16:55:57.7868441Z [36;1mpython -m pip install pre-commit==4.6.0[0m
+   161 | 2026-09-28T16:55:57.7869048Z [36;1mpre-commit run --show-diff-on-failure --color=always --all-files[0m
+   162 | 2026-09-28T16:55:57.8174007Z shell: /usr/bin/bash -e {0}
+   163 | 2026-09-28T16:55:57.8174455Z env:
+   164 | 2026-09-28T16:55:57.8174992Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.7/x64
+   165 | 2026-09-28T16:55:57.8175573Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.7/x64/lib/pkgconfig
+   166 | 2026-09-28T16:55:57.8176150Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.7/x64
+   167 | 2026-09-28T16:55:57.8176733Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.7/x64
+   168 | 2026-09-28T16:55:57.8177224Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.7/x64
+   169 | 2026-09-28T16:55:57.8177762Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.7/x64/lib
+   170 | 2026-09-28T16:55:57.8178493Z ##[endgroup]
+   171 | 2026-09-28T16:56:00.6300396Z Collecting pre-commit==4.6.0
+   172 | 2026-09-28T16:56:00.7019710Z   Downloading pre_commit-4.6.0-py2.py3-none-any.whl.metadata (1.2 kB)
+   173 | 2026-09-28T16:56:00.7318743Z Collecting cfgv>=2.0.0 (from pre-commit==4.6.0)
+   174 | 2026-09-28T16:56:00.7425005Z   Downloading cfgv-3.5.0-py2.py3-none-any.whl.metadata (8.9 kB)
+   175 | 2026-09-28T16:56:00.7814169Z Collecting identify>=1.0.0 (from pre-commit==4.6.0)
+   176 | 2026-09-28T16:56:00.7919846Z   Downloading identify-2.6.20-py2.py3-none-any.whl.metadata (4.4 kB)
+   177 | 2026-09-28T16:56:00.8182302Z Collecting nodeenv>=0.11.1 (from pre-commit==4.6.0)
+   178 | 2026-09-28T16:56:00.8289102Z   Downloading nodeenv-1.11.0-py2.py3-none-any.whl.metadata (40 kB)
+   179 | 2026-09-28T16:56:00.8802085Z Collecting pyyaml>=5.1 (from pre-commit==4.6.0)
+   180 | 2026-09-28T16:56:00.8908880Z   Downloading pyyaml-6.0.3-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.4 kB)
+   181 | 2026-09-28T16:56:00.9350204Z Collecting virtualenv>=20.10.0 (from pre-commit==4.6.0)
+   182 | 2026-09-28T16:56:00.9454886Z   Downloading virtualenv-21.13.0-py3-none-any.whl.metadata (3.9 kB)
+   183 | 2026-09-28T16:56:00.9696250Z Collecting distlib<1,>=0.3.7 (from virtualenv>=20.10.0->pre-commit==4.6.0)
+   184 | 2026-09-28T16:56:00.9796364Z   Downloading distlib-0.4.3-py2.py3-none-any.whl.metadata (5.3 kB)
+   185 | 2026-09-28T16:56:01.0099414Z Collecting filelock<5,>=3.24.2 (from virtualenv>=20.10.0->pre-commit==4.6.0)
+   186 | 2026-09-28T16:56:01.0206856Z   Downloading filelock-4.0.5-py3-none-any.whl.metadata (2.0 kB)
+   187 | 2026-09-28T16:56:01.0468528Z Collecting platformdirs<5,>=3.9.1 (from virtualenv>=20.10.0->pre-commit==4.6.0)
+   188 | 2026-09-28T16:56:01.0575334Z   Downloading platformdirs-4.12.1-py3-none-any.whl.metadata (5.5 kB)
+   189 | 2026-09-28T16:56:01.0808572Z Collecting python-discovery>=1.6 (from virtualenv>=20.10.0->pre-commit==4.6.0)
+   190 | 2026-09-28T16:56:01.0908968Z   Downloading python_discovery-1.6.1-py3-none-any.whl.metadata (5.1 kB)
+   191 | 2026-09-28T16:56:01.1063255Z Downloading pre_commit-4.6.0-py2.py3-none-any.whl (226 kB)
+   192 | 2026-09-28T16:56:01.1352074Z Downloading cfgv-3.5.0-py2.py3-none-any.whl (7.4 kB)
+   193 | 2026-09-28T16:56:01.1473194Z Downloading identify-2.6.20-py2.py3-none-any.whl (99 kB)
+   194 | 2026-09-28T16:56:01.1599462Z Downloading nodeenv-1.11.0-py2.py3-none-any.whl (34 kB)
+   195 | 2026-09-28T16:56:01.1723248Z Downloading pyyaml-6.0.3-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (794 kB)
+   196 | 2026-09-28T16:56:01.1962304Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 794.2/794.2 kB 40.6 MB/s  0:00:00
+   197 | 2026-09-28T16:56:01.2063836Z Downloading virtualenv-21.13.0-py3-none-any.whl (5.5 MB)
+   198 | 2026-09-28T16:56:01.2706644Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.5/5.5 MB 83.8 MB/s  0:00:00
+   199 | 2026-09-28T16:56:01.2813042Z Downloading distlib-0.4.3-py2.py3-none-any.whl (470 kB)
+   200 | 2026-09-28T16:56:01.2947119Z Downloading filelock-4.0.5-py3-none-any.whl (108 kB)
+   201 | 2026-09-28T16:56:01.3078035Z Downloading platformdirs-4.12.1-py3-none-any.whl (33 kB)
+   202 | 2026-09-28T16:56:01.3209383Z Downloading python_discovery-1.6.1-py3-none-any.whl (38 kB)
+   203 | 2026-09-28T16:56:01.4968723Z Installing collected packages: distlib, pyyaml, platformdirs, nodeenv, identify, filelock, cfgv, python-discovery, virtualenv, pre-commit
+   204 | 2026-09-28T16:56:01.9748269Z 
+   205 | 2026-09-28T16:56:01.9760993Z Successfully installed cfgv-3.5.0 distlib-0.4.3 filelock-4.0.5 identify-2.6.20 nodeenv-1.11.0 platformdirs-4.12.1 pre-commit-4.6.0 python-discovery-1.6.1 pyyaml-6.0.3 virtualenv-21.13.0
+   206 | 2026-09-28T16:56:02.3575900Z [INFO][m Initializing environment for https://github.com/pre-commit/pre-commit-hooks.
+   207 | 2026-09-28T16:56:02.7750122Z [INFO][m Initializing environment for https://github.com/astral-sh/ruff-pre-commit.
+   208 | 2026-09-28T16:56:03.1730639Z [INFO][m Installing environment for https://github.com/pre-commit/pre-commit-hooks.
+   209 | 2026-09-28T16:56:03.1731695Z [INFO][m Once installed this environment will be reused.
+   210 | 2026-09-28T16:56:03.1732176Z [INFO][m This may take a few minutes...
+   211 | 2026-09-28T16:56:07.6751090Z [INFO][m Installing environment for https://github.com/astral-sh/ruff-pre-commit.
+   212 | 2026-09-28T16:56:07.6751931Z [INFO][m Once installed this environment will be reused.
+   213 | 2026-09-28T16:56:07.6752848Z [INFO][m This may take a few minutes...
+   214 | 2026-09-28T16:56:10.9992892Z check for case conflicts.................................................[42mPassed[m
+   215 | 2026-09-28T16:56:11.0795011Z check for merge conflicts................................................[42mPassed[m
+   216 | 2026-09-28T16:56:11.1297202Z check toml...............................................................[42mPassed[m
+   217 | 2026-09-28T16:56:11.2433878Z check yaml...............................................................[42mPassed[m
+   218 | 2026-09-28T16:56:11.3185441Z fix end of files.........................................................[42mPassed[m
+   219 | 2026-09-28T16:56:11.3903881Z mixed line ending........................................................[42mPassed[m
+   220 | 2026-09-28T16:56:11.4654164Z trim trailing whitespace.................................................[42mPassed[m
+   221 | 2026-09-28T16:56:11.4928801Z ruff check...............................................................[42mPassed[m
+   222 | 2026-09-28T16:56:11.5205378Z ruff format..............................................................[41mFailed[m
+   223 | 2026-09-28T16:56:11.5206101Z [2m- hook id: ruff-format[m
+   224 | 2026-09-28T16:56:11.5206650Z [2m- files were modified by this hook[m
+   225 | 2026-09-28T16:56:11.5206957Z 
+   226 | 2026-09-28T16:56:11.5207146Z 2 files reformatted, 45 files left unchanged
+   227 | 2026-09-28T16:56:11.5207451Z 
+   228 | 2026-09-28T16:56:11.5207907Z pre-commit hook(s) made changes.
+   229 | 2026-09-28T16:56:11.5208700Z If you are seeing this message in CI, reproduce locally with: `pre-commit run --all-files`.
+   230 | 2026-09-28T16:56:11.5209553Z To run `pre-commit` as part of git workflow, use `pre-commit install`.
+   231 | 2026-09-28T16:56:11.5210137Z All changes made by hooks:
+   232 | 2026-09-28T16:56:11.5322047Z [1mdiff --git a/.github/ISSUE_TEMPLATE.md b/.github/ISSUE_TEMPLATE.md[m
+   233 | 2026-09-28T16:56:11.5322835Z [1mindex 060d926..a618999 100644[m
+   234 | 2026-09-28T16:56:11.5323321Z [1m--- a/.github/ISSUE_TEMPLATE.md[m
+   235 | 2026-09-28T16:56:11.5323933Z [1m+++ b/.github/ISSUE_TEMPLATE.md[m
+   236 | 2026-09-28T16:56:11.5325335Z [36m@@ -12,7 +12,6 @@[m [mWhat happened instead.[m
+   237 | 2026-09-28T16:56:11.5326042Z  [m
+   238 | 2026-09-28T16:56:11.5326525Z  ```python[m
+   239 | 2026-09-28T16:56:11.5327049Z  import requests[m
+   240 | 2026-09-28T16:56:11.5327555Z [31m-[m
+   241 | 2026-09-28T16:56:11.5328039Z  ```[m
+   242 | 2026-09-28T16:56:11.5328675Z  [m
+   243 | 2026-09-28T16:56:11.5329162Z  ## System Information[m
+   244 | 2026-09-28T16:56:11.5330262Z [1mdiff --git a/.github/ISSUE_TEMPLATE/Bug_report.md b/.github/ISSUE_TEMPLATE/Bug_report.md[m
+   245 | 2026-09-28T16:56:11.5331342Z [1mindex cb87bd6..5a6dda8 100644[m
+   246 | 2026-09-28T16:56:11.5332082Z [1m--- a/.github/ISSUE_TEMPLATE/Bug_report.md[m
+   247 | 2026-09-28T16:56:11.5332898Z [1m+++ b/.github/ISSUE_TEMPLATE/Bug_report.md[m
+   248 | 2026-09-28T16:56:11.5333768Z [36m@@ -18,7 +18,6 @@[m [mabout: Create a report to help us improve[m
+   249 | 2026-09-28T16:56:11.5334561Z  [m
+   250 | 2026-09-28T16:56:11.5335024Z  ```python[m
+   251 | 2026-09-28T16:56:11.5335541Z  import requests[m
+   252 | 2026-09-28T16:56:11.5336090Z [31m-[m
+   253 | 2026-09-28T16:56:11.5336551Z  ```[m
+   254 | 2026-09-28T16:56:11.5337060Z  [m
+   255 | 2026-09-28T16:56:11.5338016Z  ## System Information[m
+   256 | 2026-09-28T16:56:11.5572063Z ##[error]Process completed with exit code 1.
+   257 | 2026-09-28T16:56:11.5702475Z Post job cleanup.
+   258 | 2026-09-28T16:56:11.6419046Z [command]/usr/bin/git version
+   259 | 2026-09-28T16:56:11.6465448Z git version 2.55.0
+   260 | 2026-09-28T16:56:11.6495729Z Temporarily overriding HOME='/home/runner/work/_temp/973af19e-d903-45bd-aafc-d677f20311bd' before making global git config changes
+   261 | 2026-09-28T16:56:11.6496997Z Adding repository directory to the temporary git global config as a safe directory
+   262 | 2026-09-28T16:56:11.6500883Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/requests/requests
+   263 | 2026-09-28T16:56:11.6527948Z Removing SSH command configuration
+   264 | 2026-09-28T16:56:11.6533553Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+   265 | 2026-09-28T16:56:11.6567580Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+   266 | 2026-09-28T16:56:11.6754594Z Removing HTTP extra header
+   267 | 2026-09-28T16:56:11.6759220Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+   268 | 2026-09-28T16:56:11.6786818Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+   269 | 2026-09-28T16:56:11.6982196Z Removing includeIf entries pointing to credentials config files
+   270 | 2026-09-28T16:56:11.6987377Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+   271 | 2026-09-28T16:56:11.7012643Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+   272 | 2026-09-28T16:56:11.7278605Z Cleaning up orphan processes

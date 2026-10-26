@@ -1,0 +1,233 @@
+{
+  "source": "platform_lab\\requirements.lock.txt",
+  "source_sha256": "f5bf45157710df77cfbe658b28e267ffe7f80aafe43977e717331926624768b3",
+  "audited_declared_lines": [
+    "Flask==3.0.3",
+    "Jinja2==3.1.6",
+    "redis==5.0.8",
+    "requests==2.32.3"
+  ],
+  "duration_s": 1.7457594000152312,
+  "result": {
+    "analyzer": "3.03",
+    "status": "needs_data",
+    "facts": {
+      "findings": [
+        {
+          "package_id": "PyPI:Flask@3.0.3",
+          "package": "Flask",
+          "version": "3.0.3",
+          "vulnerability": "GHSA-68rp-wp8r-4726",
+          "aliases": [
+            "CVE-2026-27205",
+            "PYSEC-2026-2151"
+          ],
+          "severity": "LOW",
+          "severity_vectors": [
+            {
+              "type": "CVSS_V4",
+              "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N"
+            }
+          ],
+          "dependency_type": "DIRECT",
+          "dependency_path": [
+            "PyPI:Flask@3.0.3"
+          ],
+          "fixed_versions_declared": [],
+          "fixed_version": null,
+          "exploit_available": null,
+          "exposure": null,
+          "risk_score": null,
+          "evidence_id": "GHSA-68rp-wp8r-4726",
+          "limitation": "Fixed events are ecosystem ranges, not a tested upgrade recommendation."
+        },
+        {
+          "package_id": "PyPI:Flask@3.0.3",
+          "package": "Flask",
+          "version": "3.0.3",
+          "vulnerability": "PYSEC-2026-2151",
+          "aliases": [
+            "CVE-2026-27205",
+            "GHSA-68rp-wp8r-4726"
+          ],
+          "severity": "UNKNOWN",
+          "severity_vectors": [
+            {
+              "type": "CVSS_V3",
+              "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:N/A:N"
+            }
+          ],
+          "dependency_type": "DIRECT",
+          "dependency_path": [
+            "PyPI:Flask@3.0.3"
+          ],
+          "fixed_versions_declared": [],
+          "fixed_version": null,
+          "exploit_available": null,
+          "exposure": null,
+          "risk_score": null,
+          "evidence_id": "PYSEC-2026-2151",
+          "limitation": "Fixed events are ecosystem ranges, not a tested upgrade recommendation."
+        },
+        {
+          "package_id": "PyPI:requests@2.32.3",
+          "package": "requests",
+          "version": "2.32.3",
+          "vulnerability": "GHSA-9hjg-9r4m-mvj7",
+          "aliases": [
+            "CVE-2024-47081",
+            "PYSEC-2026-1872"
+          ],
+          "severity": "MODERATE",
+          "severity_vectors": [
+            {
+              "type": "CVSS_V3",
+              "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:N/A:N"
+            }
+          ],
+          "dependency_type": "DIRECT",
+          "dependency_path": [
+            "PyPI:requests@2.32.3"
+          ],
+          "fixed_versions_declared": [
+            "2.32.4"
+          ],
+          "fixed_version": null,
+          "exploit_available": null,
+          "exposure": null,
+          "risk_score": null,
+          "evidence_id": "GHSA-9hjg-9r4m-mvj7",
+          "limitation": "Fixed events are ecosystem ranges, not a tested upgrade recommendation."
+        },
+        {
+          "package_id": "PyPI:requests@2.32.3",
+          "package": "requests",
+          "version": "2.32.3",
+          "vulnerability": "GHSA-gc5v-m9x4-r6x2",
+          "aliases": [
+            "CVE-2026-25645",
+            "PYSEC-2026-2275"
+          ],
+          "severity": "MODERATE",
+          "severity_vectors": [
+            {
+              "type": "CVSS_V3",
+              "score": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:N/I:H/A:N"
+            }
+          ],
+          "dependency_type": "DIRECT",
+          "dependency_path": [
+            "PyPI:requests@2.32.3"
+          ],
+          "fixed_versions_declared": [
+            "2.33.0"
+          ],
+          "fixed_version": null,
+          "exploit_available": null,
+          "exposure": null,
+          "risk_score": null,
+          "evidence_id": "GHSA-gc5v-m9x4-r6x2",
+          "limitation": "Fixed events are ecosystem ranges, not a tested upgrade recommendation."
+        },
+        {
+          "package_id": "PyPI:requests@2.32.3",
+          "package": "requests",
+          "version": "2.32.3",
+          "vulnerability": "PYSEC-2026-1872",
+          "aliases": [
+            "CVE-2024-47081",
+            "GHSA-9hjg-9r4m-mvj7"
+          ],
+          "severity": "UNKNOWN",
+          "severity_vectors": [
+            {
+              "type": "CVSS_V3",
+              "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:N/A:N"
+            }
+          ],
+          "dependency_type": "DIRECT",
+          "dependency_path": [
+            "PyPI:requests@2.32.3"
+          ],
+          "fixed_versions_declared": [
+            "2.32.4"
+          ],
+          "fixed_version": null,
+          "exploit_available": null,
+          "exposure": null,
+          "risk_score": null,
+          "evidence_id": "PYSEC-2026-1872",
+          "limitation": "Fixed events are ecosystem ranges, not a tested upgrade recommendation."
+        },
+        {
+          "package_id": "PyPI:requests@2.32.3",
+          "package": "requests",
+          "version": "2.32.3",
+          "vulnerability": "PYSEC-2026-2275",
+          "aliases": [
+            "CVE-2026-25645",
+            "GHSA-gc5v-m9x4-r6x2"
+          ],
+          "severity": "UNKNOWN",
+          "severity_vectors": [
+            {
+              "type": "CVSS_V3",
+              "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:N"
+            }
+          ],
+          "dependency_type": "DIRECT",
+          "dependency_path": [
+            "PyPI:requests@2.32.3"
+          ],
+          "fixed_versions_declared": [
+            "2.33.0"
+          ],
+          "fixed_version": null,
+          "exploit_available": null,
+          "exposure": null,
+          "risk_score": null,
+          "evidence_id": "PYSEC-2026-2275",
+          "limitation": "Fixed events are ecosystem ranges, not a tested upgrade recommendation."
+        }
+      ],
+      "packages_queried": 4,
+      "query_failures": [],
+      "transitives_complete": false,
+      "missing": [
+        "requirements_without_lock_has_no_transitive_graph"
+      ],
+      "unreachable_package_ids": [],
+      "database_as_of": "2026-10-13T16:09:06.172025+00:00",
+      "evidence_ids": [
+        "GHSA-68rp-wp8r-4726",
+        "GHSA-9hjg-9r4m-mvj7",
+        "GHSA-gc5v-m9x4-r6x2",
+        "PYSEC-2026-1872",
+        "PYSEC-2026-2151",
+        "PYSEC-2026-2275"
+      ]
+    },
+    "analysis": {
+      "summary": "OSV version queries; partial results remain visible.",
+      "no_known_match_is_not_security_guarantee": true
+    },
+    "validation": {
+      "source": "rules",
+      "schema_ok": true,
+      "references_ok": true,
+      "numbers_ok": true,
+      "attempts": 0
+    },
+    "evidence_ids": [
+      "GHSA-68rp-wp8r-4726",
+      "GHSA-9hjg-9r4m-mvj7",
+      "GHSA-gc5v-m9x4-r6x2",
+      "PYSEC-2026-1872",
+      "PYSEC-2026-2151",
+      "PYSEC-2026-2275"
+    ],
+    "status_label": "prototype",
+    "authorizes_execution": false
+  },
+  "limit": "only four declared direct dependencies, graph and installed versions not verified"
+}

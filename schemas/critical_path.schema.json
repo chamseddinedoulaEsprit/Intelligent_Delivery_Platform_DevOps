@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object", "additionalProperties": false,
+  "required": ["status", "summary", "bottlenecks", "recommendations", "caveats"],
+  "properties": {
+    "status": {"enum": ["ok", "needs_data"]},
+    "summary": {"type": "string", "maxLength": 1200},
+    "bottlenecks": {"type": "array", "maxItems": 200, "items": {
+      "type": "object", "additionalProperties": false,
+      "required": ["job_id", "why", "evidence_ids"],
+      "properties": {"job_id": {"type": "string"}, "why": {"type": "string", "maxLength": 1200},
+        "evidence_ids": {"$ref": "#/$defs/evidence"}}
+    }},
+    "recommendations": {"type": "array", "maxItems": 200, "items": {
+      "type": "object", "additionalProperties": false,
+      "required": ["action_id", "rationale", "priority", "risk", "evidence_ids"],
+      "properties": {"action_id": {"type": "string"}, "rationale": {"type": "string", "maxLength": 1200},
+        "priority": {"type": "integer", "minimum": 1, "maximum": 200},
+        "risk": {"enum": ["low", "medium", "high"]}, "evidence_ids": {"$ref": "#/$defs/evidence"}}
+    }},
+    "caveats": {"type": "array", "items": {"type": "string", "maxLength": 1200}, "maxItems": 200}
+  },
+  "$defs": {"evidence": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}}}
+}

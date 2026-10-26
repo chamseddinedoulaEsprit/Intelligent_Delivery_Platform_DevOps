@@ -1,0 +1,46 @@
+{
+  "schema": "localization-v2-delivery-artifacts-v1",
+  "date": "2026-10-11",
+  "files": [
+    {
+      "path": "training_kaggle/LOCALIZATION_24_ONE_SHOT_REPORT_20261011.md",
+      "bytes": 6113,
+      "sha256": "8987f9fc7e27a9ae7054b7603cdbfdd952132e1fdda7b47be5a2600fc61fc55c"
+    },
+    {
+      "path": "training_kaggle/LOCALIZATION_24_HUMAN_REVIEW_TEMPLATE_20261011.csv",
+      "bytes": 22408,
+      "sha256": "5ad96ce2c3aa4edb59bb45157f75178360890ae1cb9083960af35d542fd015d3"
+    },
+    {
+      "path": "training_kaggle/export_localization_24_review_template.py",
+      "bytes": 3607,
+      "sha256": "cf7266d5b2921d103679a7f588951d129d086461050d51a9359bfe249551bfa7"
+    },
+    {
+      "path": "training_kaggle/audit_localization_24_reference_availability.py",
+      "bytes": 2236,
+      "sha256": "a4ab4f4f49cca8e96654202a88371dc5ae19f4a20f56a594d093a24e97a16f4a"
+    },
+    {
+      "path": "training_kaggle/results/localization-v2-one-shot-completed/localization-v2-one-shot-20261011T012904Z/target-reference-availability.json",
+      "bytes": 6422,
+      "sha256": "ce696fdff07f9beafdbeccd840023d9b2b7bb7be5b6d5ec60108151c26ee880a"
+    },
+    {
+      "path": "docs/PLAN_COMPLETION_16_IDEES_20261011.md",
+      "bytes": 18021,
+      "sha256": "20c6bbae6d9c0e36181c551c6c8e3a6094d1d252ca4010251a51482ea376c0b9"
+    },
+    {
+      "path": "docs/ARCHITECTURE_HYBRIDE_16_QLORA_20261008.md",
+      "bytes": 45929,
+      "sha256": "a8f2857d0454bc3e5b7a54bd1f7e503afc840f6296eb703d33e6941c2a009b05"
+    },
+    {
+      "path": "training_kaggle/LOCALIZATION_TRAINING_PREPARATION.md",
+      "bytes": 9586,
+      "sha256": "d59a3ce6885d0c8712e632a3c4bb80c834cb7b6913079f5c334d01ebde200908"
+    }
+  ]
+}

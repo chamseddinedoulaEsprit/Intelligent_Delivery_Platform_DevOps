@@ -1,0 +1,22 @@
+{
+  "created_date": "2026-10-10",
+  "protocol_addendum_2_file": "training_kaggle/LOCALIZATION_RANKING_ONE_SHOT_ADDENDUM_2_20261010.md",
+  "sha256": "fb2c35b61d0c62919105672ef3e046d5dd9adc64ad249097a2ef326f1d190ef0",
+  "immutable_inputs_and_protocol": {
+    "protocol_addendum_1": "f643f030c4fb877bb91136d5902c775d683d414576aedd344c03f1d499b3d92d",
+    "original_preregistration": "8a39a39b249d36a5aefeedc26a211bcc759cbe56e7758ff4b5e00c1672817881",
+    "frozen_test_inputs": "7e2491fc712e523f724a4cd62b5fd4bd692004de9ca5d2b1c14b133907f1c350",
+    "freeze_manifest": "40f36eaa5447cab9f8d3e66f508daef7be9c6aac9f4950ad8f33470ac4c933d3",
+    "old_validation_inputs": "f0a2387b1c51ec710a56b718bd102ac797685b09263fc6c6d655e57883b4060f"
+  },
+  "execution_bundle": {
+    "runner": "bbac3e7b790be8f60de1dabf498d2d88d9af4153ff08b26f158570d5191596bc",
+    "notebook": "8409171f9eeb52fb52a8162818cf042eab15c2a756dbe5a131bacf65f33515e7",
+    "kernel_metadata": "98d29f1ca69afe04bd7d669a17fda33edb6f927d54d456ff2d2d06820316397e"
+  },
+  "notes": [
+    "Addendum 1 and frozen v4 test inputs are unchanged.",
+    "The evaluation notebook embeds only test-inputs.jsonl; no references or patch labels are embedded.",
+    "Old validation list membership was checked by incident ID; intersection with frozen test IDs is empty."
+  ]
+}

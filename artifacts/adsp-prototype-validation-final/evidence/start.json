@@ -1,0 +1,8 @@
+{
+  "started_at": "2026-10-21T04:36:21.923061+00:00",
+  "maximum_hours": 12,
+  "branch": "adsp-validation-demo",
+  "baseline_commit": "40367da97181689bf18dd3f90bebf87e19f687e2",
+  "database_origin": "Phase 3 isolated demonstration database; no production sessions copied",
+  "database_backup_sha256": "fff087f497f580c882a1e873ef4235842cdec820d999c8ce9aca477d0ccba879"
+}

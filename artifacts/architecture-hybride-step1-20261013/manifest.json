@@ -1,0 +1,25 @@
+{
+  "date": "2026-10-13",
+  "status": "prototype",
+  "stage": 1,
+  "new_files": {
+    "analysis_framework/analyzer.py": "f53ce3f385e5f6e0018341e5032dd76544569d374efd462f8d068ee21e39c3b5",
+    "analysis_framework/client.py": "7a6827fd493bee8bcad1b346c8a9537c2aa194bcce9efc447134e28c383fc67e",
+    "analysis_framework/numbers.py": "9dd74095d99abdffbecf92da557861ec8d60c9657edbefa43a11c95fdfbeecee",
+    "analysis_framework/pipeline.py": "8c0ce4d0f77426b8b7b811185a972582e06bc3b890c003f5fdcd48d515b9b26d",
+    "analysis_framework/README.md": "f2debbeb5da217e1ac6abb56eaa19f75fc2ff7f64b2269dbb280827c52c3a043",
+    "analysis_framework/__init__.py": "759c7f0faf1c2ef68a6af334734eaa576267731831e07c472f0ae6276ca27774",
+    "tests_analysis_framework/test_framework.py": "a3cef6b2a519833ed85a1de32d8a4ca53fc61e54d4c668dd1e3de506fc719b84",
+    "artifacts/architecture-hybride-step1-20261013/rapport-etape1.md": "a672cc463b4a62e042c21d7a6dd4933e99505094010dfb6ba433a926a310caa3",
+    "artifacts/architecture-hybride-step1-20261013/tests-summary.json": "ce168bd7824127d4f254077a46962d78287339163564770841380a9ca27a3d0e"
+  },
+  "reused_source_snapshot": {
+    "explainer_core/llm_client.py": "7335a2a71540a5fc37aa414fe067cc42ed7554865ed1917aa440d4d9b81cd281",
+    "explainer_core/pipeline.py": "89fec785a9f40ce2290f41926862bd3c7793826bab14e419c3829ec9e98e7462",
+    "explainer_core/validation.py": "2d49b7cdc97059782356b685abd71146e64befe2a53743705ebefb159e91fc30",
+    "lab/llm.py": "52dbc0bd1ad652c9dcb4da523e3928655f62829fb435855885a9b877c2997ed2",
+    "delivery_agents/operations.py": "e8c5bc0c70ffeec0547db4545a7c0e2321133ac52b7e6fe52bb38b523d16f04a",
+    "requirements-explainers.txt": "3176d3eb10fba8cf9891a46e4151fbff9a9e62e10c61c5be319fcdcec05ab4d2"
+  },
+  "test_opened": false
+}

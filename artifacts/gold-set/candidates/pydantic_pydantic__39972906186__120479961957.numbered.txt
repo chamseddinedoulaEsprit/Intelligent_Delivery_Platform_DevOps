@@ -1,0 +1,146 @@
+     1 | ﻿2026-10-23T14:49:34.5228685Z Current runner version: '2.338.0'
+     2 | 2026-10-23T14:49:34.5251200Z ##[group]Runner Image Provisioner
+     3 | 2026-10-23T14:49:34.5252090Z Hosted Compute Agent
+     4 | 2026-10-23T14:49:34.5252622Z Version: 20261012.601
+     5 | 2026-10-23T14:49:34.5253245Z Commit: f3dc54e1fb89da6852db922499a0233137369e1d
+     6 | 2026-10-23T14:49:34.5253924Z Build Date: 2026-10-12T17:48:21Z
+     7 | 2026-10-23T14:49:34.5254555Z Worker ID: {9affb8bf-0c21-4f61-a6ce-c753b02ee6b3}
+     8 | 2026-10-23T14:49:34.5255254Z Region: centralus
+     9 | 2026-10-23T14:49:34.5255764Z Cloud: Azure
+    10 | 2026-10-23T14:49:34.5256487Z ##[endgroup]
+    11 | 2026-10-23T14:49:34.5257624Z ##[group]Operating System
+    12 | 2026-10-23T14:49:34.5258147Z Ubuntu
+    13 | 2026-10-23T14:49:34.5258606Z 24.04.5
+    14 | 2026-10-23T14:49:34.5259080Z LTS
+    15 | 2026-10-23T14:49:34.5259537Z ##[endgroup]
+    16 | 2026-10-23T14:49:34.5260017Z ##[group]Runner Image
+    17 | 2026-10-23T14:49:34.5260524Z Image: ubuntu-24.04
+    18 | 2026-10-23T14:49:34.5261007Z Version: 20261012.334.1
+    19 | 2026-10-23T14:49:34.5262151Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261012.334/images/ubuntu/Ubuntu2404-Readme.md
+    20 | 2026-10-23T14:49:34.5263464Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261012.334
+    21 | 2026-10-23T14:49:34.5264292Z ##[endgroup]
+    22 | 2026-10-23T14:49:34.5265235Z ##[group]GITHUB_TOKEN Permissions
+    23 | 2026-10-23T14:49:34.5267116Z Metadata: read
+    24 | 2026-10-23T14:49:34.5267658Z Statuses: write
+    25 | 2026-10-23T14:49:34.5268131Z ##[endgroup]
+    26 | 2026-10-23T14:49:34.5269798Z Secret source: Actions
+    27 | 2026-10-23T14:49:34.5270605Z Cache mode: read
+    28 | 2026-10-23T14:49:34.5271182Z Prepare workflow directory
+    29 | 2026-10-23T14:49:34.5600206Z Prepare all required actions
+    30 | 2026-10-23T14:49:34.5642834Z Getting action download info
+    31 | 2026-10-23T14:49:34.8506829Z Download action repository 'actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97' (SHA:5fda3b95a4ea91299a34e894583c3862153e4b97)
+    32 | 2026-10-23T14:49:35.0748572Z Download action repository 'dawidd6/action-download-artifact@d63b86af1b34672e53c440b1b83979861906bad7' (SHA:d63b86af1b34672e53c440b1b83979861906bad7)
+    33 | 2026-10-23T14:49:38.8329553Z Complete job name: upload-previews
+    34 | 2026-10-23T14:49:38.8975383Z ##[group]Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+    35 | 2026-10-23T14:49:38.8976040Z with:
+    36 | 2026-10-23T14:49:38.8976620Z   python-version: 3.10
+    37 | 2026-10-23T14:49:38.8977004Z   check-latest: false
+    38 | 2026-10-23T14:49:38.8979374Z   token: ***
+    39 | 2026-10-23T14:49:38.8979729Z   update-environment: true
+    40 | 2026-10-23T14:49:38.8980074Z   allow-prereleases: false
+    41 | 2026-10-23T14:49:38.8980396Z   freethreaded: false
+    42 | 2026-10-23T14:49:38.8980910Z ##[endgroup]
+    43 | 2026-10-23T14:49:39.0078888Z ##[group]Installed versions
+    44 | 2026-10-23T14:49:39.0622155Z Successfully set up CPython (3.10.22)
+    45 | 2026-10-23T14:49:39.0625060Z ##[endgroup]
+    46 | 2026-10-23T14:49:39.0833914Z ##[group]Run pip install smokeshow
+    47 | 2026-10-23T14:49:39.0834620Z [36;1mpip install smokeshow[0m
+    48 | 2026-10-23T14:49:39.1149661Z shell: /usr/bin/bash -e {0}
+    49 | 2026-10-23T14:49:39.1150153Z env:
+    50 | 2026-10-23T14:49:39.1150526Z   pythonLocation: /opt/hostedtoolcache/Python/3.10.22/x64
+    51 | 2026-10-23T14:49:39.1151093Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.10.22/x64/lib/pkgconfig
+    52 | 2026-10-23T14:49:39.1151575Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+    53 | 2026-10-23T14:49:39.1152094Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+    54 | 2026-10-23T14:49:39.1152534Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+    55 | 2026-10-23T14:49:39.1152991Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.10.22/x64/lib
+    56 | 2026-10-23T14:49:39.1153411Z ##[endgroup]
+    57 | 2026-10-23T14:49:43.5487278Z Collecting smokeshow
+    58 | 2026-10-23T14:49:43.6390586Z   Downloading smokeshow-0.5.0-py3-none-any.whl.metadata (5.6 kB)
+    59 | 2026-10-23T14:49:43.6709098Z Collecting httpx>=0.24 (from smokeshow)
+    60 | 2026-10-23T14:49:43.6844426Z   Downloading httpx-0.28.1-py3-none-any.whl.metadata (7.1 kB)
+    61 | 2026-10-23T14:49:43.7308877Z Collecting typer>=0.8.0 (from smokeshow)
+    62 | 2026-10-23T14:49:43.7448325Z   Downloading typer-0.27.3-py3-none-any.whl.metadata (16 kB)
+    63 | 2026-10-23T14:49:43.7768623Z Collecting anyio (from httpx>=0.24->smokeshow)
+    64 | 2026-10-23T14:49:43.7913386Z   Downloading anyio-4.15.1-py3-none-any.whl.metadata (4.7 kB)
+    65 | 2026-10-23T14:49:43.8206626Z Collecting certifi (from httpx>=0.24->smokeshow)
+    66 | 2026-10-23T14:49:43.8343175Z   Downloading certifi-2026.10.23-py3-none-any.whl.metadata (2.5 kB)
+    67 | 2026-10-23T14:49:43.8650031Z Collecting httpcore==1.* (from httpx>=0.24->smokeshow)
+    68 | 2026-10-23T14:49:43.8785795Z   Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+    69 | 2026-10-23T14:49:43.9066950Z Collecting idna (from httpx>=0.24->smokeshow)
+    70 | 2026-10-23T14:49:43.9199781Z   Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+    71 | 2026-10-23T14:49:43.9414759Z Collecting h11>=0.16 (from httpcore==1.*->httpx>=0.24->smokeshow)
+    72 | 2026-10-23T14:49:43.9547471Z   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+    73 | 2026-10-23T14:49:43.9764087Z Collecting shellingham>=1.3.0 (from typer>=0.8.0->smokeshow)
+    74 | 2026-10-23T14:49:43.9897759Z   Downloading shellingham-1.5.4-py2.py3-none-any.whl.metadata (3.5 kB)
+    75 | 2026-10-23T14:49:44.0293613Z Collecting rich>=13.8.0 (from typer>=0.8.0->smokeshow)
+    76 | 2026-10-23T14:49:44.0429501Z   Downloading rich-15.0.0-py3-none-any.whl.metadata (18 kB)
+    77 | 2026-10-23T14:49:44.0647088Z Collecting annotated-doc>=0.0.2 (from typer>=0.8.0->smokeshow)
+    78 | 2026-10-23T14:49:44.0781076Z   Downloading annotated_doc-0.0.5-py3-none-any.whl.metadata (6.5 kB)
+    79 | 2026-10-23T14:49:44.1110544Z Collecting markdown-it-py>=2.2.0 (from rich>=13.8.0->typer>=0.8.0->smokeshow)
+    80 | 2026-10-23T14:49:44.1244952Z   Downloading markdown_it_py-4.2.0-py3-none-any.whl.metadata (7.4 kB)
+    81 | 2026-10-23T14:49:44.1536673Z Collecting pygments<3.0.0,>=2.13.0 (from rich>=13.8.0->typer>=0.8.0->smokeshow)
+    82 | 2026-10-23T14:49:44.1669475Z   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+    83 | 2026-10-23T14:49:44.1865728Z Collecting mdurl~=0.1 (from markdown-it-py>=2.2.0->rich>=13.8.0->typer>=0.8.0->smokeshow)
+    84 | 2026-10-23T14:49:44.1999717Z   Downloading mdurl-0.1.2-py3-none-any.whl.metadata (1.6 kB)
+    85 | 2026-10-23T14:49:44.2229695Z Collecting exceptiongroup>=1.0.2 (from anyio->httpx>=0.24->smokeshow)
+    86 | 2026-10-23T14:49:44.2372522Z   Downloading exceptiongroup-1.3.1-py3-none-any.whl.metadata (6.7 kB)
+    87 | 2026-10-23T14:49:44.2628190Z Collecting typing_extensions>=4.16.0 (from anyio->httpx>=0.24->smokeshow)
+    88 | 2026-10-23T14:49:44.2760886Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+    89 | 2026-10-23T14:49:44.2959577Z Downloading smokeshow-0.5.0-py3-none-any.whl (8.4 kB)
+    90 | 2026-10-23T14:49:44.3114960Z Downloading httpx-0.28.1-py3-none-any.whl (73 kB)
+    91 | 2026-10-23T14:49:44.3404911Z Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+    92 | 2026-10-23T14:49:44.3605705Z Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+    93 | 2026-10-23T14:49:44.3772044Z Downloading typer-0.27.3-py3-none-any.whl (123 kB)
+    94 | 2026-10-23T14:49:44.3955268Z Downloading annotated_doc-0.0.5-py3-none-any.whl (5.3 kB)
+    95 | 2026-10-23T14:49:44.4105068Z Downloading rich-15.0.0-py3-none-any.whl (310 kB)
+    96 | 2026-10-23T14:49:44.4399230Z Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+    97 | 2026-10-23T14:49:44.4779758Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 29.1 MB/s  0:00:00
+    98 | 2026-10-23T14:49:44.4919892Z Downloading markdown_it_py-4.2.0-py3-none-any.whl (91 kB)
+    99 | 2026-10-23T14:49:44.5083288Z Downloading mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+   100 | 2026-10-23T14:49:44.5246762Z Downloading shellingham-1.5.4-py2.py3-none-any.whl (9.8 kB)
+   101 | 2026-10-23T14:49:44.5401348Z Downloading anyio-4.15.1-py3-none-any.whl (132 kB)
+   102 | 2026-10-23T14:49:44.5684296Z Downloading exceptiongroup-1.3.1-py3-none-any.whl (16 kB)
+   103 | 2026-10-23T14:49:44.5835542Z Downloading idna-3.20-py3-none-any.whl (69 kB)
+   104 | 2026-10-23T14:49:44.5990505Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+   105 | 2026-10-23T14:49:44.6142972Z Downloading certifi-2026.10.23-py3-none-any.whl (135 kB)
+   106 | 2026-10-23T14:49:44.8580961Z Installing collected packages: typing_extensions, shellingham, pygments, mdurl, idna, h11, certifi, annotated-doc, markdown-it-py, httpcore, exceptiongroup, rich, anyio, typer, httpx, smokeshow
+   107 | 2026-10-23T14:49:45.8488034Z 
+   108 | 2026-10-23T14:49:45.8506506Z Successfully installed annotated-doc-0.0.5 anyio-4.15.1 certifi-2026.10.23 exceptiongroup-1.3.1 h11-0.16.0 httpcore-1.0.9 httpx-0.28.1 idna-3.20 markdown-it-py-4.2.0 mdurl-0.1.2 pygments-2.21.0 rich-15.0.0 shellingham-1.5.4 smokeshow-0.5.0 typer-0.27.3 typing_extensions-4.16.0
+   109 | 2026-10-23T14:49:45.8513729Z 
+   110 | 2026-10-23T14:49:45.8514045Z [notice] A new release of pip is available: 26.2.1 -> 26.2.2
+   111 | 2026-10-23T14:49:45.8514498Z [notice] To update, run: pip install --upgrade pip
+   112 | 2026-10-23T14:49:45.9230987Z ##[group]Run dawidd6/action-download-artifact@d63b86af1b34672e53c440b1b83979861906bad7
+   113 | 2026-10-23T14:49:45.9231416Z with:
+   114 | 2026-10-23T14:49:45.9231618Z   workflow: ci.yml
+   115 | 2026-10-23T14:49:45.9231867Z   commit: 52afa2abe12fcba9546039595dceeb71101ad3b6
+   116 | 2026-10-23T14:49:45.9234293Z   github_token: ***
+   117 | 2026-10-23T14:49:45.9234513Z   workflow_search: false
+   118 | 2026-10-23T14:49:45.9234745Z   workflow_conclusion: success
+   119 | 2026-10-23T14:49:45.9235004Z   repo: pydantic/pydantic
+   120 | 2026-10-23T14:49:45.9235266Z   name_is_regexp: false
+   121 | 2026-10-23T14:49:45.9235500Z   path: ./
+   122 | 2026-10-23T14:49:45.9235691Z   allow_forks: false
+   123 | 2026-10-23T14:49:45.9235903Z   check_artifacts: false
+   124 | 2026-10-23T14:49:45.9236131Z   search_artifacts: false
+   125 | 2026-10-23T14:49:45.9236785Z   skip_unpack: false
+   126 | 2026-10-23T14:49:45.9237007Z   if_no_artifact_found: fail
+   127 | 2026-10-23T14:49:45.9237233Z   use_unzip: false
+   128 | 2026-10-23T14:49:45.9237438Z   merge_multiple: false
+   129 | 2026-10-23T14:49:45.9237650Z env:
+   130 | 2026-10-23T14:49:45.9237948Z   pythonLocation: /opt/hostedtoolcache/Python/3.10.22/x64
+   131 | 2026-10-23T14:49:45.9238345Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.10.22/x64/lib/pkgconfig
+   132 | 2026-10-23T14:49:45.9238730Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+   133 | 2026-10-23T14:49:45.9239089Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+   134 | 2026-10-23T14:49:45.9239432Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+   135 | 2026-10-23T14:49:45.9239775Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.10.22/x64/lib
+   136 | 2026-10-23T14:49:45.9240068Z ##[endgroup]
+   137 | 2026-10-23T14:49:46.2323419Z ==> Repository: pydantic/pydantic
+   138 | 2026-10-23T14:49:46.2324287Z ==> Artifact name: 
+   139 | 2026-10-23T14:49:46.2324568Z ==> Local path: ./
+   140 | 2026-10-23T14:49:46.2324914Z ==> Workflow name: ci.yml
+   141 | 2026-10-23T14:49:46.2325339Z ==> Workflow conclusion: success
+   142 | 2026-10-23T14:49:46.2325668Z ==> Commit: 52afa2abe12fcba9546039595dceeb71101ad3b6
+   143 | 2026-10-23T14:49:46.2326072Z ==> Allow forks: false
+   144 | 2026-10-23T14:49:46.6459545Z ==> Skipping run from fork: bschoenmaeckers/pydantic
+   145 | 2026-10-23T14:49:46.6513839Z ##[error]no matching workflow run found with any artifacts?
+   146 | 2026-10-23T14:49:46.6928766Z Cleaning up orphan processes

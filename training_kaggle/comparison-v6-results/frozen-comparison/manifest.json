@@ -1,0 +1,63 @@
+{
+  "experiments": [
+    "base",
+    "synthetic",
+    "rcaeval"
+  ],
+  "available_cases": 18,
+  "planned_cases": 24,
+  "training_executed": false,
+  "prompt_sha256": "b5d7f42bc89f6926ebc2596fe7795403753b350d19fee70072711629532e4279",
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "max_input_tokens": 12000,
+  "max_new_tokens": 512,
+  "do_sample": false,
+  "seed": 42,
+  "input_sha256": "5dff483277eb1e64022fb232bbadd800549c722b43b0e8e33a88ae5e4085d45e",
+  "attention_implementation": "sdpa",
+  "sdpa_backend": "custom_bounded_matmul",
+  "sdpa_native_gqa": false,
+  "attention_compute": "exact_query_blocks_128",
+  "gpu": "Tesla T4",
+  "input_token_lengths": [
+    5262,
+    3581,
+    2692,
+    10288,
+    3391,
+    1695,
+    2968,
+    1886,
+    2514,
+    2107,
+    6501,
+    2221,
+    5374,
+    8227,
+    2247,
+    3514,
+    11660,
+    2739
+  ],
+  "adapter_sha256": {
+    "synthetic": {
+      "adapter_model.safetensors": "d20ed6516b998f2957d5c16fbd7781d524b48ed86953d4bb0f9565cce519c6bd",
+      "adapter_config.json": "e7df37101bfc12fac1cbc6a0820108f7693546ec104d72654227b0b9ae8b905a",
+      "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+      "tokenizer_config.json": "6ea222687bb0c5b8b2f8df309357efc93c6f5bb5eb960270a9ac5d846a2780e5",
+      "special_tokens_map.json": "a36726f7fe394c1324021cac4a9ee3ad6c4f6285c0d98721f9b0b95888ec9905",
+      "added_tokens.json": "c0284b582e14987fbd3d5a2cb2bd139084371ed9acbae488829a1c900833c680"
+    },
+    "rcaeval": {
+      "adapter_model.safetensors": "004089a41a72b3bec0474533f23ba8fcb82bfe4879612c74e6615735f931d5cf",
+      "adapter_config.json": "1b840dd432881a948e975a9364ec487446e6b6b2352a32db570c702894418ce7",
+      "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+      "tokenizer_config.json": "6ea222687bb0c5b8b2f8df309357efc93c6f5bb5eb960270a9ac5d846a2780e5",
+      "special_tokens_map.json": "a36726f7fe394c1324021cac4a9ee3ad6c4f6285c0d98721f9b0b95888ec9905",
+      "added_tokens.json": "c0284b582e14987fbd3d5a2cb2bd139084371ed9acbae488829a1c900833c680"
+    }
+  }
+}

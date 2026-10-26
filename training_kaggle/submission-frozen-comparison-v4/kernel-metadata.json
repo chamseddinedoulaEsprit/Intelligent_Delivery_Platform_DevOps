@@ -1,0 +1,16 @@
+{
+  "id": "chamsdl/idp-qwen3-frozen-comparison-v1",
+  "title": "IDP Qwen3 Frozen Comparison v1",
+  "code_file": "evaluation.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [
+    "chamsdl/idp-qwen3-multitask-tool-review",
+    "chamsdl/idp-qwen3-rcaeval"
+  ]
+}

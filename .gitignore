@@ -1,11 +1,81 @@
+# ---------- Python / environnements ----------
 .venv/
 .venv-wsl/
+venv/
 __pycache__/
-*.pyc
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+*.egg-info/
+
+# ---------- Secrets (ne jamais committer) ----------
+.env
+.env.*
+!.env.example
+**/auth.json
+*.pem
+*.key
+/access_token
+**/kaggle.json
+training_kaggle/.env
+
+# ---------- Donnees d'execution locales ----------
+*.sqlite3
+*.sqlite3-journal
+*.db
+**/runtime/
+**/browser-profile-*/
+lab/results/review-v2-service/hybrid-runs/
+*.log
+# Les logs de preuve des tests restent versionnes
+!artifacts/**/evidence/*.log
+!artifacts/**/application/*.log
+!artifacts/agentic-supervisor-review/*.log
+
+# ---------- Poids de modeles et checkpoints (trop lourds pour GitHub) ----------
+*.gguf
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+*.onnx
+**/checkpoints/
+idp-multitask-20261008-195130/
+.kaggle-outputs/
+training_kaggle/outputs/
+
+# ---------- Archives et donnees brutes volumineuses ----------
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+pipeline_prototypes/data/raw/
+training_kaggle/datasets/raw/
+training_kaggle/datasets/localization-targeted-reproduction-v1/
+training_kaggle/datasets/defects4j-*/
+training_kaggle/local-tools/
+**/worktree/
+# Copies de projets Apache (Defects4J) : pas du code du projet, chemins trop longs pour Windows
+**/buggy-sources/
+**/fixed-sources/
+training_kaggle/results/*/llama.cpp/
+
+# ---------- Labo et outils locaux (deja exclus avant) ----------
 voting-app/
 lab/worktree/
 lab/controller/
 lab/runs/
 lab/results/
 lab/.docker/
-lab/*.log
+
+# ---------- Editeurs / systeme ----------
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# ---------- Fichier parasite cree par erreur a la racine ----------
+/50,per_page*

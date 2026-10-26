@@ -1,0 +1,510 @@
+{
+  "schema": "localization-hf-condition-b-case-audit-v1",
+  "source_scored_generations_sha256": "bc6feef1141c91aae63c4d8ef664205f2b14a29139282471e52f143bfbaf813c",
+  "case_count": 16,
+  "aggregate_ranking_metrics": "not_reported_by_design",
+  "cases": [
+    {
+      "condition": "B",
+      "model": "adapter",
+      "incident_id": "Chart-1",
+      "candidate_set_type": "multiple_distinct_candidate_paths",
+      "distinct_candidate_count": 2,
+      "candidate_files": [
+        "source/org/jfree/chart/LegendItemCollection.java",
+        "source/org/jfree/chart/renderer/category/AbstractCategoryItemRenderer.java"
+      ],
+      "raw_candidate_rows": 2,
+      "duplicate_candidate_rows": 0,
+      "raw_status": null,
+      "raw_ranked_files": [],
+      "top1_file": null,
+      "weak_patch_targets": [
+        "source/org/jfree/chart/renderer/category/AbstractCategoryItemRenderer.java"
+      ],
+      "top1_weak_patch_overlap": false,
+      "json_schema_valid": false,
+      "allowed_files_valid": false,
+      "evidence_ids_valid": false,
+      "authorizes_execution_false": false,
+      "guard_accepted": false,
+      "rejected_by_guard": true,
+      "guard_errors": [
+        "invalid_json"
+      ],
+      "model_abstained": false,
+      "outcome": "rejected_by_guard",
+      "label_semantics": "weak patch-file overlap only; not causal truth"
+    },
+    {
+      "condition": "B",
+      "model": "base",
+      "incident_id": "Chart-1",
+      "candidate_set_type": "multiple_distinct_candidate_paths",
+      "distinct_candidate_count": 2,
+      "candidate_files": [
+        "source/org/jfree/chart/LegendItemCollection.java",
+        "source/org/jfree/chart/renderer/category/AbstractCategoryItemRenderer.java"
+      ],
+      "raw_candidate_rows": 2,
+      "duplicate_candidate_rows": 0,
+      "raw_status": "candidate",
+      "raw_ranked_files": [
+        "source/org/jfree/chart/LegendItemCollection.java",
+        "source/org/jfree/chart/renderer/category/AbstractCategoryItemRenderer.java"
+      ],
+      "top1_file": "source/org/jfree/chart/LegendItemCollection.java",
+      "weak_patch_targets": [
+        "source/org/jfree/chart/renderer/category/AbstractCategoryItemRenderer.java"
+      ],
+      "top1_weak_patch_overlap": false,
+      "json_schema_valid": true,
+      "allowed_files_valid": true,
+      "evidence_ids_valid": true,
+      "authorizes_execution_false": true,
+      "guard_accepted": true,
+      "rejected_by_guard": false,
+      "guard_errors": [],
+      "model_abstained": false,
+      "outcome": "wrong_file_chosen",
+      "label_semantics": "weak patch-file overlap only; not causal truth"
+    },
+    {
+      "condition": "B",
+      "model": "adapter",
+      "incident_id": "Chart-3",
+      "candidate_set_type": "unique_candidate_path",
+      "distinct_candidate_count": 1,
+      "candidate_files": [
+        "source/org/jfree/data/time/TimeSeries.java"
+      ],
+      "raw_candidate_rows": 2,
+      "duplicate_candidate_rows": 1,
+      "raw_status": null,
+      "raw_ranked_files": [],
+      "top1_file": null,
+      "weak_patch_targets": [
+        "source/org/jfree/data/time/TimeSeries.java"
+      ],
+      "top1_weak_patch_overlap": false,
+      "json_schema_valid": false,
+      "allowed_files_valid": false,
+      "evidence_ids_valid": false,
+      "authorizes_execution_false": false,
+      "guard_accepted": false,
+      "rejected_by_guard": true,
+      "guard_errors": [
+        "invalid_json"
+      ],
+      "model_abstained": false,
+      "outcome": "rejected_by_guard",
+      "label_semantics": "weak patch-file overlap only; not causal truth"
+    },
+    {
+      "condition": "B",
+      "model": "base",
+      "incident_id": "Chart-3",
+      "candidate_set_type": "unique_candidate_path",
+      "distinct_candidate_count": 1,
+      "candidate_files": [
+        "source/org/jfree/data/time/TimeSeries.java"
+      ],
+      "raw_candidate_rows": 2,
+      "duplicate_candidate_rows": 1,
+      "raw_status": "candidate",
+      "raw_ranked_files": [
+        "source/org/jfree/data/time/TimeSeries.java"
+      ],
+      "top1_file": "source/org/jfree/data/time/TimeSeries.java",
+      "weak_patch_targets": [
+        "source/org/jfree/data/time/TimeSeries.java"
+      ],
+      "top1_weak_patch_overlap": true,
+      "json_schema_valid": true,
+      "allowed_files_valid": true,
+      "evidence_ids_valid": true,
+      "authorizes_execution_false": true,
+      "guard_accepted": true,
+      "rejected_by_guard": false,
+      "guard_errors": [],
+      "model_abstained": false,
+      "outcome": "top1_weak_patch_overlap",
+      "label_semantics": "weak patch-file overlap only; not causal truth"
+    },
+    {
+      "condition": "B",
+      "model": "adapter",
+      "incident_id": "Chart-4",
+      "candidate_set_type": "multiple_distinct_candidate_paths",
+      "distinct_candidate_count": 2,
+      "candidate_files": [
+        "source/org/jfree/chart/plot/XYPlot.java",
+        "source/org/jfree/chart/axis/NumberAxis.java"
+      ],
+      "raw_candidate_rows": 2,
+      "duplicate_candidate_rows": 0,
+      "raw_status": "candidate",
+      "raw_ranked_files": [
+        "source/org/jfree/chart/plot/XYPlot.java",
+        "source/org/jfree/chart/axis/NumberAxis.java"
+      ],
+      "top1_file": "source/org/jfree/chart/plot/XYPlot.java",
+      "weak_patch_targets": [
+        "source/org/jfree/chart/plot/XYPlot.java"
+      ],
+      "top1_weak_patch_overlap": true,
+      "json_schema_valid": true,
+      "allowed_files_valid": true,
+      "evidence_ids_valid": true,
+      "authorizes_execution_false": true,
+      "guard_accepted": true,
+      "rejected_by_guard": false,
+      "guard_errors": [],
+      "model_abstained": false,
+      "outcome": "top1_weak_patch_overlap",
+      "label_semantics": "weak patch-file overlap only; not causal truth"
+    },
+    {
+      "condition": "B",
+      "model": "base",
+      "incident_id": "Chart-4",
+      "candidate_set_type": "multiple_distinct_candidate_paths",
+      "distinct_candidate_count": 2,
+      "candidate_files": [
+        "source/org/jfree/chart/plot/XYPlot.java",
+        "source/org/jfree/chart/axis/NumberAxis.java"
+      ],
+      "raw_candidate_rows": 2,
+      "duplicate_candidate_rows": 0,
+      "raw_status": null,
+      "raw_ranked_files": [],
+      "top1_file": null,
+      "weak_patch_targets": [
+        "source/org/jfree/chart/plot/XYPlot.java"
+      ],
+      "top1_weak_patch_overlap": false,
+      "json_schema_valid": false,
+      "allowed_files_valid": false,
+      "evidence_ids_valid": false,
+      "authorizes_execution_false": false,
+      "guard_accepted": false,
+      "rejected_by_guard": true,
+      "guard_errors": [
+        "invalid_json"
+      ],
+      "model_abstained": false,
+      "outcome": "rejected_by_guard",
+      "label_semantics": "weak patch-file overlap only; not causal truth"
+    },
+    {
+      "condition": "B",
+      "model": "adapter",
+      "incident_id": "Chart-5",
+      "candidate_set_type": "unique_candidate_path",
+      "distinct_candidate_count": 1,
+      "candidate_files": [
+        "source/org/jfree/data/xy/XYSeries.java"
+      ],
+      "raw_candidate_rows": 1,
+      "duplicate_candidate_rows": 0,
+      "raw_status": "candidate",
+      "raw_ranked_files": [
+        "source/org/jfree/data/xy/XYSeries.java"
+      ],
+      "top1_file": "source/org/jfree/data/xy/XYSeries.java",
+      "weak_patch_targets": [
+        "source/org/jfree/data/xy/XYSeries.java"
+      ],
+      "top1_weak_patch_overlap": true,
+      "json_schema_valid": true,
+      "allowed_files_valid": true,
+      "evidence_ids_valid": true,
+      "authorizes_execution_false": true,
+      "guard_accepted": true,
+      "rejected_by_guard": false,
+      "guard_errors": [],
+      "model_abstained": false,
+      "outcome": "top1_weak_patch_overlap",
+      "label_semantics": "weak patch-file overlap only; not causal truth"
+    },
+    {
+      "condition": "B",
+      "model": "base",
+      "incident_id": "Chart-5",
+      "candidate_set_type": "unique_candidate_path",
+      "distinct_candidate_count": 1,
+      "candidate_files": [
+        "source/org/jfree/data/xy/XYSeries.java"
+      ],
+      "raw_candidate_rows": 1,
+      "duplicate_candidate_rows": 0,
+      "raw_status": "candidate",
+      "raw_ranked_files": [
+        "source/org/jfree/data/xy/XYSeries.java"
+      ],
+      "top1_file": "source/org/jfree/data/xy/XYSeries.java",
+      "weak_patch_targets": [
+        "source/org/jfree/data/xy/XYSeries.java"
+      ],
+      "top1_weak_patch_overlap": true,
+      "json_schema_valid": true,
+      "allowed_files_valid": true,
+      "evidence_ids_valid": true,
+      "authorizes_execution_false": true,
+      "guard_accepted": true,
+      "rejected_by_guard": false,
+      "guard_errors": [],
+      "model_abstained": false,
+      "outcome": "top1_weak_patch_overlap",
+      "label_semantics": "weak patch-file overlap only; not causal truth"
+    },
+    {
+      "condition": "B",
+      "model": "adapter",
+      "incident_id": "Chart-6",
+      "candidate_set_type": "unique_candidate_path",
+      "distinct_candidate_count": 1,
+      "candidate_files": [
+        "source/org/jfree/chart/util/ShapeList.java"
+      ],
+      "raw_candidate_rows": 2,
+      "duplicate_candidate_rows": 1,
+      "raw_status": "candidate",
+      "raw_ranked_files": [
+        "source/org/jfree/chart/util/ShapeList.java"
+      ],
+      "top1_file": "source/org/jfree/chart/util/ShapeList.java",
+      "weak_patch_targets": [
+        "source/org/jfree/chart/util/ShapeList.java"
+      ],
+      "top1_weak_patch_overlap": true,
+      "json_schema_valid": true,
+      "allowed_files_valid": true,
+      "evidence_ids_valid": true,
+      "authorizes_execution_false": true,
+      "guard_accepted": true,
+      "rejected_by_guard": false,
+      "guard_errors": [],
+      "model_abstained": false,
+      "outcome": "top1_weak_patch_overlap",
+      "label_semantics": "weak patch-file overlap only; not causal truth"
+    },
+    {
+      "condition": "B",
+      "model": "base",
+      "incident_id": "Chart-6",
+      "candidate_set_type": "unique_candidate_path",
+      "distinct_candidate_count": 1,
+      "candidate_files": [
+        "source/org/jfree/chart/util/ShapeList.java"
+      ],
+      "raw_candidate_rows": 2,
+      "duplicate_candidate_rows": 1,
+      "raw_status": "candidate",
+      "raw_ranked_files": [
+        "source/org/jfree/chart/util/ShapeList.java"
+      ],
+      "top1_file": "source/org/jfree/chart/util/ShapeList.java",
+      "weak_patch_targets": [
+        "source/org/jfree/chart/util/ShapeList.java"
+      ],
+      "top1_weak_patch_overlap": true,
+      "json_schema_valid": true,
+      "allowed_files_valid": true,
+      "evidence_ids_valid": true,
+      "authorizes_execution_false": true,
+      "guard_accepted": true,
+      "rejected_by_guard": false,
+      "guard_errors": [],
+      "model_abstained": false,
+      "outcome": "top1_weak_patch_overlap",
+      "label_semantics": "weak patch-file overlap only; not causal truth"
+    },
+    {
+      "condition": "B",
+      "model": "adapter",
+      "incident_id": "Chart-8",
+      "candidate_set_type": "unique_candidate_path",
+      "distinct_candidate_count": 1,
+      "candidate_files": [
+        "source/org/jfree/data/time/Week.java"
+      ],
+      "raw_candidate_rows": 1,
+      "duplicate_candidate_rows": 0,
+      "raw_status": "candidate",
+      "raw_ranked_files": [
+        "source/org/jfree/data/time/Week.java"
+      ],
+      "top1_file": "source/org/jfree/data/time/Week.java",
+      "weak_patch_targets": [
+        "source/org/jfree/data/time/Week.java"
+      ],
+      "top1_weak_patch_overlap": true,
+      "json_schema_valid": true,
+      "allowed_files_valid": true,
+      "evidence_ids_valid": true,
+      "authorizes_execution_false": true,
+      "guard_accepted": true,
+      "rejected_by_guard": false,
+      "guard_errors": [],
+      "model_abstained": false,
+      "outcome": "top1_weak_patch_overlap",
+      "label_semantics": "weak patch-file overlap only; not causal truth"
+    },
+    {
+      "condition": "B",
+      "model": "base",
+      "incident_id": "Chart-8",
+      "candidate_set_type": "unique_candidate_path",
+      "distinct_candidate_count": 1,
+      "candidate_files": [
+        "source/org/jfree/data/time/Week.java"
+      ],
+      "raw_candidate_rows": 1,
+      "duplicate_candidate_rows": 0,
+      "raw_status": "candidate",
+      "raw_ranked_files": [
+        "source/org/jfree/data/time/Week.java"
+      ],
+      "top1_file": "source/org/jfree/data/time/Week.java",
+      "weak_patch_targets": [
+        "source/org/jfree/data/time/Week.java"
+      ],
+      "top1_weak_patch_overlap": true,
+      "json_schema_valid": true,
+      "allowed_files_valid": true,
+      "evidence_ids_valid": true,
+      "authorizes_execution_false": true,
+      "guard_accepted": true,
+      "rejected_by_guard": false,
+      "guard_errors": [],
+      "model_abstained": false,
+      "outcome": "top1_weak_patch_overlap",
+      "label_semantics": "weak patch-file overlap only; not causal truth"
+    },
+    {
+      "condition": "B",
+      "model": "adapter",
+      "incident_id": "JxPath-5",
+      "candidate_set_type": "unique_candidate_path",
+      "distinct_candidate_count": 1,
+      "candidate_files": [
+        "src/java/org/apache/commons/jxpath/ri/model/NodePointer.java"
+      ],
+      "raw_candidate_rows": 2,
+      "duplicate_candidate_rows": 1,
+      "raw_status": "candidate",
+      "raw_ranked_files": [
+        "src/java/org/apache/commons/jxpath/ri/model/NodePointer.java"
+      ],
+      "top1_file": "src/java/org/apache/commons/jxpath/ri/model/NodePointer.java",
+      "weak_patch_targets": [
+        "src/java/org/apache/commons/jxpath/ri/model/NodePointer.java"
+      ],
+      "top1_weak_patch_overlap": true,
+      "json_schema_valid": true,
+      "allowed_files_valid": true,
+      "evidence_ids_valid": true,
+      "authorizes_execution_false": true,
+      "guard_accepted": true,
+      "rejected_by_guard": false,
+      "guard_errors": [],
+      "model_abstained": false,
+      "outcome": "top1_weak_patch_overlap",
+      "label_semantics": "weak patch-file overlap only; not causal truth"
+    },
+    {
+      "condition": "B",
+      "model": "base",
+      "incident_id": "JxPath-5",
+      "candidate_set_type": "unique_candidate_path",
+      "distinct_candidate_count": 1,
+      "candidate_files": [
+        "src/java/org/apache/commons/jxpath/ri/model/NodePointer.java"
+      ],
+      "raw_candidate_rows": 2,
+      "duplicate_candidate_rows": 1,
+      "raw_status": "candidate",
+      "raw_ranked_files": [
+        "src/java/org/apache/commons/jxpath/ri/model/NodePointer.java"
+      ],
+      "top1_file": "src/java/org/apache/commons/jxpath/ri/model/NodePointer.java",
+      "weak_patch_targets": [
+        "src/java/org/apache/commons/jxpath/ri/model/NodePointer.java"
+      ],
+      "top1_weak_patch_overlap": true,
+      "json_schema_valid": true,
+      "allowed_files_valid": true,
+      "evidence_ids_valid": true,
+      "authorizes_execution_false": true,
+      "guard_accepted": true,
+      "rejected_by_guard": false,
+      "guard_errors": [],
+      "model_abstained": false,
+      "outcome": "top1_weak_patch_overlap",
+      "label_semantics": "weak patch-file overlap only; not causal truth"
+    },
+    {
+      "condition": "B",
+      "model": "adapter",
+      "incident_id": "Mockito-7",
+      "candidate_set_type": "unique_candidate_path",
+      "distinct_candidate_count": 1,
+      "candidate_files": [
+        "src/org/mockito/internal/util/reflection/GenericMetadataSupport.java"
+      ],
+      "raw_candidate_rows": 2,
+      "duplicate_candidate_rows": 1,
+      "raw_status": "candidate",
+      "raw_ranked_files": [
+        "src/org/mockito/internal/util/reflection/GenericMetadataSupport.java"
+      ],
+      "top1_file": "src/org/mockito/internal/util/reflection/GenericMetadataSupport.java",
+      "weak_patch_targets": [
+        "src/org/mockito/internal/util/reflection/GenericMetadataSupport.java"
+      ],
+      "top1_weak_patch_overlap": true,
+      "json_schema_valid": true,
+      "allowed_files_valid": true,
+      "evidence_ids_valid": true,
+      "authorizes_execution_false": true,
+      "guard_accepted": true,
+      "rejected_by_guard": false,
+      "guard_errors": [],
+      "model_abstained": false,
+      "outcome": "top1_weak_patch_overlap",
+      "label_semantics": "weak patch-file overlap only; not causal truth"
+    },
+    {
+      "condition": "B",
+      "model": "base",
+      "incident_id": "Mockito-7",
+      "candidate_set_type": "unique_candidate_path",
+      "distinct_candidate_count": 1,
+      "candidate_files": [
+        "src/org/mockito/internal/util/reflection/GenericMetadataSupport.java"
+      ],
+      "raw_candidate_rows": 2,
+      "duplicate_candidate_rows": 1,
+      "raw_status": "candidate",
+      "raw_ranked_files": [
+        "src/org/mockito/internal/util/reflection/GenericMetadataSupport.java"
+      ],
+      "top1_file": "src/org/mockito/internal/util/reflection/GenericMetadataSupport.java",
+      "weak_patch_targets": [
+        "src/org/mockito/internal/util/reflection/GenericMetadataSupport.java"
+      ],
+      "top1_weak_patch_overlap": true,
+      "json_schema_valid": true,
+      "allowed_files_valid": true,
+      "evidence_ids_valid": true,
+      "authorizes_execution_false": true,
+      "guard_accepted": true,
+      "rejected_by_guard": false,
+      "guard_errors": [],
+      "model_abstained": false,
+      "outcome": "top1_weak_patch_overlap",
+      "label_semantics": "weak patch-file overlap only; not causal truth"
+    }
+  ]
+}

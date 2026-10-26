@@ -20,9 +20,11 @@ from .tools import execute,example
 from .contracts import validate_input,ContractError,input_schema
 from delivery_agents.catalog import catalog,SPECS
 
+from hybrid_analyzers.api_extension import HybridRuntimeMixin, HybridHandlerMixin, execute_hybrid_analysis
+
 ROOT=Path(__file__).resolve().parents[1]
 
-class Runtime:
+class Runtime(HybridRuntimeMixin):
     def __init__(self,directory,*,queue_size=16,body_limit=2_000_000,retention_days=30):
         self.directory=Path(directory);self.directory.mkdir(parents=True,exist_ok=True)
         import fcntl
@@ -77,6 +79,9 @@ class Runtime:
             start=time.monotonic();results=[]
             try:
                 job=self.store.job(key);payload=job['input'];self.store.update_job(key,state='running',progress='Starting')
+                if '_hybrid_analysis' in payload:
+                    execute_hybrid_analysis(self,key,payload,lambda:self.store.job(key)['cancel_requested'])
+                    continue
                 ids=list(SPECS) if payload.get('suite') else [payload['id']]
                 for aid in ids:
                     if self.store.job(key)['cancel_requested']:break
@@ -118,7 +123,7 @@ class Runtime:
         return {'api':'ready' if self.worker.is_alive() and not self.shutting_down else 'not_ready','storage':storage,
                 'ollama':ollama,'specialized_tools_available':storage['sqlite']=='ok','llm_available':ollama['status']=='available'}
 
-class Handler(BaseHTTPRequestHandler):
+class Handler(HybridHandlerMixin,BaseHTTPRequestHandler):
     server_version='IDP-HardenedLab/1'
     def setup(self):super().setup();self.connection.settimeout(8)
     def log_message(self,fmt,*args):
@@ -143,7 +148,7 @@ class Handler(BaseHTTPRequestHandler):
         if path=='/':
             raw=(ROOT/'platform_lab/dashboard.html').read_bytes()
             self.send_response(200);self.send_header('Content-Type','text/html; charset=utf-8');self.send_header('Content-Length',str(len(raw)))
-            self.send_header('Content-Security-Policy',"default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'")
+            self.send_header('Content-Security-Policy',"default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'")
             self.end_headers();return self.wfile.write(raw)
         account=self.auth()
         if not account:return

@@ -1,0 +1,27 @@
+{
+  "dataset": "LogChunks extraction only",
+  "source_archive_sha256": "fa2e3d10fc700cfe06b92b286741666a6389b46548356da9f0679c0d89be7fa8",
+  "seed": 42,
+  "license": "CC-BY-4.0",
+  "files": {
+    "test.jsonl": {
+      "sha256": "7feb43ad93f1b99e4284053d01ef88083ce2c4c3df1b4f3cf57e1466d21d862c",
+      "bytes": 329092,
+      "rows": 21
+    },
+    "train.jsonl": {
+      "sha256": "70d64f6b67338b640cad43c934bf926ad521693dfe0ee70adc54059d732ef8e8",
+      "bytes": 1685633,
+      "rows": 112
+    },
+    "val.jsonl": {
+      "sha256": "6df4442255e757c0cb0fdab91bfbf026d102620245018108c1f1cb857c26026f",
+      "bytes": 274191,
+      "rows": 20
+    }
+  },
+  "status": "awaiting_exploratory_or_stop_choice",
+  "training_approved": false,
+  "protocol_sha256": "b88168163ba31102d3d5d778d65e7af6f09fe004cbc1a199453696b8e3ffa692",
+  "builder_sha256": "5872536e1397844ee7858b9e925feff2ef658368292d9cc3acc94c51cae0716f"
+}

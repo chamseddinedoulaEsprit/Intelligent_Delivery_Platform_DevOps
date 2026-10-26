@@ -1,0 +1,122 @@
+[
+  {
+    "profile_id": "1.01",
+    "returncode": 1,
+    "status": "failed",
+    "supervision": "synthetic_contract_curriculum_not_domain_training",
+    "expert_validated": false,
+    "activated": false
+  },
+  {
+    "profile_id": "1.02",
+    "returncode": 1,
+    "status": "failed",
+    "supervision": "synthetic_contract_curriculum_not_domain_training",
+    "expert_validated": false,
+    "activated": false
+  },
+  {
+    "profile_id": "1.04",
+    "returncode": 1,
+    "status": "failed",
+    "supervision": "synthetic_contract_curriculum_not_domain_training",
+    "expert_validated": false,
+    "activated": false
+  },
+  {
+    "profile_id": "2.01",
+    "returncode": 1,
+    "status": "failed",
+    "supervision": "synthetic_contract_curriculum_not_domain_training",
+    "expert_validated": false,
+    "activated": false
+  },
+  {
+    "profile_id": "2.02",
+    "returncode": 1,
+    "status": "failed",
+    "supervision": "synthetic_contract_curriculum_not_domain_training",
+    "expert_validated": false,
+    "activated": false
+  },
+  {
+    "profile_id": "2.03",
+    "returncode": 1,
+    "status": "failed",
+    "supervision": "synthetic_contract_curriculum_not_domain_training",
+    "expert_validated": false,
+    "activated": false
+  },
+  {
+    "profile_id": "2.08",
+    "returncode": 1,
+    "status": "failed",
+    "supervision": "synthetic_contract_curriculum_not_domain_training",
+    "expert_validated": false,
+    "activated": false
+  },
+  {
+    "profile_id": "3.03",
+    "returncode": 1,
+    "status": "failed",
+    "supervision": "synthetic_contract_curriculum_not_domain_training",
+    "expert_validated": false,
+    "activated": false
+  },
+  {
+    "profile_id": "3.04",
+    "returncode": 1,
+    "status": "failed",
+    "supervision": "synthetic_contract_curriculum_not_domain_training",
+    "expert_validated": false,
+    "activated": false
+  },
+  {
+    "profile_id": "3.05",
+    "returncode": 1,
+    "status": "failed",
+    "supervision": "synthetic_contract_curriculum_not_domain_training",
+    "expert_validated": false,
+    "activated": false
+  },
+  {
+    "profile_id": "3.06",
+    "returncode": 1,
+    "status": "failed",
+    "supervision": "synthetic_contract_curriculum_not_domain_training",
+    "expert_validated": false,
+    "activated": false
+  },
+  {
+    "profile_id": "4.02",
+    "returncode": 1,
+    "status": "failed",
+    "supervision": "synthetic_contract_curriculum_not_domain_training",
+    "expert_validated": false,
+    "activated": false
+  },
+  {
+    "profile_id": "4.03",
+    "returncode": 1,
+    "status": "failed",
+    "supervision": "synthetic_contract_curriculum_not_domain_training",
+    "expert_validated": false,
+    "activated": false
+  },
+  {
+    "profile_id": "4.04",
+    "returncode": 1,
+    "status": "failed",
+    "supervision": "synthetic_contract_curriculum_not_domain_training",
+    "expert_validated": false,
+    "activated": false
+  },
+  {
+    "profile_id": "4.09",
+    "returncode": 1,
+    "status": "failed",
+    "supervision": "synthetic_contract_curriculum_not_domain_training",
+    "expert_validated": false,
+    "activated": false
+  }
+]

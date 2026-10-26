@@ -1,0 +1,99 @@
+{
+  "artifact_schema": "localization-weak-patch-run-v1",
+  "kaggle_kernel": "chamsdl/idp-qwen3-localization-weak-patch-v1",
+  "kaggle_kernel_url": "https://www.kaggle.com/code/chamsdl/idp-qwen3-localization-weak-patch-v1",
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "supervision": "weak_patch_file_overlap",
+  "expert_validated": false,
+  "causal_validated": false,
+  "human_reviewed": false,
+  "validation_metrics_file": "evaluation/weak_patch_metrics.json",
+  "schema_error_audit_file": "schema_error_audit.json",
+  "files": {
+    "adapter/adapter_config.json": {
+      "sha256": "9e0179f34974a99cc395867443a42d68b8c9d6dbf53a466978e5297bfe823735",
+      "bytes": 889
+    },
+    "adapter/adapter_model.safetensors": {
+      "sha256": "872dfce79cb715c4b8c66a5105196eb566568d3f11bcf229e079d33b4df5ccf8",
+      "bytes": 23631240
+    },
+    "adapter/added_tokens.json": {
+      "sha256": "c0284b582e14987fbd3d5a2cb2bd139084371ed9acbae488829a1c900833c680",
+      "bytes": 707
+    },
+    "adapter/chat_template.jinja": {
+      "sha256": "64f85b198065d0fba2a81f37e10ed68161ce2c19a754c7100e67e0ca2ee9c326",
+      "bytes": 2630
+    },
+    "adapter/merges.txt": {
+      "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+      "bytes": 1671853
+    },
+    "adapter/README.md": {
+      "sha256": "0565b8046c1656c1818cff338e6e61b6f3d9aad19d0bae4f14fe422ea98a024b",
+      "bytes": 5208
+    },
+    "adapter/special_tokens_map.json": {
+      "sha256": "a36726f7fe394c1324021cac4a9ee3ad6c4f6285c0d98721f9b0b95888ec9905",
+      "bytes": 496
+    },
+    "adapter/tokenizer.json": {
+      "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "bytes": 11422654
+    },
+    "adapter/tokenizer_config.json": {
+      "sha256": "6ea222687bb0c5b8b2f8df309357efc93c6f5bb5eb960270a9ac5d846a2780e5",
+      "bytes": 5402
+    },
+    "adapter/training_args.bin": {
+      "sha256": "af16dccc519cd9c204bf3faf906d54360dc71ef815d71c83bb4b13eaa512b4d5",
+      "bytes": 5841
+    },
+    "adapter/vocab.json": {
+      "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+      "bytes": 2776833
+    },
+    "corpus_manifest.json": {
+      "sha256": "ed6d51e74da90526db1fe444200a665f03c95017ca96bc2ff5d1296de4c6355f",
+      "bytes": 6997
+    },
+    "evaluation/base-generations.jsonl": {
+      "sha256": "679dce15272530033f85219a2307c9e0145cdf27a1b1756ad2d922782ae8e239",
+      "bytes": 14215
+    },
+    "evaluation/weak_adapter-generations.jsonl": {
+      "sha256": "141db69b429c775743a72cc3c894fc65e3c03b36b887af0979df3a542996147d",
+      "bytes": 12314
+    },
+    "evaluation/weak_patch_metrics.json": {
+      "sha256": "eba056d5f7afe13c6cca81661e45ee7cb48c98d1b91d3e01dc5744bf1c545cf0",
+      "bytes": 883
+    },
+    "schema_error_audit.json": {
+      "sha256": "840d9f590086e4583ca34a3df9496d4092d518f4a61011752b0f27b106cbb04e",
+      "bytes": 1418
+    },
+    "training/manifest.json": {
+      "sha256": "83c4cb4ce22587677caaa9d66869c37e4f54b9d306c96a8bd52747af9116809e",
+      "bytes": 1284
+    },
+    "training/training_log_history.json": {
+      "sha256": "7fe4046da17d598fcaa85aa72d8f491cb01bbc6a59620103eda1db0c52dfe70d",
+      "bytes": 915
+    },
+    "training/training_metrics.json": {
+      "sha256": "14a64f25963eacd2cd10f11aa2285d5aef6ea05e3f658ab6e181310506311513",
+      "bytes": 205
+    },
+    "training/validation_loss.json": {
+      "sha256": "46fb8e320cf352f78e115f6aac63a6aa57d4cbbc0b5593cd29bf303e6ccc0802",
+      "bytes": 165
+    },
+    "training/weak-smoke-check.json": {
+      "sha256": "eb24a30f55f732869e8bcb74d48a40e68e76cae88c286cdbb6bc9370e07b199b",
+      "bytes": 191
+    }
+  }
+}

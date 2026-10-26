@@ -1,0 +1,434 @@
+INTELLIGENT DELIVERY PLATFORM DEVOPS — PROTOTYPE VALIDATION
+AI agents for the 16 selected ideas
+Validation date: 21 October 2026 · Isolated Django prototype (http://127.0.0.1:8010/validation/)
+
+======================================================================
+0. COMMON ARCHITECTURE (applies to every idea below)
+======================================================================
+
+Core principle
+  Deterministic engines compute; the Supervisor orchestrates; the LLM explains.
+  No LLM authorizes an action, executes a command, deploys, modifies an external
+  CI or creates evidence. Every output carries authorizes_execution = false.
+
+Four agents (one per business objective) and their LLMs
+  BO1 Developer      -> idp-qwen3-incident-retrieval-107:gitbugs-v3-q4_k_m
+  BO2 Investigation  -> idp-qwen3-code-localization-base:q4_k_m
+  BO3 Security       -> idp-qwen3-iac-305:contract-v2-q4_k_m
+  BO4 Delivery       -> idp-qwen3-anomaly-403:nab-v1-q4_k_m
+  Base model for all four: Qwen/Qwen3-4B-Instruct-2507 (Alibaba, open source),
+  4.0 billion parameters, served locally by Ollama on Ubuntu (port 11434) as
+  Q4_K_M GGUF files (4 distinct weight files, verified with "ollama show").
+
+Fine-tuning (QLoRA) — performed for 3 of the 4 agents
+  Method: QLoRA = LoRA adapters trained on a 4-bit NF4 (double-quantized) base
+    model, on Kaggle GPU. LoRA rank 8, alpha 16, dropout 0.05, target modules
+    q_proj / k_proj / v_proj / o_proj; 2 epochs; learning rate 1e-4; seed 42;
+    max length 2048 tokens; fp16 compute.
+  Deployment: adapter merged into the base (bfloat16) -> converted to GGUF ->
+    quantized Q4_K_M -> imported into Ollama; SHA-256 of adapter and GGUF recorded.
+  Training objective: produce evidence-grounded advisory answers in a fixed JSON
+    contract (allowed decisions only); the business calculation stays in the
+    deterministic engine (no tool distillation).
+  Per agent:
+    BO1 Developer  -> incident-retrieval-107 "gitbugs-v3": real bug reports with
+                      duplicate links (GitBugs) and public postmortems
+                      (postmortems.app).
+    BO3 Security   -> iac-305 "contract-v2": IaCSecBench and verified IaC fixtures.
+    BO4 Delivery   -> anomaly-403 "nab-v1": Numenta Anomaly Benchmark (NAB).
+    BO2 Investigation -> code-localization-base: the base Qwen3-4B-Instruct-2507
+                      WITHOUT adapter. An experimental adapter was trained but
+                      showed no demonstrated gain, so the base model is used.
+  Honest evaluation: smoke comparison base vs adapter (e.g. 3.05: 2/2 schema-valid,
+    2/2 exact decision for both) — the adapters are integrated and working, but no
+    accuracy gain over the base model has been demonstrated and no expert
+    validation was performed.
+
+Why these LLMs
+  - Local inference: CI logs, code and configuration never leave the machine.
+  - Small quantized models: median explanation latency of 2.6-3.1 s measured on
+    64 runs, on a single local GPU/CPU.
+  - Qwen3 supports JSON-schema-constrained output (Ollama "format"), which lets us
+    validate every answer automatically.
+  - One specialized model per agent: the model tags refer to the target domain
+    (GitBugs incident data, IaC contracts, NAB anomaly benchmark, code localization).
+  - Honest limit: model availability and JSON validity are verified for each
+    profile; the semantic accuracy of the adaptation was not independently
+    benchmarked in this prototype.
+
+Memory (shared design)
+  - Short-term memory: the current execution trace (8 recorded stages: INPUT,
+    AUTHORIZATION, MEMORY RETRIEVAL, SUPERVISOR REGISTRY, TOOL EXECUTION, OUTPUT
+    VALIDATION, CONDITIONAL NEXT STEP, FINAL RESULT, plus LLM EXPLANATION).
+  - Long-term memory: persistent Django records filtered by owner —
+    PrototypeRun, Investigation / InvestigationStep, AnalysisRun, Artifact
+    (hashed evidence). At each run, the agent retrieves the references of the
+    owner's 3 previous runs of the same idea.
+  - Retrieval is a structured database query (no vector database), so we do not
+    claim vector RAG.
+  - Integrity: inputs and results are SHA-256 hashed; evidence is immutable.
+
+Actions (shared constraints)
+  - Read evidence, select the authorized tool, compute, validate, explain,
+    recommend a human next step.
+  - The Response Evaluator checks an explanation before it enters a summary;
+    a failed check permits one bounded revision, then a verified result or an
+    explicit refusal.
+  - Stop and report WAITING_DATA when evidence is missing (never invent data).
+  - Forbidden: shell commands, remediation, deployment, CI modification.
+
+Tools (shared)
+  - Django portal + evidence layer (provenance, SHA-256, temporal checks).
+  - Supervisor tool registry (inspect_pipeline, inspect_evidence,
+    list_capabilities, get_job_logs, get_existing_analysis,
+    request_authorized_analysis, validate_findings, summarize).
+  - Authorization backend on port 8005 (operator token, per-run grant).
+  - Read-only GitHub Actions connector (GET only, 90 s budget, 20 jobs max).
+  - JUnit import requires a unique job and a binding that proves the run,
+    attempt, commit and job; ambiguous reports are refused before download.
+  - WORKFLOW_DEFINITION is read at the imported commit with source provenance.
+  - For 1.01, generic explicit-error rules and the existing TF-IDF engine
+    rank bounded log windows; cited lines can provide derived OBSERVATIONS
+    to 2.02 without creating missing component or incident evidence.
+  - Ollama REST API (local) for explanations.
+  - Bounded subprocess helper (10 s, 64 KiB output) for fixture execution.
+
+AI techniques (shared)
+  - Advanced prompt engineering: one system prompt per agent profile, explicit
+    forbidden actions, "use only supplied facts", JSON-schema constrained
+    decoding, temperature 0 and fixed seed 42 for reproducibility, 300-token budget.
+  - Guardrails / output verification: every number in an LLM explanation must
+    exist in the engine facts, otherwise the explanation is rejected; command
+    patterns (sudo, kubectl, git push...) are rejected; the result hash must stay
+    unchanged.
+  - The Response Evaluator also checks invented numbers, causal over-claims,
+    commands and secrets, with one bounded revision before final validation.
+    Derived rule-based decisive lines are suggestions for Investigation, not
+    confirmed causes.
+  - Grounded generation: the LLM only receives the engine's computed facts and
+    evidence IDs (evidence-grounded explanation, not free generation).
+  - Fine-tuning (QLoRA): LoRA adapters on Qwen3-4B-Instruct-2507 for BO1
+    (GitBugs + postmortems), BO3 (IaCSecBench) and BO4 (NAB), merged and
+    served as GGUF Q4_K_M (see "Fine-tuning (QLoRA)" above).
+  - Agentic orchestration: goal -> plan -> permission/evidence check -> tool
+    call -> observation -> validation -> stop or next step, with budgets
+    (10 steps, 15 tool calls, 120 s).
+  - Classical AI inside the engines: TF-IDF, logistic regression, rule engines,
+    robust statistics, graph algorithms.
+
+Agent pipeline screenshot (how to obtain it for each idea)
+  Open http://127.0.0.1:8010/validation/idea/<ID>/, run a scenario, then capture
+  the trace page /validation/trace/<run_id>/. The trace shows the full
+  input -> output pipeline with each stage and its status, the engine result,
+  and the LLM explanation. The run IDs from the full evaluation are listed below.
+  Existing captures: artifacts/adsp-prototype-validation-final/screenshots/.
+
+Measured validation results
+  - Full evaluation: 16 ideas x 64 scenarios -> 28 COMPLETED, 10 PARTIAL,
+    26 WAITING_DATA (missing-data scenarios correctly blocked).
+  - LLM explanations: 64/64 accepted by the automatic guardrails.
+  - Automated tests: 43 laboratory tests, 93 CI-connector + laboratory tests and
+    95 delivery tests, all passing.
+  - Real pipeline: encode/httpx, GitHub Actions run 37009481166 (real failed
+    job: "1 failed, 1416 passed"), imported read-only with real logs and
+    analysed through the authorized 8005 backend (details in section 5).
+
+======================================================================
+1. BO1 — DEVELOPER AGENT
+   LLM: idp-qwen3-incident-retrieval-107:gitbugs-v3-q4_k_m
+======================================================================
+
+--- 1.01 Automatic Failure Classification / Decisive Log Excerpt ---
+LLM Used: Developer model (above). Justification: trained around bug/incident
+  data (GitBugs); it rewords the extracted passage for the developer. The
+  extraction itself does not use the LLM.
+Memory: short-term = the job log and the current trace; long-term = previous
+  runs of 1.01 for the same owner and the stored JOB_LOG evidence.
+Actions: rank the most useful log lines, verify that the cited excerpt exists
+  verbatim in the log, propose a failure-family hypothesis, request human review.
+Tools: hybrid_analyzers/failure_excerpt.py (TF-IDF extractor),
+  delivery_agents/operations.py (family rules), exact excerpt validator,
+  GitHub Actions connector (real logs), Ollama.
+Agent Pipeline: job log -> line vectors -> top-k candidates -> exact line/span
+  check -> suggestion with score -> LLM explanation -> human review.
+  Screenshot: /validation/trace/0b0dcf57-7462-4828-b28c-f8bb791daad5/
+AI Techniques: TF-IDF ranking (frozen, trained on LogChunks CC BY 4.0;
+  F1 0.507 validation / 0.250 project CV), rule-based classification,
+  grounded LLM explanation with number guardrail.
+Real result (httpx): on run 37009481166 (N=1 run), the improved hybrid cited
+  log line 621, a ResourceWarning about an unexhausted async generator, and
+  passed that line as a derived OBSERVATION to 2.02. This is a cited signal,
+  not a confirmed root cause.
+
+--- 1.02 Pre-Execution Pipeline Failure Prediction ---
+LLM Used: Developer model, only to explain the score.
+Memory: commit features and previous run outcomes (history of the repository).
+Actions: estimate a failure-risk score before the pipeline runs; display only
+  (it can neither block nor authorize a pipeline).
+Tools: pipeline_prototypes/portable_logistic.py (frozen model),
+  chronological feature guard, Ollama.
+Agent Pipeline: commit statistics -> leakage/chronology guard -> logistic
+  regression -> probability -> LLM explanation -> developer display.
+  Screenshot: /validation/trace/4b571160-c243-4b50-b979-432f33f26c17/
+AI Techniques: supervised classical ML (logistic regression trained on GADFPD v1,
+  CC BY 4.0; AP 0.524 vs 0.730 historical baseline = exploratory), grounded
+  explanation. The prediction is closed once a pipeline has started.
+
+--- 1.04 Flaky Test Detection ---
+LLM Used: Developer model, optional explanation.
+Memory: comparable reruns (same test, commit, environment, seed, order).
+Actions: detect contradictory pass/fail outcomes, label "flaky observed",
+  request more reruns; never claims a cause.
+Tools: hybrid_analyzers/flaky_test.py, evidence references, Ollama.
+Agent Pipeline: rerun reports -> group comparable attempts -> mixed-outcome
+  rule -> failure rate + cited runs -> unconfirmed explanation.
+  Screenshot: /validation/trace/dd2629ab-42b5-4924-a6af-a0400bd0f19a/
+AI Techniques: rule-based reasoning with controlled comparability; grounded
+  LLM explanation.
+
+--- 1.07 Similar Incident Retrieval ---
+LLM Used: Developer model (incident-retrieval specialization) to explain the
+  retrieved incidents.
+Memory: episodic memory = historical incident documents with decision
+  timestamps (only incidents known before the decision time are eligible).
+Actions: retrieve and rank similar past incidents with their resolutions;
+  applicability must be confirmed by a human.
+Tools: delivery_agents/operations.py (temporal retrieval), Ollama.
+Agent Pipeline: current incident text -> decision-time filter -> TF-IDF
+  similarity -> ranked references -> LLM explanation -> human review.
+  Screenshot: /validation/trace/47fc954f-9edd-43d8-8a3e-67e5f4604c39/
+  (example: similarity 59.41 % with a past Redis incident).
+AI Techniques: information retrieval (TF-IDF, temporal filtering). This is a
+  retrieval step feeding a grounded explanation — close to RAG in spirit, but
+  without a vector index, so we do not label it as vector RAG.
+
+======================================================================
+2. BO2 — INVESTIGATION AGENT
+   LLM: idp-qwen3-code-localization-base:q4_k_m
+======================================================================
+
+--- 2.01 Action Risk / Confidence Scoring ---
+LLM Used: Investigation model, only to explain the policy decision.
+  Justification: code/configuration-oriented model, suited to describing
+  interventions on services.
+Memory: proposed action and its controls (backup, restoration test, scope).
+Actions: classify an intervention as bounded / high risk / unknown; never
+  executes it. PARTIAL: no calibrated success probability exists.
+Tools: pipeline_prototypes/operations.py (policy engine), Ollama.
+Agent Pipeline: action proposal -> destructive/reversible/permission checks ->
+  policy tier -> LLM explanation -> human approval.
+  Screenshot: /validation/trace/546030cf-029c-4189-a981-840133795fc8/
+AI Techniques: rule-based policy reasoning; grounded explanation.
+
+--- 2.02 AI Root-Cause Explanation ---
+LLM Used: Investigation model to phrase hypotheses from the evidence.
+Memory: evidence IDs and previous investigation steps.
+Actions: list possible causes with citations; every cause stays unconfirmed.
+Tools: pipeline_prototypes/root_cause.py, citation validator, Ollama.
+Agent Pipeline: observations -> evidence package -> bounded hypotheses ->
+  quote/reference validation -> explanation with caveats.
+  Screenshot: /validation/trace/dfacdb2c-c931-47d3-a860-722364cf635a/
+AI Techniques: evidence-grounded generation, citation checking,
+  structured prompting.
+Real chaining (httpx): rule-based decisive lines from 1.01 became provenance-
+  linked OBSERVATIONS, so 2.02 was READY on run 37009481166 (N=1 run).
+  READY means its evidence prerequisite was met; it does not prove causality
+  or that a final explanation was executed.
+
+--- 2.03 Automated Fault Localization ---
+LLM Used: Investigation model (code-localization specialization).
+Memory: component map and log signatures.
+Actions: suggest components/configuration locations to inspect.
+Tools: delivery_agents/operations.py (signature matcher), Ollama.
+Agent Pipeline: failure log -> known signatures -> candidate locations ->
+  evidence links -> investigator review.
+  Screenshot: /validation/trace/9a2fe0b1-0ba7-4b90-abb9-cbaea2ae5e91/
+  (example: "DB index is out of range" -> /services/vote/redis/db).
+AI Techniques: signature matching and heuristic ranking; grounded explanation.
+
+--- 2.08 AI Remediation Ranking ---
+LLM Used: Investigation model to explain the ranking.
+Memory: candidate remediations, policy, evidence.
+Actions: filter out policy-incompatible actions and rank the remaining ones;
+  never runs them. PARTIAL: no measured action-outcome data.
+Tools: pipeline_prototypes/operations.py (policy filter + ranker), Ollama.
+Agent Pipeline: candidates -> policy filter -> deterministic ranking ->
+  LLM explanation -> human choice.
+  Screenshot: /validation/trace/0b7eab32-4f6c-4557-832a-204786b46dbb/
+AI Techniques: rule-based filtering and ranking (learning-to-rank planned).
+
+======================================================================
+3. BO3 — SECURITY AGENT
+   LLM: idp-qwen3-iac-305:contract-v2-q4_k_m
+======================================================================
+
+--- 3.03 Dependency Vulnerability Gating ---
+LLM Used: Security model (IaC/contract specialization) to explain findings.
+Memory: dependency manifest, OSV snapshot hashes and fetch dates.
+Actions: match exact package versions against OSV advisories; warn/gate;
+  never upgrades automatically.
+Tools: pipeline_prototypes/dependencies.py, OSV API (live in the backend,
+  hashed snapshots in the lab), Ollama.
+Agent Pipeline: manifest -> exact version parser -> OSV lookup -> hash/provenance
+  check -> findings -> gate or review.
+  Screenshot: /validation/trace/3f00a5a9-b804-42a7-98fd-1648144efcda/
+AI Techniques: deterministic rule matching; grounded explanation.
+Real result (httpx): 17 OSV advisories on the real pinned dependencies
+  (cryptography 45.0.7: 13, pytest 8.4.1: 2, mkdocs-material 9.6.18: 2;
+  4 HIGH). PARTIAL because the transitive dependency graph is absent.
+
+--- 3.04 Configuration Drift Detection ---
+LLM Used: Security model to explain the differences.
+Memory: expected and observed configurations, approval indicator.
+Actions: report structural differences with JSON Pointers; a difference is
+  not automatically a violation.
+Tools: pipeline_prototypes/drift.py, Ollama.
+Agent Pipeline: expected/observed config -> normalization -> structural diff ->
+  approval-known guard -> review finding.
+  Screenshot: /validation/trace/c0f9e045-9e24-4f27-8ce0-9ebce4ded691/
+AI Techniques: deterministic structural comparison; grounded explanation.
+
+--- 3.05 IaC Misconfiguration Detection ---
+LLM Used: Security model (IaC specialization) — its target domain.
+Memory: normalized IaC resources and their evidence references.
+Actions: detect misconfigurations (public SSH, public or unencrypted storage),
+  flag unsupported resource types as unknown; never rewrites infrastructure.
+Tools: delivery_agents/operations.py (IaC rule engine), Ollama.
+Agent Pipeline: IaC resources -> supported-type guard -> security rules ->
+  cited findings -> LLM explanation -> human review.
+  Screenshot: /validation/trace/3f2765a5-ee2a-4089-be30-3443d69e5823/
+AI Techniques: deterministic security rules; grounded explanation.
+
+--- 3.06 Changed-Line Coverage Gaps ---
+LLM Used: Security model to contextualize the gaps.
+Memory: commit identity, coverage revision, file/line references.
+Actions: find changed executable lines not covered by tests for the same
+  commit; refuse a coverage report from another commit.
+Tools: delivery_agents/operations.py (coverage diff), Ollama.
+Agent Pipeline: changed lines + covered lines -> same-revision guard ->
+  set difference -> file/line findings -> review.
+  Screenshot: /validation/trace/6fc503e2-d055-4cca-b6cd-931eeacd811e/
+  (example: line 11 of demo/app.py changed but not covered).
+AI Techniques: deterministic matching; grounded explanation.
+
+======================================================================
+4. BO4 — DELIVERY AGENT
+   LLM: idp-qwen3-anomaly-403:nab-v1-q4_k_m
+======================================================================
+
+--- 4.02 Cross-Pipeline Dependency Risk Propagation ---
+LLM Used: Delivery model to explain the propagation.
+Memory: pipeline graph, node states, owners.
+Actions: list potentially affected pipelines and hard blockers.
+  PARTIAL: reachability is not a failure probability.
+Tools: pipeline_prototypes/operations.py (graph traversal), Ollama.
+Agent Pipeline: upstream failure -> typed dependency graph -> topological
+  traversal -> affected set -> operator review.
+  Screenshot: /validation/trace/f8ea3e04-082e-4f19-a7c6-86cf0399dab2/
+AI Techniques: graph reasoning (reachability, topological propagation).
+
+--- 4.03 Early-Warning Anomaly Detection ---
+LLM Used: Delivery model (anomaly specialization, NAB benchmark) — its target domain.
+Memory: comparable metric history (time series).
+Actions: raise an anomaly signal when a value deviates from the robust baseline.
+Tools: delivery_agents/operations.py (median/MAD), Ollama.
+Agent Pipeline: metric history -> median + MAD baseline -> robust threshold ->
+  current value -> anomaly signal -> explanation.
+  Screenshot: /validation/trace/fc9817f7-17a4-4867-9b22-3b09decb6353/
+  (example: value 30.0 vs median 10.0, threshold 4.4478).
+AI Techniques: robust statistics (median absolute deviation).
+
+--- 4.04 Large-Scale CI/CD Behavior Analysis ---
+LLM Used: Delivery model locally; on the real pipeline, the 8005 backend
+  produced the explanation with its configured model.
+Memory: deduplicated pipeline run history.
+Actions: aggregate success/failure/cancellation counts and median durations
+  per cohort (cancellations kept separate).
+Tools: delivery_agents/operations.py (aggregation), GitHub Actions connector,
+  8005 backend, Ollama.
+Agent Pipeline: pipeline observations -> deduplication -> status separation ->
+  cohort aggregation -> descriptive dashboard.
+  Screenshot: /validation/trace/a5854e67-0914-4514-88c4-178a3ed4874c/
+AI Techniques: descriptive statistics; grounded explanation.
+Real result (httpx): SUCCEEDED — 1 run, 100 % failure, median duration
+  1.37 min, with a real Ollama explanation returned by the backend.
+
+--- 4.09 Critical Path Analysis ---
+LLM Used: Delivery model to explain the critical path.
+Memory: workflow DAG and measured job durations.
+Actions: compute the critical path and slack; parallelization gains stay
+  hypothetical.
+Tools: delivery_agents/operations.py (lab), hybrid_analyzers/critical_path.py
+  (backend), Ollama.
+Agent Pipeline: workflow DAG + durations -> acyclic validation -> topological
+  longest path -> critical path and slack -> review.
+  Screenshot: /validation/trace/7ac63046-77a5-424d-8357-c98304ceecf1/
+  (example: build -> test -> release, 21 minutes, zero slack).
+AI Techniques: graph algorithm (longest path in a DAG).
+
+======================================================================
+5. REAL PIPELINE DEMONSTRATION - encode/httpx
+======================================================================
+  Public encode/httpx run 37009481166, attempt 1 (N=1 run), was imported
+  read-only into a temporary copy of the isolated demo database. Evidence
+  included the complete JOB_LOG, a bounded derived log window, job timings,
+  pipeline history, a WORKFLOW_DEFINITION read at the exact commit, and
+  provenance-linked OBSERVATIONS from explicit-error rules.
+
+  Earlier comparison: 3/16 ideas READY with prior manual evidence additions
+  (1.01, 3.03, 4.04; N=1 run). After integrated import, 4/16 ideas were
+  READY automatically (1.01, 2.02, 4.04, 4.09; N=1 run). READY describes
+  admissible evidence, not a completed analysis or confirmed diagnosis.
+  The 1.01 hybrid cited line 621, a ResourceWarning concerning an unexhausted
+  async generator, and passed it to 2.02 as a derived observation.
+
+  1.07, 2.03, 4.02 and 4.03 remained WAITING_DATA (N=1 run): the required
+  INCIDENT_HISTORY, COMPONENT_MAP, PIPELINE_STATES and METRIC_SERIES were
+  absent. The JUnit issue was report_absent_or_ambiguous. The temporary
+  database and clone were removed; the original demo database had the
+  identical SHA-256 before and after the test (N=1 database copy).
+  Source: artifacts/sprint3-review/E2E_HTTPX_REPORT.md
+
+======================================================================
+6. EVALUATION SLIDES
+======================================================================
+  Slide A - How we evaluated: human-annotated initial logs (N=14), naive
+  baseline, strict deduplication (N=10 groups), frozen SHA-256 methods before
+  an unseen hold-out (N=11 logs, N=8 groups), strict crash scoring, and a
+  documented one-line robustness fix. See EVALUATION_SLIDES_EN.md.
+
+  Slide B - Decisive-line extraction: initial hybrid Hit@1 0.5714 raw
+  (N=14) and 0.5000 deduplicated (N=10 groups); hold-out hybrid Hit@1
+  0.3636 raw (N=11) and 0.2500 deduplicated (N=8 groups). Full four-method
+  Hit@1/Hit@3 tables, including the naive baseline, are in
+  EVALUATION_SLIDES_EN.md. The small hold-out supports a descriptive gain,
+  not a general accuracy claim.
+
+  Slide C - Real pipeline: encode/httpx run 37009481166 (N=1 run) changed
+  from 3/16 READY with manual additions to 4/16 READY automatically. Line
+  621 was passed from 1.01 to 2.02; remaining selected ideas lack required
+  evidence. The demo database SHA-256 was unchanged (N=1 database copy).
+
+======================================================================
+7. LIMITATIONS (stated honestly)
+======================================================================
+  - The 64 lab scenarios are synthetic fixtures (DEMO_FIXTURE); they validate
+    orchestration, guardrails and traceability, not predictive accuracy.
+  - LLM explanations pass automatic checks but can still contain wording
+    approximations (e.g. "minimum duration" instead of "total duration");
+    human review remains mandatory.
+  - QLoRA fine-tuning was performed for BO1, BO3 and BO4; only a small smoke
+    comparison with the base model exists, so no accuracy gain is claimed.
+    BO2 uses the base model.
+  - Memory uses database queries, not a vector store; no vector-RAG claim.
+  - Four ideas are PARTIAL by design (2.01, 2.08, 3.03, 4.02) because
+    calibrated outcomes or complete dependency graphs are missing.
+  - The initial evaluation has N=14 annotated logs (about 8 conceptual
+    failure types); the unseen hold-out has N=11 annotated logs (about 6
+    conceptual types). Strict text-and-category deduplication gives N=10
+    and N=8 groups respectively. These small samples limit inference.
+  - The hybrid's hold-out Hit@1 was 0.3636 raw (N=11) and 0.2500 after
+    strict deduplication (N=8 groups). This is a modest descriptive gain.
+  - Similar-incident retrieval 1.07 was not measured (N=0 labelled similar
+    incidents). The real portal was not updated, and the proposed
+    idp-ci.yml workflow has not run on GitHub (N=0 observed runs).

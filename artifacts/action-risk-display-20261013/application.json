@@ -1,0 +1,5 @@
+{
+  "applied_sha256": "7d7d6c898c9366ea223628e86ec0d3d7f06422fa03461bcf43d8c85dd5e016a2",
+  "normalized_proposal_sha256": "6b03d8020b9eae9bce872a0ad9e0228e78faabadb60d851d36e926639b709bf7",
+  "note": "Windows CRLF file bytes differ from normalized LF hash; normalized approved content verified."
+}

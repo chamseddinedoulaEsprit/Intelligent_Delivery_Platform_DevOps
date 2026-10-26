@@ -1,0 +1,72 @@
+[
+  {
+    "file": "src/main/java/org/apache/commons/compress/compressors/bzip2/BZip2CompressorInputStream.java",
+    "method": "bsR",
+    "line": 384,
+    "rank": 1,
+    "heuristic": "stack_frame_order",
+    "confidence": null,
+    "code_excerpt": "                this.in = null;\n            }\n        }\n    }\n\n    private int bsR(final int n) throws IOException {\n        int bsLiveShadow = this.bsLive;\n        int bsBuffShadow = this.bsBuff;\n\n        if (bsLiveShadow < n) {\n            final InputStream inShadow = this.in;\n            do {\n                int thech = inShadow.read();\n\n                if (thech < 0) {\n                    throw new IOException(\"unexpected end of stream\");\n                }\n\n                bsBuffShadow = (bsBuffShadow << 8) | thech;\n                bsLiveShadow += 8;\n            } while (bsLiveShadow < n);\n\n            this.bsBuff = bsBuffShadow;\n        }\n\n        this.bsLive = bsLiveShadow - n;\n        return (bsBuffShadow >> (bsLiveShadow - n)) & ((1 << n) - 1);\n    }\n\n    private boolean bsGetBit() throws IOException {\n        int bsLiveShadow = this.bsLive;",
+    "source_sha256": "13e68d8073fbfb6cad23cdc6d110f717fd54a85e58a958048b20a3e7779bb893"
+  },
+  {
+    "file": "src/main/java/org/apache/commons/compress/compressors/bzip2/BZip2CompressorInputStream.java",
+    "method": "bsGetUByte",
+    "line": 419,
+    "rank": 2,
+    "heuristic": "stack_frame_order",
+    "confidence": null,
+    "code_excerpt": "\n            if (thech < 0) {\n                throw new IOException(\"unexpected end of stream\");\n            }\n\n            bsBuffShadow = (bsBuffShadow << 8) | thech;\n            bsLiveShadow += 8;\n            this.bsBuff = bsBuffShadow;\n        }\n\n        this.bsLive = bsLiveShadow - 1;\n        return ((bsBuffShadow >> (bsLiveShadow - 1)) & 1) != 0;\n    }\n\n    private char bsGetUByte() throws IOException {\n        return (char) bsR(8);\n    }\n\n    private int bsGetInt() throws IOException {\n        return (((((bsR(8) << 8) | bsR(8)) << 8) | bsR(8)) << 8) | bsR(8);\n    }\n\n    /**\n     * Called by createHuffmanDecodingTables() exclusively.\n     */\n    private static void hbCreateDecodeTables(final int[] limit,\n                                             final int[] base, final int[] perm, final char[] length,\n                                             final int minLen, final int maxLen, final int alphaSize) {\n        for (int i = minLen, pp = 0; i <= maxLen; i++) {\n            for (int j = 0; j < alphaSize; j++) {\n                if (length[j] == i) {",
+    "source_sha256": "13e68d8073fbfb6cad23cdc6d110f717fd54a85e58a958048b20a3e7779bb893"
+  },
+  {
+    "file": "src/main/java/org/apache/commons/compress/compressors/bzip2/BZip2CompressorInputStream.java",
+    "method": "initBlock",
+    "line": 276,
+    "rank": 3,
+    "heuristic": "stack_frame_order",
+    "confidence": null,
+    "code_excerpt": "        this.computedCombinedCRC = 0;\n\n        return true;\n    }\n\n    private void initBlock() throws IOException {\n        char magic0;\n        char magic1;\n        char magic2;\n        char magic3;\n        char magic4;\n        char magic5;\n\n        while (true) {\n            // Get the block magic bytes.\n            magic0 = bsGetUByte();\n            magic1 = bsGetUByte();\n            magic2 = bsGetUByte();\n            magic3 = bsGetUByte();\n            magic4 = bsGetUByte();\n            magic5 = bsGetUByte();\n\n            // If isn't end of stream magic, break out of the loop.\n            if (magic0 != 0x17 || magic1 != 0x72 || magic2 != 0x45\n                    || magic3 != 0x38 || magic4 != 0x50 || magic5 != 0x90) {\n                break;\n            }\n\n            // End of stream was reached. Check the combined CRC and\n            // advance to the next .bz2 stream if decoding concatenated\n            // streams.",
+    "source_sha256": "13e68d8073fbfb6cad23cdc6d110f717fd54a85e58a958048b20a3e7779bb893"
+  },
+  {
+    "file": "src/main/java/org/apache/commons/compress/compressors/bzip2/BZip2CompressorInputStream.java",
+    "method": "setupNoRandPartA",
+    "line": 878,
+    "rank": 4,
+    "heuristic": "stack_frame_order",
+    "confidence": null,
+    "code_excerpt": "\n    private int setupNoRandPartA() throws IOException {\n        if (this.su_i2 <= this.last) {\n            this.su_chPrev = this.su_ch2;\n            int su_ch2Shadow = this.data.ll8[this.su_tPos] & 0xff;\n            this.su_ch2 = su_ch2Shadow;\n            this.su_tPos = this.data.tt[this.su_tPos];\n            this.su_i2++;\n            this.currentChar = su_ch2Shadow;\n            this.currentState = NO_RAND_PART_B_STATE;\n            this.crc.updateCRC(su_ch2Shadow);\n            return su_ch2Shadow;\n        } else {\n            this.currentState = NO_RAND_PART_A_STATE;\n            endBlock();\n            initBlock();\n            return setupBlock();\n        }\n    }\n\n    private int setupRandPartB() throws IOException {\n        if (this.su_ch2 != this.su_chPrev) {\n            this.currentState = RAND_PART_A_STATE;\n            this.su_count = 1;\n            return setupRandPartA();\n        } else if (++this.su_count >= 4) {\n            this.su_z = (char) (this.data.ll8[this.su_tPos] & 0xff);\n            this.su_tPos = this.data.tt[this.su_tPos];\n            if (this.su_rNToGo == 0) {\n                this.su_rNToGo = Rand.rNums(this.su_rTPos) - 1;\n                if (++this.su_rTPos == 512) {",
+    "source_sha256": "13e68d8073fbfb6cad23cdc6d110f717fd54a85e58a958048b20a3e7779bb893"
+  },
+  {
+    "file": "src/main/java/org/apache/commons/compress/compressors/bzip2/BZip2CompressorInputStream.java",
+    "method": "setupNoRandPartB",
+    "line": 928,
+    "rank": 5,
+    "heuristic": "stack_frame_order",
+    "confidence": null,
+    "code_excerpt": "            this.currentChar = this.su_ch2;\n            this.crc.updateCRC(this.su_ch2);\n            this.su_j2++;\n            return this.su_ch2;\n        } else {\n            this.currentState = RAND_PART_A_STATE;\n            this.su_i2++;\n            this.su_count = 0;\n            return setupRandPartA();\n        }\n    }\n\n    private int setupNoRandPartB() throws IOException {\n        if (this.su_ch2 != this.su_chPrev) {\n            this.su_count = 1;\n            return setupNoRandPartA();\n        } else if (++this.su_count >= 4) {\n            this.su_z = (char) (this.data.ll8[this.su_tPos] & 0xff);\n            this.su_tPos = this.data.tt[this.su_tPos];\n            this.su_j2 = 0;\n            return setupNoRandPartC();\n        } else {\n            return setupNoRandPartA();\n        }\n    }\n\n    private int setupNoRandPartC() throws IOException {\n        if (this.su_j2 < this.su_z) {\n            int su_ch2Shadow = this.su_ch2;\n            this.currentChar = su_ch2Shadow;\n            this.crc.updateCRC(su_ch2Shadow);",
+    "source_sha256": "13e68d8073fbfb6cad23cdc6d110f717fd54a85e58a958048b20a3e7779bb893"
+  },
+  {
+    "file": "src/main/java/org/apache/commons/compress/compressors/bzip2/BZip2CompressorInputStream.java",
+    "method": "read0",
+    "line": 222,
+    "rank": 6,
+    "heuristic": "stack_frame_order",
+    "confidence": null,
+    "code_excerpt": "        case RAND_PART_A_STATE:\n            throw new IllegalStateException();\n\n        case RAND_PART_B_STATE:\n            setupRandPartB();\n            break;\n\n        case RAND_PART_C_STATE:\n            setupRandPartC();\n            break;\n\n        case NO_RAND_PART_A_STATE:\n            throw new IllegalStateException();\n\n        case NO_RAND_PART_B_STATE:\n            setupNoRandPartB();\n            break;\n\n        case NO_RAND_PART_C_STATE:\n            setupNoRandPartC();\n            break;\n\n        default:\n            throw new IllegalStateException();\n        }\n        return retChar;\n    }\n\n    private boolean init(boolean isFirstStream) throws IOException {\n        if (null == in) {\n            throw new IOException(\"No InputStream\");",
+    "source_sha256": "13e68d8073fbfb6cad23cdc6d110f717fd54a85e58a958048b20a3e7779bb893"
+  },
+  {
+    "file": "src/main/java/org/apache/commons/compress/compressors/bzip2/BZip2CompressorInputStream.java",
+    "method": "read",
+    "line": 174,
+    "rank": 7,
+    "heuristic": "stack_frame_order",
+    "confidence": null,
+    "code_excerpt": "        }\n        if (len < 0) {\n            throw new IndexOutOfBoundsException(\"len(\" + len + \") < 0.\");\n        }\n        if (offs + len > dest.length) {\n            throw new IndexOutOfBoundsException(\"offs(\" + offs + \") + len(\"\n                                                + len + \") > dest.length(\" + dest.length + \").\");\n        }\n        if (this.in == null) {\n            throw new IOException(\"stream closed\");\n        }\n\n        final int hi = offs + len;\n        int destOffs = offs;\n        int b;\n        while (destOffs < hi && ((b = read0()) >= 0)) {\n            dest[destOffs++] = (byte) b;\n            count(1);\n        }\n\n        int c = (destOffs == offs) ? -1 : (destOffs - offs);\n        return c;\n    }\n\n    private void makeMaps() {\n        final boolean[] inUse = this.data.inUse;\n        final byte[] seqToUnseq = this.data.seqToUnseq;\n\n        int nInUseShadow = 0;\n\n        for (int i = 0; i < 256; i++) {",
+    "source_sha256": "13e68d8073fbfb6cad23cdc6d110f717fd54a85e58a958048b20a3e7779bb893"
+  }
+]

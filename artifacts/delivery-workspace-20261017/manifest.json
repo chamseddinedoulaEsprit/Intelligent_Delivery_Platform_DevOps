@@ -1,0 +1,32 @@
+{
+  "status": "reviewed_not_activated",
+  "tests": {
+    "total": 146,
+    "passed": 145,
+    "skipped": 1
+  },
+  "files": {
+    "artifacts/delivery-workspace-20261017/apply_reviewed.py": "64bcc4068d08932313df8b869e915e04337b59ccf29f8cad7025cbfe0dfae008",
+    "artifacts/delivery-workspace-20261017/audit-et-architecture.md": "b76af9e78326f582aff62f8a4e444c48b6dfea86fe009d823882bb9d0d16f830",
+    "artifacts/delivery-workspace-20261017/before.json": "a963377b5b6302adad14464174bc871a05914e6b18601d676f67f3ded5b1af38",
+    "artifacts/delivery-workspace-20261017/checks.log": "f87ceb15410bde28ff826ce26228e0576558258fa64d145847921a593a61ee63",
+    "artifacts/delivery-workspace-20261017/existing-files.diff": "f7567dbcc1543c09d643114e3de5fe396334f10be06eabab5d0874ffdd50ade5",
+    "artifacts/delivery-workspace-20261017/integration-manifest.json": "ac5ba7ceaa69e3af2ba4ba9d7bb1244b6676d573b3c372a695942c628b2a1f62",
+    "artifacts/delivery-workspace-20261017/integration-proposee.diff": "9bd35e8a508aa8167f6d56b0bd646ce3c98e9edfc0c35669eeff6ad0a4bce446",
+    "artifacts/delivery-workspace-20261017/migration-drift.log": "93e6e2d5be3c054add80c0f19101608803f7ca8a7df1fa41f76bbb9a1f570f4a",
+    "artifacts/delivery-workspace-20261017/prepare_integration.py": "7f38f5e4030b50f93305b532c53e800dbbac076211510e336e52739b3d829088",
+    "artifacts/delivery-workspace-20261017/rapport-livraison.md": "ec87f9087cf5f812972f738bd29f3374ceba82fbb01169dcd21fd55a2830fbd7",
+    "artifacts/delivery-workspace-20261017/recette-et-production.md": "90cf5376750c328f3eca1a4b25dc808e3c91d8be200c38eb954662f314454764",
+    "artifacts/delivery-workspace-20261017/services-readonly.json": "2bdb54eb127e4704d025f03d1d322e93ec7d8efd8a23a1c30d420cff434dd320",
+    "artifacts/delivery-workspace-20261017/template-integration.json": "a1bd32c403c7496e6d5e36499c1bab3a1efd53818e511eb22f39c77eaea63873",
+    "artifacts/delivery-workspace-20261017/tests-all.log": "3609a20db8464213dff152100c4a68d6981a1c4e6bcdd798db260ed12a6ee6e7",
+    "artifacts/delivery-workspace-20261017/tests-focused.log": "da5c374a44106b0000266d71853a3e29d354746b7ab7c73cb5fcc6a42188c19c",
+    "artifacts/delivery-workspace-20261017/tests-journey-first.log": "78a81b66ff0d845b1ce5ba5d0de85e1bb04c60e97bca2b4b43658475e87e7247",
+    "artifacts/delivery-workspace-20261017/tests-journey.log": "1218fa6e26fa842266aa32ca7415e5e4ae1b91f14133277297267c1412cb5214",
+    "artifacts/delivery-workspace-20261017/verification.json": "6ab9ce79f955dbdb9ef6056aa0338d6ac07b67ff2c39ca73670c5757f897624a",
+    "artifacts/delivery-workspace-20261017/verify.py": "ad655b1481ea756a9cb5100b439a248d88d3cf353f6f06a7d8b6a40ce1ff06f7",
+    "artifacts/delivery-workspace-20261017/proposed/devops_portal/portal/settings.py": "01acd89e4c6d835c206079217beb3901f9a4192ede41fd8e8c6c2505e58e8f9d",
+    "artifacts/delivery-workspace-20261017/proposed/devops_portal/portal/urls.py": "4ce77f8af1a0f6f8658a07947b8f9b5972a88a37d38f909cb46129a5646048c8",
+    "artifacts/delivery-workspace-20261017/proposed/devops_portal/templates/base.html": "d148ac274cb8df7b07f4cad0a08a32665a6b590baf931be098bf18d9a036dbea"
+  }
+}

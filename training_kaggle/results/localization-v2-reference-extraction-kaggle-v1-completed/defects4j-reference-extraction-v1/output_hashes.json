@@ -1,0 +1,134 @@
+{
+  "files": [
+    {
+      "path": "manifest.json",
+      "bytes": 542,
+      "sha256": "0324d6627e03813c5fe503121e8a18699d3f07ab15531b892a8861925e1f5602"
+    },
+    {
+      "path": "patches/Compress/10.src.patch",
+      "bytes": 1244,
+      "sha256": "023f9349c66fd33ea301667ed43496c50500d848621f5a49d633121b90cbd078"
+    },
+    {
+      "path": "patches/Compress/13.src.patch",
+      "bytes": 730,
+      "sha256": "38a78e32137dd73ea9911433ce345d9e017e2a75fed71f70a6ab8fb1e838243c"
+    },
+    {
+      "path": "patches/Compress/15.src.patch",
+      "bytes": 1156,
+      "sha256": "928e20ffa8f0b56fb4ff8d55e763f2e1759daa3c6602f6543077260d9b926587"
+    },
+    {
+      "path": "patches/Compress/16.src.patch",
+      "bytes": 983,
+      "sha256": "15b1f448d710b018ef82ef94c3e7b50d05ac82d81d804690fbe8124562485075"
+    },
+    {
+      "path": "patches/Compress/19.src.patch",
+      "bytes": 1059,
+      "sha256": "6aea890cbf4b1861924ba8a5cb4de557537258d6f2421d4b88343b110d87d4a6"
+    },
+    {
+      "path": "patches/Compress/22.src.patch",
+      "bytes": 3809,
+      "sha256": "29075f14b2158cf84b30561ed592322e3e92a7b75e35fd46084cee6dcd23573f"
+    },
+    {
+      "path": "patches/Compress/25.src.patch",
+      "bytes": 719,
+      "sha256": "2e378d34a5325ed2a06b75bf2a994f3ed808c958cb6eb03b6f5bc03d75c777dd"
+    },
+    {
+      "path": "patches/Compress/37.src.patch",
+      "bytes": 928,
+      "sha256": "18bb70d4b0215e1685d418fb26c8b31ab123dce333fc9d142c0f2dca0332b7ea"
+    },
+    {
+      "path": "patches/Jsoup/17.src.patch",
+      "bytes": 526,
+      "sha256": "ba6f431dd5c80840bb57db3a5e8cba9870d135f739874b6fe7d028893b413d61"
+    },
+    {
+      "path": "patches/Jsoup/43.src.patch",
+      "bytes": 519,
+      "sha256": "0b7d980b9c49106c5417af4ff99a7477c3efae3c0c95cc353207e32f0d6e285f"
+    },
+    {
+      "path": "patches/Jsoup/46.src.patch",
+      "bytes": 626,
+      "sha256": "93259203f78adf2a1e456f3c6e3c1d591b6ad5a0cb4f8f8c40b7d80bbdaf3740"
+    },
+    {
+      "path": "patches/Jsoup/53.src.patch",
+      "bytes": 808,
+      "sha256": "7af131a1480cf9ef444eb43166f75affc3ddbef77b29f0c48ad5044096824901"
+    },
+    {
+      "path": "patches/Jsoup/67.src.patch",
+      "bytes": 1200,
+      "sha256": "46fd0d5bcd700081693a6d9f3cab3c027835ddc77dd31e206a17617f14a10bfa"
+    },
+    {
+      "path": "patches/Jsoup/84.src.patch",
+      "bytes": 766,
+      "sha256": "ae93915fb093fb80c62e14d154ff1a9339a4c699b12bbf5c0f70e8afdd3fb688"
+    },
+    {
+      "path": "patches/Jsoup/85.src.patch",
+      "bytes": 701,
+      "sha256": "bfacf165caa2c23ba63b18871a9374f77dba039c8bb88c574d155d6fdcb236c4"
+    },
+    {
+      "path": "patches/Jsoup/91.src.patch",
+      "bytes": 1856,
+      "sha256": "b17e7f043f82b51b968ebfd9e882148093d501c68c01cfa148b5ae1b0b9e6ec1"
+    },
+    {
+      "path": "patches/Time/15.src.patch",
+      "bytes": 667,
+      "sha256": "22e194ba2d7a2c4abc60685ab37770c622c84a0afc84409b21a11971bee1378f"
+    },
+    {
+      "path": "patches/Time/16.src.patch",
+      "bytes": 816,
+      "sha256": "10027fdd991e9c22874ca920d91bc1fa7c9054352f2a622d5c2946eb2db7057c"
+    },
+    {
+      "path": "patches/Time/19.src.patch",
+      "bytes": 632,
+      "sha256": "36c68d2a7ab4a170dcc5bda2c350b24cd557ea69d415e02f4784aeda30488442"
+    },
+    {
+      "path": "patches/Time/22.src.patch",
+      "bytes": 749,
+      "sha256": "0044cef580c12e1b7444a04fef7f5cabe6ad7c22a5917c531089c4bbfd7d648a"
+    },
+    {
+      "path": "patches/Time/23.src.patch",
+      "bytes": 2224,
+      "sha256": "4711b059845ad9b87c4482f49330e71551c8563906c0e503ba398c30a6135b00"
+    },
+    {
+      "path": "patches/Time/24.src.patch",
+      "bytes": 830,
+      "sha256": "5090f15a9ed53de2a57727f22ad5dfb021964f09e428f6561d807aaa6549f7fd"
+    },
+    {
+      "path": "patches/Time/25.src.patch",
+      "bytes": 826,
+      "sha256": "8e98d37a1a4895f504a6368099d2a506039933846fd126ee5359c8fbc4a51e4f"
+    },
+    {
+      "path": "patches/Time/27.src.patch",
+      "bytes": 949,
+      "sha256": "8888239f747f15a93b3127797df10b19c64192606b56b16757c0f3f6b65169e2"
+    },
+    {
+      "path": "targets.jsonl",
+      "bytes": 9378,
+      "sha256": "e30a8e424341da95290f77507ded71ab5ce74591957d07bd883b4daf2668558b"
+    }
+  ]
+}

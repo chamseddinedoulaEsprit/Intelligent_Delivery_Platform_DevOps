@@ -1,0 +1,246 @@
+diff --git a/devops_portal/ci_integration/services.py b/devops_portal/ci_integration/services.py
+index cd39810..cfd6b4b 100644
+--- a/devops_portal/ci_integration/services.py
++++ b/devops_portal/ci_integration/services.py
+@@ -1,5 +1,6 @@
+ """Explicit user-scoped import, no CI mutation, runner, backend or model calls."""
+ import hashlib
++import re
+ import uuid
+ from datetime import datetime, timedelta
+ from django.db import transaction, IntegrityError
+@@ -7,7 +8,11 @@ from django.shortcuts import get_object_or_404
+ from django.utils import timezone
+ from console.identity import require_user
+ from workflow.models import Repository, Commit, PipelineRun, JobRun
+-from workflow.services.git_reader import GitReader
++from workflow.services.git_reader import GitReader, GitReadError
++from workflow.services.portal import PortalInputError
++from django.core.exceptions import ValidationError
++from .log_windows import decisive_windows, LIMIT as LOG_WINDOW_LIMIT
++from .hybrid_excerpt import rank_decisive
+ from workflow.services.portal import require_public_content
+ from delivery.models import encoded
+ from delivery.services.evidence import put, emit
+@@ -50,6 +55,30 @@ PIPELINE_STATUS={'success':'SUCCEEDED','failure':'FAILED','cancelled':'CANCELLED
+ JOB_STATUS={**PIPELINE_STATUS,'timed_out':'TIMED_OUT','neutral':'SKIPPED','skipped':'SKIPPED',
+     'action_required':'FAILED','stale':'FAILED'}
+ 
++LOG_TIMESTAMP = re.compile(r'^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?Z[ \t]+')
++
++
++def explicit_observations(log, candidates, observed_at):
++    """Convert only generic syntax rules to bounded, exact source-line suggestions."""
++    lines = log.splitlines()
++    observations, seen = [], set()
++    for candidate in candidates:
++        source = candidate.get('source')
++        line_number = candidate.get('start_line')
++        if source not in ('generic_rule', 'generic_traceback') or type(line_number) is not int:
++            continue
++        if candidate.get('end_line') != line_number or not 1 <= line_number <= len(lines) or line_number in seen:
++            continue
++        statement = LOG_TIMESTAMP.sub('', lines[line_number - 1])
++        if not statement or len(statement) > 300:
++            continue  # Keep an exact line; never truncate it into a different assertion.
++        seen.add(line_number)
++        observations.append({'id':f'log-line-{line_number}', 'statement':statement,
++            'available_at':observed_at.isoformat(), 'source_line':line_number, 'rule':source})
++        if len(observations) == 3:
++            break
++    return observations
++
+ def import_attempt(user,connection_id,run_id,attempt,*,client=None):
+     link=connection_for(user,connection_id)
+     positive(run_id);positive(attempt)
+@@ -89,12 +118,11 @@ def import_attempt(user,connection_id,run_id,attempt,*,client=None):
+                 manifest_snapshot=meta,manifest_sha256=hashlib.sha256(encoded(meta)).hexdigest(),
+                 status=PIPELINE_STATUS[data['conclusion']],started_at=stamp(data['started_at']),
+                 finished_at=stamp(data['finished_at']))
+-            def evidence(kind,payload,job=None):
+-                producer='github_actions_public_v1'
++            def evidence(kind,payload,job=None,producer='github_actions_public_v1',reference=None):
+                 wrapped=envelope(pipeline,kind,payload,origin='USER_IMPORT',producer=producer,
+                     observed_at=observed,job=job)
+-                wrapped['_evidence']['source']['reference']=(
+-                    f'https://github.com/{link.remote_name}/actions/runs/{run_id}/attempts/{attempt}')
++                wrapped['_evidence']['source']['reference']=(reference or
++                    f'https://github.com/{link.remote_name}/actions/runs/{run_id}/attempts/{attempt}')[:240]
+                 return put(pipeline,kind,wrapped,producer=producer,origin='USER_IMPORT',
+                     observed_at=observed,job=job)
+             jobs=[];statistics={}
+@@ -113,9 +141,35 @@ def import_attempt(user,connection_id,run_id,attempt,*,client=None):
+                     'conclusion':raw['conclusion'],'duration_source':'remote_timestamps',
+                     'exit_code':'not_provided','dependencies':'unknown'})
+                 if text:
+-                    evidence('JOB_LOG',{'log':text,'job_context':{
++                    source_log=evidence('JOB_LOG',{'log':text,'job_context':{
+                         'commit_sha':sha,'job_key':jobkey,'attempt':1,'exit_code':None,
+                         'remote_run_attempt':attempt,'remote_job_id':jid}},job)
++                    if job.status in ('FAILED','TIMED_OUT'):
++                        try:
++                            with transaction.atomic():  # Savepoint: suggestions cannot break the CI import.
++                                candidates=rank_decisive(text)
++                                observations=explicit_observations(text,candidates,source_log.observed_at)
++                                if observations:
++                                    # Derived only from the stored JOB_LOG: retain its original observation time.
++                                    evidence('OBSERVATIONS',{'observations':observations,
++                                        'decision_at':source_log.observed_at.isoformat()},job,
++                                        producer='hybrid_decisive_lines_v1_0_1',
++                                        reference=(f'job={jid};run={run_id};attempt={attempt};sha={sha};'
++                                            f'job_log_sha256={source_log.sha256}'))
++                        except Exception:
++                            pass  # Missing derived evidence leaves 2.02 WAITING_DATA.
++                    if len(text)>LOG_WINDOW_LIMIT:
++                        # Derived, labelled excerpt for the 12 000-char analysis limit; created after the
++                        # full log so analyses select it, while the full JOB_LOG stays stored.
++                        excerpt,info=decisive_windows(text)
++                        if excerpt:
++                            evidence('JOB_LOG',{'log':excerpt,'job_context':{
++                                'commit_sha':sha,'job_key':jobkey,'attempt':1,'exit_code':None,
++                                'remote_run_attempt':attempt,'remote_job_id':jid}},job,
++                                producer='decisive_log_windows_v1',
++                                reference=(f'Windows around failure markers: {info["selected_lines"]} of '
++                                    f'{info["source_lines"]} lines of the JOB_LOG of job {jid}, run {run_id}, '
++                                    f'attempt {attempt}, commit {sha}'))
+                 if str(jid) in data['reports']:
+                     evidence('CI_TEST_REPORT',{'cases':data['reports'][str(jid)],'source_job_id':jid,'commit_sha':sha},job)
+                     emit(pipeline,'tests_completed','tests:'+str(jid),job)
+@@ -123,6 +177,18 @@ def import_attempt(user,connection_id,run_id,attempt,*,client=None):
+                     statistics[jobkey]={'duration_s':duration/1000,'samples':1}
+                 if job.status in ('FAILED','TIMED_OUT'):
+                     emit(pipeline,'job_failed','job_failed:'+str(jid),job)
++            if data.get('workflow_path'):
++                # Observed workflow definition read from the exact commit with the local Git reader
++                # (never executed). Absent or unreadable file -> no evidence, analysis stays WAITING_DATA.
++                try:
++                    raw_yaml=GitReader(repo.pk,project_id=repo.project_id).read_file(sha,data['workflow_path'])
++                    yaml_text=raw_yaml.decode('utf-8')
++                    require_public_content(yaml_text)
++                    with transaction.atomic():  # Savepoint: a refused definition never breaks the import.
++                        evidence('WORKFLOW_DEFINITION',{'workflow_yaml':yaml_text},producer='git_reader_workflow_v1',
++                            reference=f"git {sha}:{data['workflow_path']} (definition of workflow {data['workflow_id']})")
++                except (GitReadError,UnicodeError,PortalInputError,ValidationError):
++                    pass
+             if statistics:
+                 evidence('JOB_TIMINGS',{'duration_statistics':statistics,
+                     'metadata':{'commit_sha':sha,'low_confidence':True,'source':'remote_timestamps',
+diff --git a/devops_portal/ci_integration/test_sprint3b.py b/devops_portal/ci_integration/test_sprint3b.py
+new file mode 100644
+index 0000000..e5eebea
+--- /dev/null
++++ b/devops_portal/ci_integration/test_sprint3b.py
+@@ -0,0 +1,113 @@
++"""Synthetic import fixtures for derived hybrid observations and planning only."""
++from pathlib import Path
++from tempfile import TemporaryDirectory
++from unittest.mock import patch
++
++from django.contrib.auth import get_user_model
++from django.http import Http404
++from django.test import TestCase, override_settings
++
++from workflow.tests.fixtures import build_fixture
++from workflow.services.git_reader import register_repository
++from workflow.services.projects import create_project
++from delivery.services.dispatch import capabilities
++from delivery.services.evidence import put
++from .services import bind, import_attempt
++from .test_sprint1 import Fixture
++
++
++def empty_engine(log, output_dir):
++    return {'facts': {'candidates': []}}
++
++
++class Sprint3bImportTests(TestCase):
++    @classmethod
++    def setUpClass(cls):
++        super().setUpClass()
++        cls.tmp = TemporaryDirectory()
++        cls.addClassCleanup(cls.tmp.cleanup)
++        cls.path = Path(cls.tmp.name) / 'repo'
++        cls.shas = build_fixture(cls.path)
++
++    def setUp(self):
++        scope = override_settings(WORKFLOW_ALLOWED_REPOSITORY_ROOTS=(self.path.parent,))
++        scope.enable()
++        self.addCleanup(scope.disable)
++        self.user = get_user_model().objects.create_user(username='s3b-owner')
++        repo = register_repository(project=create_project(self.user, name='S3B', slug='s3b'),
++                                   name='Fixture', path=self.path, kind='REAL')
++        self.sha = self.shas[1]
++        self.link = bind(self.user, repo.pk, 'sample/repo', client=Fixture(self.sha))
++
++    def run_import(self, log):
++        with patch('ci_integration.hybrid_excerpt._engine', side_effect=empty_engine):
++            return import_attempt(self.user, self.link.pk, 8, 1, client=Fixture(self.sha, log=log))
++
++    def test_explicit_rules_create_bounded_exact_provenance_and_chain(self):
++        log = ('2026-01-01T10:00:00Z ##[error]synthetic first\n'
++               'E   AssertionError: synthetic second\n'
++               'Error: synthetic third\n'
++               'check................Failed\n').encode()
++        imported = self.run_import(log)
++        source = imported.pipeline.evidence.get(kind='JOB_LOG')
++        item = imported.pipeline.evidence.get(kind='OBSERVATIONS')
++        self.assertEqual(item.producer, 'hybrid_decisive_lines_v1_0_1')
++        self.assertEqual(item.observed_at, source.observed_at)
++        self.assertEqual(item.job_id, source.job_id)
++        reference = item.payload['_evidence']['source']['reference']
++        for value in (f'job=11', 'run=8', 'attempt=1', f'sha={self.sha}',
++                      f'job_log_sha256={source.sha256}'):
++            self.assertIn(value, reference)
++        observations = item.payload['observations']
++        self.assertEqual(len(observations), 3)
++        self.assertEqual([row['statement'] for row in observations],
++                         ['##[error]synthetic first', 'E   AssertionError: synthetic second',
++                          'Error: synthetic third'])
++        self.assertEqual([row['source_line'] for row in observations], [1, 2, 3])
++        self.assertTrue(all(row['rule'] == 'generic_rule' for row in observations))
++        self.assertTrue(all(row['available_at'] == source.observed_at.isoformat() for row in observations))
++        selected = {row['analyzer']: row for row in capabilities(self.user, imported.pipeline_id)}
++        self.assertTrue(selected['2.02']['admissible'], selected['2.02']['reasons'])
++        self.assertEqual(selected['2.02']['analysis_status'], 'READY')
++        self.assertFalse(selected['2.03']['admissible'])
++        self.assertEqual(selected['2.03']['analysis_status'], 'WAITING_DATA')
++        self.assertTrue(any(reason.get('artifact_type') == 'COMPONENT_MAP' or
++                            reason.get('message', '').find('COMPONENT_MAP') >= 0
++                            for reason in selected['2.03']['reasons']))
++        self.assertFalse(selected['2.02']['authorizes_execution'])
++        other = get_user_model().objects.create_user(username='s3b-other')
++        with self.assertRaises(Http404):
++            capabilities(other, imported.pipeline_id)
++
++    def test_no_rule_means_no_observations(self):
++        imported = self.run_import(b'Backport label added\nEverything fine\n')
++        self.assertFalse(imported.pipeline.evidence.filter(kind='OBSERVATIONS').exists())
++        row = next(item for item in capabilities(self.user, imported.pipeline_id)
++                   if item['analyzer'] == '2.02')
++        self.assertEqual(row['analysis_status'], 'WAITING_DATA')
++
++    def test_engine_candidate_is_never_promoted_to_observation(self):
++        ranked = [{'start_line': 1, 'end_line': 1, 'score': 0.9, 'source': 'engine_1_01_window'}]
++        with patch('ci_integration.services.rank_decisive', return_value=ranked):
++            imported = import_attempt(self.user, self.link.pk, 8, 1,
++                                      client=Fixture(self.sha, log=b'synthetic possible line\n'))
++        self.assertFalse(imported.pipeline.evidence.filter(kind='OBSERVATIONS').exists())
++
++    def test_derived_failure_does_not_break_import(self):
++        with patch('ci_integration.services.rank_decisive', side_effect=ValueError('synthetic failure')):
++            imported = import_attempt(self.user, self.link.pk, 8, 1,
++                                      client=Fixture(self.sha, log=b'E   AssertionError: synthetic\n'))
++        self.assertTrue(imported.pipeline.evidence.filter(kind='JOB_LOG').exists())
++        self.assertFalse(imported.pipeline.evidence.filter(kind='OBSERVATIONS').exists())
++
++    def test_derived_evidence_write_failure_rolls_back_only_savepoint(self):
++        def reject_derived(run, kind, payload, **kwargs):
++            if kind == 'OBSERVATIONS':
++                raise ValueError('synthetic derived write failure')
++            return put(run, kind, payload, **kwargs)
++        with patch('ci_integration.hybrid_excerpt._engine', side_effect=empty_engine), \
++                patch('ci_integration.services.put', side_effect=reject_derived):
++            imported = import_attempt(self.user, self.link.pk, 8, 1,
++                                      client=Fixture(self.sha, log=b'E   AssertionError: synthetic\n'))
++        self.assertTrue(imported.pipeline.evidence.filter(kind='JOB_LOG').exists())
++        self.assertFalse(imported.pipeline.evidence.filter(kind='OBSERVATIONS').exists())

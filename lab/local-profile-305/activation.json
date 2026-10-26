@@ -1,0 +1,20 @@
+{
+  "enabled": true,
+  "installed": true,
+  "model": "idp-qwen3-iac-305:contract-v2-q4_k_m",
+  "model_digest": "deb195c4ea854608e1ca128e2c59a2cd192228452790f87a9d173cf03d191661",
+  "gguf_sha256": "b185fd5dd74345417adf0b0c71de05849c08357abe67de79887b4b8d05198606",
+  "adapter_sha256": {
+    "adapter_config.json": "f81168664769bcdbbaecd71f6d65bbd824e262d81dda488148ca868db8672c20",
+    "adapter_model.safetensors": "ec3d95b524772759bacede50ea91f337d8d25d3fe117cd9413bd050d84070e90"
+  },
+  "smoke_passed": true,
+  "generated_tokens": 181,
+  "stop_reason": "stop",
+  "application_activated": true,
+  "status": "prototype",
+  "expert_validated": false,
+  "independent_performance_validated": false,
+  "installed_at": "2026-10-12T20:38:36.250174+00:00",
+  "audit_directory": "/mnt/c/Users/chams/OneDrive/Bureau/projetPIDEV/Intelligent_Delivery_Platform_DevOps/lab/local-profile-305/install-20261012T203732076073Z"
+}

@@ -1,0 +1,5 @@
+{
+  "status": "not_submitted",
+  "reason": "Synthetic 4.09 cyclic graph rejected by actual specialist tool; no target invented.",
+  "correction": "Use acyclic branching scenario in new v3 corpus; preserve this attempt."
+}

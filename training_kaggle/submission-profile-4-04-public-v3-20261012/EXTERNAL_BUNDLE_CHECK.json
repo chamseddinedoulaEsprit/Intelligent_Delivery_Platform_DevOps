@@ -1,0 +1,12 @@
+{
+  "profile_id": "4.04",
+  "rows": {
+    "train": 30,
+    "validation": 60,
+    "test": 57
+  },
+  "bundle_hash_verified": true,
+  "notebook_hash_verified": true,
+  "source_replay_passed": true,
+  "no_model_loaded": true
+}

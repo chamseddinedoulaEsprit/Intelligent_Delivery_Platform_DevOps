@@ -1,0 +1,5 @@
+FROM "/mnt/c/Users/chams/OneDrive/Bureau/projetPIDEV/Intelligent_Delivery_Platform_DevOps/training_kaggle/results/profile107-gguf-completed-v3-20261012/ollama-profile107-gitbugs-v3-q4km/idp-profile107-gitbugs-v3-q4_k_m.gguf"
+PARAMETER temperature 0
+PARAMETER seed 42
+PARAMETER num_ctx 2048
+PARAMETER num_predict 512

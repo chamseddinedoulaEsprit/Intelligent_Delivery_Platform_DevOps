@@ -1,0 +1,85 @@
+{
+  "schema": "localization-v2-postscore-deliverables-sha256-v1",
+  "files": [
+    {
+      "path": "training_kaggle/LOCALIZATION_24_AI_ASSISTED_REVIEW_20261011.md",
+      "bytes": 6389,
+      "sha256": "01e8bd55f97a15802c1d2f9cc1d759b1b332888c8cb81f39f9da3ab4eb05c05a"
+    },
+    {
+      "path": "training_kaggle/LOCALIZATION_24_AI_ASSISTED_REVIEW_20261011.md.sha256",
+      "bytes": 129,
+      "sha256": "721ca6b920e1f8c7057adf7aa56313ce95a9c684f4437b22d1da56d6eebd7dbf"
+    },
+    {
+      "path": "training_kaggle/LOCALIZATION_24_ONE_SHOT_REPORT_20261011.md",
+      "bytes": 6872,
+      "sha256": "c2e8066b90ae0b1ae778cdad0cecf3b35952b949d7b04d311f713c5c3078eceb"
+    },
+    {
+      "path": "training_kaggle/LOCALIZATION_24_POSTSCORE_ANALYSIS_20261011.md",
+      "bytes": 10363,
+      "sha256": "1e4d0bd2e4dcf9699a993f2e36973892caed61ec99a9ee282944eac36b59eaa3"
+    },
+    {
+      "path": "training_kaggle/LOCALIZATION_TRAINING_PREPARATION.md",
+      "bytes": 9845,
+      "sha256": "44133de648d2bab2e076cf1ee5227eb7275dfbed982b94ac83f14b01383e24ed"
+    },
+    {
+      "path": "training_kaggle/prepare_localization_v2_semantic_review.py",
+      "bytes": 9516,
+      "sha256": "2270e2dfc24151a8a9e647b78079da89ed85cf54d5f733cf55d061f1efbc5ba1"
+    },
+    {
+      "path": "training_kaggle/results/localization-v2-one-shot-completed/localization-v2-one-shot-20261011T012904Z/diagnostic/LOCALIZATION_24_HUMAN_REVIEW_TEMPLATE_POSTSCORE_20261011.csv",
+      "bytes": 24875,
+      "sha256": "f715353c5f667b024bdecb05448891e02190e7b34d28c23b5f286a8e03c774a6"
+    },
+    {
+      "path": "training_kaggle/results/localization-v2-one-shot-completed/localization-v2-one-shot-20261011T012904Z/diagnostic/LOCALIZATION_24_SEMANTIC_REVIEW_PACKET_20261011.csv",
+      "bytes": 186226,
+      "sha256": "3b89f2e40e62a851b9e19cccb2d893b63e728be7aee3413eb1ce778838331da2"
+    },
+    {
+      "path": "training_kaggle/results/localization-v2-one-shot-completed/localization-v2-one-shot-20261011T012904Z/diagnostic/localization-v2-postscore-analysis.json",
+      "bytes": 55516,
+      "sha256": "4e3a83919699d613a1a4db0a2d5568ff8e4a8e14afff4663de90d639d3b3ef46"
+    },
+    {
+      "path": "training_kaggle/results/localization-v2-one-shot-completed/localization-v2-one-shot-20261011T012904Z/generations.jsonl",
+      "bytes": 144227,
+      "sha256": "cd32c96f9469388f8de2ea7a344bdbde17eb37490d1db1c1a45a239ca56462f1"
+    },
+    {
+      "path": "training_kaggle/results/localization-v2-one-shot-completed/localization-v2-one-shot-20261011T012904Z/pre-score-target-structure-audit-v3.json",
+      "bytes": 75200,
+      "sha256": "674d4b8db005b9e621597a27290955d014a3a7ffda8e9a8572238dd15c53efd6"
+    },
+    {
+      "path": "training_kaggle/results/localization-v2-one-shot-completed/localization-v2-one-shot-20261011T012904Z/test-inputs.jsonl",
+      "bytes": 160119,
+      "sha256": "3dafe581e113476d971bb554236417ce4a9cf6dad0a62cefe1bebb370538235d"
+    },
+    {
+      "path": "training_kaggle/results/localization-v2-reference-extraction-kaggle-v1-completed/defects4j-reference-extraction-v1/manifest.json",
+      "bytes": 542,
+      "sha256": "0324d6627e03813c5fe503121e8a18699d3f07ab15531b892a8861925e1f5602"
+    },
+    {
+      "path": "training_kaggle/results/localization-v2-reference-extraction-kaggle-v1-completed/defects4j-reference-extraction-v1/output_hashes.json",
+      "bytes": 4178,
+      "sha256": "217ab237a6509c21ac43b6f10c18d4f7e2298b89b4e9adf1a972e23fe002553b"
+    },
+    {
+      "path": "training_kaggle/results/localization-v2-reference-extraction-kaggle-v1-completed/defects4j-reference-extraction-v1/targets.jsonl",
+      "bytes": 9378,
+      "sha256": "e30a8e424341da95290f77507ded71ab5ce74591957d07bd883b4daf2668558b"
+    },
+    {
+      "path": "training_kaggle/score_localization_v2_frozen.py",
+      "bytes": 21537,
+      "sha256": "d84f76a4c63ffc83ce26ff6e0c11f6ef56f44d658b0aa0903a007bf637531fd3"
+    }
+  ]
+}

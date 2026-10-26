@@ -1,0 +1,24 @@
+{
+  "schema": "localization-reviewed-v1",
+  "counts": {
+    "train": {
+      "source_rows": 74,
+      "approved": 0,
+      "pending": 74,
+      "needs_revision": 0,
+      "rejected": 0
+    },
+    "validation": {
+      "source_rows": 18,
+      "approved": 0,
+      "pending": 18,
+      "needs_revision": 0,
+      "rejected": 0
+    }
+  },
+  "train_rows": 0,
+  "validation_rows": 0,
+  "training_executed": false,
+  "expert_validated": false,
+  "note": "Reviewer metadata records explicit assertions; technical validation cannot establish semantic truth."
+}

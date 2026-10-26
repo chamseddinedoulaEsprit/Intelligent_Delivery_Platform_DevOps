@@ -1,0 +1,7 @@
+{
+  "checked_at": "2026-10-12T10:16:07.332893+00:00",
+  "actual_kernel_id": "chamsdl/idp-profile-1-07-qlora",
+  "status": "QUEUED",
+  "training_completed": false,
+  "expert_validated": false
+}

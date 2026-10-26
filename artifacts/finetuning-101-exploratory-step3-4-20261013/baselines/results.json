@@ -1,0 +1,2037 @@
+{
+  "status": "exploratory_never_demonstrated",
+  "tail_n_val": 30,
+  "tail_selection_val_optimistic": true,
+  "tail_val_grid": [
+    {
+      "n": 1,
+      "char_f1": 0.0,
+      "exact_span": 0.0
+    },
+    {
+      "n": 2,
+      "char_f1": 0.0,
+      "exact_span": 0.0
+    },
+    {
+      "n": 3,
+      "char_f1": 0.0422360248447205,
+      "exact_span": 0.0
+    },
+    {
+      "n": 5,
+      "char_f1": 0.07380529415530376,
+      "exact_span": 0.0
+    },
+    {
+      "n": 8,
+      "char_f1": 0.050042875211696355,
+      "exact_span": 0.0
+    },
+    {
+      "n": 10,
+      "char_f1": 0.04453787328281256,
+      "exact_span": 0.0
+    },
+    {
+      "n": 15,
+      "char_f1": 0.05055165409873019,
+      "exact_span": 0.0
+    },
+    {
+      "n": 20,
+      "char_f1": 0.14278680476616096,
+      "exact_span": 0.0
+    },
+    {
+      "n": 30,
+      "char_f1": 0.14551915177431823,
+      "exact_span": 0.0
+    },
+    {
+      "n": 50,
+      "char_f1": 0.09084391226830334,
+      "exact_span": 0.0
+    },
+    {
+      "n": 80,
+      "char_f1": 0.07038621727276313,
+      "exact_span": 0.0
+    }
+  ],
+  "final_lr_training": {
+    "training_lines": 25180,
+    "positive_lines": 1139,
+    "vocabulary_size": 20965,
+    "solver_iterations": [
+      24
+    ]
+  },
+  "folds": [
+    {
+      "fold": 0,
+      "train_cases": 99,
+      "heldout_cases": 33,
+      "train_projects": [
+        "Atom/atom",
+        "FreeCodeCamp/freecodecamp",
+        "LightTable/LightTable",
+        "ReactiveX/RxJava",
+        "SwiftyJSON/SwiftyJSON",
+        "composer/composer",
+        "cplusplus/draft",
+        "dkhamsing/open-source-ios-apps",
+        "emacs-tw/awesome-emacs",
+        "ethereum/go-ethereum",
+        "iluwatar/java-design-patterns",
+        "jgthms/bulma",
+        "jlord/git-it-electron",
+        "junegunn/vim-plug",
+        "koalaman/shellcheck",
+        "major/MySQLTuner-perl",
+        "pester/Pester",
+        "php/php-src",
+        "processone/ejabberd",
+        "purcell/emacs.d",
+        "rabbitmq/rabbitmq-server",
+        "rails/rails",
+        "rstudio/shiny",
+        "soulmachine/leetcode",
+        "technomancy/leiningen",
+        "twitter/AnomalyDetection",
+        "twitter/finagle",
+        "vim/vim",
+        "vinta/awesome-python",
+        "vsouza/awesome-ios"
+      ],
+      "heldout_projects": [
+        "jgm/pandoc",
+        "mhinz/vim-galore",
+        "neovim/neovim",
+        "powershell/PowerShell",
+        "purescript/purescript",
+        "redox-os/redox",
+        "sjdy521/Mojo-Webqq",
+        "square/retrofit"
+      ],
+      "inner_selection_projects": [
+        "cplusplus/draft",
+        "iluwatar/java-design-patterns",
+        "koalaman/shellcheck",
+        "purcell/emacs.d",
+        "rstudio/shiny",
+        "twitter/finagle"
+      ],
+      "tail_n": 50,
+      "inner_grid": [
+        {
+          "n": 1,
+          "char_f1": 0.0,
+          "exact_span": 0.0
+        },
+        {
+          "n": 2,
+          "char_f1": 0.0409698007744739,
+          "exact_span": 0.0
+        },
+        {
+          "n": 3,
+          "char_f1": 0.0879717282291805,
+          "exact_span": 0.0
+        },
+        {
+          "n": 5,
+          "char_f1": 0.08606192395089006,
+          "exact_span": 0.0
+        },
+        {
+          "n": 8,
+          "char_f1": 0.10040644478656315,
+          "exact_span": 0.0
+        },
+        {
+          "n": 10,
+          "char_f1": 0.12426643896173531,
+          "exact_span": 0.0
+        },
+        {
+          "n": 15,
+          "char_f1": 0.13761068348962335,
+          "exact_span": 0.0
+        },
+        {
+          "n": 20,
+          "char_f1": 0.1629279493741634,
+          "exact_span": 0.0
+        },
+        {
+          "n": 30,
+          "char_f1": 0.21632231139757363,
+          "exact_span": 0.0
+        },
+        {
+          "n": 50,
+          "char_f1": 0.2522569442767836,
+          "exact_span": 0.0
+        },
+        {
+          "n": 80,
+          "char_f1": 0.2433522920800186,
+          "exact_span": 0.0
+        }
+      ],
+      "lr": {
+        "training_lines": 22637,
+        "positive_lines": 859,
+        "vocabulary_size": 19744,
+        "solver_iterations": [
+          15
+        ]
+      }
+    },
+    {
+      "fold": 1,
+      "train_cases": 108,
+      "heldout_cases": 24,
+      "train_projects": [
+        "Atom/atom",
+        "ReactiveX/RxJava",
+        "composer/composer",
+        "dkhamsing/open-source-ios-apps",
+        "emacs-tw/awesome-emacs",
+        "ethereum/go-ethereum",
+        "iluwatar/java-design-patterns",
+        "jgm/pandoc",
+        "jlord/git-it-electron",
+        "junegunn/vim-plug",
+        "koalaman/shellcheck",
+        "major/MySQLTuner-perl",
+        "mhinz/vim-galore",
+        "neovim/neovim",
+        "pester/Pester",
+        "powershell/PowerShell",
+        "processone/ejabberd",
+        "purcell/emacs.d",
+        "purescript/purescript",
+        "rabbitmq/rabbitmq-server",
+        "redox-os/redox",
+        "rstudio/shiny",
+        "sjdy521/Mojo-Webqq",
+        "soulmachine/leetcode",
+        "square/retrofit",
+        "technomancy/leiningen",
+        "twitter/finagle",
+        "vim/vim",
+        "vinta/awesome-python",
+        "vsouza/awesome-ios"
+      ],
+      "heldout_projects": [
+        "FreeCodeCamp/freecodecamp",
+        "LightTable/LightTable",
+        "SwiftyJSON/SwiftyJSON",
+        "cplusplus/draft",
+        "jgthms/bulma",
+        "php/php-src",
+        "rails/rails",
+        "twitter/AnomalyDetection"
+      ],
+      "inner_selection_projects": [
+        "jgm/pandoc",
+        "purescript/purescript",
+        "soulmachine/leetcode",
+        "technomancy/leiningen",
+        "vim/vim",
+        "vsouza/awesome-ios"
+      ],
+      "tail_n": 10,
+      "inner_grid": [
+        {
+          "n": 1,
+          "char_f1": 0.0,
+          "exact_span": 0.0
+        },
+        {
+          "n": 2,
+          "char_f1": 0.0,
+          "exact_span": 0.0
+        },
+        {
+          "n": 3,
+          "char_f1": 0.03417441800709184,
+          "exact_span": 0.0
+        },
+        {
+          "n": 5,
+          "char_f1": 0.12948187806100409,
+          "exact_span": 0.0
+        },
+        {
+          "n": 8,
+          "char_f1": 0.2295533324327489,
+          "exact_span": 0.0
+        },
+        {
+          "n": 10,
+          "char_f1": 0.2844099818944564,
+          "exact_span": 0.0
+        },
+        {
+          "n": 15,
+          "char_f1": 0.24540038703593509,
+          "exact_span": 0.0
+        },
+        {
+          "n": 20,
+          "char_f1": 0.21907348935437135,
+          "exact_span": 0.0
+        },
+        {
+          "n": 30,
+          "char_f1": 0.1655463558317257,
+          "exact_span": 0.0
+        },
+        {
+          "n": 50,
+          "char_f1": 0.12038557693369195,
+          "exact_span": 0.0
+        },
+        {
+          "n": 80,
+          "char_f1": 0.09415932257236094,
+          "exact_span": 0.0
+        }
+      ],
+      "lr": {
+        "training_lines": 23501,
+        "positive_lines": 1125,
+        "vocabulary_size": 20743,
+        "solver_iterations": [
+          19
+        ]
+      }
+    },
+    {
+      "fold": 2,
+      "train_cases": 101,
+      "heldout_cases": 31,
+      "train_projects": [
+        "FreeCodeCamp/freecodecamp",
+        "LightTable/LightTable",
+        "ReactiveX/RxJava",
+        "SwiftyJSON/SwiftyJSON",
+        "cplusplus/draft",
+        "jgm/pandoc",
+        "jgthms/bulma",
+        "jlord/git-it-electron",
+        "junegunn/vim-plug",
+        "koalaman/shellcheck",
+        "major/MySQLTuner-perl",
+        "mhinz/vim-galore",
+        "neovim/neovim",
+        "pester/Pester",
+        "php/php-src",
+        "powershell/PowerShell",
+        "purcell/emacs.d",
+        "purescript/purescript",
+        "rabbitmq/rabbitmq-server",
+        "rails/rails",
+        "redox-os/redox",
+        "rstudio/shiny",
+        "sjdy521/Mojo-Webqq",
+        "soulmachine/leetcode",
+        "square/retrofit",
+        "technomancy/leiningen",
+        "twitter/AnomalyDetection",
+        "twitter/finagle",
+        "vinta/awesome-python",
+        "vsouza/awesome-ios"
+      ],
+      "heldout_projects": [
+        "Atom/atom",
+        "composer/composer",
+        "dkhamsing/open-source-ios-apps",
+        "emacs-tw/awesome-emacs",
+        "ethereum/go-ethereum",
+        "iluwatar/java-design-patterns",
+        "processone/ejabberd",
+        "vim/vim"
+      ],
+      "inner_selection_projects": [
+        "LightTable/LightTable",
+        "php/php-src",
+        "rails/rails",
+        "twitter/finagle",
+        "vinta/awesome-python",
+        "vsouza/awesome-ios"
+      ],
+      "tail_n": 50,
+      "inner_grid": [
+        {
+          "n": 1,
+          "char_f1": 0.0,
+          "exact_span": 0.0
+        },
+        {
+          "n": 2,
+          "char_f1": 0.06368159203980099,
+          "exact_span": 0.0
+        },
+        {
+          "n": 3,
+          "char_f1": 0.07310609026048924,
+          "exact_span": 0.0
+        },
+        {
+          "n": 5,
+          "char_f1": 0.06103716395238064,
+          "exact_span": 0.0
+        },
+        {
+          "n": 8,
+          "char_f1": 0.11648377112843557,
+          "exact_span": 0.0
+        },
+        {
+          "n": 10,
+          "char_f1": 0.1278473229927329,
+          "exact_span": 0.0
+        },
+        {
+          "n": 15,
+          "char_f1": 0.13363362162615092,
+          "exact_span": 0.0
+        },
+        {
+          "n": 20,
+          "char_f1": 0.14189665135413548,
+          "exact_span": 0.0
+        },
+        {
+          "n": 30,
+          "char_f1": 0.14189606884814457,
+          "exact_span": 0.0
+        },
+        {
+          "n": 50,
+          "char_f1": 0.14282078948880803,
+          "exact_span": 0.0
+        },
+        {
+          "n": 80,
+          "char_f1": 0.11484077148944587,
+          "exact_span": 0.0
+        }
+      ],
+      "lr": {
+        "training_lines": 21822,
+        "positive_lines": 1080,
+        "vocabulary_size": 17806,
+        "solver_iterations": [
+          19
+        ]
+      }
+    },
+    {
+      "fold": 3,
+      "train_cases": 112,
+      "heldout_cases": 20,
+      "train_projects": [
+        "Atom/atom",
+        "FreeCodeCamp/freecodecamp",
+        "LightTable/LightTable",
+        "ReactiveX/RxJava",
+        "SwiftyJSON/SwiftyJSON",
+        "composer/composer",
+        "cplusplus/draft",
+        "dkhamsing/open-source-ios-apps",
+        "emacs-tw/awesome-emacs",
+        "ethereum/go-ethereum",
+        "iluwatar/java-design-patterns",
+        "jgm/pandoc",
+        "jgthms/bulma",
+        "jlord/git-it-electron",
+        "koalaman/shellcheck",
+        "mhinz/vim-galore",
+        "neovim/neovim",
+        "php/php-src",
+        "powershell/PowerShell",
+        "processone/ejabberd",
+        "purcell/emacs.d",
+        "purescript/purescript",
+        "rails/rails",
+        "redox-os/redox",
+        "sjdy521/Mojo-Webqq",
+        "soulmachine/leetcode",
+        "square/retrofit",
+        "twitter/AnomalyDetection",
+        "twitter/finagle",
+        "vim/vim",
+        "vsouza/awesome-ios"
+      ],
+      "heldout_projects": [
+        "junegunn/vim-plug",
+        "major/MySQLTuner-perl",
+        "pester/Pester",
+        "rabbitmq/rabbitmq-server",
+        "rstudio/shiny",
+        "technomancy/leiningen",
+        "vinta/awesome-python"
+      ],
+      "inner_selection_projects": [
+        "composer/composer",
+        "dkhamsing/open-source-ios-apps",
+        "jgthms/bulma",
+        "sjdy521/Mojo-Webqq",
+        "twitter/AnomalyDetection",
+        "vim/vim"
+      ],
+      "tail_n": 20,
+      "inner_grid": [
+        {
+          "n": 1,
+          "char_f1": 0.0,
+          "exact_span": 0.0
+        },
+        {
+          "n": 2,
+          "char_f1": 0.01020408163265306,
+          "exact_span": 0.0
+        },
+        {
+          "n": 3,
+          "char_f1": 0.04009983002364425,
+          "exact_span": 0.0
+        },
+        {
+          "n": 5,
+          "char_f1": 0.08667101671269291,
+          "exact_span": 0.0
+        },
+        {
+          "n": 8,
+          "char_f1": 0.1219284157882191,
+          "exact_span": 0.0
+        },
+        {
+          "n": 10,
+          "char_f1": 0.13594654435279122,
+          "exact_span": 0.0
+        },
+        {
+          "n": 15,
+          "char_f1": 0.1709261148510464,
+          "exact_span": 0.0
+        },
+        {
+          "n": 20,
+          "char_f1": 0.20392193405273143,
+          "exact_span": 0.0
+        },
+        {
+          "n": 30,
+          "char_f1": 0.15833270462779106,
+          "exact_span": 0.0
+        },
+        {
+          "n": 50,
+          "char_f1": 0.10500695581721042,
+          "exact_span": 0.0
+        },
+        {
+          "n": 80,
+          "char_f1": 0.10302504319261137,
+          "exact_span": 0.0
+        }
+      ],
+      "lr": {
+        "training_lines": 24147,
+        "positive_lines": 1091,
+        "vocabulary_size": 21070,
+        "solver_iterations": [
+          27
+        ]
+      }
+    },
+    {
+      "fold": 4,
+      "train_cases": 108,
+      "heldout_cases": 24,
+      "train_projects": [
+        "Atom/atom",
+        "FreeCodeCamp/freecodecamp",
+        "LightTable/LightTable",
+        "SwiftyJSON/SwiftyJSON",
+        "composer/composer",
+        "cplusplus/draft",
+        "dkhamsing/open-source-ios-apps",
+        "emacs-tw/awesome-emacs",
+        "ethereum/go-ethereum",
+        "iluwatar/java-design-patterns",
+        "jgm/pandoc",
+        "jgthms/bulma",
+        "junegunn/vim-plug",
+        "major/MySQLTuner-perl",
+        "mhinz/vim-galore",
+        "neovim/neovim",
+        "pester/Pester",
+        "php/php-src",
+        "powershell/PowerShell",
+        "processone/ejabberd",
+        "purescript/purescript",
+        "rabbitmq/rabbitmq-server",
+        "rails/rails",
+        "redox-os/redox",
+        "rstudio/shiny",
+        "sjdy521/Mojo-Webqq",
+        "square/retrofit",
+        "technomancy/leiningen",
+        "twitter/AnomalyDetection",
+        "vim/vim",
+        "vinta/awesome-python"
+      ],
+      "heldout_projects": [
+        "ReactiveX/RxJava",
+        "jlord/git-it-electron",
+        "koalaman/shellcheck",
+        "purcell/emacs.d",
+        "soulmachine/leetcode",
+        "twitter/finagle",
+        "vsouza/awesome-ios"
+      ],
+      "inner_selection_projects": [
+        "SwiftyJSON/SwiftyJSON",
+        "dkhamsing/open-source-ios-apps",
+        "iluwatar/java-design-patterns",
+        "jgthms/bulma",
+        "mhinz/vim-galore",
+        "redox-os/redox"
+      ],
+      "tail_n": 5,
+      "inner_grid": [
+        {
+          "n": 1,
+          "char_f1": 0.0,
+          "exact_span": 0.0
+        },
+        {
+          "n": 2,
+          "char_f1": 0.011815252416756176,
+          "exact_span": 0.0
+        },
+        {
+          "n": 3,
+          "char_f1": 0.2615382384067166,
+          "exact_span": 0.0
+        },
+        {
+          "n": 5,
+          "char_f1": 0.29088646351603126,
+          "exact_span": 0.0
+        },
+        {
+          "n": 8,
+          "char_f1": 0.19584597215574373,
+          "exact_span": 0.0
+        },
+        {
+          "n": 10,
+          "char_f1": 0.16519815340226254,
+          "exact_span": 0.0
+        },
+        {
+          "n": 15,
+          "char_f1": 0.1192172621057676,
+          "exact_span": 0.0
+        },
+        {
+          "n": 20,
+          "char_f1": 0.14376737151713234,
+          "exact_span": 0.0
+        },
+        {
+          "n": 30,
+          "char_f1": 0.12189982466492777,
+          "exact_span": 0.0
+        },
+        {
+          "n": 50,
+          "char_f1": 0.10290209520669116,
+          "exact_span": 0.0
+        },
+        {
+          "n": 80,
+          "char_f1": 0.09254806677948871,
+          "exact_span": 0.0
+        }
+      ],
+      "lr": {
+        "training_lines": 23725,
+        "positive_lines": 1017,
+        "vocabulary_size": 20861,
+        "solver_iterations": [
+          15
+        ]
+      }
+    }
+  ],
+  "project_fold_map": {
+    "jgm/pandoc": 0,
+    "twitter/AnomalyDetection": 1,
+    "iluwatar/java-design-patterns": 2,
+    "technomancy/leiningen": 3,
+    "twitter/finagle": 4,
+    "sjdy521/Mojo-Webqq": 0,
+    "jgthms/bulma": 1,
+    "composer/composer": 2,
+    "rabbitmq/rabbitmq-server": 3,
+    "soulmachine/leetcode": 4,
+    "redox-os/redox": 0,
+    "SwiftyJSON/SwiftyJSON": 1,
+    "ethereum/go-ethereum": 2,
+    "pester/Pester": 3,
+    "ReactiveX/RxJava": 4,
+    "purescript/purescript": 0,
+    "php/php-src": 1,
+    "processone/ejabberd": 2,
+    "major/MySQLTuner-perl": 3,
+    "vsouza/awesome-ios": 4,
+    "square/retrofit": 0,
+    "rails/rails": 1,
+    "Atom/atom": 2,
+    "vinta/awesome-python": 3,
+    "jlord/git-it-electron": 4,
+    "neovim/neovim": 0,
+    "LightTable/LightTable": 1,
+    "vim/vim": 2,
+    "rstudio/shiny": 3,
+    "purcell/emacs.d": 4,
+    "powershell/PowerShell": 0,
+    "cplusplus/draft": 1,
+    "emacs-tw/awesome-emacs": 2,
+    "junegunn/vim-plug": 3,
+    "koalaman/shellcheck": 4,
+    "mhinz/vim-galore": 0,
+    "FreeCodeCamp/freecodecamp": 1,
+    "dkhamsing/open-source-ios-apps": 2
+  },
+  "results": {
+    "val": {
+      "first_error_line": {
+        "n": 20,
+        "projects": 6,
+        "bootstrap_draws": 10000,
+        "bootstrap_unit": "project",
+        "status": "exploratory_never_demonstrated",
+        "exact_span": {
+          "mean": 0.0,
+          "project_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "char_f1": {
+          "mean": 0.26125221927981873,
+          "project_bootstrap_95": [
+            0.0,
+            0.5056131707458604
+          ]
+        },
+        "gold_contained": {
+          "mean": 0.0,
+          "project_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "by_project": {
+          "FreeCodeCamp/freecodecamp": {
+            "n": 2,
+            "exact_span": 0.0,
+            "char_f1": 0.0,
+            "gold_contained": 0.0
+          },
+          "SwiftyJSON/SwiftyJSON": {
+            "n": 1,
+            "exact_span": 0.0,
+            "char_f1": 0.0,
+            "gold_contained": 0.0
+          },
+          "php/php-src": {
+            "n": 3,
+            "exact_span": 0.0,
+            "char_f1": 0.0,
+            "gold_contained": 0.0
+          },
+          "redox-os/redox": {
+            "n": 4,
+            "exact_span": 0.0,
+            "char_f1": 0.1266845086033278,
+            "gold_contained": 0.0
+          },
+          "sjdy521/Mojo-Webqq": {
+            "n": 7,
+            "exact_span": 0.0,
+            "char_f1": 0.6740437644547234,
+            "gold_contained": 0.0
+          },
+          "vim/vim": {
+            "n": 3,
+            "exact_span": 0.0,
+            "char_f1": 0.0,
+            "gold_contained": 0.0
+          }
+        }
+      },
+      "oracle_line_envelope": {
+        "n": 20,
+        "projects": 6,
+        "bootstrap_draws": 10000,
+        "bootstrap_unit": "project",
+        "status": "exploratory_never_demonstrated",
+        "exact_span": {
+          "mean": 0.6,
+          "project_bootstrap_95": [
+            0.06666666666666667,
+            0.92
+          ]
+        },
+        "char_f1": {
+          "mean": 0.9991960333173298,
+          "project_bootstrap_95": [
+            0.9979561228504124,
+            0.9998894530547282
+          ]
+        },
+        "gold_contained": {
+          "mean": 1.0,
+          "project_bootstrap_95": [
+            1.0,
+            1.0
+          ]
+        },
+        "by_project": {
+          "FreeCodeCamp/freecodecamp": {
+            "n": 2,
+            "exact_span": 0.0,
+            "char_f1": 0.9967387659289068,
+            "gold_contained": 1.0
+          },
+          "SwiftyJSON/SwiftyJSON": {
+            "n": 1,
+            "exact_span": 1.0,
+            "char_f1": 1.0,
+            "gold_contained": 1.0
+          },
+          "php/php-src": {
+            "n": 3,
+            "exact_span": 0.0,
+            "char_f1": 0.9977724516886163,
+            "gold_contained": 1.0
+          },
+          "redox-os/redox": {
+            "n": 4,
+            "exact_span": 1.0,
+            "char_f1": 1.0,
+            "gold_contained": 1.0
+          },
+          "sjdy521/Mojo-Webqq": {
+            "n": 7,
+            "exact_span": 1.0,
+            "char_f1": 1.0,
+            "gold_contained": 1.0
+          },
+          "vim/vim": {
+            "n": 3,
+            "exact_span": 0.0,
+            "char_f1": 0.9990419264743114,
+            "gold_contained": 1.0
+          }
+        }
+      },
+      "tail_N_selected_on_val": {
+        "n": 20,
+        "projects": 6,
+        "bootstrap_draws": 10000,
+        "bootstrap_unit": "project",
+        "status": "exploratory_never_demonstrated",
+        "exact_span": {
+          "mean": 0.0,
+          "project_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "char_f1": {
+          "mean": 0.14551915177431823,
+          "project_bootstrap_95": [
+            0.05386912388710514,
+            0.23531266269911688
+          ]
+        },
+        "gold_contained": {
+          "mean": 0.65,
+          "project_bootstrap_95": [
+            0.13333333333333333,
+            0.96
+          ]
+        },
+        "by_project": {
+          "FreeCodeCamp/freecodecamp": {
+            "n": 2,
+            "exact_span": 0.0,
+            "char_f1": 0.39227874195439616,
+            "gold_contained": 0.5
+          },
+          "SwiftyJSON/SwiftyJSON": {
+            "n": 1,
+            "exact_span": 0.0,
+            "char_f1": 0.12279909706546276,
+            "gold_contained": 1.0
+          },
+          "php/php-src": {
+            "n": 3,
+            "exact_span": 0.0,
+            "char_f1": 0.0,
+            "gold_contained": 0.0
+          },
+          "redox-os/redox": {
+            "n": 4,
+            "exact_span": 0.0,
+            "char_f1": 0.2044764322489491,
+            "gold_contained": 1.0
+          },
+          "sjdy521/Mojo-Webqq": {
+            "n": 7,
+            "exact_span": 0.0,
+            "char_f1": 0.16930296078804472,
+            "gold_contained": 1.0
+          },
+          "vim/vim": {
+            "n": 3,
+            "exact_span": 0.0,
+            "char_f1": 0.0,
+            "gold_contained": 0.0
+          }
+        }
+      },
+      "tfidf_logistic_lines": {
+        "n": 20,
+        "projects": 6,
+        "bootstrap_draws": 10000,
+        "bootstrap_unit": "project",
+        "status": "exploratory_never_demonstrated",
+        "exact_span": {
+          "mean": 0.15,
+          "project_bootstrap_95": [
+            0.0,
+            0.47368421052631576
+          ]
+        },
+        "char_f1": {
+          "mean": 0.5070093238181649,
+          "project_bootstrap_95": [
+            0.15687605382149214,
+            0.7265341305645027
+          ]
+        },
+        "gold_contained": {
+          "mean": 0.15,
+          "project_bootstrap_95": [
+            0.0,
+            0.47368421052631576
+          ]
+        },
+        "by_project": {
+          "FreeCodeCamp/freecodecamp": {
+            "n": 2,
+            "exact_span": 0.0,
+            "char_f1": 0.4106029106029106,
+            "gold_contained": 0.0
+          },
+          "SwiftyJSON/SwiftyJSON": {
+            "n": 1,
+            "exact_span": 0.0,
+            "char_f1": 0.0,
+            "gold_contained": 0.0
+          },
+          "php/php-src": {
+            "n": 3,
+            "exact_span": 0.0,
+            "char_f1": 0.3016740433537895,
+            "gold_contained": 0.0
+          },
+          "redox-os/redox": {
+            "n": 4,
+            "exact_span": 0.75,
+            "char_f1": 0.9239130434782609,
+            "gold_contained": 0.75
+          },
+          "sjdy521/Mojo-Webqq": {
+            "n": 7,
+            "exact_span": 0.0,
+            "char_f1": 0.6740437644547234,
+            "gold_contained": 0.0
+          },
+          "vim/vim": {
+            "n": 3,
+            "exact_span": 0.0,
+            "char_f1": 0.0,
+            "gold_contained": 0.0
+          }
+        }
+      }
+    },
+    "cv_oof": {
+      "first_error_line": {
+        "n": 132,
+        "projects": 38,
+        "bootstrap_draws": 10000,
+        "bootstrap_unit": "project",
+        "status": "exploratory_never_demonstrated",
+        "exact_span": {
+          "mean": 0.0,
+          "project_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "char_f1": {
+          "mean": 0.09556272211186921,
+          "project_bootstrap_95": [
+            0.026968104362829964,
+            0.1811411364109327
+          ]
+        },
+        "gold_contained": {
+          "mean": 0.0,
+          "project_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "by_project": {
+          "Atom/atom": {
+            "n": 6,
+            "exact_span": 0.0,
+            "char_f1": 0.29450259284679325,
+            "gold_contained": 0.0
+          },
+          "FreeCodeCamp/freecodecamp": {
+            "n": 2,
+            "exact_span": 0.0,
+            "char_f1": 0.0,
+            "gold_contained": 0.0
+          },
+          "LightTable/LightTable": {
+            "n": 4,
+            "exact_span": 0.0,
+            "char_f1": 0.0,
+            "gold_contained": 0.0
+          },
+          "ReactiveX/RxJava": {
+            "n": 1,
+            "exact_span": 0.0,
+            "char_f1": 0.0,
+            "gold_contained": 0.0
+          },
+          "SwiftyJSON/SwiftyJSON": {
+            "n": 1,
+            "exact_span": 0.0,
+            "char_f1": 0.0,
+            "gold_contained": 0.0
+          },
+          "composer/composer": {
+            "n": 3,
+            "exact_span": 0.0,
+            "char_f1": 0.16448326055312953,
+            "gold_contained": 0.0
+          },
+          "cplusplus/draft": {
+            "n": 7,
+            "exact_span": 0.0,
+            "char_f1": 0.0,
+            "gold_contained": 0.0
+          },
+          "dkhamsing/open-source-ios-apps": {
+            "n": 5,
+            "exact_span": 0.0,
+            "char_f1": 0.0,
+            "gold_contained": 0.0
+          },
+          "emacs-tw/awesome-emacs": {
+            "n": 3,
+            "exact_span": 0.0,
+            "char_f1": 0.0,
+            "gold_contained": 0.0
+          },
+          "ethereum/go-ethereum": {
+            "n": 4,
+            "exact_span": 0.0,
+            "char_f1": 0.5551353226925746,
+            "gold_contained": 0.0
+          },
+          "iluwatar/java-design-patterns": {
+            "n": 2,
+            "exact_span": 0.0,
+            "char_f1": 0.1317365269461078,
+            "gold_contained": 0.0
+          },
+          "jgm/pandoc": {
+            "n": 5,
+            "exact_span": 0.0,
+            "char_f1": 0.0,
+            "gold_contained": 0.0
+          },
+          "jgthms/bulma": {
+            "n": 1,
+            "exact_span": 0.0,
+            "char_f1": 0.6702127659574468,
+            "gold_contained": 0.0
+          },
+          "jlord/git-it-electron": {
+            "n": 1,
+            "exact_span": 0.0,
+            "char_f1": 0.0,
+            "gold_contained": 0.0
+          },
+          "junegunn/vim-plug": {
+            "n": 3,
+            "exact_span": 0.0,
+            "char_f1": 0.0,
+            "gold_contained": 0.0
+          },
+          "koalaman/shellcheck": {
+            "n": 5,
+            "exact_span": 0.0,
+            "char_f1": 0.35523904259760763,
+            "gold_contained": 0.0
+          },
+          "major/MySQLTuner-perl": {
+            "n": 1,
+            "exact_span": 0.0,
+            "char_f1": 0.0,
+            "gold_contained": 0.0
+          },
+          "mhinz/vim-galore": {
+            "n": 6,
+            "exact_span": 0.0,
+            "char_f1": 0.0,
+            "gold_contained": 0.0
+          },
+          "neovim/neovim": {
+            "n": 3,
+            "exact_span": 0.0,
+            "char_f1": 0.0,
+            "gold_contained": 0.0
+          },
+          "pester/Pester": {
+            "n": 2,
+            "exact_span": 0.0,
+            "char_f1": 0.0,
+            "gold_contained": 0.0
+          },
+          "php/php-src": {
+            "n": 3,
+            "exact_span": 0.0,
+            "char_f1": 0.0,
+            "gold_contained": 0.0
+          },
+          "powershell/PowerShell": {
+            "n": 4,
+            "exact_span": 0.0,
+            "char_f1": 0.0,
+            "gold_contained": 0.0
+          },
+          "processone/ejabberd": {
+            "n": 5,
+            "exact_span": 0.0,
+            "char_f1": 0.0,
+            "gold_contained": 0.0
+          },
+          "purcell/emacs.d": {
+            "n": 7,
+            "exact_span": 0.0,
+            "char_f1": 0.0,
+            "gold_contained": 0.0
+          },
+          "purescript/purescript": {
+            "n": 3,
+            "exact_span": 0.0,
+            "char_f1": 0.0,
+            "gold_contained": 0.0
+          },
+          "rabbitmq/rabbitmq-server": {
+            "n": 2,
+            "exact_span": 0.0,
+            "char_f1": 0.0,
+            "gold_contained": 0.0
+          },
+          "rails/rails": {
+            "n": 3,
+            "exact_span": 0.0,
+            "char_f1": 0.008547008547008546,
+            "gold_contained": 0.0
+          },
+          "redox-os/redox": {
+            "n": 4,
+            "exact_span": 0.0,
+            "char_f1": 0.1266845086033278,
+            "gold_contained": 0.0
+          },
+          "rstudio/shiny": {
+            "n": 7,
+            "exact_span": 0.0,
+            "char_f1": 0.0,
+            "gold_contained": 0.0
+          },
+          "sjdy521/Mojo-Webqq": {
+            "n": 7,
+            "exact_span": 0.0,
+            "char_f1": 0.6740437644547234,
+            "gold_contained": 0.0
+          },
+          "soulmachine/leetcode": {
+            "n": 6,
+            "exact_span": 0.0,
+            "char_f1": 0.0,
+            "gold_contained": 0.0
+          },
+          "square/retrofit": {
+            "n": 1,
+            "exact_span": 0.0,
+            "char_f1": 0.0,
+            "gold_contained": 0.0
+          },
+          "technomancy/leiningen": {
+            "n": 4,
+            "exact_span": 0.0,
+            "char_f1": 0.04317656129529684,
+            "gold_contained": 0.0
+          },
+          "twitter/AnomalyDetection": {
+            "n": 3,
+            "exact_span": 0.0,
+            "char_f1": 0.0,
+            "gold_contained": 0.0
+          },
+          "twitter/finagle": {
+            "n": 3,
+            "exact_span": 0.0,
+            "char_f1": 0.0,
+            "gold_contained": 0.0
+          },
+          "vim/vim": {
+            "n": 3,
+            "exact_span": 0.0,
+            "char_f1": 0.0,
+            "gold_contained": 0.0
+          },
+          "vinta/awesome-python": {
+            "n": 1,
+            "exact_span": 0.0,
+            "char_f1": 0.0,
+            "gold_contained": 0.0
+          },
+          "vsouza/awesome-ios": {
+            "n": 1,
+            "exact_span": 0.0,
+            "char_f1": 0.0,
+            "gold_contained": 0.0
+          }
+        }
+      },
+      "oracle_line_envelope": {
+        "n": 132,
+        "projects": 38,
+        "bootstrap_draws": 10000,
+        "bootstrap_unit": "project",
+        "status": "exploratory_never_demonstrated",
+        "exact_span": {
+          "mean": 0.7196969696969697,
+          "project_bootstrap_95": [
+            0.5872979467016165,
+            0.8421052631578947
+          ]
+        },
+        "char_f1": {
+          "mean": 0.9946103081376108,
+          "project_bootstrap_95": [
+            0.9868198260498553,
+            0.9994269685159634
+          ]
+        },
+        "gold_contained": {
+          "mean": 1.0,
+          "project_bootstrap_95": [
+            1.0,
+            1.0
+          ]
+        },
+        "by_project": {
+          "Atom/atom": {
+            "n": 6,
+            "exact_span": 0.5,
+            "char_f1": 0.9977912186379928,
+            "gold_contained": 1.0
+          },
+          "FreeCodeCamp/freecodecamp": {
+            "n": 2,
+            "exact_span": 0.0,
+            "char_f1": 0.9967387659289068,
+            "gold_contained": 1.0
+          },
+          "LightTable/LightTable": {
+            "n": 4,
+            "exact_span": 1.0,
+            "char_f1": 1.0,
+            "gold_contained": 1.0
+          },
+          "ReactiveX/RxJava": {
+            "n": 1,
+            "exact_span": 1.0,
+            "char_f1": 1.0,
+            "gold_contained": 1.0
+          },
+          "SwiftyJSON/SwiftyJSON": {
+            "n": 1,
+            "exact_span": 1.0,
+            "char_f1": 1.0,
+            "gold_contained": 1.0
+          },
+          "composer/composer": {
+            "n": 3,
+            "exact_span": 0.6666666666666666,
+            "char_f1": 0.9980676328502415,
+            "gold_contained": 1.0
+          },
+          "cplusplus/draft": {
+            "n": 7,
+            "exact_span": 1.0,
+            "char_f1": 1.0,
+            "gold_contained": 1.0
+          },
+          "dkhamsing/open-source-ios-apps": {
+            "n": 5,
+            "exact_span": 1.0,
+            "char_f1": 1.0,
+            "gold_contained": 1.0
+          },
+          "emacs-tw/awesome-emacs": {
+            "n": 3,
+            "exact_span": 1.0,
+            "char_f1": 1.0,
+            "gold_contained": 1.0
+          },
+          "ethereum/go-ethereum": {
+            "n": 4,
+            "exact_span": 0.75,
+            "char_f1": 0.9976744186046511,
+            "gold_contained": 1.0
+          },
+          "iluwatar/java-design-patterns": {
+            "n": 2,
+            "exact_span": 1.0,
+            "char_f1": 1.0,
+            "gold_contained": 1.0
+          },
+          "jgm/pandoc": {
+            "n": 5,
+            "exact_span": 0.8,
+            "char_f1": 0.9982905982905983,
+            "gold_contained": 1.0
+          },
+          "jgthms/bulma": {
+            "n": 1,
+            "exact_span": 1.0,
+            "char_f1": 1.0,
+            "gold_contained": 1.0
+          },
+          "jlord/git-it-electron": {
+            "n": 1,
+            "exact_span": 1.0,
+            "char_f1": 1.0,
+            "gold_contained": 1.0
+          },
+          "junegunn/vim-plug": {
+            "n": 3,
+            "exact_span": 0.0,
+            "char_f1": 0.8764044943820225,
+            "gold_contained": 1.0
+          },
+          "koalaman/shellcheck": {
+            "n": 5,
+            "exact_span": 1.0,
+            "char_f1": 1.0,
+            "gold_contained": 1.0
+          },
+          "major/MySQLTuner-perl": {
+            "n": 1,
+            "exact_span": 1.0,
+            "char_f1": 1.0,
+            "gold_contained": 1.0
+          },
+          "mhinz/vim-galore": {
+            "n": 6,
+            "exact_span": 1.0,
+            "char_f1": 1.0,
+            "gold_contained": 1.0
+          },
+          "neovim/neovim": {
+            "n": 3,
+            "exact_span": 0.0,
+            "char_f1": 0.9993778632430294,
+            "gold_contained": 1.0
+          },
+          "pester/Pester": {
+            "n": 2,
+            "exact_span": 0.0,
+            "char_f1": 0.9863157894736843,
+            "gold_contained": 1.0
+          },
+          "php/php-src": {
+            "n": 3,
+            "exact_span": 0.0,
+            "char_f1": 0.9977724516886163,
+            "gold_contained": 1.0
+          },
+          "powershell/PowerShell": {
+            "n": 4,
+            "exact_span": 1.0,
+            "char_f1": 1.0,
+            "gold_contained": 1.0
+          },
+          "processone/ejabberd": {
+            "n": 5,
+            "exact_span": 1.0,
+            "char_f1": 1.0,
+            "gold_contained": 1.0
+          },
+          "purcell/emacs.d": {
+            "n": 7,
+            "exact_span": 0.14285714285714285,
+            "char_f1": 0.9998856306540781,
+            "gold_contained": 1.0
+          },
+          "purescript/purescript": {
+            "n": 3,
+            "exact_span": 0.3333333333333333,
+            "char_f1": 0.9199999999999999,
+            "gold_contained": 1.0
+          },
+          "rabbitmq/rabbitmq-server": {
+            "n": 2,
+            "exact_span": 1.0,
+            "char_f1": 1.0,
+            "gold_contained": 1.0
+          },
+          "rails/rails": {
+            "n": 3,
+            "exact_span": 0.6666666666666666,
+            "char_f1": 0.9982363315696648,
+            "gold_contained": 1.0
+          },
+          "redox-os/redox": {
+            "n": 4,
+            "exact_span": 1.0,
+            "char_f1": 1.0,
+            "gold_contained": 1.0
+          },
+          "rstudio/shiny": {
+            "n": 7,
+            "exact_span": 0.42857142857142855,
+            "char_f1": 0.9987831304869523,
+            "gold_contained": 1.0
+          },
+          "sjdy521/Mojo-Webqq": {
+            "n": 7,
+            "exact_span": 1.0,
+            "char_f1": 1.0,
+            "gold_contained": 1.0
+          },
+          "soulmachine/leetcode": {
+            "n": 6,
+            "exact_span": 1.0,
+            "char_f1": 1.0,
+            "gold_contained": 1.0
+          },
+          "square/retrofit": {
+            "n": 1,
+            "exact_span": 1.0,
+            "char_f1": 1.0,
+            "gold_contained": 1.0
+          },
+          "technomancy/leiningen": {
+            "n": 4,
+            "exact_span": 1.0,
+            "char_f1": 1.0,
+            "gold_contained": 1.0
+          },
+          "twitter/AnomalyDetection": {
+            "n": 3,
+            "exact_span": 0.3333333333333333,
+            "char_f1": 0.9987233856830069,
+            "gold_contained": 1.0
+          },
+          "twitter/finagle": {
+            "n": 3,
+            "exact_span": 1.0,
+            "char_f1": 1.0,
+            "gold_contained": 1.0
+          },
+          "vim/vim": {
+            "n": 3,
+            "exact_span": 0.0,
+            "char_f1": 0.9990419264743114,
+            "gold_contained": 1.0
+          },
+          "vinta/awesome-python": {
+            "n": 1,
+            "exact_span": 1.0,
+            "char_f1": 1.0,
+            "gold_contained": 1.0
+          },
+          "vsouza/awesome-ios": {
+            "n": 1,
+            "exact_span": 1.0,
+            "char_f1": 1.0,
+            "gold_contained": 1.0
+          }
+        }
+      },
+      "tail_N_selected_inner_projects": {
+        "n": 132,
+        "projects": 38,
+        "bootstrap_draws": 10000,
+        "bootstrap_unit": "project",
+        "status": "exploratory_never_demonstrated",
+        "exact_span": {
+          "mean": 0.0,
+          "project_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "char_f1": {
+          "mean": 0.14493092806842062,
+          "project_bootstrap_95": [
+            0.0986559357906754,
+            0.19731108112133036
+          ]
+        },
+        "gold_contained": {
+          "mean": 0.48484848484848486,
+          "project_bootstrap_95": [
+            0.341265227021041,
+            0.6230797101449275
+          ]
+        },
+        "by_project": {
+          "Atom/atom": {
+            "n": 6,
+            "exact_span": 0.0,
+            "char_f1": 0.2532325241223179,
+            "gold_contained": 1.0
+          },
+          "FreeCodeCamp/freecodecamp": {
+            "n": 2,
+            "exact_span": 0.0,
+            "char_f1": 0.0,
+            "gold_contained": 0.0
+          },
+          "LightTable/LightTable": {
+            "n": 4,
+            "exact_span": 0.0,
+            "char_f1": 0.28962467775438716,
+            "gold_contained": 1.0
+          },
+          "ReactiveX/RxJava": {
+            "n": 1,
+            "exact_span": 0.0,
+            "char_f1": 0.0,
+            "gold_contained": 0.0
+          },
+          "SwiftyJSON/SwiftyJSON": {
+            "n": 1,
+            "exact_span": 0.0,
+            "char_f1": 0.39766081871345027,
+            "gold_contained": 1.0
+          },
+          "composer/composer": {
+            "n": 3,
+            "exact_span": 0.0,
+            "char_f1": 0.14481671890053346,
+            "gold_contained": 1.0
+          },
+          "cplusplus/draft": {
+            "n": 7,
+            "exact_span": 0.0,
+            "char_f1": 0.11074098757871297,
+            "gold_contained": 0.42857142857142855
+          },
+          "dkhamsing/open-source-ios-apps": {
+            "n": 5,
+            "exact_span": 0.0,
+            "char_f1": 0.03979141596470116,
+            "gold_contained": 0.0
+          },
+          "emacs-tw/awesome-emacs": {
+            "n": 3,
+            "exact_span": 0.0,
+            "char_f1": 0.0,
+            "gold_contained": 0.0
+          },
+          "ethereum/go-ethereum": {
+            "n": 4,
+            "exact_span": 0.0,
+            "char_f1": 0.0272797131147541,
+            "gold_contained": 0.25
+          },
+          "iluwatar/java-design-patterns": {
+            "n": 2,
+            "exact_span": 0.0,
+            "char_f1": 0.30464583089187575,
+            "gold_contained": 1.0
+          },
+          "jgm/pandoc": {
+            "n": 5,
+            "exact_span": 0.0,
+            "char_f1": 0.0876533619339541,
+            "gold_contained": 0.6
+          },
+          "jgthms/bulma": {
+            "n": 1,
+            "exact_span": 0.0,
+            "char_f1": 0.764525993883792,
+            "gold_contained": 1.0
+          },
+          "jlord/git-it-electron": {
+            "n": 1,
+            "exact_span": 0.0,
+            "char_f1": 0.0,
+            "gold_contained": 0.0
+          },
+          "junegunn/vim-plug": {
+            "n": 3,
+            "exact_span": 0.0,
+            "char_f1": 0.08677875092614519,
+            "gold_contained": 1.0
+          },
+          "koalaman/shellcheck": {
+            "n": 5,
+            "exact_span": 0.0,
+            "char_f1": 0.0,
+            "gold_contained": 0.0
+          },
+          "major/MySQLTuner-perl": {
+            "n": 1,
+            "exact_span": 0.0,
+            "char_f1": 0.13249211356466878,
+            "gold_contained": 1.0
+          },
+          "mhinz/vim-galore": {
+            "n": 6,
+            "exact_span": 0.0,
+            "char_f1": 0.05604730886075141,
+            "gold_contained": 1.0
+          },
+          "neovim/neovim": {
+            "n": 3,
+            "exact_span": 0.0,
+            "char_f1": 0.5245991131395423,
+            "gold_contained": 0.0
+          },
+          "pester/Pester": {
+            "n": 2,
+            "exact_span": 0.0,
+            "char_f1": 0.0,
+            "gold_contained": 0.0
+          },
+          "php/php-src": {
+            "n": 3,
+            "exact_span": 0.0,
+            "char_f1": 0.0,
+            "gold_contained": 0.0
+          },
+          "powershell/PowerShell": {
+            "n": 4,
+            "exact_span": 0.0,
+            "char_f1": 0.11922140243387766,
+            "gold_contained": 0.5
+          },
+          "processone/ejabberd": {
+            "n": 5,
+            "exact_span": 0.0,
+            "char_f1": 0.06772857011480722,
+            "gold_contained": 0.2
+          },
+          "purcell/emacs.d": {
+            "n": 7,
+            "exact_span": 0.0,
+            "char_f1": 0.10354728012920866,
+            "gold_contained": 0.14285714285714285
+          },
+          "purescript/purescript": {
+            "n": 3,
+            "exact_span": 0.0,
+            "char_f1": 0.023826026289801974,
+            "gold_contained": 1.0
+          },
+          "rabbitmq/rabbitmq-server": {
+            "n": 2,
+            "exact_span": 0.0,
+            "char_f1": 0.0,
+            "gold_contained": 0.0
+          },
+          "rails/rails": {
+            "n": 3,
+            "exact_span": 0.0,
+            "char_f1": 0.04772784970804773,
+            "gold_contained": 0.3333333333333333
+          },
+          "redox-os/redox": {
+            "n": 4,
+            "exact_span": 0.0,
+            "char_f1": 0.12500416131598183,
+            "gold_contained": 1.0
+          },
+          "rstudio/shiny": {
+            "n": 7,
+            "exact_span": 0.0,
+            "char_f1": 0.20849172895621132,
+            "gold_contained": 0.42857142857142855
+          },
+          "sjdy521/Mojo-Webqq": {
+            "n": 7,
+            "exact_span": 0.0,
+            "char_f1": 0.08774298550461797,
+            "gold_contained": 1.0
+          },
+          "soulmachine/leetcode": {
+            "n": 6,
+            "exact_span": 0.0,
+            "char_f1": 0.2884605944361462,
+            "gold_contained": 0.5
+          },
+          "square/retrofit": {
+            "n": 1,
+            "exact_span": 0.0,
+            "char_f1": 0.15532879818594103,
+            "gold_contained": 0.0
+          },
+          "technomancy/leiningen": {
+            "n": 4,
+            "exact_span": 0.0,
+            "char_f1": 0.5649550553312773,
+            "gold_contained": 1.0
+          },
+          "twitter/AnomalyDetection": {
+            "n": 3,
+            "exact_span": 0.0,
+            "char_f1": 0.49073392283115863,
+            "gold_contained": 0.3333333333333333
+          },
+          "twitter/finagle": {
+            "n": 3,
+            "exact_span": 0.0,
+            "char_f1": 0.0,
+            "gold_contained": 0.0
+          },
+          "vim/vim": {
+            "n": 3,
+            "exact_span": 0.0,
+            "char_f1": 0.0,
+            "gold_contained": 0.0
+          },
+          "vinta/awesome-python": {
+            "n": 1,
+            "exact_span": 0.0,
+            "char_f1": 0.475825753949258,
+            "gold_contained": 0.0
+          },
+          "vsouza/awesome-ios": {
+            "n": 1,
+            "exact_span": 0.0,
+            "char_f1": 0.0,
+            "gold_contained": 0.0
+          }
+        }
+      },
+      "tfidf_logistic_lines": {
+        "n": 132,
+        "projects": 38,
+        "bootstrap_draws": 10000,
+        "bootstrap_unit": "project",
+        "status": "exploratory_never_demonstrated",
+        "exact_span": {
+          "mean": 0.14393939393939395,
+          "project_bootstrap_95": [
+            0.051470588235294115,
+            0.26119402985074625
+          ]
+        },
+        "char_f1": {
+          "mean": 0.2502561164614848,
+          "project_bootstrap_95": [
+            0.14825842905923114,
+            0.3698590482770818
+          ]
+        },
+        "gold_contained": {
+          "mean": 0.14393939393939395,
+          "project_bootstrap_95": [
+            0.051470588235294115,
+            0.26119402985074625
+          ]
+        },
+        "by_project": {
+          "Atom/atom": {
+            "n": 6,
+            "exact_span": 0.0,
+            "char_f1": 0.06518817204301075,
+            "gold_contained": 0.0
+          },
+          "FreeCodeCamp/freecodecamp": {
+            "n": 2,
+            "exact_span": 0.0,
+            "char_f1": 0.4106029106029106,
+            "gold_contained": 0.0
+          },
+          "LightTable/LightTable": {
+            "n": 4,
+            "exact_span": 0.75,
+            "char_f1": 0.75,
+            "gold_contained": 0.75
+          },
+          "ReactiveX/RxJava": {
+            "n": 1,
+            "exact_span": 0.0,
+            "char_f1": 0.8641221374045801,
+            "gold_contained": 0.0
+          },
+          "SwiftyJSON/SwiftyJSON": {
+            "n": 1,
+            "exact_span": 0.0,
+            "char_f1": 0.0,
+            "gold_contained": 0.0
+          },
+          "composer/composer": {
+            "n": 3,
+            "exact_span": 0.3333333333333333,
+            "char_f1": 0.4978165938864629,
+            "gold_contained": 0.3333333333333333
+          },
+          "cplusplus/draft": {
+            "n": 7,
+            "exact_span": 0.0,
+            "char_f1": 0.0,
+            "gold_contained": 0.0
+          },
+          "dkhamsing/open-source-ios-apps": {
+            "n": 5,
+            "exact_span": 0.0,
+            "char_f1": 0.24829309039596517,
+            "gold_contained": 0.0
+          },
+          "emacs-tw/awesome-emacs": {
+            "n": 3,
+            "exact_span": 0.0,
+            "char_f1": 0.0,
+            "gold_contained": 0.0
+          },
+          "ethereum/go-ethereum": {
+            "n": 4,
+            "exact_span": 0.0,
+            "char_f1": 0.14917127071823205,
+            "gold_contained": 0.0
+          },
+          "iluwatar/java-design-patterns": {
+            "n": 2,
+            "exact_span": 0.0,
+            "char_f1": 0.0,
+            "gold_contained": 0.0
+          },
+          "jgm/pandoc": {
+            "n": 5,
+            "exact_span": 0.0,
+            "char_f1": 0.08498168498168499,
+            "gold_contained": 0.0
+          },
+          "jgthms/bulma": {
+            "n": 1,
+            "exact_span": 1.0,
+            "char_f1": 1.0,
+            "gold_contained": 1.0
+          },
+          "jlord/git-it-electron": {
+            "n": 1,
+            "exact_span": 0.0,
+            "char_f1": 0.0,
+            "gold_contained": 0.0
+          },
+          "junegunn/vim-plug": {
+            "n": 3,
+            "exact_span": 0.0,
+            "char_f1": 0.0,
+            "gold_contained": 0.0
+          },
+          "koalaman/shellcheck": {
+            "n": 5,
+            "exact_span": 0.0,
+            "char_f1": 0.015294117647058824,
+            "gold_contained": 0.0
+          },
+          "major/MySQLTuner-perl": {
+            "n": 1,
+            "exact_span": 1.0,
+            "char_f1": 1.0,
+            "gold_contained": 1.0
+          },
+          "mhinz/vim-galore": {
+            "n": 6,
+            "exact_span": 1.0,
+            "char_f1": 1.0,
+            "gold_contained": 1.0
+          },
+          "neovim/neovim": {
+            "n": 3,
+            "exact_span": 0.0,
+            "char_f1": 0.0,
+            "gold_contained": 0.0
+          },
+          "pester/Pester": {
+            "n": 2,
+            "exact_span": 0.0,
+            "char_f1": 0.030020703933747412,
+            "gold_contained": 0.0
+          },
+          "php/php-src": {
+            "n": 3,
+            "exact_span": 0.0,
+            "char_f1": 0.3016740433537895,
+            "gold_contained": 0.0
+          },
+          "powershell/PowerShell": {
+            "n": 4,
+            "exact_span": 0.0,
+            "char_f1": 0.0,
+            "gold_contained": 0.0
+          },
+          "processone/ejabberd": {
+            "n": 5,
+            "exact_span": 0.0,
+            "char_f1": 0.23306401739581464,
+            "gold_contained": 0.0
+          },
+          "purcell/emacs.d": {
+            "n": 7,
+            "exact_span": 0.14285714285714285,
+            "char_f1": 0.15210638976811305,
+            "gold_contained": 0.14285714285714285
+          },
+          "purescript/purescript": {
+            "n": 3,
+            "exact_span": 0.0,
+            "char_f1": 0.0,
+            "gold_contained": 0.0
+          },
+          "rabbitmq/rabbitmq-server": {
+            "n": 2,
+            "exact_span": 1.0,
+            "char_f1": 1.0,
+            "gold_contained": 1.0
+          },
+          "rails/rails": {
+            "n": 3,
+            "exact_span": 0.0,
+            "char_f1": 0.008547008547008546,
+            "gold_contained": 0.0
+          },
+          "redox-os/redox": {
+            "n": 4,
+            "exact_span": 0.75,
+            "char_f1": 0.9239130434782609,
+            "gold_contained": 0.75
+          },
+          "rstudio/shiny": {
+            "n": 7,
+            "exact_span": 0.0,
+            "char_f1": 0.11530496793418517,
+            "gold_contained": 0.0
+          },
+          "sjdy521/Mojo-Webqq": {
+            "n": 7,
+            "exact_span": 0.0,
+            "char_f1": 0.0,
+            "gold_contained": 0.0
+          },
+          "soulmachine/leetcode": {
+            "n": 6,
+            "exact_span": 0.0,
+            "char_f1": 0.5126188350228479,
+            "gold_contained": 0.0
+          },
+          "square/retrofit": {
+            "n": 1,
+            "exact_span": 0.0,
+            "char_f1": 0.054063994115483634,
+            "gold_contained": 0.0
+          },
+          "technomancy/leiningen": {
+            "n": 4,
+            "exact_span": 0.0,
+            "char_f1": 0.4004356854718518,
+            "gold_contained": 0.0
+          },
+          "twitter/AnomalyDetection": {
+            "n": 3,
+            "exact_span": 0.3333333333333333,
+            "char_f1": 0.547041294167731,
+            "gold_contained": 0.3333333333333333
+          },
+          "twitter/finagle": {
+            "n": 3,
+            "exact_span": 0.0,
+            "char_f1": 0.0,
+            "gold_contained": 0.0
+          },
+          "vim/vim": {
+            "n": 3,
+            "exact_span": 0.0,
+            "char_f1": 0.0,
+            "gold_contained": 0.0
+          },
+          "vinta/awesome-python": {
+            "n": 1,
+            "exact_span": 0.0,
+            "char_f1": 0.0034438226431338786,
+            "gold_contained": 0.0
+          },
+          "vsouza/awesome-ios": {
+            "n": 1,
+            "exact_span": 0.0,
+            "char_f1": 0.024727272727272726,
+            "gold_contained": 0.0
+          }
+        }
+      }
+    }
+  },
+  "classification_rules": {
+    "status": "not_applicable_no_span",
+    "source": "delivery_agents/operations.py",
+    "sha256": "e8c5bc0c70ffeec0547db4545a7c0e2321133ac52b7e6fe52bb38b523d16f04a",
+    "reason": "classify returns decision and log IDs, not an extraction span"
+  },
+  "input_hashes": {
+    "train": "70d64f6b67338b640cad43c934bf926ad521693dfe0ee70adc54059d732ef8e8",
+    "val": "6df4442255e757c0cb0fdab91bfbf026d102620245018108c1f1cb857c26026f"
+  },
+  "sealed_test_hash_from_manifest_only": "7feb43ad93f1b99e4284053d01ef88083ce2c4c3df1b4f3cf57e1466d21d862c",
+  "test_opened": false,
+  "versions": {
+    "numpy": "1.26.4",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.5.2"
+  },
+  "seed": 42
+}

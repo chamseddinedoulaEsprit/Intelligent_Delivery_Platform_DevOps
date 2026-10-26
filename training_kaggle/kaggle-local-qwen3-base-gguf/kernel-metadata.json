@@ -1,0 +1,13 @@
+{
+  "id": "chamsdl/idp-qwen3-code-localization-base-gguf",
+  "title": "IDP Qwen3 code localization base GGUF",
+  "code_file": "conversion.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": []
+}

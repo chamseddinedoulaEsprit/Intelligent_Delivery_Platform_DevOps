@@ -1,0 +1,16 @@
+{"condition": "A", "incident_id": "Chart-1", "tokens": 1535}
+{"condition": "A", "incident_id": "Chart-3", "tokens": 1543}
+{"condition": "A", "incident_id": "Chart-4", "tokens": 1566}
+{"condition": "A", "incident_id": "Chart-5", "tokens": 1065}
+{"condition": "A", "incident_id": "Chart-6", "tokens": 1609}
+{"condition": "A", "incident_id": "Chart-8", "tokens": 1011}
+{"condition": "A", "incident_id": "JxPath-5", "tokens": 1486}
+{"condition": "A", "incident_id": "Mockito-7", "tokens": 1523}
+{"condition": "B", "incident_id": "Chart-1", "tokens": 1867}
+{"condition": "B", "incident_id": "Chart-3", "tokens": 1859}
+{"condition": "B", "incident_id": "Chart-4", "tokens": 1900}
+{"condition": "B", "incident_id": "Chart-5", "tokens": 1361}
+{"condition": "B", "incident_id": "Chart-6", "tokens": 1925}
+{"condition": "B", "incident_id": "Chart-8", "tokens": 1297}
+{"condition": "B", "incident_id": "JxPath-5", "tokens": 1804}
+{"condition": "B", "incident_id": "Mockito-7", "tokens": 1841}

@@ -1,0 +1,14 @@
+{
+  "profile_id": "3.05",
+  "contract_revision": "profile305-format-v2",
+  "notebook_sha256": "1131e28a4faece5912a5829fc38caf1a69213782d04091995ec0f4dff6d84650",
+  "data_sha256": {
+    "train": "ce86ec5d7b6720bf46e43641eda39978d0f6f29aef7514fa0b7d66d8c83e579f",
+    "validation": "a5636dd47a2413dd28c435f719a91dbdbb6dda5ee0e4ee14f00d05c0b339cb11",
+    "test": "26dc3b5657dd0c275f752b4e0b53fab2c93987d88b239a6f7a68badde36fca76"
+  },
+  "max_prompt_tokens": 350,
+  "test_status": "diagnostic_only_after_observed_failure",
+  "guard_changed": false,
+  "generation_parameters_changed": false
+}

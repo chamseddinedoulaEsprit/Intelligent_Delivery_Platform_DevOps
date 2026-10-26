@@ -1,0 +1,31 @@
+{
+  "sample_id": "defects4j-Cli-7",
+  "input_sha256": "80c42e5d89d2ed1e03d6fc968fb7ea0bd27a5b0fd6b937c8950e4821706324ab",
+  "status": "technical_draft_pending_human_review",
+  "proposed_response": {
+    "task": "fault_localization",
+    "status": "candidate",
+    "ranked_files": [
+      "src/java/org/apache/commons/cli2/builder/PatternBuilder.java"
+    ],
+    "evidence_ids": [
+      "local-trace-7a0e635e8383f9fa",
+      "code-7821b6d2b913aecf-73"
+    ],
+    "explanation": "Le test testRequiredOptions attend -h en premi?re position, mais obtient -c <arg> ? la ligne 37. L?extrait de PatternBuilder.create it?re sur les options lors de la construction du groupe. PatternBuilder.java est une piste de localisation ; la cause exacte reste ? confirmer.",
+    "confidence": null,
+    "authorizes_execution": false
+  },
+  "schema_errors": [],
+  "observations": [
+    "La trace s?lectionn?e contient d?sormais le ComparisonFailure attendu/obtenu.",
+    "Le code fourni au mod?le montre la m?thode create et son it?ration sur options.",
+    "Le test source complet et la d?claration HashSet ont ?t? inspect?s hors entr?e du mod?le. Ils ne doivent pas ?tre cit?s comme preuves pr?sentes dans ce prompt.",
+    "Le fichier touch? par le correctif concorde avec la piste, sans d?montrer seul la cause."
+  ],
+  "support_assessment": "Piste de fichier et formulation prudente appuy?es ; explication causale non ?tablie.",
+  "license_observation": "Les en-t?tes du test et du source inspect?s mentionnent Apache License 2.0 ; revue de licence pour r?utilisation SFT encore pending.",
+  "privacy_review": "pending",
+  "human_review": "pending",
+  "training_approved": false
+}

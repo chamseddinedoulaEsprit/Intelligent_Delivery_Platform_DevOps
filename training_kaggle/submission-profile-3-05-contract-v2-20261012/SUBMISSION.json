@@ -1,0 +1,19 @@
+{
+  "submitted_at": "2026-10-12T19:46:01.347494+00:00",
+  "kernel_id": "chamsdl/idp-profile-3-05-contract-v2",
+  "command": [
+    "kaggle",
+    "kernels",
+    "push",
+    "-p",
+    "training_kaggle\\submission-profile-3-05-contract-v2-20261012",
+    "--accelerator",
+    "NvidiaTeslaT4"
+  ],
+  "status": "push_returned_success_execution_not_verified",
+  "training_executed": "unknown",
+  "expert_validated": false,
+  "returncode": 0,
+  "stdout": "Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.1), please consider upgrading to the latest version (2.2.2)\nKernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/chamsdl/idp-profile-3-05-contract-v2\n",
+  "stderr": ""
+}

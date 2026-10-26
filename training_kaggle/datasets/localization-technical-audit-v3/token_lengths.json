@@ -1,0 +1,380 @@
+{
+  "rows": 74,
+  "min": 1124,
+  "max": 39799,
+  "median": 2963.0,
+  "within_2048": 13,
+  "lengths": [
+    {
+      "incident_id": "Cli-1",
+      "tokens": 3465,
+      "within_2048": false
+    },
+    {
+      "incident_id": "Cli-2",
+      "tokens": 2429,
+      "within_2048": false
+    },
+    {
+      "incident_id": "Cli-3",
+      "tokens": 3363,
+      "within_2048": false
+    },
+    {
+      "incident_id": "Cli-4",
+      "tokens": 2735,
+      "within_2048": false
+    },
+    {
+      "incident_id": "Cli-5",
+      "tokens": 4692,
+      "within_2048": false
+    },
+    {
+      "incident_id": "Cli-7",
+      "tokens": 3243,
+      "within_2048": false
+    },
+    {
+      "incident_id": "Cli-8",
+      "tokens": 2593,
+      "within_2048": false
+    },
+    {
+      "incident_id": "Cli-9",
+      "tokens": 2727,
+      "within_2048": false
+    },
+    {
+      "incident_id": "Closure-1",
+      "tokens": 23642,
+      "within_2048": false
+    },
+    {
+      "incident_id": "Closure-3",
+      "tokens": 13472,
+      "within_2048": false
+    },
+    {
+      "incident_id": "Closure-5",
+      "tokens": 9546,
+      "within_2048": false
+    },
+    {
+      "incident_id": "Closure-8",
+      "tokens": 9610,
+      "within_2048": false
+    },
+    {
+      "incident_id": "Codec-1",
+      "tokens": 4314,
+      "within_2048": false
+    },
+    {
+      "incident_id": "Codec-2",
+      "tokens": 2090,
+      "within_2048": false
+    },
+    {
+      "incident_id": "Codec-3",
+      "tokens": 1208,
+      "within_2048": true
+    },
+    {
+      "incident_id": "Codec-4",
+      "tokens": 1991,
+      "within_2048": true
+    },
+    {
+      "incident_id": "Codec-5",
+      "tokens": 5892,
+      "within_2048": false
+    },
+    {
+      "incident_id": "Codec-6",
+      "tokens": 3011,
+      "within_2048": false
+    },
+    {
+      "incident_id": "Codec-7",
+      "tokens": 5707,
+      "within_2048": false
+    },
+    {
+      "incident_id": "Codec-8",
+      "tokens": 2949,
+      "within_2048": false
+    },
+    {
+      "incident_id": "Collections-1",
+      "tokens": 8149,
+      "within_2048": false
+    },
+    {
+      "incident_id": "Collections-2",
+      "tokens": 2755,
+      "within_2048": false
+    },
+    {
+      "incident_id": "Collections-3",
+      "tokens": 2060,
+      "within_2048": false
+    },
+    {
+      "incident_id": "Collections-4",
+      "tokens": 5505,
+      "within_2048": false
+    },
+    {
+      "incident_id": "Collections-5",
+      "tokens": 1228,
+      "within_2048": true
+    },
+    {
+      "incident_id": "Collections-6",
+      "tokens": 2730,
+      "within_2048": false
+    },
+    {
+      "incident_id": "Collections-7",
+      "tokens": 4928,
+      "within_2048": false
+    },
+    {
+      "incident_id": "Collections-8",
+      "tokens": 4258,
+      "within_2048": false
+    },
+    {
+      "incident_id": "Csv-1",
+      "tokens": 1721,
+      "within_2048": true
+    },
+    {
+      "incident_id": "Csv-2",
+      "tokens": 2327,
+      "within_2048": false
+    },
+    {
+      "incident_id": "Csv-3",
+      "tokens": 5070,
+      "within_2048": false
+    },
+    {
+      "incident_id": "Csv-4",
+      "tokens": 2955,
+      "within_2048": false
+    },
+    {
+      "incident_id": "Csv-5",
+      "tokens": 3012,
+      "within_2048": false
+    },
+    {
+      "incident_id": "Csv-6",
+      "tokens": 4218,
+      "within_2048": false
+    },
+    {
+      "incident_id": "Csv-7",
+      "tokens": 1124,
+      "within_2048": true
+    },
+    {
+      "incident_id": "Csv-8",
+      "tokens": 2206,
+      "within_2048": false
+    },
+    {
+      "incident_id": "Gson-1",
+      "tokens": 7786,
+      "within_2048": false
+    },
+    {
+      "incident_id": "Gson-2",
+      "tokens": 2390,
+      "within_2048": false
+    },
+    {
+      "incident_id": "Gson-3",
+      "tokens": 1932,
+      "within_2048": true
+    },
+    {
+      "incident_id": "Gson-4",
+      "tokens": 8265,
+      "within_2048": false
+    },
+    {
+      "incident_id": "Gson-5",
+      "tokens": 3786,
+      "within_2048": false
+    },
+    {
+      "incident_id": "Gson-6",
+      "tokens": 7157,
+      "within_2048": false
+    },
+    {
+      "incident_id": "Gson-7",
+      "tokens": 10913,
+      "within_2048": false
+    },
+    {
+      "incident_id": "Gson-8",
+      "tokens": 3793,
+      "within_2048": false
+    },
+    {
+      "incident_id": "JacksonCore-1",
+      "tokens": 6979,
+      "within_2048": false
+    },
+    {
+      "incident_id": "JacksonCore-2",
+      "tokens": 2932,
+      "within_2048": false
+    },
+    {
+      "incident_id": "JacksonCore-3",
+      "tokens": 2080,
+      "within_2048": false
+    },
+    {
+      "incident_id": "JacksonCore-4",
+      "tokens": 2874,
+      "within_2048": false
+    },
+    {
+      "incident_id": "JacksonCore-5",
+      "tokens": 4614,
+      "within_2048": false
+    },
+    {
+      "incident_id": "JacksonCore-6",
+      "tokens": 2891,
+      "within_2048": false
+    },
+    {
+      "incident_id": "JacksonCore-7",
+      "tokens": 2085,
+      "within_2048": false
+    },
+    {
+      "incident_id": "JacksonCore-8",
+      "tokens": 2760,
+      "within_2048": false
+    },
+    {
+      "incident_id": "JacksonXml-1",
+      "tokens": 2971,
+      "within_2048": false
+    },
+    {
+      "incident_id": "JacksonXml-2",
+      "tokens": 1247,
+      "within_2048": true
+    },
+    {
+      "incident_id": "JacksonXml-3",
+      "tokens": 3657,
+      "within_2048": false
+    },
+    {
+      "incident_id": "JacksonXml-4",
+      "tokens": 1208,
+      "within_2048": true
+    },
+    {
+      "incident_id": "JacksonXml-5",
+      "tokens": 1899,
+      "within_2048": true
+    },
+    {
+      "incident_id": "JacksonXml-6",
+      "tokens": 8587,
+      "within_2048": false
+    },
+    {
+      "incident_id": "Lang-1",
+      "tokens": 3392,
+      "within_2048": false
+    },
+    {
+      "incident_id": "Lang-3",
+      "tokens": 2288,
+      "within_2048": false
+    },
+    {
+      "incident_id": "Lang-4",
+      "tokens": 2019,
+      "within_2048": true
+    },
+    {
+      "incident_id": "Lang-5",
+      "tokens": 2252,
+      "within_2048": false
+    },
+    {
+      "incident_id": "Lang-6",
+      "tokens": 3338,
+      "within_2048": false
+    },
+    {
+      "incident_id": "Lang-7",
+      "tokens": 2977,
+      "within_2048": false
+    },
+    {
+      "incident_id": "Lang-8",
+      "tokens": 3128,
+      "within_2048": false
+    },
+    {
+      "incident_id": "Lang-9",
+      "tokens": 2435,
+      "within_2048": false
+    },
+    {
+      "incident_id": "Math-1",
+      "tokens": 2385,
+      "within_2048": false
+    },
+    {
+      "incident_id": "Math-2",
+      "tokens": 1404,
+      "within_2048": true
+    },
+    {
+      "incident_id": "Math-3",
+      "tokens": 2313,
+      "within_2048": false
+    },
+    {
+      "incident_id": "Math-4",
+      "tokens": 6922,
+      "within_2048": false
+    },
+    {
+      "incident_id": "Math-5",
+      "tokens": 1392,
+      "within_2048": true
+    },
+    {
+      "incident_id": "Math-6",
+      "tokens": 39799,
+      "within_2048": false
+    },
+    {
+      "incident_id": "Math-7",
+      "tokens": 6700,
+      "within_2048": false
+    },
+    {
+      "incident_id": "Math-8",
+      "tokens": 1993,
+      "within_2048": true
+    }
+  ],
+  "training_approved": false
+}

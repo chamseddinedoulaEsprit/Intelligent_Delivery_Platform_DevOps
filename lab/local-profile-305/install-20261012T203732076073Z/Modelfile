@@ -1,0 +1,5 @@
+FROM "/mnt/c/Users/chams/OneDrive/Bureau/projetPIDEV/Intelligent_Delivery_Platform_DevOps/training_kaggle/results/profile305-gguf-completed-v1-20261012/ollama-profile305-iac-v2-q4km/idp-profile305-iac-v2-q4_k_m.gguf"
+PARAMETER temperature 0
+PARAMETER seed 42
+PARAMETER num_ctx 2048
+PARAMETER num_predict 512

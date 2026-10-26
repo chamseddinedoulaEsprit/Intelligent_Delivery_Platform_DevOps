@@ -1,0 +1,128 @@
+{
+  "phase": "checkouts",
+  "completed": 24,
+  "total": 24,
+  "cases": [
+    {
+      "incident_id": "Compress-22",
+      "status": "checkout_pruned",
+      "disk_free_bytes": 18356731904
+    },
+    {
+      "incident_id": "Compress-25",
+      "status": "checkout_pruned",
+      "disk_free_bytes": 18354360320
+    },
+    {
+      "incident_id": "Compress-16",
+      "status": "checkout_pruned",
+      "disk_free_bytes": 18352545792
+    },
+    {
+      "incident_id": "Compress-15",
+      "status": "checkout_pruned",
+      "disk_free_bytes": 18350739456
+    },
+    {
+      "incident_id": "Compress-19",
+      "status": "checkout_pruned",
+      "disk_free_bytes": 18348642304
+    },
+    {
+      "incident_id": "Compress-13",
+      "status": "checkout_pruned",
+      "disk_free_bytes": 18346926080
+    },
+    {
+      "incident_id": "Compress-10",
+      "status": "checkout_pruned",
+      "disk_free_bytes": 18345242624
+    },
+    {
+      "incident_id": "Compress-37",
+      "status": "checkout_pruned",
+      "disk_free_bytes": 18342371328
+    },
+    {
+      "incident_id": "Jsoup-91",
+      "status": "checkout_pruned",
+      "disk_free_bytes": 18340904960
+    },
+    {
+      "incident_id": "Jsoup-85",
+      "status": "checkout_pruned",
+      "disk_free_bytes": 18339446784
+    },
+    {
+      "incident_id": "Jsoup-84",
+      "status": "checkout_pruned",
+      "disk_free_bytes": 18337992704
+    },
+    {
+      "incident_id": "Jsoup-53",
+      "status": "checkout_pruned",
+      "disk_free_bytes": 18336866304
+    },
+    {
+      "incident_id": "Jsoup-43",
+      "status": "checkout_pruned",
+      "disk_free_bytes": 18335776768
+    },
+    {
+      "incident_id": "Jsoup-46",
+      "status": "checkout_pruned",
+      "disk_free_bytes": 18334674944
+    },
+    {
+      "incident_id": "Jsoup-67",
+      "status": "checkout_pruned",
+      "disk_free_bytes": 18333335552
+    },
+    {
+      "incident_id": "Jsoup-17",
+      "status": "checkout_pruned",
+      "disk_free_bytes": 18332446720
+    },
+    {
+      "incident_id": "Time-22",
+      "status": "checkout_pruned",
+      "disk_free_bytes": 18326343680
+    },
+    {
+      "incident_id": "Time-23",
+      "status": "checkout_pruned",
+      "disk_free_bytes": 18320244736
+    },
+    {
+      "incident_id": "Time-27",
+      "status": "checkout_pruned",
+      "disk_free_bytes": 18314190848
+    },
+    {
+      "incident_id": "Time-15",
+      "status": "checkout_pruned",
+      "disk_free_bytes": 18308009984
+    },
+    {
+      "incident_id": "Time-16",
+      "status": "checkout_pruned",
+      "disk_free_bytes": 18301865984
+    },
+    {
+      "incident_id": "Time-25",
+      "status": "checkout_pruned",
+      "disk_free_bytes": 18295783424
+    },
+    {
+      "incident_id": "Time-19",
+      "status": "checkout_pruned",
+      "disk_free_bytes": 18289655808
+    },
+    {
+      "incident_id": "Time-24",
+      "status": "checkout_pruned",
+      "disk_free_bytes": 18283560960
+    }
+  ],
+  "disk_free_bytes": 18283560960
+}

@@ -1,0 +1,41 @@
+{
+  "plan": [
+    [
+      "ci_integration",
+      "0001_initial",
+      false
+    ],
+    [
+      "delivery",
+      "0002_alter_artifact_kind",
+      false
+    ],
+    [
+      "workflow",
+      "0003_alter_jobrun_command_id",
+      false
+    ]
+  ],
+  "migrations": [
+    {
+      "app": "ci_integration",
+      "name": "0001_initial",
+      "sql": "ci_integration-migration.sql",
+      "applied_to_real_database": false
+    },
+    {
+      "app": "delivery",
+      "name": "0002_alter_artifact_kind",
+      "sql": "delivery-migration.sql",
+      "applied_to_real_database": false
+    },
+    {
+      "app": "workflow",
+      "name": "0003_alter_jobrun_command_id",
+      "sql": "workflow-migration.sql",
+      "applied_to_real_database": false
+    }
+  ],
+  "historical_field_changes": "Django state only, no SQLite DDL",
+  "live_writes": 0
+}

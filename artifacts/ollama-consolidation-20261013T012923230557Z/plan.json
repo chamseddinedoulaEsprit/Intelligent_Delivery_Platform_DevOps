@@ -1,0 +1,30 @@
+[
+  {
+    "model": "idp-qwen3-incident-retrieval-107:gitbugs-v3-q4_k_m",
+    "digest": "ec86ff38b2712211247a96954c7088c9b782b39c56bfb85dda1e31145a8f8312",
+    "gguf_sha256": "6416a8b17de616dc9eeff9b2716dfe551fa84039020340de82fbd7fa6d69475c",
+    "modelfile": "/mnt/c/Users/chams/OneDrive/Bureau/projetPIDEV/Intelligent_Delivery_Platform_DevOps/lab/local-profile-107/install-20261012T185550696319Z/Modelfile",
+    "receipt": "lab/local-profile-107/activation.json"
+  },
+  {
+    "model": "idp-qwen3-iac-305:contract-v2-q4_k_m",
+    "digest": "deb195c4ea854608e1ca128e2c59a2cd192228452790f87a9d173cf03d191661",
+    "gguf_sha256": "b185fd5dd74345417adf0b0c71de05849c08357abe67de79887b4b8d05198606",
+    "modelfile": "/mnt/c/Users/chams/OneDrive/Bureau/projetPIDEV/Intelligent_Delivery_Platform_DevOps/lab/local-profile-305/install-20261012T203732076073Z/Modelfile",
+    "receipt": "lab/local-profile-305/activation.json"
+  },
+  {
+    "model": "idp-qwen3-anomaly-403:nab-v1-q4_k_m",
+    "digest": "2a03c6de938f5c47efda87e1b449958fc08005d59111366433192556e681b77b",
+    "gguf_sha256": "7caca31c95a4db69d7c4afad4d24a866334061848d7e049fd084cd94c7cd08ef",
+    "modelfile": "/mnt/c/Users/chams/OneDrive/Bureau/projetPIDEV/Intelligent_Delivery_Platform_DevOps/lab/local-profile-403/install-20261012T195003518695Z/Modelfile",
+    "receipt": "lab/local-profile-403/install-20261012T195003518695Z/receipt.json"
+  },
+  {
+    "model": "idp-qwen3-code-localization-base:q4_k_m",
+    "digest": "7d7065e8df3f81ac345cdaf143c700447882b2a14af79ce4aca1014ba640d112",
+    "gguf_sha256": "f7f98ed2ba0fd75e817b9d5de6cf592caf3da36f6e4d850c8cc907e388b5bdb5",
+    "modelfile": "/mnt/c/Users/chams/OneDrive/Bureau/projetPIDEV/Intelligent_Delivery_Platform_DevOps/artifacts/profile404-base-install-20261013T012215561381Z/Modelfile",
+    "receipt": "lab/local-profile-404/activation.json"
+  }
+]

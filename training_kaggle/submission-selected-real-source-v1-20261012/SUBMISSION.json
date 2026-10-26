@@ -1,0 +1,17 @@
+{
+  "submitted_at": "2026-10-12T13:08:58.652576+00:00",
+  "command": [
+    "kaggle",
+    "kernels",
+    "push",
+    "-p",
+    "training_kaggle\\submission-selected-real-source-v1-20261012",
+    "--accelerator",
+    "NvidiaTeslaT4"
+  ],
+  "status": "push_success_execution_not_verified",
+  "expert_validated": false,
+  "returncode": 0,
+  "stdout": "Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.1), please consider upgrading to the latest version (2.2.2)\nKernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/chamsdl/idp-selected-real-source-qlora\n",
+  "stderr": ""
+}

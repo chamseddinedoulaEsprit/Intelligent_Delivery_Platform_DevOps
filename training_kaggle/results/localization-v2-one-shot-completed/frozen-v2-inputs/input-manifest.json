@@ -1,0 +1,891 @@
+{
+  "bm25_used": false,
+  "cases": [
+    {
+      "candidate_count_source_files": 4,
+      "candidate_paths_after_shuffle": [
+        "src/main/java/org/apache/commons/compress/archivers/sevenz/LZMA2Decoder.java",
+        "src/main/java/org/apache/commons/compress/compressors/bzip2/BZip2Utils.java",
+        "src/main/java/org/apache/commons/compress/compressors/bzip2/BZip2CompressorInputStream.java",
+        "src/main/java/org/apache/commons/compress/compressors/bzip2/BZip2Constants.java"
+      ],
+      "candidate_paths_before_shuffle": [
+        "src/main/java/org/apache/commons/compress/compressors/bzip2/BZip2CompressorInputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/sevenz/LZMA2Decoder.java",
+        "src/main/java/org/apache/commons/compress/compressors/bzip2/BZip2Constants.java",
+        "src/main/java/org/apache/commons/compress/compressors/bzip2/BZip2Utils.java"
+      ],
+      "component_tokens": {
+        "candidate_excerpts": 509,
+        "instruction_b": 363,
+        "rest": 1006,
+        "test_evidence": 24,
+        "trace": 640
+      },
+      "excerpt_component_tokens_by_file": {
+        "src/main/java/org/apache/commons/compress/archivers/sevenz/LZMA2Decoder.java": 127,
+        "src/main/java/org/apache/commons/compress/compressors/bzip2/BZip2CompressorInputStream.java": 127,
+        "src/main/java/org/apache/commons/compress/compressors/bzip2/BZip2Constants.java": 127,
+        "src/main/java/org/apache/commons/compress/compressors/bzip2/BZip2Utils.java": 128
+      },
+      "incident_id": "Compress-22",
+      "omitted_failing_test_count": 0,
+      "prompt_status": "eligible_length",
+      "prompt_tokens": 2542,
+      "truncated_components": [
+        "candidate_excerpts",
+        "trace"
+      ]
+    },
+    {
+      "candidate_count_source_files": 4,
+      "candidate_paths_after_shuffle": [
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveInputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/ar/ArArchiveInputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveInputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveOutputStream.java"
+      ],
+      "candidate_paths_before_shuffle": [
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveInputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveInputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveOutputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/ar/ArArchiveInputStream.java"
+      ],
+      "component_tokens": {
+        "candidate_excerpts": 512,
+        "instruction_b": 363,
+        "rest": 975,
+        "test_evidence": 18,
+        "trace": 640
+      },
+      "excerpt_component_tokens_by_file": {
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveInputStream.java": 128,
+        "src/main/java/org/apache/commons/compress/archivers/ar/ArArchiveInputStream.java": 128,
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveInputStream.java": 128,
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveOutputStream.java": 128
+      },
+      "incident_id": "Compress-25",
+      "omitted_failing_test_count": 0,
+      "prompt_status": "eligible_length",
+      "prompt_tokens": 2508,
+      "truncated_components": [
+        "candidate_excerpts",
+        "trace"
+      ]
+    },
+    {
+      "candidate_count_source_files": 4,
+      "candidate_paths_after_shuffle": [
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveStreamFactory.java",
+        "src/main/java/org/apache/commons/compress/compressors/CompressorStreamFactory.java",
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveInputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveOutputStream.java"
+      ],
+      "candidate_paths_before_shuffle": [
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveStreamFactory.java",
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveInputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveOutputStream.java",
+        "src/main/java/org/apache/commons/compress/compressors/CompressorStreamFactory.java"
+      ],
+      "component_tokens": {
+        "candidate_excerpts": 511,
+        "instruction_b": 363,
+        "rest": 954,
+        "test_evidence": 20,
+        "trace": 640
+      },
+      "excerpt_component_tokens_by_file": {
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveInputStream.java": 128,
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveOutputStream.java": 128,
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveStreamFactory.java": 128,
+        "src/main/java/org/apache/commons/compress/compressors/CompressorStreamFactory.java": 127
+      },
+      "incident_id": "Compress-16",
+      "omitted_failing_test_count": 0,
+      "prompt_status": "eligible_length",
+      "prompt_tokens": 2488,
+      "truncated_components": [
+        "candidate_excerpts",
+        "trace"
+      ]
+    },
+    {
+      "candidate_count_source_files": 4,
+      "candidate_paths_after_shuffle": [
+        "src/main/java/org/apache/commons/compress/archivers/ar/ArArchiveEntry.java",
+        "src/main/java/org/apache/commons/compress/archivers/cpio/CpioArchiveEntry.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveEntry.java",
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveEntry.java"
+      ],
+      "candidate_paths_before_shuffle": [
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveEntry.java",
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveEntry.java",
+        "src/main/java/org/apache/commons/compress/archivers/ar/ArArchiveEntry.java",
+        "src/main/java/org/apache/commons/compress/archivers/cpio/CpioArchiveEntry.java"
+      ],
+      "component_tokens": {
+        "candidate_excerpts": 511,
+        "instruction_b": 363,
+        "rest": 960,
+        "test_evidence": 18,
+        "trace": 640
+      },
+      "excerpt_component_tokens_by_file": {
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveEntry.java": 128,
+        "src/main/java/org/apache/commons/compress/archivers/ar/ArArchiveEntry.java": 128,
+        "src/main/java/org/apache/commons/compress/archivers/cpio/CpioArchiveEntry.java": 128,
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveEntry.java": 127
+      },
+      "incident_id": "Compress-15",
+      "omitted_failing_test_count": 0,
+      "prompt_status": "eligible_length",
+      "prompt_tokens": 2492,
+      "truncated_components": [
+        "candidate_excerpts",
+        "trace"
+      ]
+    },
+    {
+      "candidate_count_source_files": 4,
+      "candidate_paths_after_shuffle": [
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipConstants.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipFile.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/Zip64ExtendedInformationExtraField.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipEncoding.java"
+      ],
+      "candidate_paths_before_shuffle": [
+        "src/main/java/org/apache/commons/compress/archivers/zip/Zip64ExtendedInformationExtraField.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipFile.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipConstants.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipEncoding.java"
+      ],
+      "component_tokens": {
+        "candidate_excerpts": 511,
+        "instruction_b": 363,
+        "rest": 997,
+        "test_evidence": 21,
+        "trace": 640
+      },
+      "excerpt_component_tokens_by_file": {
+        "src/main/java/org/apache/commons/compress/archivers/zip/Zip64ExtendedInformationExtraField.java": 128,
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipConstants.java": 127,
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipEncoding.java": 128,
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipFile.java": 128
+      },
+      "incident_id": "Compress-19",
+      "omitted_failing_test_count": 0,
+      "prompt_status": "eligible_length",
+      "prompt_tokens": 2532,
+      "truncated_components": [
+        "candidate_excerpts",
+        "trace"
+      ]
+    },
+    {
+      "candidate_count_source_files": 4,
+      "candidate_paths_after_shuffle": [
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveOutputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveInputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipFile.java",
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveInputStream.java"
+      ],
+      "candidate_paths_before_shuffle": [
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveInputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipFile.java",
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveInputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveOutputStream.java"
+      ],
+      "component_tokens": {
+        "candidate_excerpts": 512,
+        "instruction_b": 363,
+        "rest": 975,
+        "test_evidence": 38,
+        "trace": 640
+      },
+      "excerpt_component_tokens_by_file": {
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveInputStream.java": 128,
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveInputStream.java": 128,
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveOutputStream.java": 128,
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipFile.java": 128
+      },
+      "incident_id": "Compress-13",
+      "omitted_failing_test_count": 0,
+      "prompt_status": "eligible_length",
+      "prompt_tokens": 2528,
+      "truncated_components": [
+        "candidate_excerpts",
+        "trace"
+      ]
+    },
+    {
+      "candidate_count_source_files": 4,
+      "candidate_paths_after_shuffle": [
+        "src/main/java/org/apache/commons/compress/archivers/zip/Simple8BitZipEncoding.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipEncoding.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipFile.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipConstants.java"
+      ],
+      "candidate_paths_before_shuffle": [
+        "src/main/java/org/apache/commons/compress/archivers/zip/Simple8BitZipEncoding.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipConstants.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipEncoding.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipFile.java"
+      ],
+      "component_tokens": {
+        "candidate_excerpts": 512,
+        "instruction_b": 363,
+        "rest": 982,
+        "test_evidence": 18,
+        "trace": 639
+      },
+      "excerpt_component_tokens_by_file": {
+        "src/main/java/org/apache/commons/compress/archivers/zip/Simple8BitZipEncoding.java": 128,
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipConstants.java": 128,
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipEncoding.java": 128,
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipFile.java": 128
+      },
+      "incident_id": "Compress-10",
+      "omitted_failing_test_count": 0,
+      "prompt_status": "eligible_length",
+      "prompt_tokens": 2514,
+      "truncated_components": [
+        "candidate_excerpts",
+        "trace"
+      ]
+    },
+    {
+      "candidate_count_source_files": 4,
+      "candidate_paths_after_shuffle": [
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveInputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/ar/ArArchiveInputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/tar/TarArchiveInputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/tar/TarArchiveOutputStream.java"
+      ],
+      "candidate_paths_before_shuffle": [
+        "src/main/java/org/apache/commons/compress/archivers/tar/TarArchiveInputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveInputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/tar/TarArchiveOutputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/ar/ArArchiveInputStream.java"
+      ],
+      "component_tokens": {
+        "candidate_excerpts": 511,
+        "instruction_b": 363,
+        "rest": 971,
+        "test_evidence": 22,
+        "trace": 640
+      },
+      "excerpt_component_tokens_by_file": {
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveInputStream.java": 128,
+        "src/main/java/org/apache/commons/compress/archivers/ar/ArArchiveInputStream.java": 128,
+        "src/main/java/org/apache/commons/compress/archivers/tar/TarArchiveInputStream.java": 128,
+        "src/main/java/org/apache/commons/compress/archivers/tar/TarArchiveOutputStream.java": 127
+      },
+      "incident_id": "Compress-37",
+      "omitted_failing_test_count": 0,
+      "prompt_status": "eligible_length",
+      "prompt_tokens": 2507,
+      "truncated_components": [
+        "candidate_excerpts",
+        "trace"
+      ]
+    },
+    {
+      "candidate_count_source_files": 3,
+      "candidate_paths_after_shuffle": [
+        "src/main/java/org/jsoup/parser/ParseSettings.java",
+        "src/main/java/org/jsoup/parser/ParseError.java",
+        "src/main/java/org/jsoup/parser/ParseErrorList.java"
+      ],
+      "candidate_paths_before_shuffle": [
+        "src/main/java/org/jsoup/parser/ParseError.java",
+        "src/main/java/org/jsoup/parser/ParseSettings.java",
+        "src/main/java/org/jsoup/parser/ParseErrorList.java"
+      ],
+      "component_tokens": {
+        "candidate_excerpts": 383,
+        "instruction_b": 363,
+        "rest": 764,
+        "test_evidence": 38,
+        "trace": 640
+      },
+      "excerpt_component_tokens_by_file": {
+        "src/main/java/org/jsoup/parser/ParseError.java": 127,
+        "src/main/java/org/jsoup/parser/ParseErrorList.java": 128,
+        "src/main/java/org/jsoup/parser/ParseSettings.java": 128
+      },
+      "incident_id": "Jsoup-91",
+      "omitted_failing_test_count": 0,
+      "prompt_status": "eligible_length",
+      "prompt_tokens": 2188,
+      "truncated_components": [
+        "candidate_excerpts",
+        "trace"
+      ]
+    },
+    {
+      "candidate_count_source_files": 4,
+      "candidate_paths_after_shuffle": [
+        "src/main/java/org/jsoup/nodes/CDataNode.java",
+        "src/main/java/org/jsoup/nodes/Attributes.java",
+        "src/main/java/org/jsoup/nodes/BooleanAttribute.java",
+        "src/main/java/org/jsoup/nodes/Attribute.java"
+      ],
+      "candidate_paths_before_shuffle": [
+        "src/main/java/org/jsoup/nodes/Attribute.java",
+        "src/main/java/org/jsoup/nodes/BooleanAttribute.java",
+        "src/main/java/org/jsoup/nodes/Attributes.java",
+        "src/main/java/org/jsoup/nodes/CDataNode.java"
+      ],
+      "component_tokens": {
+        "candidate_excerpts": 505,
+        "instruction_b": 363,
+        "rest": 907,
+        "test_evidence": 10,
+        "trace": 640
+      },
+      "excerpt_component_tokens_by_file": {
+        "src/main/java/org/jsoup/nodes/Attribute.java": 128,
+        "src/main/java/org/jsoup/nodes/Attributes.java": 127,
+        "src/main/java/org/jsoup/nodes/BooleanAttribute.java": 124,
+        "src/main/java/org/jsoup/nodes/CDataNode.java": 126
+      },
+      "incident_id": "Jsoup-85",
+      "omitted_failing_test_count": 0,
+      "prompt_status": "eligible_length",
+      "prompt_tokens": 2425,
+      "truncated_components": [
+        "candidate_excerpts",
+        "trace"
+      ]
+    },
+    {
+      "candidate_count_source_files": 4,
+      "candidate_paths_after_shuffle": [
+        "src/main/java/org/jsoup/nodes/CDataNode.java",
+        "src/main/java/org/jsoup/select/NodeTraversor.java",
+        "src/main/java/org/jsoup/helper/W3CDom.java",
+        "src/main/java/org/jsoup/helper/ChangeNotifyingArrayList.java"
+      ],
+      "candidate_paths_before_shuffle": [
+        "src/main/java/org/jsoup/select/NodeTraversor.java",
+        "src/main/java/org/jsoup/helper/W3CDom.java",
+        "src/main/java/org/jsoup/nodes/CDataNode.java",
+        "src/main/java/org/jsoup/helper/ChangeNotifyingArrayList.java"
+      ],
+      "component_tokens": {
+        "candidate_excerpts": 509,
+        "instruction_b": 363,
+        "rest": 925,
+        "test_evidence": 19,
+        "trace": 640
+      },
+      "excerpt_component_tokens_by_file": {
+        "src/main/java/org/jsoup/helper/ChangeNotifyingArrayList.java": 127,
+        "src/main/java/org/jsoup/helper/W3CDom.java": 128,
+        "src/main/java/org/jsoup/nodes/CDataNode.java": 126,
+        "src/main/java/org/jsoup/select/NodeTraversor.java": 128
+      },
+      "incident_id": "Jsoup-84",
+      "omitted_failing_test_count": 0,
+      "prompt_status": "eligible_length",
+      "prompt_tokens": 2456,
+      "truncated_components": [
+        "candidate_excerpts",
+        "trace"
+      ]
+    },
+    {
+      "candidate_count_source_files": 4,
+      "candidate_paths_after_shuffle": [
+        "src/main/java/org/jsoup/nodes/Element.java",
+        "src/main/java/org/jsoup/select/QueryParser.java",
+        "src/main/java/org/jsoup/select/Selector.java",
+        "src/main/java/org/jsoup/nodes/Attribute.java"
+      ],
+      "candidate_paths_before_shuffle": [
+        "src/main/java/org/jsoup/select/QueryParser.java",
+        "src/main/java/org/jsoup/select/Selector.java",
+        "src/main/java/org/jsoup/nodes/Element.java",
+        "src/main/java/org/jsoup/nodes/Attribute.java"
+      ],
+      "component_tokens": {
+        "candidate_excerpts": 512,
+        "instruction_b": 363,
+        "rest": 907,
+        "test_evidence": 11,
+        "trace": 640
+      },
+      "excerpt_component_tokens_by_file": {
+        "src/main/java/org/jsoup/nodes/Attribute.java": 128,
+        "src/main/java/org/jsoup/nodes/Element.java": 128,
+        "src/main/java/org/jsoup/select/QueryParser.java": 128,
+        "src/main/java/org/jsoup/select/Selector.java": 128
+      },
+      "incident_id": "Jsoup-53",
+      "omitted_failing_test_count": 0,
+      "prompt_status": "eligible_length",
+      "prompt_tokens": 2433,
+      "truncated_components": [
+        "candidate_excerpts",
+        "trace"
+      ]
+    },
+    {
+      "candidate_count_source_files": 4,
+      "candidate_paths_after_shuffle": [
+        "src/main/java/org/jsoup/nodes/FormElement.java",
+        "src/main/java/org/jsoup/nodes/Element.java",
+        "src/main/java/org/jsoup/nodes/Attribute.java",
+        "src/main/java/org/jsoup/nodes/Attributes.java"
+      ],
+      "candidate_paths_before_shuffle": [
+        "src/main/java/org/jsoup/nodes/Element.java",
+        "src/main/java/org/jsoup/nodes/FormElement.java",
+        "src/main/java/org/jsoup/nodes/Attribute.java",
+        "src/main/java/org/jsoup/nodes/Attributes.java"
+      ],
+      "component_tokens": {
+        "candidate_excerpts": 510,
+        "instruction_b": 363,
+        "rest": 889,
+        "test_evidence": 27,
+        "trace": 640
+      },
+      "excerpt_component_tokens_by_file": {
+        "src/main/java/org/jsoup/nodes/Attribute.java": 128,
+        "src/main/java/org/jsoup/nodes/Attributes.java": 127,
+        "src/main/java/org/jsoup/nodes/Element.java": 128,
+        "src/main/java/org/jsoup/nodes/FormElement.java": 127
+      },
+      "incident_id": "Jsoup-43",
+      "omitted_failing_test_count": 0,
+      "prompt_status": "eligible_length",
+      "prompt_tokens": 2429,
+      "truncated_components": [
+        "candidate_excerpts",
+        "trace"
+      ]
+    },
+    {
+      "candidate_count_source_files": 4,
+      "candidate_paths_after_shuffle": [
+        "src/main/java/org/jsoup/nodes/DocumentType.java",
+        "src/main/java/org/jsoup/nodes/Attribute.java",
+        "src/main/java/org/jsoup/nodes/Document.java",
+        "src/main/java/org/jsoup/nodes/Attributes.java"
+      ],
+      "candidate_paths_before_shuffle": [
+        "src/main/java/org/jsoup/nodes/Document.java",
+        "src/main/java/org/jsoup/nodes/DocumentType.java",
+        "src/main/java/org/jsoup/nodes/Attribute.java",
+        "src/main/java/org/jsoup/nodes/Attributes.java"
+      ],
+      "component_tokens": {
+        "candidate_excerpts": 511,
+        "instruction_b": 363,
+        "rest": 905,
+        "test_evidence": 12,
+        "trace": 640
+      },
+      "excerpt_component_tokens_by_file": {
+        "src/main/java/org/jsoup/nodes/Attribute.java": 128,
+        "src/main/java/org/jsoup/nodes/Attributes.java": 128,
+        "src/main/java/org/jsoup/nodes/Document.java": 127,
+        "src/main/java/org/jsoup/nodes/DocumentType.java": 128
+      },
+      "incident_id": "Jsoup-46",
+      "omitted_failing_test_count": 0,
+      "prompt_status": "eligible_length",
+      "prompt_tokens": 2431,
+      "truncated_components": [
+        "candidate_excerpts",
+        "trace"
+      ]
+    },
+    {
+      "candidate_count_source_files": 4,
+      "candidate_paths_after_shuffle": [
+        "src/main/java/org/jsoup/parser/HtmlTreeBuilderState.java",
+        "src/main/java/org/jsoup/select/QueryParser.java",
+        "src/main/java/org/jsoup/parser/HtmlTreeBuilder.java",
+        "src/main/java/org/jsoup/parser/Parser.java"
+      ],
+      "candidate_paths_before_shuffle": [
+        "src/main/java/org/jsoup/parser/Parser.java",
+        "src/main/java/org/jsoup/select/QueryParser.java",
+        "src/main/java/org/jsoup/parser/HtmlTreeBuilder.java",
+        "src/main/java/org/jsoup/parser/HtmlTreeBuilderState.java"
+      ],
+      "component_tokens": {
+        "candidate_excerpts": 512,
+        "instruction_b": 363,
+        "rest": 920,
+        "test_evidence": 10,
+        "trace": 640
+      },
+      "excerpt_component_tokens_by_file": {
+        "src/main/java/org/jsoup/parser/HtmlTreeBuilder.java": 128,
+        "src/main/java/org/jsoup/parser/HtmlTreeBuilderState.java": 128,
+        "src/main/java/org/jsoup/parser/Parser.java": 128,
+        "src/main/java/org/jsoup/select/QueryParser.java": 128
+      },
+      "incident_id": "Jsoup-67",
+      "omitted_failing_test_count": 0,
+      "prompt_status": "eligible_length",
+      "prompt_tokens": 2445,
+      "truncated_components": [
+        "candidate_excerpts",
+        "trace"
+      ]
+    },
+    {
+      "candidate_count_source_files": 4,
+      "candidate_paths_after_shuffle": [
+        "src/main/java/org/jsoup/parser/Parser.java",
+        "src/main/java/org/jsoup/select/QueryParser.java",
+        "src/main/java/org/jsoup/parser/ParseError.java",
+        "src/main/java/org/jsoup/parser/CharacterReader.java"
+      ],
+      "candidate_paths_before_shuffle": [
+        "src/main/java/org/jsoup/parser/Parser.java",
+        "src/main/java/org/jsoup/select/QueryParser.java",
+        "src/main/java/org/jsoup/parser/CharacterReader.java",
+        "src/main/java/org/jsoup/parser/ParseError.java"
+      ],
+      "component_tokens": {
+        "candidate_excerpts": 511,
+        "instruction_b": 363,
+        "rest": 894,
+        "test_evidence": 11,
+        "trace": 640
+      },
+      "excerpt_component_tokens_by_file": {
+        "src/main/java/org/jsoup/parser/CharacterReader.java": 127,
+        "src/main/java/org/jsoup/parser/ParseError.java": 128,
+        "src/main/java/org/jsoup/parser/Parser.java": 128,
+        "src/main/java/org/jsoup/select/QueryParser.java": 128
+      },
+      "incident_id": "Jsoup-17",
+      "omitted_failing_test_count": 0,
+      "prompt_status": "eligible_length",
+      "prompt_tokens": 2419,
+      "truncated_components": [
+        "candidate_excerpts",
+        "trace"
+      ]
+    },
+    {
+      "candidate_count_source_files": 4,
+      "candidate_paths_after_shuffle": [
+        "src/main/java/org/joda/time/Duration.java",
+        "src/main/java/org/joda/time/MutablePeriod.java",
+        "src/main/java/org/joda/time/DurationField.java",
+        "src/main/java/org/joda/time/Period.java"
+      ],
+      "candidate_paths_before_shuffle": [
+        "src/main/java/org/joda/time/Duration.java",
+        "src/main/java/org/joda/time/Period.java",
+        "src/main/java/org/joda/time/DurationField.java",
+        "src/main/java/org/joda/time/MutablePeriod.java"
+      ],
+      "component_tokens": {
+        "candidate_excerpts": 512,
+        "instruction_b": 363,
+        "rest": 887,
+        "test_evidence": 28,
+        "trace": 640
+      },
+      "excerpt_component_tokens_by_file": {
+        "src/main/java/org/joda/time/Duration.java": 128,
+        "src/main/java/org/joda/time/DurationField.java": 128,
+        "src/main/java/org/joda/time/MutablePeriod.java": 128,
+        "src/main/java/org/joda/time/Period.java": 128
+      },
+      "incident_id": "Time-22",
+      "omitted_failing_test_count": 0,
+      "prompt_status": "eligible_length",
+      "prompt_tokens": 2430,
+      "truncated_components": [
+        "candidate_excerpts",
+        "trace"
+      ]
+    },
+    {
+      "candidate_count_source_files": 4,
+      "candidate_paths_after_shuffle": [
+        "src/main/java/org/joda/time/tz/DateTimeZoneBuilder.java",
+        "src/main/java/org/joda/time/tz/CachedDateTimeZone.java",
+        "src/main/java/org/joda/time/DateTimeZone.java",
+        "src/main/java/org/joda/time/tz/FixedDateTimeZone.java"
+      ],
+      "candidate_paths_before_shuffle": [
+        "src/main/java/org/joda/time/DateTimeZone.java",
+        "src/main/java/org/joda/time/tz/CachedDateTimeZone.java",
+        "src/main/java/org/joda/time/tz/DateTimeZoneBuilder.java",
+        "src/main/java/org/joda/time/tz/FixedDateTimeZone.java"
+      ],
+      "component_tokens": {
+        "candidate_excerpts": 511,
+        "instruction_b": 363,
+        "rest": 924,
+        "test_evidence": 12,
+        "trace": 640
+      },
+      "excerpt_component_tokens_by_file": {
+        "src/main/java/org/joda/time/DateTimeZone.java": 127,
+        "src/main/java/org/joda/time/tz/CachedDateTimeZone.java": 128,
+        "src/main/java/org/joda/time/tz/DateTimeZoneBuilder.java": 128,
+        "src/main/java/org/joda/time/tz/FixedDateTimeZone.java": 128
+      },
+      "incident_id": "Time-23",
+      "omitted_failing_test_count": 0,
+      "prompt_status": "eligible_length",
+      "prompt_tokens": 2450,
+      "truncated_components": [
+        "candidate_excerpts",
+        "trace"
+      ]
+    },
+    {
+      "candidate_count_source_files": 4,
+      "candidate_paths_after_shuffle": [
+        "src/main/java/org/joda/time/Period.java",
+        "src/main/java/org/joda/time/format/DateTimeFormatterBuilder.java",
+        "src/main/java/org/joda/time/format/PeriodFormatterBuilder.java",
+        "src/main/java/org/joda/time/format/PeriodFormatter.java"
+      ],
+      "candidate_paths_before_shuffle": [
+        "src/main/java/org/joda/time/format/PeriodFormatter.java",
+        "src/main/java/org/joda/time/format/PeriodFormatterBuilder.java",
+        "src/main/java/org/joda/time/format/DateTimeFormatterBuilder.java",
+        "src/main/java/org/joda/time/Period.java"
+      ],
+      "component_tokens": {
+        "candidate_excerpts": 512,
+        "instruction_b": 363,
+        "rest": 921,
+        "test_evidence": 18,
+        "trace": 640
+      },
+      "excerpt_component_tokens_by_file": {
+        "src/main/java/org/joda/time/Period.java": 128,
+        "src/main/java/org/joda/time/format/DateTimeFormatterBuilder.java": 128,
+        "src/main/java/org/joda/time/format/PeriodFormatter.java": 128,
+        "src/main/java/org/joda/time/format/PeriodFormatterBuilder.java": 128
+      },
+      "incident_id": "Time-27",
+      "omitted_failing_test_count": 0,
+      "prompt_status": "eligible_length",
+      "prompt_tokens": 2454,
+      "truncated_components": [
+        "candidate_excerpts",
+        "trace"
+      ]
+    },
+    {
+      "candidate_count_source_files": 4,
+      "candidate_paths_after_shuffle": [
+        "src/main/java/org/joda/time/DurationField.java",
+        "src/main/java/org/joda/time/field/BaseDurationField.java",
+        "src/main/java/org/joda/time/field/FieldUtils.java",
+        "src/main/java/org/joda/time/format/FormatUtils.java"
+      ],
+      "candidate_paths_before_shuffle": [
+        "src/main/java/org/joda/time/field/FieldUtils.java",
+        "src/main/java/org/joda/time/DurationField.java",
+        "src/main/java/org/joda/time/format/FormatUtils.java",
+        "src/main/java/org/joda/time/field/BaseDurationField.java"
+      ],
+      "component_tokens": {
+        "candidate_excerpts": 512,
+        "instruction_b": 363,
+        "rest": 910,
+        "test_evidence": 13,
+        "trace": 640
+      },
+      "excerpt_component_tokens_by_file": {
+        "src/main/java/org/joda/time/DurationField.java": 128,
+        "src/main/java/org/joda/time/field/BaseDurationField.java": 128,
+        "src/main/java/org/joda/time/field/FieldUtils.java": 128,
+        "src/main/java/org/joda/time/format/FormatUtils.java": 128
+      },
+      "incident_id": "Time-15",
+      "omitted_failing_test_count": 0,
+      "prompt_status": "eligible_length",
+      "prompt_tokens": 2438,
+      "truncated_components": [
+        "candidate_excerpts",
+        "trace"
+      ]
+    },
+    {
+      "candidate_count_source_files": 4,
+      "candidate_paths_after_shuffle": [
+        "src/main/java/org/joda/time/DateTime.java",
+        "src/main/java/org/joda/time/format/DateTimeFormat.java",
+        "src/main/java/org/joda/time/format/DateTimeFormatterBuilder.java",
+        "src/main/java/org/joda/time/format/DateTimeFormatter.java"
+      ],
+      "candidate_paths_before_shuffle": [
+        "src/main/java/org/joda/time/format/DateTimeFormatter.java",
+        "src/main/java/org/joda/time/format/DateTimeFormatterBuilder.java",
+        "src/main/java/org/joda/time/DateTime.java",
+        "src/main/java/org/joda/time/format/DateTimeFormat.java"
+      ],
+      "component_tokens": {
+        "candidate_excerpts": 511,
+        "instruction_b": 363,
+        "rest": 925,
+        "test_evidence": 52,
+        "trace": 640
+      },
+      "excerpt_component_tokens_by_file": {
+        "src/main/java/org/joda/time/DateTime.java": 127,
+        "src/main/java/org/joda/time/format/DateTimeFormat.java": 128,
+        "src/main/java/org/joda/time/format/DateTimeFormatter.java": 128,
+        "src/main/java/org/joda/time/format/DateTimeFormatterBuilder.java": 128
+      },
+      "incident_id": "Time-16",
+      "omitted_failing_test_count": 4,
+      "prompt_status": "eligible_length",
+      "prompt_tokens": 2491,
+      "truncated_components": [
+        "candidate_excerpts",
+        "test_evidence",
+        "trace"
+      ]
+    },
+    {
+      "candidate_count_source_files": 4,
+      "candidate_paths_after_shuffle": [
+        "src/main/java/org/joda/time/DateTimeZone.java",
+        "src/main/java/org/joda/time/tz/CachedDateTimeZone.java",
+        "src/main/java/org/joda/time/tz/DateTimeZoneBuilder.java",
+        "src/main/java/org/joda/time/tz/FixedDateTimeZone.java"
+      ],
+      "candidate_paths_before_shuffle": [
+        "src/main/java/org/joda/time/DateTimeZone.java",
+        "src/main/java/org/joda/time/tz/CachedDateTimeZone.java",
+        "src/main/java/org/joda/time/tz/DateTimeZoneBuilder.java",
+        "src/main/java/org/joda/time/tz/FixedDateTimeZone.java"
+      ],
+      "component_tokens": {
+        "candidate_excerpts": 511,
+        "instruction_b": 363,
+        "rest": 920,
+        "test_evidence": 46,
+        "trace": 640
+      },
+      "excerpt_component_tokens_by_file": {
+        "src/main/java/org/joda/time/DateTimeZone.java": 127,
+        "src/main/java/org/joda/time/tz/CachedDateTimeZone.java": 128,
+        "src/main/java/org/joda/time/tz/DateTimeZoneBuilder.java": 128,
+        "src/main/java/org/joda/time/tz/FixedDateTimeZone.java": 128
+      },
+      "incident_id": "Time-25",
+      "omitted_failing_test_count": 1,
+      "prompt_status": "eligible_length",
+      "prompt_tokens": 2480,
+      "truncated_components": [
+        "candidate_excerpts",
+        "test_evidence",
+        "trace"
+      ]
+    },
+    {
+      "candidate_count_source_files": 4,
+      "candidate_paths_after_shuffle": [
+        "src/main/java/org/joda/time/tz/CachedDateTimeZone.java",
+        "src/main/java/org/joda/time/DateTimeZone.java",
+        "src/main/java/org/joda/time/tz/FixedDateTimeZone.java",
+        "src/main/java/org/joda/time/tz/DateTimeZoneBuilder.java"
+      ],
+      "candidate_paths_before_shuffle": [
+        "src/main/java/org/joda/time/DateTimeZone.java",
+        "src/main/java/org/joda/time/tz/CachedDateTimeZone.java",
+        "src/main/java/org/joda/time/tz/DateTimeZoneBuilder.java",
+        "src/main/java/org/joda/time/tz/FixedDateTimeZone.java"
+      ],
+      "component_tokens": {
+        "candidate_excerpts": 511,
+        "instruction_b": 363,
+        "rest": 912,
+        "test_evidence": 15,
+        "trace": 640
+      },
+      "excerpt_component_tokens_by_file": {
+        "src/main/java/org/joda/time/DateTimeZone.java": 127,
+        "src/main/java/org/joda/time/tz/CachedDateTimeZone.java": 128,
+        "src/main/java/org/joda/time/tz/DateTimeZoneBuilder.java": 128,
+        "src/main/java/org/joda/time/tz/FixedDateTimeZone.java": 128
+      },
+      "incident_id": "Time-19",
+      "omitted_failing_test_count": 0,
+      "prompt_status": "eligible_length",
+      "prompt_tokens": 2441,
+      "truncated_components": [
+        "candidate_excerpts",
+        "trace"
+      ]
+    },
+    {
+      "candidate_count_source_files": 4,
+      "candidate_paths_after_shuffle": [
+        "src/main/java/org/joda/time/format/DateTimeFormatter.java",
+        "src/main/java/org/joda/time/DateTime.java",
+        "src/main/java/org/joda/time/format/DateTimeFormat.java",
+        "src/main/java/org/joda/time/format/DateTimeFormatterBuilder.java"
+      ],
+      "candidate_paths_before_shuffle": [
+        "src/main/java/org/joda/time/format/DateTimeFormatter.java",
+        "src/main/java/org/joda/time/format/DateTimeFormatterBuilder.java",
+        "src/main/java/org/joda/time/DateTime.java",
+        "src/main/java/org/joda/time/format/DateTimeFormat.java"
+      ],
+      "component_tokens": {
+        "candidate_excerpts": 512,
+        "instruction_b": 363,
+        "rest": 910,
+        "test_evidence": 44,
+        "trace": 640
+      },
+      "excerpt_component_tokens_by_file": {
+        "src/main/java/org/joda/time/DateTime.java": 128,
+        "src/main/java/org/joda/time/format/DateTimeFormat.java": 128,
+        "src/main/java/org/joda/time/format/DateTimeFormatter.java": 128,
+        "src/main/java/org/joda/time/format/DateTimeFormatterBuilder.java": 128
+      },
+      "incident_id": "Time-24",
+      "omitted_failing_test_count": 5,
+      "prompt_status": "eligible_length",
+      "prompt_tokens": 2469,
+      "truncated_components": [
+        "candidate_excerpts",
+        "test_evidence",
+        "trace"
+      ]
+    }
+  ],
+  "chat_template_sha256": "64f85b198065d0fba2a81f37e10ed68161ce2c19a754c7100e67e0ca2ee9c326",
+  "construction_addendum_3_sha256": "d779853ee72138d4a63cff82c69fdb63874c2714900740de3ffdb4eb889d1c13",
+  "evaluable_by_pre_reference_criteria": 24,
+  "inputs_sha256": "3dafe581e113476d971bb554236417ce4a9cf6dad0a62cefe1bebb370538235d",
+  "max_excerpt_component_tokens": 128,
+  "max_prompt_tokens": 4096,
+  "max_source_candidates": 4,
+  "max_test_evidence_tokens": 64,
+  "max_trace_component_tokens": 640,
+  "minimum_evaluable": 12,
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "model_evaluation_performed": false,
+  "model_weights_loaded": false,
+  "patches_opened": false,
+  "prompt_b_sha256": "119d19b6daa1b909c75fe8a49bc589d0384f3c303f105e5626663991e867b4e8",
+  "references_opened": false,
+  "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "rows": 24,
+  "schema": "localization-24-inputs-v2",
+  "seed": 20261010,
+  "v1_inputs_sha256": "1e13f22d4e66ed65a5d811b156144f8483ba5bc4622ff098dad31560ec8f2147",
+  "v1_manifest_sha256": "fde18e4686778b1e2ef3616bda1744025314b30f3047ccb6495d915d9fef7162"
+}

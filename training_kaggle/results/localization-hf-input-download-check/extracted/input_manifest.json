@@ -1,0 +1,40 @@
+{
+  "schema": "localization-hf-eval-input-v1",
+  "private": true,
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "files": {
+    "validation.jsonl": {
+      "sha256": "71b9db791af55811b06a9de8df725d84d2954bc1f6d312f032deda6b0e29b8f8",
+      "bytes": 49952
+    },
+    "adapter/adapter_config.json": {
+      "sha256": "9e0179f34974a99cc395867443a42d68b8c9d6dbf53a466978e5297bfe823735",
+      "bytes": 889
+    },
+    "adapter/adapter_model.safetensors": {
+      "sha256": "872dfce79cb715c4b8c66a5105196eb566568d3f11bcf229e079d33b4df5ccf8",
+      "bytes": 23631240
+    },
+    "licenses/Chart/licence-LGPL.txt": {
+      "sha256": "a190dc9c8043755d90f8b0a75fa66b9e42d4af4c980bf5ddc633f0124db3cee7",
+      "bytes": 26430
+    },
+    "licenses/JxPath/LICENSE.txt": {
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "bytes": 11358
+    },
+    "licenses/JxPath/NOTICE.txt": {
+      "sha256": "827d3e821bef778593295e7de174c52e40989881ec3e0e6f57a19d878b351655",
+      "bytes": 183
+    },
+    "licenses/Mockito/LICENSE": {
+      "sha256": "fc37ea05c14706d13ec54d477a5c8c456aec1a5393779c683404b0151d04d7d7",
+      "bytes": 1080
+    },
+    "licenses/Mockito/NOTICE": {
+      "sha256": "3c823338af79f4b8e83b79d728b233c7c191c6785932860ccc0b10af876a4941",
+      "bytes": 160
+    }
+  }
+}

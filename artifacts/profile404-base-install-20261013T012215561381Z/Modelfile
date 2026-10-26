@@ -1,0 +1,3 @@
+FROM "/mnt/c/Users/chams/OneDrive/Bureau/projetPIDEV/Intelligent_Delivery_Platform_DevOps/training_kaggle/results/qwen3-base-gguf-kaggle-output-v5-downloaded-20261012/ollama-qwen3-base-q4km-rerun-v5/qwen3-4b-instruct-2507-bf16-q4_k_m.gguf"
+PARAMETER temperature 0
+PARAMETER seed 42

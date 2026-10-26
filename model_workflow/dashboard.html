@@ -17,9 +17,24 @@
 <h1>Intelligent Delivery Platform · 31 modèles personnalisés</h1>
 <p>Un profil Ollama par idée : rôle propre, proposition du modèle, contrôle spécialisé séparé et revue humaine.</p><p class="muted">Dernière version Llama : 31 profils personnalisés avec explications et contrôles ciblés. Les propositions restent expérimentales et nécessitent une revue humaine.</p>
 <section><h2>Accès local</h2><input id="token" type="password" placeholder="Jeton opérateur local" autocomplete="off"><button id="connect">Se connecter</button><button id="ready">Disponibilité</button><p class="muted">Même fichier auth.json que le laboratoire durci. Le jeton reste en mémoire dans cette page.</p><pre id="message" role="status">Connectez-vous pour charger les modèles et leurs JSON.</pre></section>
+<section id="codeLocalizationPanel"><h2>QWEN LOCAL — localisation de défauts dans le code</h2><p>Ce panneau utilise le tag Ollama <code>idp-qwen3-code-localization-base:q4_k_m</code>. Il est séparé des profils historiques, dont 2.03. Fournis la trace, les preuves et les candidats source ; le dépôt n'est pas parcouru automatiquement. Le garde-fou rejette les réponses non conformes. Aucune correction ni exécution n'est autorisée.</p><label for="codeLocalizationRequest">Requête JSON pour Qwen</label><textarea id="codeLocalizationRequest" spellcheck="false" style="min-height:280px">{
+  "task": "fault_localization",
+  "incident_id": "incident-local",
+  "evidence": [
+    {"id": "E1", "source": "trace", "content": "Paste the observed error trace here."},
+    {"id": "E2", "source": "failed_test", "content": "Paste the failed test name and message here."}
+  ],
+  "tool_outputs": {
+    "candidates": [
+      {"file": "src/package/Example.java", "evidence_id": "E1"},
+      {"file": "src/package/Other.java", "evidence_id": "E2"}
+    ]
+  }
+}</textarea><button id="runCodeLocalization" disabled>Analyser avec Qwen</button><p id="codeLocalizationStatus" role="status">Connecte-toi ; ce panneau appelle le profil Qwen séparé, jamais le profil historique 2.03.</p><pre id="codeLocalizationResult" aria-live="polite"></pre></section>
 <section><h2>Parcours pour le professeur</h2><ol><li>Ouvrir <a href="http://localhost:18080" target="_blank" rel="noopener">Vote</a> et <a href="http://localhost:18081" target="_blank" rel="noopener">Results</a> : observer le trajet applicatif.</li><li>Lancer le workflow : collecte Docker, panne Redis dans un conteneur jetable, essai de redémarrage isolé, puis 31 inférences.</li><li>Suivre les étapes ; comparer la proposition de chaque modèle au calcul spécialisé.</li><li>Inspecter la provenance, les limites et exporter les traces.</li></ol><button id="workflow" disabled>Lancer le workflow complet</button><button id="latest" disabled>Afficher le dernier parcours</button><button id="cancel" disabled>Annuler après l’opération en cours</button><button id="export" disabled>Exporter le rapport JSON</button><p class="muted">Phases CI rejouées en simulation autour d’un trajet Docker réel. Les prévisions utilisent des historiques fictifs identifiés. Aucun modèle ne déclenche une remédiation.</p><progress id="progress" max="31" value="0"></progress><p id="state">Aucune tâche lancée.</p><div id="timeline" class="grid"></div></section>
 <section><h2>Choisir une idée et son modèle</h2><select id="agent" disabled></select><button id="single" disabled>Tester ce modèle</button><button id="fixture" disabled>Charger un exemple fictif</button><button id="reset" disabled>Restaurer le JSON du parcours</button><div id="card"></div><label for="input">JSON prêt à tester — modifiable</label><p id="source" class="muted"></p><textarea id="input" spellcheck="false"></textarea></section>
 <section><h2>Propositions et contrôles</h2><p class="muted">« Accord » décrit une concordance de décision. Le texte peut encore être incorrect. Les cartes restent en revue humaine ; aucune concordance seule ne valide une réponse.</p><div id="results" class="grid"></div></section>
+
 <script>
 let token='',agents=[],job=null,report=null,timer=null;
 const $=id=>document.getElementById(id);
@@ -30,11 +45,11 @@ function error(e){$('message').textContent=e.message||String(e)}
 function card(){const a=agents.find(a=>a.id===$('agent').value);if(!a)return;const p=a;const c=$('card');c.replaceChildren();c.append(node('h3',a.id+' · '+a.presentation.title));c.append(node('p',a.selection+' · '+p.alias));for(const [k,v] of Object.entries({Fonction:a.presentation.functionality,'Moment prévu':a.presentation.trigger,Workflow:a.presentation.workflow,'Avantage attendu':a.presentation.benefits,Limites:a.presentation.limits,'Calcul spécialisé':a.method,'Rôle personnalisé':p.strategy,'Entraînement':p.training,'Source du parcours':a.provenance.kind}))c.append(node('p',k+' : '+(typeof v==='object'?JSON.stringify(v):v)));$('input').value=JSON.stringify(a.example,null,2)}
 function render(data){report=data;const rs=data.results||[];$('progress').max=data.total||31;$('progress').value=rs.length;$('results').replaceChildren();$('timeline').replaceChildren();
 for(const [phase,title] of Object.entries(phases)){const count=rs.filter(r=>r.phase===phase).length;$('timeline').append(node('div',title+' · '+count+' résultat(s)','tile'))}
-for(const r of rs){const a=agents.find(a=>a.id===r.idea);const t=node('article','', 'tile '+(r.status==='blocked'?'blocked':r.agrees_with_specialist?'valid':'warning'));t.append(node('h3',r.idea+' · '+(a?.presentation.title||'')));t.append(node('p','Modèle : '+(r.profile||'non appelé'),'muted'));t.append(node('p','État : '+r.status+' · Source : '+(r.source_scope||r.provenance?.kind||'inconnue')));t.append(node('p','Proposition du modèle : '+(r.proposal?.decision||'indisponible')));t.append(node('p','Contrôle spécialisé : '+(r.specialist?.computed?.decision||'indisponible')));if(r.proposal){t.append(node('p',r.proposal.reason));t.append(node('p','Prochain contrôle proposé : '+r.proposal.next_check))}if(r.error)t.append(node('pre',r.error));t.append(node('p','Revue humaine requise · Aucune autorisation d’exécution','muted'));const details=node('details','');details.append(node('summary','Requête, réponse et preuves'));details.append(node('pre',JSON.stringify(r,null,2)));t.append(details);$('results').append(t)}$('export').disabled=false}
+for(const r of rs){const a=agents.find(a=>a.id===r.idea);const t=node('article','', 'tile '+(r.status==='blocked'?'blocked':r.agrees_with_specialist?'valid':'warning'));t.append(node('h3',r.idea+' · '+(a?.presentation.title||'')));t.append(node('p','Modèle : '+(r.profile||'non appelé'),'muted'));t.append(node('p','État : '+r.status+' · Source : '+(r.source_scope||r.provenance?.kind||'inconnue')));t.append(node('p','Proposition du modèle : '+(r.proposal?.decision||'indisponible')));t.append(node('p','Contrôle spécialisé : '+(r.specialist?.computed?.decision||'indisponible')));if(r.weights_fine_tuned)t.append(node('p','Adaptateur entraîné : prototype expérimental, revue humaine obligatoire.','warning'));if(r.proposal){t.append(node('p',r.proposal.reason));t.append(node('p','Prochain contrôle proposé : '+r.proposal.next_check))}if(r.error)t.append(node('pre',r.error));t.append(node('p','Revue humaine requise · Aucune autorisation d’exécution','muted'));const details=node('details','');details.append(node('summary','Requête, réponse et preuves'));details.append(node('pre',JSON.stringify(r,null,2)));t.append(details);$('results').append(t)}$('export').disabled=false}
 async function poll(){try{const j=await api('/api/jobs/'+job);$('state').textContent=j.state+' · '+j.progress;render(j.result||{});if(['completed','failed','cancelled'].includes(j.state)){clearInterval(timer);timer=null;$('cancel').disabled=true;$('workflow').disabled=false;$('single').disabled=false;if(j.state==='completed')await load()} }catch(e){clearInterval(timer);timer=null;error(e)}}
 async function load(){agents=await api('/api/agents');const selected=$('agent').value;$('agent').replaceChildren();for(const a of agents){const o=node('option',a.id+' · '+a.presentation.title);o.value=a.id;$('agent').append(o)}if(agents.some(a=>a.id===selected))$('agent').value=selected;card()}
 async function start(suite){const mode='personalized';try{if(timer)throw Error('Attendez ou annulez la tâche en cours.');const payload=suite?{suite:true,mode:'personalized'}:{id:$('agent').value,data:JSON.parse($('input').value),mode};const j=await api('/api/agent-run',payload);job=j.job_id;$('workflow').disabled=true;$('single').disabled=true;$('cancel').disabled=false;timer=setInterval(poll,3000);await poll()}catch(e){error(e)}}
-$('connect').onclick=async()=>{try{token=$('token').value;$('token').value='';await load();for(const id of ['agent','single','workflow','latest','fixture','reset'])$(id).disabled=false;$('message').textContent='31 profils chargés. Choisissez une idée ou lancez le parcours complet.'}catch(e){error(e)}};
+$('connect').onclick=async()=>{try{token=$('token').value;$('token').value='';await load();for(const id of ['agent','single','workflow','latest','fixture','reset','runCodeLocalization'])$(id).disabled=false;$('message').textContent='31 profils chargés. Choisissez une idée ou lancez le parcours complet.'}catch(e){error(e)}};
 const originalCard=card;
 card=function(){originalCard();const a=agents.find(a=>a.id===$('agent').value);if(a)$('source').textContent='JSON du parcours : '+a.provenance.kind};
 $('fixture').onclick=()=>{const a=agents.find(a=>a.id===$('agent').value);$('input').value=JSON.stringify(a.fixture_example,null,2);$('source').textContent='Exemple fictif : données synthétiques, pas une observation Docker.'};
@@ -49,7 +64,7 @@ render=function(data){originalReviewRender(data);for(const [i,r] of (data.result
 $('single').onclick=()=>start(false);
 $('agent').onchange=()=>card();$('workflow').onclick=()=>start(true);
 $('ready').onclick=async()=>{try{$('message').textContent=JSON.stringify(await api('/health/ready'),null,2)}catch(e){error(e)}};
-$('latest').onclick=async()=>{try{const saved=await api('/api/workflow/latest');const results=(saved.results||[]).filter(r=>['profiles-v2','profiles-v2.1','profiles-v2.4-action-risk','profiles-v2.5-idea-review'].includes(r.profile_version));render({...saved,results,completed:results.length});$('state').textContent=results.length?'Dernier parcours Llama conservé · aucune nouvelle inférence':'Aucun résultat de la dernière version dans ce parcours. Lancez un test ou le workflow complet.'}catch(e){error(e)}};
+$('latest').onclick=async()=>{try{const saved=await api('/api/workflow/latest');const results=(saved.results||[]).filter(r=>['profiles-v2','profiles-v2.1','profiles-v2.4-action-risk','profiles-v2.5-idea-review','profile-107-gitbugs-v3-experimental'].includes(r.profile_version));render({...saved,results,completed:results.length});$('state').textContent=results.length?'Dernier parcours conservé · aucune nouvelle inférence':'Aucun résultat de la dernière version dans ce parcours. Lancez un test ou le workflow complet.'}catch(e){error(e)}};
 $('cancel').onclick=async()=>{try{await api('/api/jobs/'+job+'/cancel',{});$('state').textContent='Annulation demandée ; la requête en cours conserve son délai maximal.'}catch(e){error(e)}};
 $('export').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));const a=node('a','');a.href=url;a.download='personalized-workflow-report.json';a.click();URL.revokeObjectURL(url)};
 
@@ -95,7 +110,7 @@ card=function(){cardBeforePipeline();const a=agents.find(x=>x.id===$('agent').va
 const renderBeforePipeline=render;
 render=function(data){renderBeforePipeline(data);if(data.error){$('results').append(node('article','Échec du workflow : '+data.error,'tile blocked'));$('message').textContent='Échec du workflow : '+data.error;}for(const [i,r] of (data.results||[]).entries()){
  const tile=$('results').children[i];const panel=node('details','','pipeline-result');panel.append(node('summary','Voir le pipeline exécuté, ses messages et ses résultats'));
- const stages=[['Calcul spécialisé',r.specialist?.computed?.decision||'Indisponible'],['Proposition Llama',r.proposal?.decision||'Indisponible'],['Vérification',r.verification?.semantic_status||'Non évaluée'],['Revue humaine',r.status||'État non fourni']];panel.append(pipelineTable(['Étape','État de cette exécution'],stages));
+ const stages=[['Calcul spécialisé',r.specialist?.computed?.decision||'Indisponible'],['Proposition du mod?le',r.proposal?.decision||'Indisponible'],['Vérification',r.verification?.semantic_status||'Non évaluée'],['Revue humaine',r.status||'État non fourni']];panel.append(pipelineTable(['Étape','État de cette exécution'],stages));
  panel.append(node('p','Provenance · '+(r.source_scope||r.provenance?.kind||'inconnue')+' · Résultat conservé ; cet affichage ne relance aucun calcul.','pipeline-message'));
  if(r.specialist?.computed){panel.append(node('h4','Données calculées · '+r.idea));const fields=r.specialist.computed.data||{};for(const [key,value] of Object.entries(fields)){if(value!==null&&typeof value==='object')panel.append(pipelineDetails(key,value));else panel.append(node('p',key+' : '+JSON.stringify(value)))}if(r.specialist.computed.required?.length)panel.append(node('p','À fournir · '+r.specialist.computed.required.join(', ')));}
  panel.append(pipelineDetails('1. Calcul et contrat effectivement retournés',r.specialist||'Non disponible'));
@@ -106,4 +121,18 @@ render=function(data){renderBeforePipeline(data);if(data.error){$('results').app
 }}
 
 // END PIPELINE VIEW
-</script></html>
+
+$('runCodeLocalization').onclick=async()=>{
+ const button=$('runCodeLocalization'),status=$('codeLocalizationStatus'),output=$('codeLocalizationResult');
+ button.disabled=true;status.textContent='Analysis running; the result is pending guard validation.';output.textContent='';
+ try{
+  const request=JSON.parse($('codeLocalizationRequest').value);
+  const result=await api('/api/code-localization',request);
+  output.textContent=JSON.stringify(result,null,2);
+  status.textContent=(result.model_tag?'Modèle utilisé : '+result.model_tag+'. ':'')+(result.accepted?'Réponse acceptée par le garde-fou ; revue humaine requise.':'Sortie rejetée ; abstention fail-closed.');
+ }catch(e){status.textContent='?chec de la requ?te : '+(e.message||String(e));}
+ finally{button.disabled=false;}
+};
+</script>
+<script src="/analysis/assets/hybrid-dashboard.js" defer></script>
+<script src="/analysis/assets/seven-prototypes.js" defer></script></html>

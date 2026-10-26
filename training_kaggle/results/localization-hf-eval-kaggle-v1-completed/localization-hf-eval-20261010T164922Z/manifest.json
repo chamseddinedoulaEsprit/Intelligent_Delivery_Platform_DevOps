@@ -1,0 +1,21 @@
+{
+  "schema": "localization-hf-eval-manifest-v1",
+  "run_config_sha256": "2f7a98802091ffb0e7b1690c7d826954a8874840dbe0241cf487319b44431e1a",
+  "validation_sha256": "71b9db791af55811b06a9de8df725d84d2954bc1f6d312f032deda6b0e29b8f8",
+  "adapter_hashes": {
+    "adapter_config.json": "9e0179f34974a99cc395867443a42d68b8c9d6dbf53a466978e5297bfe823735",
+    "adapter_model.safetensors": "872dfce79cb715c4b8c66a5105196eb566568d3f11bcf229e079d33b4df5ccf8"
+  },
+  "conditions_executed": [
+    "A",
+    "B"
+  ],
+  "condition_C_status": "not_executed",
+  "human_review_rows": 20,
+  "human_review_status": "pending",
+  "abstention_cases": 24,
+  "model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "expert_validated": false,
+  "causal_validated": false,
+  "ollama_compared": false
+}

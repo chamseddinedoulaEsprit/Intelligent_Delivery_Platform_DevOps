@@ -1,0 +1,326 @@
+{
+  "created_at": "2026-10-13T02:06:24.645730+00:00",
+  "step": 0,
+  "profiles": {
+    "1.01": {
+      "id": "1.01",
+      "base": "llama3.1:8b",
+      "alias": "idp-review-1-01:aaee0126c99c",
+      "profile_version": "profiles-v2",
+      "training": "No Llama fine-tuning; profile customization with shared pretrained weights",
+      "weights_fine_tuned": null,
+      "method": "evidence_rules"
+    },
+    "1.04": {
+      "id": "1.04",
+      "base": "llama3.1:8b",
+      "alias": "idp-review-1-04:410983df4c17",
+      "profile_version": "profiles-v2.5-idea-review",
+      "training": "No Llama fine-tuning; profile customization with shared pretrained weights",
+      "weights_fine_tuned": null,
+      "method": "matched_attempts"
+    }
+  },
+  "registry_entries": {
+    "1.01": {
+      "profile_id": "1.01",
+      "data": null,
+      "missing": "Corpus non admis : LRTS; CI-Repair-Bench"
+    },
+    "1.04": {
+      "profile_id": "1.04",
+      "data": null,
+      "missing": "Corpus non admis : FlakeFlagger; IDoFT"
+    }
+  },
+  "historical_multitask_manifest": {
+    "split_rows": {
+      "train": 384,
+      "validation": 64,
+      "test": 64
+    },
+    "lab_smoke": false,
+    "tool_distillation": true,
+    "expert_validated": false,
+    "note": "Metadata assertions require human audit; hashes are not truth verification.",
+    "model": "Qwen/Qwen3-4B-Instruct-2507",
+    "requested_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+    "resolved_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+    "gpu": "Tesla T4",
+    "gpu_count": 1,
+    "gpu_memory_bytes": 15636037632,
+    "config": {
+      "rank": 8,
+      "epochs": 2.0,
+      "max_length": 1536,
+      "learning_rate": 0.0001,
+      "seed": 42,
+      "single_gpu": true
+    },
+    "packages": {
+      "torch": "2.11.0+cu128",
+      "transformers": "4.56.2",
+      "peft": "0.17.1",
+      "datasets": "4.0.0",
+      "bitsandbytes": "0.47.0",
+      "accelerate": "1.10.1"
+    },
+    "data_sha256": {
+      "train": "fcb155005c4fedd55865662fe44522849919046f571e648b58d9ccab93253954",
+      "validation": "d8043541b2a473a22aa7a113e1bd0750f4d8d2afd64748ab0a66be23db87b192",
+      "test": "bf98e20ee20a87059dd868f1a678d75ab0d91fd15edb9911cb0ff4e264de0ce7"
+    }
+  },
+  "historical_multitask_counts": {
+    "train": {
+      "total_counted": 384,
+      "per_profile_counted": {
+        "1.01": 24,
+        "1.04": 24
+      },
+      "synthetic_counted": 384
+    },
+    "validation": {
+      "total_counted": 64,
+      "per_profile_counted": {
+        "1.01": 4,
+        "1.04": 4
+      },
+      "synthetic_counted": 64
+    },
+    "test": {
+      "total_counted": 64,
+      "per_profile_counted": {
+        "1.01": 4,
+        "1.04": 4
+      },
+      "synthetic_counted": 64
+    }
+  },
+  "historical_corpus_hash_checks": {
+    "train": {
+      "sha256": "d4ef300fa6c83ab790446326dd1ef947bbc2db421e91aafbf3217a58d1045a69",
+      "expected_sha256": "fcb155005c4fedd55865662fe44522849919046f571e648b58d9ccab93253954",
+      "matches_historical_training_manifest": false
+    },
+    "validation": {
+      "sha256": "87e0664ace9a37aa21aa8227ffbf6a75ddf7aeb527da82e88d8f561901b5c210",
+      "expected_sha256": "d8043541b2a473a22aa7a113e1bd0750f4d8d2afd64748ab0a66be23db87b192",
+      "matches_historical_training_manifest": false
+    },
+    "test": {
+      "sha256": "41c2d5a1d0be9805d03963a43c5df7b9b0d0501d2d33538ebb1b735afaa1048e",
+      "expected_sha256": "bf98e20ee20a87059dd868f1a678d75ab0d91fd15edb9911cb0ff4e264de0ce7",
+      "matches_historical_training_manifest": false
+    }
+  },
+  "historical_metrics_declared_not_reexecuted": {
+    "1.01": {
+      "rows": 4,
+      "json_valid": 4,
+      "decision_exact": 4,
+      "evidence_ids_exact": 4
+    },
+    "1.04": {
+      "rows": 4,
+      "json_valid": 4,
+      "decision_exact": 4,
+      "evidence_ids_exact": 4
+    }
+  },
+  "historical_paired_rows": [
+    {
+      "idea": "1.01",
+      "case": "1.01-nominal",
+      "profile": "idp-idea-1-01:739e840d445e",
+      "status": "protocol_valid",
+      "execution_kind": "real_ollama",
+      "source_scope": "fictional_evaluation_case",
+      "agrees_with_specialist": true,
+      "version": "v1",
+      "split": "validation"
+    },
+    {
+      "idea": "1.01",
+      "case": "1.01-nominal",
+      "profile": "idp-review-1-01:aaee0126c99c",
+      "status": "semantic_issue",
+      "execution_kind": "real_ollama",
+      "source_scope": "fictional_evaluation_case",
+      "agrees_with_specialist": true,
+      "version": "v2",
+      "split": "validation"
+    },
+    {
+      "idea": "1.04",
+      "case": "1.04-nominal",
+      "profile": "idp-idea-1-04:c51c99f65e40",
+      "status": "protocol_valid",
+      "execution_kind": "real_ollama",
+      "source_scope": "fictional_evaluation_case",
+      "agrees_with_specialist": true,
+      "version": "v1",
+      "split": "final_test"
+    },
+    {
+      "idea": "1.04",
+      "case": "1.04-nominal",
+      "profile": "idp-review-1-04:850d0f3de936",
+      "status": "review_required",
+      "execution_kind": "real_ollama",
+      "source_scope": "fictional_evaluation_case",
+      "agrees_with_specialist": true,
+      "version": "v2",
+      "split": "final_test"
+    }
+  ],
+  "adapter_weights_found": [
+    {
+      "path": "training_kaggle\\kaggle-localization-hf-eval-input-v1\\adapter\\adapter_model.safetensors",
+      "bytes": 23631240
+    },
+    {
+      "path": "training_kaggle\\results\\localization-hf-input-download-check\\extracted\\adapter\\adapter_model.safetensors",
+      "bytes": 23631240
+    },
+    {
+      "path": "training_kaggle\\results\\localization-weak-kaggle-check\\localization-weak-patch-v3-qwen3-4b-qlora\\adapter\\adapter_model.safetensors",
+      "bytes": 23631240
+    },
+    {
+      "path": "training_kaggle\\results\\localization-weak-kaggle-check\\localization-weak-patch-v3-qwen3-4b-qlora\\checkpoints\\checkpoint-10\\adapter_model.safetensors",
+      "bytes": 23631240
+    },
+    {
+      "path": "training_kaggle\\results\\localization-weak-kaggle-check\\localization-weak-patch-v3-qwen3-4b-qlora\\checkpoints\\checkpoint-5\\adapter_model.safetensors",
+      "bytes": 23631240
+    },
+    {
+      "path": "training_kaggle\\results\\localization-weak-kaggle-check\\localization-weak-smoke\\adapter\\adapter_model.safetensors",
+      "bytes": 23631240
+    },
+    {
+      "path": "training_kaggle\\results\\localization-weak-kaggle-check\\localization-weak-smoke\\checkpoints\\checkpoint-2\\adapter_model.safetensors",
+      "bytes": 23631240
+    },
+    {
+      "path": "training_kaggle\\results\\localization-weak-kaggle-v2\\localization-weak-patch-v3-qwen3-4b-qlora\\adapter\\adapter_model.safetensors",
+      "bytes": 23631240
+    },
+    {
+      "path": "training_kaggle\\results\\localization-weak-kaggle-v2\\localization-weak-patch-v3-qwen3-4b-qlora\\checkpoints\\checkpoint-10\\adapter_model.safetensors",
+      "bytes": 23631240
+    },
+    {
+      "path": "training_kaggle\\results\\localization-weak-kaggle-v2\\localization-weak-patch-v3-qwen3-4b-qlora\\checkpoints\\checkpoint-5\\adapter_model.safetensors",
+      "bytes": 0
+    },
+    {
+      "path": "training_kaggle\\results\\localization-weak-patch-v1-completed\\adapter\\adapter_model.safetensors",
+      "bytes": 23631240
+    },
+    {
+      "path": "training_kaggle\\results\\localization-weak-patch-v1-completed-v2\\adapter\\adapter_model.safetensors",
+      "bytes": 23631240
+    },
+    {
+      "path": "training_kaggle\\results\\profile305-contract-v2-completed-20261012\\idp-profile-3-05-20261012T194648Z\\smoke\\adapter\\adapter_model.safetensors",
+      "bytes": 23631240
+    },
+    {
+      "path": "training_kaggle\\results\\profile305-contract-v2-completed-20261012\\idp-profile-3-05-20261012T194648Z\\train\\adapter\\adapter_model.safetensors",
+      "bytes": 23631240
+    },
+    {
+      "path": "training_kaggle\\results\\profile305-public-completed-v1-20261012\\idp-profile-3-05-20261012T192147Z\\smoke\\adapter\\adapter_model.safetensors",
+      "bytes": 23631240
+    },
+    {
+      "path": "training_kaggle\\results\\profile305-public-completed-v1-20261012\\idp-profile-3-05-20261012T192147Z\\train\\adapter\\adapter_model.safetensors",
+      "bytes": 23631240
+    },
+    {
+      "path": "training_kaggle\\results\\profile404-contract-v2-completed-20261013\\idp-profile-4-04-20261013T000755Z\\smoke\\adapter\\adapter_model.safetensors",
+      "bytes": 23631240
+    },
+    {
+      "path": "training_kaggle\\results\\profile404-contract-v2-completed-20261013\\idp-profile-4-04-20261013T000755Z\\train\\adapter\\adapter_model.safetensors",
+      "bytes": 23631240
+    },
+    {
+      "path": "training_kaggle\\results\\profile404-public-completed-v1-20261012\\idp-profile-4-04-20261012T192529Z\\smoke\\adapter\\adapter_model.safetensors",
+      "bytes": 23631240
+    },
+    {
+      "path": "training_kaggle\\results\\profile404-public-completed-v1-20261012\\idp-profile-4-04-20261012T192529Z\\train\\adapter\\adapter_model.safetensors",
+      "bytes": 23631240
+    },
+    {
+      "path": "training_kaggle\\results\\selected-107-attempt3-diagnosis-20261012\\idp-profile-1-07-20261012T111719Z\\smoke\\adapter\\adapter_model.safetensors",
+      "bytes": 23631240
+    },
+    {
+      "path": "training_kaggle\\results\\selected-107-attempt3-diagnosis-20261012\\idp-profile-1-07-20261012T111719Z\\train\\adapter\\adapter_model.safetensors",
+      "bytes": 23631240
+    },
+    {
+      "path": "training_kaggle\\results\\selected-real-source-completed-20261012\\idp-remaining-15-20261012T135949Z\\4.03\\results\\smoke\\adapter\\adapter_model.safetensors",
+      "bytes": 23631240
+    },
+    {
+      "path": "training_kaggle\\results\\selected-real-source-completed-20261012\\idp-remaining-15-20261012T135949Z\\4.03\\results\\train\\adapter\\adapter_model.safetensors",
+      "bytes": 23631240
+    },
+    {
+      "path": "lab\\results\\qwen3-smoke-20261008-success02\\idp-smoke-20261008-193417\\adapter\\adapter_model.safetensors",
+      "bytes": 23631240
+    },
+    {
+      "path": "lab\\results\\qwen3-smoke-20261008-success02\\idp-smoke-20261008-193417\\checkpoints\\checkpoint-1\\adapter_model.safetensors",
+      "bytes": 23631240
+    },
+    {
+      "path": "idp-multitask-20261008-195130\\adapter\\adapter_model.safetensors",
+      "bytes": 23631240
+    },
+    {
+      "path": "idp-multitask-20261008-195130\\checkpoints\\checkpoint-24\\adapter_model.safetensors",
+      "bytes": 23631240
+    },
+    {
+      "path": "idp-multitask-20261008-195130\\checkpoints\\checkpoint-48\\adapter_model.safetensors",
+      "bytes": 23631240
+    }
+  ],
+  "scan_errors": [],
+  "scope": "Local files only; skipped software/vendor worktrees and archived copies. Absence is not universal proof.",
+  "network_calls": 0,
+  "model_generations": 0,
+  "installations": 0,
+  "existing_files_modified": 0,
+  "source_sha256": {
+    "delivery_agents/catalog.py": "88da31d2a7c9c7b805e8b30c98bc907ddc9e3f05337c5573bbd13a3ef7878d73",
+    "delivery_agents/operations.py": "e8c5bc0c70ffeec0547db4545a7c0e2321133ac52b7e6fe52bb38b523d16f04a",
+    "platform_lab/contracts.py": "f02513592dab1bca33544bc7a93701a4dd98fd3ac0076a9edb9b9429940da1f7",
+    "model_workflow/server.py": "aff95766229c3c31f6e88b49a9b8d856cf46e5ca26046e2a0a295b4e8b780ad4",
+    "model_workflow/profiles.py": "4df7741bea41d1f52fa47cc26db3c4f50a6b99f6da7300792c7a70a33080f4f6",
+    "model_workflow/review_v21.py": "c8704b42d0aea98ad9ef60ad50a02249b702769626c86c15b0777101c8e17bbc",
+    "model_workflow/idea_revisions.py": "f92a4da90e044b4db9f69e9c2e931618e7207141d74d2efd6f3ee4664f09c509",
+    "lab/llm.py": "52dbc0bd1ad652c9dcb4da523e3928655f62829fb435855885a9b877c2997ed2",
+    "explainer_core/app_client.py": "83d1e14ea093a8d5b102c7ead07b2d71e402e981da417df3bdaeeff7949fab64",
+    "training_kaggle/selected-campaign-registry-real-v3-20261012.json": "e3d5fab43f65eaffc353578a01d92929b5291c00380aef51541db075b2796b52",
+    "training_kaggle/selected-campaign-execution-20261012/campaign-status.json": "020d9acb7ecad9677c2f12cac151977426ddb93964db30874f5c1e74a93549b5",
+    "training_kaggle/SELECTED_15_CONTRACT_PILOTS_STATUS_20261012.md": "2e9748d36d3c32be2d459ef3516512d33a0d4471269adc280ca076a8c4bb5a7f",
+    "training_kaggle/SELECTED_NEXT_PUBLIC_TRAINING_20261012.md": "28dc4541f13bd2e653d30beb13a533bf8d9824babb5576186dc494612860e4ae",
+    "training_kaggle/results/selected-repair-audit-20261012/kaggle-status.json": "4bb2af65326ead05799dfc3d5686c3d04d70c29619d1e7cba0881d2951e4883b",
+    "lab/results/review-v2-20261005/final01/paired-all.json": "c3b4a361b5559d8b0578e3714bbc45f24227648dfa0c22061a32e921db35f2c4",
+    "idp-multitask-20261008-195130/manifest.json": "4e272b5f9fe9f7c6e4d8ce444fec150b083accce0204997693d8b13ca62b0ccc",
+    "idp-multitask-20261008-195130/training_metrics.json": "6ab028a1a94e1906e0c5db6c63fabfa672723789133a65e323999481c4e576dd",
+    "idp-multitask-20261008-195130/test_metrics.json": "a2f2d0e5ef8a02c106fcfe67eefbae1ab34da9d25dd230729c0b16e89a94540b",
+    "idp-multitask-20261008-195130/adapter/adapter_config.json": "e7df37101bfc12fac1cbc6a0820108f7693546ec104d72654227b0b9ae8b905a",
+    "idp-multitask-20261008-195130/adapter/adapter_model.safetensors": "d20ed6516b998f2957d5c16fbd7781d524b48ed86953d4bb0f9565cce519c6bd",
+    "training_kaggle/datasets/tool-distillation-v1/train.jsonl": "d4ef300fa6c83ab790446326dd1ef947bbc2db421e91aafbf3217a58d1045a69",
+    "training_kaggle/datasets/tool-distillation-v1/validation.jsonl": "87e0664ace9a37aa21aa8227ffbf6a75ddf7aeb527da82e88d8f561901b5c210",
+    "training_kaggle/datasets/tool-distillation-v1/test.jsonl": "41c2d5a1d0be9805d03963a43c5df7b9b0d0501d2d33538ebb1b735afaa1048e"
+  }
+}

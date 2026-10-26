@@ -1,0 +1,15 @@
+{
+  "id": "chamsdl/idp-profile403-nab-gguf",
+  "title": "IDP Profile403 NAB GGUF",
+  "code_file": "conversion.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [
+    "chamsdl/idp-selected-real-source-qlora"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "rows": 18,
+  "within_2048_with_reserve": 18,
+  "prior_response_no_longer_schema_compatible": 18,
+  "approved_rows": 0,
+  "training_executed": false,
+  "source_queue_sha256": "b77ba8ac628bb06fe4cb9e2a33fc26e7d053b3b5cb42dcb9d439298062dcf573"
+}

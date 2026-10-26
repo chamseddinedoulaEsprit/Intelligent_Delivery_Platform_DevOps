@@ -1,0 +1,1844 @@
+--- a/devops_portal/portal/settings.py
++++ b/devops_portal/portal/settings.py
+@@ -40,3 +40,6 @@
+ IDP_MODEL = os.environ.get('IDP_ORCHESTRATOR_MODEL', 'idp-qwen3-code-localization-base:q4_k_m')
+ IDP_TIMEOUT = int(os.environ.get('IDP_ORCHESTRATOR_TIMEOUT', '120'))
+ WORKFLOW_ALLOWED_REPOSITORY_ROOTS = (RUNTIME / 'simulations',)
++
++# Evidence-driven workflow workspace; existing analyzers remain behind 8005.
++INSTALLED_APPS = [*INSTALLED_APPS, 'delivery.apps.DeliveryConfig']
+--- a/devops_portal/portal/urls.py
++++ b/devops_portal/portal/urls.py
+@@ -4,3 +4,5 @@
+ urlpatterns = [path('', views.home, name='home'), path('login/', views.login, name='login'), path('logout/', views.logout, name='logout'), path('plan/', views.plan, name='plan'), path('runs/<uuid:pk>/', views.run, name='run'), path('runs/<uuid:pk>/start/', views.start, name='start'), path('health/', views.health)]
+ 
+ urlpatterns += [path('projects/', include('workflow.urls'))]
++
++urlpatterns += [path('workspace/', include('delivery.urls'))]
+--- a/devops_portal/templates/base.html
++++ b/devops_portal/templates/base.html
+@@ -1,2 +1,2 @@
+ <!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Delivery Workspace</title><style>
+-:root{font:16px/1.6 system-ui;color:#152239;background:#f3f6fa}body{margin:0}header{background:#132741;color:white;padding:22px 5%;display:flex;justify-content:space-between;align-items:center}header a{color:white;text-decoration:none}main{max-width:1200px;margin:auto;padding:30px}h1{font-size:30px}h2{font-size:21px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.card,section{background:white;border:1px solid #dce3ed;border-radius:12px;padding:22px;margin-bottom:20px}.badge{background:#e8eef9;color:#264b7c;border-radius:20px;padding:5px 12px;font-size:13px}label{display:block;margin:16px 0 6px;font-weight:600}input,select,textarea{box-sizing:border-box;width:100%;padding:12px;border:1px solid #b6c2d3;border-radius:7px;font:inherit}textarea{font-family:monospace}button,.button{background:#255bce;color:white;border:0;border-radius:7px;padding:12px 20px;font:inherit;cursor:pointer;display:inline-block}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f2f5fa;padding:16px}small,.muted{color:#52647c}.warning{border-left:4px solid #cf8b1c;padding:12px;background:#fff6e6}a{color:#255bce}table{width:100%;text-align:left}td,th{padding:10px;border-bottom:1px solid #dde4ee}nav{display:flex;gap:12px;flex-wrap:wrap}details{margin:16px 0}header form{margin:0}header button{background:#314762}</style>{% block head %}{% endblock %}</head><body><header><a href="/">◈ Delivery Workspace</a><span>DevOps · analyses consultatives</span>{% if request.user.is_authenticated %}<a href="{% url 'workflow:project_list' %}">Mes projets</a><span>{{ request.user.get_username }}</span><form action="/logout/" method="post">{% csrf_token %}<button>Se déconnecter</button></form>{% endif %}</header><main><span class="badge">Prototype · aucune commande de déploiement exécutée</span>{% block content %}{% endblock %}</main></body></html>
++:root{font:16px/1.6 system-ui;color:#152239;background:#f3f6fa}body{margin:0}header{background:#132741;color:white;padding:22px 5%;display:flex;justify-content:space-between;align-items:center}header a{color:white;text-decoration:none}main{max-width:1200px;margin:auto;padding:30px}h1{font-size:30px}h2{font-size:21px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.card,section{background:white;border:1px solid #dce3ed;border-radius:12px;padding:22px;margin-bottom:20px}.badge{background:#e8eef9;color:#264b7c;border-radius:20px;padding:5px 12px;font-size:13px}label{display:block;margin:16px 0 6px;font-weight:600}input,select,textarea{box-sizing:border-box;width:100%;padding:12px;border:1px solid #b6c2d3;border-radius:7px;font:inherit}textarea{font-family:monospace}button,.button{background:#255bce;color:white;border:0;border-radius:7px;padding:12px 20px;font:inherit;cursor:pointer;display:inline-block}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f2f5fa;padding:16px}small,.muted{color:#52647c}.warning{border-left:4px solid #cf8b1c;padding:12px;background:#fff6e6}a{color:#255bce}table{width:100%;text-align:left}td,th{padding:10px;border-bottom:1px solid #dde4ee}nav{display:flex;gap:12px;flex-wrap:wrap}details{margin:16px 0}header form{margin:0}header button{background:#314762}</style>{% block head %}{% endblock %}</head><body><header><a href="/">◈ Delivery Workspace</a><span>DevOps · analyses consultatives</span>{% if request.user.is_authenticated %}<a href="{% url 'delivery:dashboard' %}">Espace DevOps</a><a href="{% url 'workflow:project_list' %}">Mes projets</a><span>{{ request.user.get_username }}</span><form action="/logout/" method="post">{% csrf_token %}<button>Se déconnecter</button></form>{% endif %}</header><main><span class="badge">Prototype · aucune commande de déploiement exécutée</span>{% block content %}{% endblock %}</main></body></html>
+--- /dev/null
++++ b/devops_portal/delivery/__init__.py
+@@ -0,0 +1 @@
++"""Evidence-driven DevOps workspace. Activation requires reviewed integration."""
+--- /dev/null
++++ b/devops_portal/delivery/apps.py
+@@ -0,0 +1,6 @@
++from django.apps import AppConfig
++
++
++class DeliveryConfig(AppConfig):
++    name = 'delivery'
++    default_auto_field = 'django.db.models.BigAutoField'
+--- /dev/null
++++ b/devops_portal/delivery/forms.py
+@@ -0,0 +1,20 @@
++from django import forms
++from .registry import ARTIFACT_TYPES
++
++
++class NewPipelineForm(forms.Form):
++    repository = forms.UUIDField(widget=forms.HiddenInput)
++    commit = forms.UUIDField(label='Commit importé (identifiant)')
++    request_key = forms.UUIDField(widget=forms.HiddenInput)
++
++
++class EvidenceForm(forms.Form):
++    kind = forms.ChoiceField(label='Type de preuve', choices=[(k, k) for k in ARTIFACT_TYPES])
++    payload = forms.JSONField(label='Contenu JSON du rapport', widget=forms.Textarea(attrs={'rows': 9}))
++    observed_at = forms.DateTimeField(label='Date réelle de l’observation (avec fuseau)')
++    synthetic = forms.BooleanField(label='Données synthétiques de test', required=False)
++
++
++class ProposalForm(forms.Form):
++    title = forms.CharField(label='Intervention proposée', max_length=160)
++    artifact_id = forms.UUIDField(label='Identifiant de la preuve ACTION_PROPOSAL')
+--- /dev/null
++++ b/devops_portal/delivery/management/commands/delivery_worker.py
+@@ -0,0 +1,15 @@
++import time
++from django.core.management.base import BaseCommand
++from delivery.services.workspace import work_once
++
++
++class Command(BaseCommand):
++    help = 'Runs explicit simulation tickets only; does not submit backend analyses.'
++    def add_arguments(self, parser):
++        parser.add_argument('--once', action='store_true')
++    def handle(self, *args, **options):
++        while True:
++            work_once()
++            if options['once']:
++                return
++            time.sleep(1)
+--- /dev/null
++++ b/devops_portal/delivery/management/commands/seed_delivery_demo.py
+@@ -0,0 +1,38 @@
++"""Explicitly synthetic, fixed-identity Git fixtures, never production data."""
++from pathlib import Path
++import uuid
++from django.conf import settings
++from django.contrib.auth import get_user_model
++from django.core.management.base import BaseCommand, CommandError
++from workflow.services.projects import create_project
++from workflow.services.git_reader import register_repository, GitReader
++from workflow.tests.fixtures import build_fixture, git
++
++
++class Command(BaseCommand):
++    help = 'Creates a NEW synthetic Git repository with healthy/regression/fixed commits; no pipeline is started.'
++    def add_arguments(self, parser):
++        parser.add_argument('--username', required=True)
++    def handle(self, *args, **options):
++        try:
++            user = get_user_model().objects.get(username=options['username'], is_active=True)
++        except get_user_model().DoesNotExist:
++            raise CommandError('Create a Django account first; no shared account is provisioned.') from None
++        root = settings.RUNTIME / 'simulations'
++        # No caller-controlled path, no reuse/cleanup of an existing directory.
++        for part in (root, *root.parents):
++            if part.exists() and (part.is_symlink() or getattr(part, 'is_junction', lambda: False)()):
++                raise CommandError('Simulation root links refused.')
++        root.mkdir(exist_ok=True)
++        unique = uuid.uuid4().hex
++        path = root / ('delivery-' + unique)
++        first, second = build_fixture(path)
++        (path / 'app.py').write_bytes(b'def add(a, b):\n    return sum((a, b))\n')
++        git(path, 'add', '--', 'app.py')
++        git(path, 'commit', '-m', 'fixed')
++        project = create_project(user, name='Simulation CI — succès, régression, correction', slug='simulation-' + unique,
++            description='Dépôt synthétique. Tests exécutables limités à la fixture approuvée. Aucune donnée de production.')
++        repo = register_repository(project=project, name='CI demonstration', path=path, kind='SIMULATION', default_branch='main')
++        GitReader(repo.pk, project_id=project.pk).import_commits(limit=3)
++        self.stdout.write('Synthetic project created: ' + str(project.pk))
++        self.stdout.write('Repository: ' + str(repo.pk) + ' (3 commits; no execution)')
+--- /dev/null
++++ b/devops_portal/delivery/migrations/0001_evidence_workflow.py
+@@ -0,0 +1,349 @@
++# Generated by Django 5.2.18 on 2026-10-17 21:17
++
++import django.core.validators
++import django.db.models.deletion
++import uuid
++from django.db import migrations, models
++
++
++class Migration(migrations.Migration):
++
++    initial = True
++
++    dependencies = [
++        ("console", "0001_initial"),
++        ("workflow", "0002_pipeline_runs"),
++    ]
++
++    operations = [
++        migrations.CreateModel(
++            name="Artifact",
++            fields=[
++                (
++                    "id",
++                    models.UUIDField(
++                        default=uuid.uuid4,
++                        editable=False,
++                        primary_key=True,
++                        serialize=False,
++                    ),
++                ),
++                ("created_at", models.DateTimeField(auto_now_add=True)),
++                ("updated_at", models.DateTimeField(auto_now=True)),
++                (
++                    "kind",
++                    models.CharField(
++                        choices=[
++                            ("ACTION_POLICY", "ACTION_POLICY"),
++                            ("ACTION_PROPOSAL", "ACTION_PROPOSAL"),
++                            ("COMPONENT_MAP", "COMPONENT_MAP"),
++                            ("COVERAGE_REPORT", "COVERAGE_REPORT"),
++                            ("DEPENDENCY_MANIFEST", "DEPENDENCY_MANIFEST"),
++                            ("EXPECTED_CONFIG", "EXPECTED_CONFIG"),
++                            ("GIT_DIFF", "GIT_DIFF"),
++                            ("GIT_DIFF_STATS", "GIT_DIFF_STATS"),
++                            ("IAC_RESOURCES", "IAC_RESOURCES"),
++                            ("INCIDENT_HISTORY", "INCIDENT_HISTORY"),
++                            ("JOB_LOG", "JOB_LOG"),
++                            ("JOB_TIMINGS", "JOB_TIMINGS"),
++                            ("METRIC_SERIES", "METRIC_SERIES"),
++                            ("OBSERVATIONS", "OBSERVATIONS"),
++                            ("OBSERVED_CONFIG", "OBSERVED_CONFIG"),
++                            ("PIPELINE_HISTORY", "PIPELINE_HISTORY"),
++                            ("PIPELINE_MANIFEST", "PIPELINE_MANIFEST"),
++                            ("PIPELINE_STATES", "PIPELINE_STATES"),
++                            ("TEST_EXECUTIONS", "TEST_EXECUTIONS"),
++                            ("WORKFLOW_DEFINITION", "WORKFLOW_DEFINITION"),
++                        ],
++                        max_length=32,
++                    ),
++                ),
++                ("payload", models.JSONField(default=dict)),
++                (
++                    "sha256",
++                    models.CharField(
++                        editable=False,
++                        max_length=64,
++                        validators=[
++                            django.core.validators.RegexValidator(
++                                "\\A[0-9a-f]{64}\\Z", "Expected a lowercase SHA256."
++                            )
++                        ],
++                    ),
++                ),
++                ("producer", models.CharField(max_length=80)),
++                (
++                    "origin",
++                    models.CharField(
++                        choices=[
++                            ("MEASURED_SIMULATION", "MEASURED_SIMULATION"),
++                            ("USER_IMPORT", "USER_IMPORT"),
++                            ("SYNTHETIC_TEST", "SYNTHETIC_TEST"),
++                        ],
++                        max_length=24,
++                    ),
++                ),
++                ("observed_at", models.DateTimeField()),
++                (
++                    "dedup_key",
++                    models.CharField(
++                        max_length=64,
++                        unique=True,
++                        validators=[
++                            django.core.validators.RegexValidator(
++                                "\\A[0-9a-f]{64}\\Z", "Expected a lowercase SHA256."
++                            )
++                        ],
++                    ),
++                ),
++                (
++                    "job",
++                    models.ForeignKey(
++                        blank=True,
++                        null=True,
++                        on_delete=django.db.models.deletion.PROTECT,
++                        to="workflow.jobrun",
++                    ),
++                ),
++                (
++                    "pipeline",
++                    models.ForeignKey(
++                        on_delete=django.db.models.deletion.PROTECT,
++                        related_name="evidence",
++                        to="workflow.pipelinerun",
++                    ),
++                ),
++            ],
++            options={
++                "abstract": False,
++            },
++        ),
++        migrations.CreateModel(
++            name="ExecutionTicket",
++            fields=[
++                (
++                    "id",
++                    models.UUIDField(
++                        default=uuid.uuid4,
++                        editable=False,
++                        primary_key=True,
++                        serialize=False,
++                    ),
++                ),
++                ("created_at", models.DateTimeField(auto_now_add=True)),
++                ("updated_at", models.DateTimeField(auto_now=True)),
++                (
++                    "status",
++                    models.CharField(
++                        choices=[
++                            ("QUEUED", "QUEUED"),
++                            ("RUNNING", "RUNNING"),
++                            ("DONE", "DONE"),
++                            ("FAILED", "FAILED"),
++                        ],
++                        default="QUEUED",
++                        max_length=12,
++                    ),
++                ),
++                ("error_code", models.CharField(blank=True, max_length=80)),
++                (
++                    "pipeline",
++                    models.OneToOneField(
++                        on_delete=django.db.models.deletion.PROTECT,
++                        to="workflow.pipelinerun",
++                    ),
++                ),
++            ],
++            options={
++                "abstract": False,
++            },
++        ),
++        migrations.CreateModel(
++            name="WorkflowEvent",
++            fields=[
++                (
++                    "id",
++                    models.UUIDField(
++                        default=uuid.uuid4,
++                        editable=False,
++                        primary_key=True,
++                        serialize=False,
++                    ),
++                ),
++                ("created_at", models.DateTimeField(auto_now_add=True)),
++                ("updated_at", models.DateTimeField(auto_now=True)),
++                (
++                    "kind",
++                    models.CharField(
++                        choices=[
++                            ("commit_created", "commit_created"),
++                            ("evidence_added", "evidence_added"),
++                            ("intervention_proposed", "intervention_proposed"),
++                            ("job_failed", "job_failed"),
++                            ("pipeline_completed", "pipeline_completed"),
++                            ("release_requested", "release_requested"),
++                            ("tests_completed", "tests_completed"),
++                        ],
++                        max_length=32,
++                    ),
++                ),
++                ("event_key", models.CharField(max_length=100)),
++                (
++                    "job",
++                    models.ForeignKey(
++                        blank=True,
++                        null=True,
++                        on_delete=django.db.models.deletion.PROTECT,
++                        to="workflow.jobrun",
++                    ),
++                ),
++                (
++                    "pipeline",
++                    models.ForeignKey(
++                        on_delete=django.db.models.deletion.PROTECT,
++                        related_name="events",
++                        to="workflow.pipelinerun",
++                    ),
++                ),
++            ],
++        ),
++        migrations.CreateModel(
++            name="AnalysisRun",
++            fields=[
++                (
++                    "id",
++                    models.UUIDField(
++                        default=uuid.uuid4,
++                        editable=False,
++                        primary_key=True,
++                        serialize=False,
++                    ),
++                ),
++                ("created_at", models.DateTimeField(auto_now_add=True)),
++                ("updated_at", models.DateTimeField(auto_now=True)),
++                (
++                    "analyzer",
++                    models.CharField(
++                        choices=[
++                            ("1.01", "1.01"),
++                            ("1.02", "1.02"),
++                            ("1.04", "1.04"),
++                            ("1.07", "1.07"),
++                            ("2.01", "2.01"),
++                            ("2.02", "2.02"),
++                            ("2.03", "2.03"),
++                            ("2.08", "2.08"),
++                            ("3.03", "3.03"),
++                            ("3.04", "3.04"),
++                            ("3.05", "3.05"),
++                            ("3.06", "3.06"),
++                            ("4.02", "4.02"),
++                            ("4.03", "4.03"),
++                            ("4.04", "4.04"),
++                            ("4.09", "4.09"),
++                        ],
++                        max_length=4,
++                    ),
++                ),
++                (
++                    "status",
++                    models.CharField(
++                        choices=[
++                            ("WAITING_DATA", "WAITING_DATA"),
++                            ("READY", "READY"),
++                            ("QUEUED", "QUEUED"),
++                            ("RUNNING", "RUNNING"),
++                            ("SUCCEEDED", "SUCCEEDED"),
++                            ("NEEDS_DATA", "NEEDS_DATA"),
++                            ("FAILED", "FAILED"),
++                            ("CANCELLED", "CANCELLED"),
++                        ],
++                        default="WAITING_DATA",
++                        max_length=24,
++                    ),
++                ),
++                ("evidence_ids", models.JSONField(blank=True, default=list)),
++                ("input_snapshot", models.JSONField(blank=True, default=dict)),
++                ("missing", models.JSONField(blank=True, default=list)),
++                ("result", models.JSONField(blank=True, default=dict)),
++                (
++                    "engine_observed",
++                    models.CharField(default="Non exécuté", max_length=160),
++                ),
++                ("error_code", models.CharField(blank=True, max_length=80)),
++                (
++                    "backend_run",
++                    models.ForeignKey(
++                        blank=True,
++                        null=True,
++                        on_delete=django.db.models.deletion.PROTECT,
++                        to="console.workflowrun",
++                    ),
++                ),
++                (
++                    "event",
++                    models.ForeignKey(
++                        on_delete=django.db.models.deletion.PROTECT,
++                        related_name="analyses",
++                        to="delivery.workflowevent",
++                    ),
++                ),
++            ],
++        ),
++        migrations.CreateModel(
++            name="InterventionProposal",
++            fields=[
++                (
++                    "id",
++                    models.UUIDField(
++                        default=uuid.uuid4,
++                        editable=False,
++                        primary_key=True,
++                        serialize=False,
++                    ),
++                ),
++                ("created_at", models.DateTimeField(auto_now_add=True)),
++                ("updated_at", models.DateTimeField(auto_now=True)),
++                ("title", models.CharField(max_length=160)),
++                (
++                    "authorizes_execution",
++                    models.BooleanField(default=False, editable=False),
++                ),
++                (
++                    "action_artifact",
++                    models.ForeignKey(
++                        on_delete=django.db.models.deletion.PROTECT,
++                        to="delivery.artifact",
++                    ),
++                ),
++                (
++                    "pipeline",
++                    models.ForeignKey(
++                        on_delete=django.db.models.deletion.PROTECT,
++                        related_name="interventions",
++                        to="workflow.pipelinerun",
++                    ),
++                ),
++            ],
++            options={
++                "constraints": [
++                    models.CheckConstraint(
++                        condition=models.Q(("authorizes_execution", False)),
++                        name="delivery_no_execution",
++                    )
++                ],
++            },
++        ),
++        migrations.AddConstraint(
++            model_name="workflowevent",
++            constraint=models.UniqueConstraint(
++                fields=("pipeline", "event_key"), name="delivery_event_once"
++            ),
++        ),
++        migrations.AddConstraint(
++            model_name="analysisrun",
++            constraint=models.UniqueConstraint(
++                fields=("event", "analyzer"), name="delivery_analysis_once"
++            ),
++        ),
++    ]
+--- /dev/null
++++ b/devops_portal/delivery/models.py
+@@ -0,0 +1,114 @@
++import hashlib
++import json
++from django.core.exceptions import ValidationError
++from django.db import models
++from workflow.models import DomainModel, SHA256
++from workflow.pipeline_models import RunModel
++from workflow.services.portal import require_public_content
++from .registry import ARTIFACT_TYPES, EVENT_TYPES, SPECS
++
++
++def encoded(value):
++    return json.dumps(value, sort_keys=True, ensure_ascii=False, separators=(',', ':'), allow_nan=False).encode('utf-8')
++
++
++def payload_check(value):
++    try:
++        if not isinstance(value, dict) or len(encoded(value)) > 196608:
++            raise ValueError()
++        require_public_content(value)
++    except (ValueError, TypeError, RecursionError):
++        raise ValidationError('invalid_large_or_sensitive_payload') from None
++
++
++class Artifact(RunModel):
++    """Immutable, bounded JSON evidence; the hash proves integrity, not truth."""
++    pipeline = models.ForeignKey('workflow.PipelineRun', on_delete=models.PROTECT, related_name='evidence')
++    job = models.ForeignKey('workflow.JobRun', on_delete=models.PROTECT, null=True, blank=True)
++    kind = models.CharField(max_length=32, choices=[(k, k) for k in ARTIFACT_TYPES])
++    payload = models.JSONField(default=dict)
++    sha256 = models.CharField(max_length=64, validators=[SHA256], editable=False)
++    producer = models.CharField(max_length=80)
++    origin = models.CharField(max_length=24, choices=[(k, k) for k in ('MEASURED_SIMULATION', 'USER_IMPORT', 'SYNTHETIC_TEST')])
++    observed_at = models.DateTimeField()
++    dedup_key = models.CharField(max_length=64, unique=True, validators=[SHA256])
++
++    def clean(self):
++        payload_check(self.payload)
++        require_public_content(self.producer)
++        if self.sha256 != hashlib.sha256(encoded(self.payload)).hexdigest():
++            raise ValidationError('artifact_hash_mismatch')
++        if self.job_id and self.job.pipeline_run_id != self.pipeline_id:
++            raise ValidationError('artifact_job_scope_mismatch')
++        if self.origin == 'MEASURED_SIMULATION' and self.pipeline.repository.kind != 'SIMULATION':
++            raise ValidationError('simulation_origin_requires_simulation')
++
++
++class WorkflowEvent(RunModel):
++    pipeline = models.ForeignKey('workflow.PipelineRun', on_delete=models.PROTECT, related_name='events')
++    job = models.ForeignKey('workflow.JobRun', on_delete=models.PROTECT, null=True, blank=True)
++    kind = models.CharField(max_length=32, choices=[(k, k) for k in EVENT_TYPES])
++    event_key = models.CharField(max_length=100)
++
++    class Meta:
++        constraints = [models.UniqueConstraint(fields=['pipeline', 'event_key'], name='delivery_event_once')]
++
++    def clean(self):
++        if self.job_id and self.job.pipeline_run_id != self.pipeline_id:
++            raise ValidationError('event_job_scope_mismatch')
++
++
++class AnalysisRun(DomainModel):
++    event = models.ForeignKey(WorkflowEvent, on_delete=models.PROTECT, related_name='analyses')
++    analyzer = models.CharField(max_length=4, choices=[(k, k) for k in SPECS])
++    status = models.CharField(max_length=24, default='WAITING_DATA', choices=[(k, k) for k in (
++        'WAITING_DATA', 'READY', 'QUEUED', 'RUNNING', 'SUCCEEDED', 'NEEDS_DATA', 'FAILED', 'CANCELLED')])
++    evidence_ids = models.JSONField(default=list, blank=True)
++    input_snapshot = models.JSONField(default=dict, blank=True)
++    missing = models.JSONField(default=list, blank=True)
++    backend_run = models.ForeignKey('console.WorkflowRun', on_delete=models.PROTECT, null=True, blank=True)
++    result = models.JSONField(default=dict, blank=True)
++    engine_observed = models.CharField(max_length=160, default='Non exécuté')
++    error_code = models.CharField(max_length=80, blank=True)
++
++    class Meta:
++        constraints = [models.UniqueConstraint(fields=['event', 'analyzer'], name='delivery_analysis_once')]
++
++    def clean(self):
++        from console.identity import owner_for_user
++        payload_check(self.input_snapshot)
++        payload_check(self.result)
++        require_public_content([self.missing, self.error_code, self.engine_observed])
++        if self.backend_run_id and self.backend_run.owner != owner_for_user(self.event.pipeline.repository.project.owner_user):
++            raise ValidationError('analysis_backend_owner_mismatch')
++        try:
++            count = Artifact.objects.filter(pk__in=self.evidence_ids, pipeline=self.event.pipeline).count()
++        except (ValueError, ValidationError):
++            raise ValidationError('invalid_evidence_ids') from None
++        if count != len(set(self.evidence_ids)):
++            raise ValidationError('analysis_evidence_scope_mismatch')
++
++
++class InterventionProposal(RunModel):
++    pipeline = models.ForeignKey('workflow.PipelineRun', on_delete=models.PROTECT, related_name='interventions')
++    title = models.CharField(max_length=160)
++    action_artifact = models.ForeignKey(Artifact, on_delete=models.PROTECT)
++    authorizes_execution = models.BooleanField(default=False, editable=False)
++    class Meta:
++        constraints = [models.CheckConstraint(condition=models.Q(authorizes_execution=False), name='delivery_no_execution')]
++
++    def clean(self):
++        require_public_content(self.title)
++        if self.authorizes_execution or self.action_artifact.pipeline_id != self.pipeline_id or self.action_artifact.kind != 'ACTION_PROPOSAL':
++            raise ValidationError('invalid_consultative_intervention')
++
++
++class ExecutionTicket(DomainModel):
++    """Explicit local-run request; importing an existing pipeline never executes it."""
++    pipeline = models.OneToOneField('workflow.PipelineRun', on_delete=models.PROTECT)
++    status = models.CharField(max_length=12, default='QUEUED', choices=[(k, k) for k in ('QUEUED', 'RUNNING', 'DONE', 'FAILED')])
++    error_code = models.CharField(max_length=80, blank=True)
++
++    def clean(self):
++        if self.pipeline.mode != 'LOCAL_DEMO' or self.pipeline.repository.kind != 'SIMULATION':
++            raise ValidationError('execution_ticket_requires_local_simulation')
+--- /dev/null
++++ b/devops_portal/delivery/README.md
+@@ -0,0 +1,128 @@
++# Delivery workspace — prototype consultatif
++
++Ce module ajoute un workflow centré sur les pipelines à l'application Django
++existante. Il ne remplace ni les comptes Django, ni le lecteur Git, ni les
++analyseurs, ni l'API 8005. Le code est additif ; son activation est soumise au
++diff `artifacts/delivery-workspace-20261017/integration-proposee.diff`.
++
++## Parcours
++
++1. Se connecter avec son compte Django ; créer un projet et enregistrer un
++   dépôt autorisé via les écrans existants.
++2. Ouvrir `/workspace/`, choisir un dépôt SIMULATION et un commit importé.
++3. Préparer un pipeline. Le manifest est fermé, les commandes sont celles du
++   registre 1D. La préparation n'exécute rien.
++4. Cliquer « Lancer la simulation ». Un ExecutionTicket unique est créé.
++   `delivery_worker` utilise le runner 1D : vrais processus sur les seuls
++   fichiers de démonstration approuvés, délais/sorties bornés, aucun déploiement.
++5. Examiner les logs, tentatives, codes de sortie, états et preuves. Les
++   événements créent des analyses READY ou WAITING_DATA avec messages précis.
++6. Connecter son propre jeton 8005 depuis l'accueil, puis demander une analyse
++   prête. Le worker `portal_worker` existant reste le seul client d'exécution
++   des analyseurs. Son POST est l'autorité pour le rôle operator/admin.
++7. Actualiser les résultats. Le moteur communiqué par le backend est affiché ;
++   un modèle absent de la réponse est explicitement « non communiqué ».
++
++## Données et règles
++
++- Artifact : JSON borné à 192 Kio, type fermé, origine, producteur, dates,
++  SHA256, pipeline et job facultatif. Dépôt et commit sont ceux du pipeline.
++  Une empreinte prouve l'intégrité, pas la vérité d'un rapport importé.
++- Les preuves et événements utilisent la protection d'immutabilité 1D.
++  Le SQL administratif brut reste hors de cette protection applicative.
++- WorkflowEvent : un événement par clé et pipeline. AnalysisRun : un couple
++  événement/analyseur unique, preuves et entrées figées après soumission.
++- InterventionProposal : preuve ACTION_PROPOSAL du même pipeline, contrainte
++  SQL `authorizes_execution=False`. Aucun bouton d'exécution d'intervention.
++- Les tokens restent dans les sessions serveur existantes. L'analyse réutilise
++  bind_run/run_token et les contrôles d'utilisateur, expiration et génération.
++- Les imports sont USER_IMPORT, jamais présentés comme mesurés. Les fixtures
++  synthétiques importées sont SYNTHETIC_TEST. Les mesures du runner restent
++  MEASURED_SIMULATION, jamais des résultats de production.
++- La détection de secrets couvre les valeurs connues et motifs reconnus ; elle
++  ne garantit pas la détection de tout secret arbitraire. Ne pas importer de
++  journaux sensibles. Les templates échappent le contenu.
++- Les listes sont bornées : 100 commits à sélectionner, 100 pipelines en
++  analytique, 100 preuves affichées. Les métriques ne mélangent pas dépôts,
++  modes et manifests. L'absence de donnée ne produit ni zéro ni succès fictif.
++
++## Exemples de preuves importables
++
++Le type indique une preuve, pas une commande. Les champs de la requête d'un
++analyseur sont filtrés par son registre. Exemples de structures **sans valeurs
++inventées** à renseigner à partir de vos rapports :
++
++| Type | Champs attendus |
++|---|---|
++| INCIDENT_HISTORY | documents[] avec ids, texte et dates de disponibilité |
++| COMPONENT_MAP | components[] avec locations et signatures observables |
++| TEST_EXECUTIONS | test_attempts[] : test, commit, environnement, artefact, seed, ordre, résultat, logs ; decision_at |
++| DEPENDENCY_MANIFEST | manifest_type, manifest_text avec versions résolues |
++| EXPECTED_CONFIG | expected_config, reference_version |
++| OBSERVED_CONFIG | current_config ; approved_changes facultatif |
++| IAC_RESOURCES | iac_resources[], decision_at |
++| PIPELINE_STATES | pipeline_graph avec nodes, edges et source ; decision_at |
++| ACTION_PROPOSAL | action + checks pour 2.01 ; candidates[] pour 2.08 |
++| ACTION_POLICY | policy, decision_at |
++
++Le backend reste responsable de la validation métier complète. Un rapport
++contenant les noms des champs sans observations valides peut encore être
++refusé par l'analyseur ; le résultat sera affiché comme incomplet ou en échec.
++
++## Limites fonctionnelles connues
++
++- **3.06** : le backend actuel reçoit des chemins locaux. Le nouveau portail
++  refuse leur transmission et garde cette analyse bloquée jusqu'à un
++  connecteur sûr pour les rapports et sources épinglées. Aucune fausse analyse
++  de couverture n'est produite.
++- Pas de collecte CI distante authentifiée/webhook GitHub ni de pipeline REAL
++  exécuté. Les dépôts REAL restent gérés en lecture seule par les écrans 1C.
++- La fixture unittest donne l'état du job, pas des reruns individuels ni un
++  rapport de couverture. Ceux-ci ne sont pas fabriqués.
++- Une seule exécution fournit des durées de jobs mais pas une médiane de dix
++  runs : 4.09 reçoit samples=1 et low_confidence. Un job non exécuté empêche le
++  calcul complet du chemin critique.
++- Pas de relance automatique d'une soumission backend ambiguë, d'un ticket
++  interrompu ou d'une analyse déjà terminée. Une nouvelle demande doit être
++  revue ; aucun résultat historique n'est écrasé pour masquer un échec.
++- La file locale est un prototype mono-machine SQLite. Pas de garantie
++  distribuée, de sandbox pour code arbitraire, de quota global multi-utilisateur
++  ou de reprise après crash. Ne pas l'exposer comme service de production.
++- Les modèles restent prototypes ; les scores 1.01 et 1.02 sont leurs limites
++  historiques, pas une nouvelle évaluation. Aucun entraînement, aucune
++  ouverture du test scellé de 21 exemples.
++
++## Vérifier avant activation
++
++Depuis la racine, sans installation et sans migration de la base applicative :
++
++```powershell
++& .\devops_portal\.venv\Scripts\python.exe -B .\artifacts\delivery-workspace-20261017\verify.py
++```
++
++Les tests réels du runner utilisent des dépôts Git temporaires avec dates et
++identités fixes. Les tests réseau remplacent explicitement 8005 : ils testent
++le contrat d'intégration et les refus, pas les performances d'un LLM réel.
++
++## Après validation du diff et des migrations seulement
++
++Le diff d'activation concerne settings.py, urls.py et base.html. Il faut
++appliquer workflow 0002 puis delivery 0001, après une sauvegarde SQLite vérifiée.
++Ne pas utiliser review_settings pour démarrer une application persistante.
++
++```powershell
++& .\devops_portal\.venv\Scripts\python.exe -B .\devops_portal\manage.py migrate workflow 0002
++& .\devops_portal\.venv\Scripts\python.exe -B .\devops_portal\manage.py migrate delivery 0001
++& .\devops_portal\.venv\Scripts\python.exe -B .\devops_portal\manage.py seed_delivery_demo --username VOTRE_COMPTE_DJANGO
++```
++
++Trois terminaux pour les services locaux, après vérification des ports :
++
++```powershell
++& .\devops_portal\.venv\Scripts\python.exe -B .\devops_portal\manage.py runserver 127.0.0.1:8006 --noreload
++& .\devops_portal\.venv\Scripts\python.exe -B .\devops_portal\manage.py delivery_worker
++& .\devops_portal\.venv\Scripts\python.exe -B .\devops_portal\manage.py portal_worker
++```
++
++L'API 8005 et Ollama restent des services séparés, configurés comme auparavant.
++Le compte Django n'est jamais créé avec un mot de passe partagé par ces outils.
+--- /dev/null
++++ b/devops_portal/delivery/registry.py
+@@ -0,0 +1,47 @@
++"""Closed routing policy. This registry never invokes models or commands."""
++from dataclasses import dataclass
++from model_workflow.selected_portfolio import TITLES
++
++
++@dataclass(frozen=True)
++class AnalyzerSpec:
++    identifier: str
++    objective: str
++    event: str
++    artifacts: tuple
++    fields: tuple
++    engine: str
++    limit: str
++
++
++OBJECTIVES = {
++    'developer': 'Débloquer le développeur',
++    'investigation': 'Guider une investigation sûre',
++    'security': 'Vérifier les changements avant livraison',
++    'delivery': 'Comprendre et améliorer les livraisons',
++}
++# fields describes the payload accepted from an evidence package, never an executable.
++SPECS = {s.identifier: s for s in [
++    AnalyzerSpec('1.01', 'developer', 'job_failed', ('JOB_LOG',), ('log', 'job_context'), 'TF-IDF / règles', 'Suggestion de passage · F1 val 0,507 / CV 0,250.'),
++    AnalyzerSpec('1.02', 'developer', 'commit_created', ('GIT_DIFF_STATS',), ('additions', 'deletions', 'num_parents', 'is_merge', 'message_length', 'trigger_hour', 'trigger_weekday', 'previous_failures', 'previous_runs'), 'Modèle classique', 'Exploratoire · AP 0,524 contre 0,730 pour l’historique.'),
++    AnalyzerSpec('1.04', 'developer', 'tests_completed', ('TEST_EXECUTIONS',), ('test_attempts', 'decision_at', 'synthetic'), 'Règles de reruns', 'Trois reruns comparables minimum ; causes non confirmées.'),
++    AnalyzerSpec('1.07', 'developer', 'job_failed', ('JOB_LOG', 'INCIDENT_HISTORY'), ('documents', 'query_text', 'decision_at'), 'Recherche / profil configuré', 'Similarité ≠ applicabilité d’une résolution.'),
++    AnalyzerSpec('2.01', 'investigation', 'intervention_proposed', ('ACTION_PROPOSAL',), ('action', 'checks', 'decision_at'), 'Politique', 'Admissibilité consultative ; aucune exécution.'),
++    AnalyzerSpec('2.02', 'investigation', 'job_failed', ('OBSERVATIONS',), ('observations', 'hypotheses', 'decision_at'), 'Faits + explication', 'Hypothèses uniquement, avec preuves.'),
++    AnalyzerSpec('2.03', 'investigation', 'job_failed', ('JOB_LOG', 'COMPONENT_MAP'), ('logs', 'components', 'decision_at'), 'Signatures / profil configuré', 'Localisation proposée, causalité non établie.'),
++    AnalyzerSpec('2.08', 'investigation', 'intervention_proposed', ('ACTION_PROPOSAL', 'ACTION_POLICY'), ('candidates', 'policy', 'decision_at'), 'Politique / classement', 'Efficacité des actions non démontrée.'),
++    AnalyzerSpec('3.03', 'security', 'commit_created', ('DEPENDENCY_MANIFEST',), ('manifest_type', 'manifest_text', 'packages', 'roots', 'dependencies'), 'OSV / règles', 'Scan partiel possible ; aucun résultat ≠ sécurité garantie.'),
++    AnalyzerSpec('3.04', 'security', 'release_requested', ('EXPECTED_CONFIG', 'OBSERVED_CONFIG'), ('expected_config', 'current_config', 'reference_version', 'approved_changes'), 'Diff structuré', 'Un écart ne prouve pas une violation.'),
++    AnalyzerSpec('3.05', 'security', 'commit_created', ('IAC_RESOURCES',), ('iac_resources', 'decision_at'), 'Règles / profil configuré', 'Périmètre des types de ressources explicite.'),
++    AnalyzerSpec('3.06', 'security', 'tests_completed', ('GIT_DIFF', 'COVERAGE_REPORT'), (), 'Diff + couverture', 'Connecteur sécurisé de couverture vers 8005 à valider ; aucun chemin client transmis.'),
++    AnalyzerSpec('4.02', 'delivery', 'pipeline_completed', ('PIPELINE_STATES',), ('pipeline_graph', 'decision_at'), 'Graphe', 'Atteignabilité ≠ probabilité d’échec.'),
++    AnalyzerSpec('4.03', 'delivery', 'pipeline_completed', ('METRIC_SERIES',), ('context', 'history', 'observed_value', 'minimum_delta', 'decision_at'), 'Statistiques / profil configuré', 'Anomalie ≠ incident confirmé.'),
++    AnalyzerSpec('4.04', 'delivery', 'pipeline_completed', ('PIPELINE_HISTORY',), ('runs', 'period_start', 'period_end', 'decision_at'), 'Agrégations / profil configuré', 'Statistiques descriptives ; annulations séparées.'),
++    AnalyzerSpec('4.09', 'delivery', 'pipeline_completed', ('WORKFLOW_DEFINITION', 'JOB_TIMINGS'), ('workflow_yaml', 'duration_statistics', 'metadata'), 'DAG + explication', 'Durées mesurées ; parallélisme théorique, gains hypothétiques.'),
++]}
++ARTIFACT_TYPES = sorted({a for s in SPECS.values() for a in s.artifacts} | {'PIPELINE_MANIFEST'})
++EVENT_TYPES = sorted({s.event for s in SPECS.values()} | {'evidence_added'})
++
++
++def title(identifier):
++    return TITLES[identifier]
+--- /dev/null
++++ b/devops_portal/delivery/review_settings.py
+@@ -0,0 +1,6 @@
++"""Explicit isolated review configuration, never used for production."""
++from workflow.test_settings import *
++if 'delivery.apps.DeliveryConfig' not in INSTALLED_APPS:
++    INSTALLED_APPS = [*INSTALLED_APPS, 'delivery.apps.DeliveryConfig']
++ROOT_URLCONF = 'delivery.review_urls'
++PASSWORD_HASHERS = ['django.contrib.auth.hashers.MD5PasswordHasher']
+--- /dev/null
++++ b/devops_portal/delivery/review_urls.py
+@@ -0,0 +1,5 @@
++from portal.urls import urlpatterns as existing
++from django.urls import path, include
++urlpatterns = list(existing)
++if not any(str(p.pattern) == 'workspace/' for p in urlpatterns):
++    urlpatterns.append(path('workspace/', include('delivery.urls')))
+--- /dev/null
++++ b/devops_portal/delivery/services/dispatch.py
+@@ -0,0 +1,163 @@
++"""Only the existing authenticated backend worker invokes analyzers."""
++import hashlib
++from django.core.exceptions import ValidationError
++from django.db import transaction
++from django.utils import timezone
++from console.authorization import bind_run, session_token, check_business_input, safe_payload
++from console.identity import owner_for_user
++from console.models import WorkflowRun as BackendRun
++from console.services import Backend
++from workflow.services.pipelines import owned_pipeline
++from delivery.models import AnalysisRun, Artifact, InterventionProposal, encoded
++from delivery.registry import SPECS
++
++
++REQUIRED = {
++    '1.01': ('log',), '1.02': ('additions', 'deletions', 'previous_runs', 'previous_failures'),
++    '1.04': ('test_attempts', 'decision_at'), '1.07': ('documents', 'query_text', 'decision_at'),
++    '2.01': ('action', 'checks'), '2.02': ('observations', 'decision_at'), '2.03': ('logs', 'components', 'decision_at'),
++    '2.08': ('candidates', 'policy', 'decision_at'), '3.03': ('manifest_type', 'manifest_text'),
++    '3.04': ('expected_config', 'current_config', 'reference_version'), '3.05': ('iac_resources', 'decision_at'),
++    '4.02': ('pipeline_graph', 'decision_at'), '4.03': ('history', 'context', 'observed_value', 'decision_at'),
++    '4.04': ('runs', 'period_start', 'period_end', 'decision_at'), '4.09': ('workflow_yaml', 'duration_statistics'),
++}
++
++
++def prepare(event, spec):
++    evidence, inputs, missing = [], {}, []
++    for kind in spec.artifacts:
++        candidates = Artifact.objects.filter(pipeline=event.pipeline, kind=kind).order_by('-created_at', '-pk')
++        if kind == 'ACTION_PROPOSAL' and event.kind == 'intervention_proposed':
++            proposal = InterventionProposal.objects.filter(pipeline=event.pipeline,
++                pk=event.event_key.removeprefix('proposal:')).first()
++            candidates = candidates.filter(pk=proposal.action_artifact_id) if proposal else candidates.none()
++        if kind in ('JOB_LOG', 'OBSERVATIONS') and event.job_id:
++            # Prefer the matching job; explicit unscoped reports remain user imports, not measurements.
++            if candidates.filter(job=event.job).exists():
++                candidates = candidates.filter(job=event.job)
++            else:
++                candidates = candidates.filter(job__isnull=True)
++        elif kind == 'JOB_LOG':
++            candidates = candidates.filter(job=event.job) if event.job_id else candidates.filter(job__isnull=True)
++        item = candidates.first()
++        if item is None:
++            missing.append('Fournir ' + kind + ' pour ce commit et cette exécution.')
++            continue
++        if hashlib.sha256(encoded(item.payload)).hexdigest() != item.sha256:
++            missing.append('Intégrité de la preuve refusée : ' + kind)
++            continue
++        evidence.append(str(item.pk))
++        inputs.update({k: v for k, v in item.payload.items() if k in spec.fields})
++        if kind == 'JOB_LOG' and spec.identifier == '1.07':
++            inputs['query_text'] = item.payload.get('log', '')[:8000]
++            inputs['decision_at'] = event.created_at.isoformat()
++        if kind == 'JOB_LOG' and spec.identifier == '2.03':
++            inputs['logs'] = [{'id': str(item.pk), 'text': item.payload.get('log', ''),
++                              'available_at': item.observed_at.isoformat()}]
++            inputs['decision_at'] = event.created_at.isoformat()
++    if spec.identifier == '3.06':
++        missing.append('Connecteur sécurisé de couverture vers 8005 non activé ; aucun chemin local transmis.')
++    else:
++        for field in REQUIRED[spec.identifier]:
++            if field not in inputs or inputs[field] is None:
++                missing.append('Champ requis absent : ' + field)
++        # A field name alone is not evidence. Validate its basic shape before backend submission.
++        list_fields = {'test_attempts', 'documents', 'observations', 'logs', 'components', 'candidates', 'iac_resources', 'history', 'runs'}
++        object_fields = {'action', 'checks', 'policy', 'expected_config', 'current_config', 'pipeline_graph', 'duration_statistics'}
++        text_fields = {'log', 'query_text', 'manifest_type', 'manifest_text', 'reference_version', 'workflow_yaml', 'context'}
++        for name in REQUIRED[spec.identifier]:
++            if name not in inputs:
++                continue
++            value = inputs[name]
++            if ((name in list_fields and (not isinstance(value, list) or not value)) or
++                (name in object_fields and not isinstance(value, dict)) or
++                (name in text_fields and (not isinstance(value, str) or not value.strip()))):
++                missing.append('Champ vide ou format invalide : ' + name)
++        if spec.identifier == '1.04' and isinstance(inputs.get('test_attempts'), list) and len(inputs['test_attempts']) < 3:
++            missing.append('Fournir au moins trois reruns ; leur comparabilité sera vérifiée par l’analyseur.')
++    if spec.identifier == '1.02' and event.pipeline.started_at:
++        missing.append('Prédiction pré-exécution fermée : le pipeline a déjà démarré.')
++    return inputs, evidence, missing
++
++
++def refresh_plan(user, run_id):
++    run = owned_pipeline(user, run_id)
++    for event in run.events.exclude(kind='evidence_added').order_by('created_at'):
++        for spec in SPECS.values():
++            if spec.event != event.kind:
++                continue
++            row, _ = AnalysisRun.objects.get_or_create(event=event, analyzer=spec.identifier)
++            if row.backend_run_id or row.status not in ('WAITING_DATA', 'READY'):
++                continue  # Frozen inputs for submitted analyses, never silently recomputed.
++            inputs, evidence, missing = prepare(event, spec)
++            row.input_snapshot, row.evidence_ids, row.missing = inputs, evidence, missing
++            row.status = 'WAITING_DATA' if missing else 'READY'
++            row.save()
++
++
++def submit_analysis(user, session, analysis_id):
++    row = AnalysisRun.objects.select_related('event__pipeline__repository__project').get(pk=analysis_id)
++    owned_pipeline(user, row.event.pipeline_id)
++    if row.backend_run_id:
++        return row  # Never issue a second POST for an ambiguous existing submission.
++    refresh_plan(user, row.event.pipeline_id)
++    row.refresh_from_db()
++    if row.status != 'READY' or row.event.pipeline.repository.project.archived:
++        raise ValidationError('analysis_prerequisites_missing')
++    token = session_token(user, session)
++    check_business_input(row.input_snapshot, token)
++    Backend(token).catalog()  # GET does not establish a role; backend POST remains authoritative.
++    with transaction.atomic():
++        claimed = AnalysisRun.objects.filter(pk=row.pk, status='READY', backend_run__isnull=True).update(status='QUEUED')
++        if not claimed:
++            return AnalysisRun.objects.get(pk=row.pk)
++        batch = BackendRun.objects.create(owner=owner_for_user(user), stage='incident', mode='demo' if
++            row.event.pipeline.mode == 'LOCAL_DEMO' else 'real', intent='Analyse des preuves du pipeline',
++            inputs={row.analyzer: row.input_snapshot}, state='authorization_pending')
++        batch.plan = {'analyzers': [row.analyzer], 'source': 'rules', 'authorizes_execution': False,
++            'access_context': bind_run(batch, user, session)}
++        batch.state = 'queued'
++        batch.save()
++        row.backend_run, row.status = batch, 'QUEUED'
++        row.save()
++    return row
++
++
++def sync_analysis(row):
++    """Persist actual backend outputs, never infer which configured model ran."""
++    if not row.backend_run_id or row.status in ('SUCCEEDED', 'FAILED', 'NEEDS_DATA', 'CANCELLED'):
++        return row
++    batch = BackendRun.objects.get(pk=row.backend_run_id)
++    entry = batch.results.get(row.analyzer, {})
++    if batch.state in ('queued', 'authorization_pending'):
++        return row
++    if batch.state == 'running':
++        row.status = 'RUNNING'
++    else:
++        payload = entry.get('result') if isinstance(entry, dict) else None
++        if not isinstance(payload, dict):
++            row.status, row.error_code = 'FAILED', 'backend_refused_unavailable_or_result_missing'
++        else:
++            payload = safe_payload(payload)
++            if payload.get('authorizes_execution') is True:
++                row.status, row.error_code = 'FAILED', 'execution_contract_refused'
++                row.result = {}
++            else:
++                row.result = payload
++                legacy = payload.get('results', [])
++                failed = entry.get('state') != 'completed' or payload.get('status') == 'error' or any(
++                    r.get('status') in ('blocked', 'error', 'failed') for r in legacy if isinstance(r, dict))
++                row.status = 'FAILED' if failed else 'NEEDS_DATA' if payload.get('status') == 'needs_data' else 'SUCCEEDED'
++                validation = payload.get('validation') or {}
++                if row.status == 'SUCCEEDED' and (not isinstance(validation, dict) or
++                    any(validation.get(k) is False for k in ('schema_ok', 'references_ok', 'numbers_ok'))):
++                    row.status, row.error_code = 'FAILED', 'backend_validation_failed'
++                if not isinstance(validation, dict):
++                    validation = {}
++                if not payload.get('status') and not legacy:
++                    row.status, row.error_code = 'FAILED', 'backend_contract_missing'
++                source = validation.get('source', 'non renseigné')
++                model = payload.get('model') or validation.get('model')
++                row.engine_observed = (str(source) + ' · ' + (str(model) if model else 'modèle non communiqué par le backend'))[:160]
++    row.save()
++    return row
+--- /dev/null
++++ b/devops_portal/delivery/services/evidence.py
+@@ -0,0 +1,128 @@
++"""Evidence collection from stored measurements and the secure Git reader."""
++import hashlib
++import re
++from statistics import median
++from django.core.exceptions import ValidationError
++from django.utils import timezone
++from workflow.models import PipelineRun
++from workflow.services.git_reader import GitReader, GitReadError
++from workflow.services.pipelines import owned_pipeline, PIPELINE_TERMINAL
++from workflow.services.portal import require_public_content
++from delivery.models import Artifact, WorkflowEvent, encoded, payload_check
++
++
++def put(run, kind, payload, *, producer, origin, observed_at, job=None):
++    payload_check(payload)
++    digest = hashlib.sha256(encoded(payload)).hexdigest()
++    key = hashlib.sha256(encoded([str(run.pk), str(job.pk) if job else None, kind, digest, producer, origin])).hexdigest()
++    old = Artifact.objects.filter(dedup_key=key).first()
++    if old:
++        return old
++    return Artifact.objects.create(pipeline=run, job=job, kind=kind, payload=payload, sha256=digest,
++        dedup_key=key, producer=producer, origin=origin, observed_at=observed_at)
++
++
++def emit(run, kind, key, job=None):
++    old = WorkflowEvent.objects.filter(pipeline=run, event_key=key).first()
++    return old or WorkflowEvent.objects.create(pipeline=run, job=job, kind=kind, event_key=key)
++
++
++def collect_commit(user, run_id):
++    run = owned_pipeline(user, run_id)
++    now = timezone.now()
++    origin = 'MEASURED_SIMULATION' if run.mode == 'LOCAL_DEMO' else 'USER_IMPORT'
++    put(run, 'PIPELINE_MANIFEST', run.manifest_snapshot, producer='pipeline_manifest', origin=origin, observed_at=now)
++    emit(run, 'commit_created', 'commit_created')
++    # A closed manifest with identifier-only job keys can be rendered as YAML without evaluating tags.
++    lines = ['jobs:']
++    for job in run.manifest_snapshot.get('jobs', []):
++        lines.extend(['  ' + job['job_key'] + ':', '    needs: [' + ', '.join(job['needs']) + ']'])
++    put(run, 'WORKFLOW_DEFINITION', {'workflow_yaml': '\n'.join(lines) + '\n'}, producer='manifest_adapter', origin=origin, observed_at=now)
++    # Do not predict using future or post-run observations, and do not manufacture a root diff.
++    if run.status != 'QUEUED' or not run.commit.parent_shas:
++        return
++    reader = GitReader(run.repository_id, project_id=run.repository.project_id)
++    try:
++        diff = reader.read_diff(run.commit.parent_shas[0], run.commit.sha, max_bytes=131072)
++        if isinstance(diff, bytes):
++            diff = diff.decode('utf-8', errors='strict')
++        require_public_content(diff)
++    except (GitReadError, UnicodeError, ValueError):
++        return  # No substitute diff. The registry reports the absent evidence.
++    put(run, 'GIT_DIFF', {'base': run.commit.parent_shas[0], 'head': run.commit.sha, 'diff': diff},
++        producer='secure_git_reader', origin=origin, observed_at=now)
++    previous = PipelineRun.objects.filter(repository=run.repository, mode=run.mode,
++        finished_at__lt=run.created_at, status__in=PIPELINE_TERMINAL).order_by('-finished_at')[:100]
++    prior = list(previous)
++    payload = {'additions': sum(x.startswith('+') and not x.startswith('+++') for x in diff.splitlines()),
++        'deletions': sum(x.startswith('-') and not x.startswith('---') for x in diff.splitlines()),
++        'num_parents': len(run.commit.parent_shas), 'is_merge': int(len(run.commit.parent_shas) > 1),
++        'message_length': len(run.commit.message), 'trigger_hour': run.created_at.hour,
++        'trigger_weekday': run.created_at.weekday(), 'previous_runs': len(prior),
++        'previous_failures': sum(x.status in ('FAILED', 'COMPLETED_WITH_ERRORS') for x in prior)}
++    put(run, 'GIT_DIFF_STATS', payload, producer='secure_diff_and_prior_runs', origin=origin, observed_at=now)
++
++
++def collect_finished(user, run_id):
++    run = owned_pipeline(user, run_id)
++    if run.status not in PIPELINE_TERMINAL:
++        raise ValidationError('pipeline_not_finished')
++    origin = 'MEASURED_SIMULATION' if run.mode == 'LOCAL_DEMO' else 'USER_IMPORT'
++    jobs = list(run.jobs.order_by('job_key', 'attempt'))
++    latest = {j.job_key: j for j in jobs}
++    for job in jobs:
++        if job.started_at:
++            put(run, 'JOB_LOG', {'log': job.stdout + ('\n' if job.stdout and job.stderr else '') + job.stderr,
++                'job_context': {'job_key': job.job_key, 'attempt': job.attempt, 'exit_code': job.exit_code,
++                                'commit_sha': run.commit.sha, 'output_truncated': job.output_truncated}},
++                job=job, producer='bounded_pipeline_runner', origin=origin, observed_at=job.finished_at)
++        if job.status in ('FAILED', 'TIMED_OUT'):
++            # Facts only: an exit code and an exact bounded excerpt are not a causal label.
++            put(run, 'OBSERVATIONS', {'observations': [{'id': 'job-' + str(job.pk),
++                'statement': 'Job ' + job.job_key + ' : ' + job.status + '; exit_code=' + str(job.exit_code) + '. ' + job.stderr[:2000],
++                'observed_at': job.finished_at.isoformat(), 'available_at': job.finished_at.isoformat()}],
++                'decision_at': job.finished_at.isoformat()}, job=job, producer='bounded_pipeline_runner',
++                origin=origin, observed_at=job.finished_at)
++            emit(run, 'job_failed', 'job_failed:' + str(job.pk), job)
++        if job.stage == 'TESTS' and job.finished_at:
++            emit(run, 'tests_completed', 'tests_completed:' + str(job.pk), job)
++    # Job-level unittest status is not a fabricated per-test rerun/coverage report.
++    if latest and all(j.duration_ms is not None for j in latest.values()):
++        stats = {key: {'duration_s': j.duration_ms / 1000, 'min_s': j.duration_ms / 1000,
++            'max_s': j.duration_ms / 1000, 'stddev_s': 0, 'samples': 1} for key, j in latest.items()}
++        put(run, 'JOB_TIMINGS', {'duration_statistics': stats, 'metadata': {'source': 'single_measured_run',
++            'commit_sha': run.commit.sha, 'excludes_runner_queue': True, 'low_confidence': True}},
++            producer='bounded_pipeline_runner', origin=origin, observed_at=run.finished_at)
++    history = list(PipelineRun.objects.filter(repository=run.repository, mode=run.mode,
++        manifest_sha256=run.manifest_sha256, finished_at__lte=run.finished_at,
++        started_at__isnull=False, status__in=PIPELINE_TERMINAL).order_by('-finished_at')[:100])
++    rows = [{'id': str(r.pk), 'pipeline_type': run.manifest_sha256, 'status':
++             {'SUCCEEDED': 'success', 'CANCELLED': 'cancelled'}.get(r.status, 'failed'),
++             'duration_min': (r.finished_at-r.started_at).total_seconds()/60,
++             'finished_at': r.finished_at.isoformat(), 'available_at': r.finished_at.isoformat()} for r in history]
++    if rows:
++        put(run, 'PIPELINE_HISTORY', {'runs': rows, 'period_start': min(r.started_at for r in history).isoformat(),
++            'period_end': run.finished_at.isoformat(), 'decision_at': run.finished_at.isoformat()},
++            producer='same_repo_mode_manifest_history', origin=origin, observed_at=run.finished_at)
++    prior = [r for r in history if r.pk != run.pk and r.finished_at < run.started_at]
++    if run.started_at and len(prior) >= 3:
++        put(run, 'METRIC_SERIES', {'context': run.manifest_sha256, 'history': [
++            {'value': (r.finished_at-r.started_at).total_seconds(), 'context': run.manifest_sha256,
++             'available_at': r.finished_at.isoformat()} for r in prior],
++            'observed_value': (run.finished_at-run.started_at).total_seconds(),
++            'decision_at': run.finished_at.isoformat()}, producer='same_cohort_history', origin=origin, observed_at=run.finished_at)
++    emit(run, 'pipeline_completed', 'pipeline_completed')
++    emit(run, 'release_requested', 'release_review')  # Advisory safety review, no deployment.
++
++
++def import_evidence(user, run_id, *, kind, payload, observed_at, synthetic=False, sensitive_values=()):
++    run = owned_pipeline(user, run_id)
++    if run.repository.project.archived:
++        raise ValidationError('project_archived')
++    if observed_at > timezone.now():
++        raise ValidationError('future_observation_refused')
++    require_public_content(payload, sensitive_values=sensitive_values)
++    item = put(run, kind, payload, producer='django_user:' + str(user.pk),
++        origin='SYNTHETIC_TEST' if synthetic else 'USER_IMPORT', observed_at=observed_at)
++    emit(run, 'evidence_added', 'evidence:' + str(item.pk))
++    return item
+--- /dev/null
++++ b/devops_portal/delivery/services/workspace.py
+@@ -0,0 +1,91 @@
++import uuid
++from statistics import median
++from django.core.exceptions import ValidationError
++from django.db import transaction
++from django.utils import timezone
++from console.identity import require_user
++from workflow.models import Repository, PipelineRun
++from workflow.services.pipelines import owned_pipeline, create_pipeline, orchestrate
++from delivery.models import ExecutionTicket, InterventionProposal, Artifact
++from .evidence import collect_commit, collect_finished, emit
++from .dispatch import refresh_plan
++
++
++def demo_manifest():
++    keys = ('checks', 'build', 'tests', 'prepare', 'delivery', 'observe')
++    stages = ('CHECKS', 'BUILD', 'TESTS', 'PREPARE', 'DEMO_DELIVERY', 'OBSERVE')
++    return {'version': 1, 'jobs': [{'job_key': k, 'stage': stages[n], 'command_id': 'demo.' + k + '.v1',
++        'needs': [keys[n-1]] if n else [], 'timeout_s': 5, 'max_attempts': 1} for n, k in enumerate(keys)]}
++
++
++def new_pipeline(user, repository_id, commit_id, request_key):
++    require_user(user)
++    from django.shortcuts import get_object_or_404
++    repo = get_object_or_404(Repository, pk=repository_id, project__owner_user=user, project__owner_key__isnull=True)
++    run = create_pipeline(user, repo.project_id, repo.pk, commit_id, request_key=request_key, manifest=demo_manifest())
++    collect_commit(user, run.pk)
++    refresh_plan(user, run.pk)
++    return run
++
++
++def queue_pipeline(user, run_id):
++    run = owned_pipeline(user, run_id)
++    if run.status != 'QUEUED' or run.repository.kind != 'SIMULATION' or run.mode != 'LOCAL_DEMO':
++        raise ValidationError('only_queued_simulation_can_start')
++    if run.repository.project.archived:
++        raise ValidationError('project_archived')
++    ticket, _ = ExecutionTicket.objects.get_or_create(pipeline=run)
++    return ticket
++
++
++def work_once():
++    ticket = ExecutionTicket.objects.filter(status='QUEUED').select_related('pipeline__repository__project__owner_user').order_by('created_at').first()
++    if not ticket or not ExecutionTicket.objects.filter(pk=ticket.pk, status='QUEUED').update(status='RUNNING'):
++        return False
++    try:
++        user = ticket.pipeline.repository.project.owner_user
++        require_user(user)
++        orchestrate(user, ticket.pipeline_id)
++        collect_finished(user, ticket.pipeline_id)
++        refresh_plan(user, ticket.pipeline_id)
++        ticket.status = 'DONE'
++    except Exception:
++        ticket.status, ticket.error_code = 'FAILED', 'pipeline_worker_failed_no_automatic_retry'
++    ticket.save()
++    return True
++
++
++def propose(user, run_id, *, title, artifact_id):
++    run = owned_pipeline(user, run_id)
++    from django.shortcuts import get_object_or_404
++    artifact = get_object_or_404(Artifact, pk=artifact_id, pipeline=run, kind='ACTION_PROPOSAL')
++    with transaction.atomic():
++        proposal = InterventionProposal.objects.create(pipeline=run, title=title, action_artifact=artifact)
++        emit(run, 'intervention_proposed', 'proposal:' + str(proposal.pk))
++        refresh_plan(user, run.pk)
++    return proposal
++
++
++def analytics(user):
++    require_user(user)
++    # Display sample bounds; never conflate the last 100 demo runs with production KPIs.
++    query = PipelineRun.objects.filter(repository__project__owner_user=user,
++        repository__project__owner_key__isnull=True).select_related('repository').order_by('-created_at')
++    rows = list(query[:100])
++    cohorts = {}
++    for run in rows:
++        key = (str(run.repository_id), run.mode, run.manifest_sha256)
++        c = cohorts.setdefault(key, {'repository': run.repository.name, 'mode': run.mode,
++            'manifest': run.manifest_sha256, 'total': 0, 'succeeded': 0, 'failed': 0, 'cancelled': 0, 'active': 0, 'durations': []})
++        c['total'] += 1
++        if run.status == 'SUCCEEDED': c['succeeded'] += 1
++        elif run.status in ('FAILED', 'COMPLETED_WITH_ERRORS'): c['failed'] += 1
++        elif run.status == 'CANCELLED': c['cancelled'] += 1
++        else: c['active'] += 1
++        if run.started_at and run.finished_at:
++            c['durations'].append((run.finished_at-run.started_at).total_seconds())
++    for c in cohorts.values():
++        denominator = c['succeeded'] + c['failed']
++        c['success_pct'] = round(100*c['succeeded']/denominator, 1) if denominator else None
++        c['median_s'] = round(median(c['durations']), 3) if c['durations'] else None
++    return rows, list(cohorts.values())
+--- /dev/null
++++ b/devops_portal/delivery/templates/delivery/analytics.html
+@@ -0,0 +1 @@
++{% extends 'delivery/base.html' %}{% block workspace %}<h1>Comprendre les livraisons</h1><p>Échantillon borné aux 100 derniers pipelines de vos projets. Cohortes séparées par dépôt, mode et manifest. Annulations et exécutions en cours exclues du taux de succès.</p><p>MTTR non calculé : aucun historique fiable de rétablissement d’incidents n’est collecté.</p>{% for cohort in cohorts %}<section><h2>{{ cohort.repository }}</h2><p>{{ cohort.mode }} · {{ cohort.total }} pipeline(s)</p><div class="grid"><div>Succès<p class="kpi">{{ cohort.succeeded }}</p></div><div>Échecs, dont erreurs techniques<p class="kpi">{{ cohort.failed }}</p></div><div>Annulés<p class="kpi">{{ cohort.cancelled }}</p></div><div>En attente / en cours<p class="kpi">{{ cohort.active }}</p></div></div><p>Taux de succès : {{ cohort.success_pct|default_if_none:'non calculable' }} {% if cohort.success_pct != None %}%{% endif %} · Durée médiane : {{ cohort.median_s|default_if_none:'non mesurée' }} {% if cohort.median_s != None %}s{% endif %}</p><small class="small-id">Manifest {{ cohort.manifest }}</small></section>{% empty %}<section>Aucune mesure disponible.</section>{% endfor %}<a href="{% url 'delivery:objective' 'delivery' %}">Anomalies, tendances et chemin critique</a>{% endblock %}
+--- /dev/null
++++ b/devops_portal/delivery/templates/delivery/base.html
+@@ -0,0 +1,9 @@
++{% extends 'base.html' %}
++{% load tz %}
++{% block head %}<style>
++.workspace-nav{margin:20px 0;padding:16px;background:#e9eff8;border-radius:12px}.workspace-nav a{text-decoration:none;font-weight:600}.stages{display:flex;flex-wrap:wrap;gap:12px;padding:0;list-style:none}.stages li{flex:1;min-width:145px;border:1px solid #ccd8e6;padding:16px;border-radius:10px;background:#fff}.stage-FAILED,.stage-TIMED_OUT{border-top:5px solid #ac2933!important}.stage-SUCCEEDED{border-top:5px solid #24805a!important}.stage-SKIPPED{border-top:5px solid #8e9aaa!important}.status{font-size:14px;font-weight:650}.small-id{font:12px monospace;overflow-wrap:anywhere}.proofs{display:flex;flex-wrap:wrap;gap:12px}summary{cursor:pointer;font-weight:600}pre{max-height:450px;overflow:auto}.table-scroll{overflow-x:auto}.inline{display:inline-block}.compact{padding:8px 14px}section:target{outline:3px solid #255bce}.kpi{font-size:30px;font-weight:700}
++</style>{% endblock %}
++{% block content %}
++<nav class="workspace-nav" aria-label="Navigation DevOps"><a href="{% url 'delivery:dashboard' %}">Vue d’ensemble</a><a href="{% url 'workflow:project_list' %}">Projets et dépôts</a><a href="{% url 'delivery:objective' 'developer' %}">Développeur</a><a href="{% url 'delivery:objective' 'investigation' %}">Investigation</a><a href="{% url 'delivery:objective' 'security' %}">Sécurité</a><a href="{% url 'delivery:analytics' %}">Livraisons</a><a href="{% url 'home' %}">Connexion backend</a></nav>
++{% timezone 'Africa/Tunis' %}{% block workspace %}{% endblock %}{% endtimezone %}
++{% endblock %}
+--- /dev/null
++++ b/devops_portal/delivery/templates/delivery/create.html
+@@ -0,0 +1 @@
++{% extends 'delivery/base.html' %}{% block workspace %}<h1>Préparer un pipeline</h1><section><h2>{{ repository.name }}</h2><p>CHECKS → BUILD → TESTS → PREPARE → DEMO_DELIVERY → OBSERVE</p><p>La préparation collecte les faits disponibles. Le démarrage est une action séparée ; aucun analyseur n’est exécuté sans autorisation backend.</p><form method="post">{% csrf_token %}{{ form.as_p }}<button>Préparer le pipeline</button></form></section>{% endblock %}
+--- /dev/null
++++ b/devops_portal/delivery/templates/delivery/dashboard.html
+@@ -0,0 +1,7 @@
++{% extends 'delivery/base.html' %}{% block workspace %}
++<h1>Du commit à la décision</h1><p>Choisissez un dépôt et un commit. Suivez les jobs, ouvrez leurs preuves, puis demandez les analyses utiles à votre workflow.</p>
++<div class="grid">{% for key,label in objectives %}<a class="card" href="{% url 'delivery:objective' key %}"><h2>{{ label }}</h2><p>Résultats, prérequis et limites</p></a>{% endfor %}</div>
++<section><h2>Préparer un pipeline de simulation</h2><p>Un dépôt REAL reste en lecture seule. Les simulations exécutent uniquement les fixtures approuvées ; la livraison reste fictive.</p>
++{% for repo in repositories %}<p><strong>{{ repo.project.name }} / {{ repo.name }}</strong> · {{ repo.kind }} {% if repo.kind == 'SIMULATION' %}<a class="button compact" href="{% url 'delivery:create' repo.pk %}">Choisir un commit</a>{% else %}<span class="muted">Exécution locale interdite</span>{% endif %}</p>{% empty %}<p>Aucun dépôt enregistré. <a href="{% url 'workflow:project_list' %}">Créer un projet et enregistrer son dépôt</a>.</p>{% endfor %}</section>
++<section><h2>Pipelines récents</h2><div class="table-scroll"><table><thead><tr><th>Dépôt</th><th>Commit</th><th>État</th><th>Mode</th><th>Ouvrir</th></tr></thead><tbody>{% for run in runs %}<tr><td>{{ run.repository.name }}</td><td><code>{{ run.commit.sha|slice:':12' }}</code></td><td>{{ run.get_status_display }}</td><td>{{ run.mode }}</td><td><a href="{% url 'delivery:pipeline' run.pk %}">Jobs et investigation</a></td></tr>{% empty %}<tr><td colspan="5">Aucun pipeline. Les statistiques apparaîtront après des exécutions mesurées.</td></tr>{% endfor %}</tbody></table></div></section>
++{% endblock %}
+--- /dev/null
++++ b/devops_portal/delivery/templates/delivery/evidence.html
+@@ -0,0 +1 @@
++{% extends 'delivery/base.html' %}{% block workspace %}<h1>{{ item.kind }}</h1><section><p>Origine : {{ item.origin }} · producteur : {{ item.producer }}</p><p>Observé : {{ item.observed_at }} · collecté : {{ item.created_at }}</p><p class="small-id">SHA256 : {{ item.sha256 }}<br>Commit : {{ item.pipeline.commit.sha }}</p><p>L’empreinte vérifie l’intégrité des octets, pas la véracité d’un rapport importé.</p><pre>{{ body }}</pre><a href="{% url 'delivery:pipeline' item.pipeline_id %}">Retour au pipeline</a></section>{% endblock %}
+--- /dev/null
++++ b/devops_portal/delivery/templates/delivery/notice.html
+@@ -0,0 +1 @@
++{% extends 'delivery/base.html' %}{% block workspace %}<h1>Vérification nécessaire</h1><section><p>{{ message }}</p><a href="{% url 'delivery:dashboard' %}">Retour à vos pipelines</a></section>{% endblock %}
+--- /dev/null
++++ b/devops_portal/delivery/templates/delivery/objective.html
+@@ -0,0 +1 @@
++{% extends 'delivery/base.html' %}{% block workspace %}<h1>{{ title }}</h1><section><h2>Résultats dans vos pipelines</h2>{% for item in rows %}<p><a href="{% url 'delivery:pipeline' item.row.event.pipeline_id %}#investigation">{{ item.row.event.pipeline.repository.name }} · {{ item.title }}</a> — {{ item.label }}</p>{% empty %}<p>Aucune analyse pour cet objectif. Ouvrez un pipeline pour connaître les preuves nécessaires.</p>{% endfor %}</section><section><h2>Rôles et prérequis</h2>{% for item in specs %}<h3>{{ item.spec.identifier }} — {{ item.title }}</h3><p>{{ item.spec.engine }} · événement {{ item.spec.event }}</p><p>Preuves requises : {{ item.spec.artifacts|join:', ' }}</p><p class="muted">{{ item.spec.limit }}</p>{% endfor %}</section>{% endblock %}
+--- /dev/null
++++ b/devops_portal/delivery/templates/delivery/pipeline.html
+@@ -0,0 +1,24 @@
++{% extends 'delivery/base.html' %}{% block workspace %}
++<h1>{{ run.repository.name }} · Pipeline</h1><p class="small-id">{{ run.pk }} · commit {{ run.commit.sha }}</p><p><span class="badge">{{ status }}</span> · {{ run.mode }} · {{ run.created_at }}</p>
++{% if run.failure_summary %}<p class="warning">{{ run.failure_summary }}</p>{% endif %}
++{% if ticket.status == 'FAILED' %}<p class="warning">Le worker n’a pas terminé l’exécution ou la collecte des preuves. Les résultats déjà enregistrés sont conservés. Code : {{ ticket.error_code }}. Aucune relance automatique.</p>{% endif %}
++{% if ticket.status == 'QUEUED' %}<p>Demande enregistrée ; en attente du worker de simulation.</p>{% endif %}
++<nav><a href="#jobs">Jobs et logs</a><a href="#investigation">Analyses et investigation</a><a href="#proofs">Preuves</a><a href="#actions">Propositions</a></nav>
++<section><form class="inline" method="post" action="{% url 'delivery:refresh' run.pk %}">{% csrf_token %}<button class="compact">Actualiser les résultats</button></form>
++{% if run.status == 'QUEUED' %}<form class="inline" method="post" action="{% url 'delivery:start' run.pk %}">{% csrf_token %}<button class="compact">Lancer la simulation</button></form>{% endif %}
++{% if run.status == 'QUEUED' or run.status == 'RUNNING' %}<form class="inline" method="post" action="{% url 'delivery:cancel' run.pk %}">{% csrf_token %}<button class="compact">Annuler</button></form><p class="muted">Le worker traite la demande en arrière-plan. Actualisez pour suivre les états. Une exécution interrompue n’est jamais reprise silencieusement.</p>{% endif %}</section>
++<section id="jobs"><h2>Étapes du workflow</h2><ol class="stages">{% for row in jobs %}<li class="stage-{{ row.job.status }}"><strong>{{ row.job.stage }}</strong><br><span class="status">{{ row.label }}</span><br><small>{{ row.job.job_key }} · tentative {{ row.job.attempt }}<br>Prérequis : {{ row.parents|join:', '|default:'aucun' }}<br>{% if row.job.duration_ms != None %}{{ row.job.duration_ms }} ms{% endif %}</small></li>{% endfor %}</ol>
++{% for row in jobs %}<details><summary>{{ row.job.job_key }} · {{ row.label }} · tentative {{ row.job.attempt }}</summary><p>Code de sortie : {{ row.job.exit_code|default_if_none:'non exécuté' }} · {{ row.job.skip_reason }} {{ row.job.error_summary }}</p>{% if row.job.output_truncated %}<p class="warning">Sortie tronquée : budget dépassé.</p>{% endif %}<pre>{{ row.job.stdout }}
++{{ row.job.stderr }}</pre></details>{% endfor %}</section>
++<section id="investigation"><h2>Que s’est-il passé et que vérifier ?</h2><p>Les événements sélectionnent les analyses ; leurs prérequis sont vérifiés avant tout appel. Les causes restent des hypothèses.</p>
++{% for item in rows %}<article class="card"><small>{{ item.objective }} · {{ item.row.event.kind }}</small><h3>{{ item.row.analyzer }} — {{ item.title }}</h3><p><span class="badge">{{ item.label }}</span> · {{ item.row.engine_observed }}</p><p class="muted">{{ item.limit }}</p>
++{% for missing in item.row.missing %}<p class="warning">{{ missing }}</p>{% endfor %}
++{% if item.row.status == 'READY' %}<form method="post" action="{% url 'delivery:submit' item.row.pk %}">{% csrf_token %}<button>Demander cette analyse</button></form>{% endif %}
++{% if item.row.status == 'QUEUED' or item.row.status == 'RUNNING' %}<p>Analyse en attente du worker backend ou en cours. Actualisez les résultats pour suivre son avancement.</p>{% endif %}
++{% if item.row.error_code %}<p class="warning">Analyse non disponible : {{ item.row.error_code }}. Vérifiez l’autorisation et le service backend ; ne relancez pas une soumission dont le résultat est incertain.</p>{% endif %}
++{% if item.row.result %}<strong>{{ item.card.source }}</strong><p>{{ item.card.summary }}</p>{% for fact in item.card.facts %}<p><strong>{{ fact.name }} :</strong> {{ fact.value }}</p>{% endfor %}{% for candidate in item.card.candidates %}<p>Lignes {{ candidate.start_line }}–{{ candidate.end_line }} · score {{ candidate.score|floatformat:3 }}</p><pre>{{ candidate.excerpt }}</pre>{% endfor %}{% for caveat in item.card.caveats %}<p class="muted">{{ caveat }}</p>{% endfor %}<details><summary>Résultat complet et contrôles du backend</summary><pre>{{ item.row.result }}</pre></details>{% endif %}
++<div class="proofs">{% for id in item.row.evidence_ids %}<a href="{% url 'delivery:evidence' id %}">Preuve {{ forloop.counter }}</a>{% endfor %}</div></article>{% empty %}<p>Aucune analyse préparée pour le moment. Les événements apparaissent lorsque les données sont collectées.</p>{% endfor %}</section>
++<section id="proofs"><h2>Faits et preuves traçables</h2>{% for item in evidence %}<p><a href="{% url 'delivery:evidence' item.pk %}">{{ item.kind }}</a> · {{ item.origin }} · {{ item.producer }}<br><span class="small-id">SHA256 {{ item.sha256 }}</span></p>{% empty %}<p>Aucune preuve collectée.</p>{% endfor %}<details><summary>Importer un rapport disponible</summary><p>JSON public uniquement. Indiquez la date réelle et signalez les données synthétiques. Un import utilisateur n’est pas une preuve vérifiée indépendamment.</p><form method="post" action="{% url 'delivery:upload' run.pk %}">{% csrf_token %}{{ evidence_form.as_p }}<button>Enregistrer la preuve</button></form></details></section>
++<section id="actions"><h2>Propositions d’intervention</h2><p>Aucune proposition n’autorise ni ne déclenche une exécution. Les contrôles 2.01 et 2.08 sont consultatifs.</p>{% for item in interventions %}<p>{{ item.title }} — revue humaine requise · <a href="{% url 'delivery:evidence' item.action_artifact_id %}">Preuve de la proposition</a></p>{% empty %}<p>Aucune intervention proposée.</p>{% endfor %}<details><summary>Soumettre une proposition à l’analyse</summary><form method="post" action="{% url 'delivery:intervention' run.pk %}">{% csrf_token %}{{ proposal_form.as_p }}<button>Enregistrer sans exécuter</button></form></details></section>
++<details><summary>Historique des événements</summary>{% for event in events %}<p>{{ event.created_at }} · {{ event.kind }} · {{ event.event_key }}</p>{% endfor %}</details>
++{% endblock %}
+--- /dev/null
++++ b/devops_portal/delivery/tests.py
+@@ -0,0 +1,384 @@
++"""Real Django + Git + bounded local process; network backend is explicitly faked."""
++from datetime import timedelta
++import hashlib
++import json
++from pathlib import Path
++import shutil
++from tempfile import TemporaryDirectory
++import uuid
++from unittest.mock import patch
++from django.contrib.auth import get_user_model
++from django.core.exceptions import ValidationError
++from django.core.management import call_command
++from django.http import Http404
++from django.test import TestCase, Client, override_settings
++from django.utils import timezone
++from console.authorization import run_token, disconnect_backend, AuthorizationUnavailable
++from console.services import BackendError
++from console.models import WorkflowRun as BackendRun
++from workflow.models import PipelineRun
++from workflow.services.projects import create_project
++from workflow.services.git_reader import register_repository, GitReader
++from workflow.tests.fixtures import build_fixture
++from delivery.models import Artifact, WorkflowEvent, AnalysisRun, InterventionProposal, ExecutionTicket
++from delivery.registry import SPECS
++from delivery.services.workspace import new_pipeline, queue_pipeline, work_once, analytics, propose
++from delivery.services.evidence import collect_finished, import_evidence
++from delivery.services.dispatch import refresh_plan, submit_analysis, sync_analysis
++
++TOKEN = 'test-only-authorization-00000000000000001'
++
++
++class WorkspaceTests(TestCase):
++    @classmethod
++    def setUpClass(cls):
++        super().setUpClass()
++        cls.fixture = TemporaryDirectory()
++        cls.addClassCleanup(cls.fixture.cleanup)
++        cls.fixture_path = Path(cls.fixture.name) / 'source'
++        cls.shas = build_fixture(cls.fixture_path)
++
++    @classmethod
++    def setUpTestData(cls):
++        cls.alice = get_user_model().objects.create_user(username='delivery-alice', password='test-only-alice')
++        cls.bob = get_user_model().objects.create_user(username='delivery-bob', password='test-only-bob')
++
++    def setUp(self):
++        self.tmp = TemporaryDirectory()
++        self.addCleanup(self.tmp.cleanup)
++        self.root = Path(self.tmp.name).resolve()
++        self.path = self.root / 'repo'
++        shutil.copytree(self.fixture_path, self.path)
++        self.settings_override = override_settings(WORKFLOW_ALLOWED_REPOSITORY_ROOTS=(self.root,), RUNTIME=self.root)
++        self.settings_override.enable()
++        self.addCleanup(self.settings_override.disable)
++        self.net = patch('requests.sessions.Session.request', side_effect=AssertionError('No real network in tests'))
++        self.net.start()
++        self.addCleanup(self.net.stop)
++        self.project = create_project(self.alice, name='Private project A', slug='private-a')
++        self.repo = register_repository(project=self.project, name='Demo', path=self.path, kind='SIMULATION', default_branch='main')
++        GitReader(self.repo.pk, project_id=self.project.pk).import_commits(limit=2)
++        self.client.force_login(self.alice)
++
++    def new(self, healthy=False):
++        commit = self.repo.commits.get(sha=self.shas[0 if healthy else 1])
++        return new_pipeline(self.alice, self.repo.pk, commit.pk, uuid.uuid4())
++
++    def finish(self, healthy=False):
++        run = self.new(healthy)
++        queue_pipeline(self.alice, run.pk)
++        self.assertTrue(work_once())
++        run.refresh_from_db()
++        return run
++
++    def authorize(self, client=None, token=TOKEN):
++        client = client or self.client
++        with patch('console.services.Backend.catalog', return_value=[]):
++            self.assertEqual(client.post('/login/', {'action': 'backend_connect', 'token': token}).status_code, 302)
++        return client.session
++
++    def ready(self, run=None):
++        run = run or self.finish()
++        return AnalysisRun.objects.get(event__pipeline=run, analyzer='1.01')
++
++    def evidence(self, run, kind='OBSERVATIONS', payload=None, **kwargs):
++        return import_evidence(self.alice, run.pk, kind=kind, payload=payload or {'observations': [{'id': 'obs-1', 'statement': 'Measured failure'}], 'decision_at': timezone.now().isoformat()}, observed_at=timezone.now(), **kwargs)
++
++    def test_01_all_sixteen_roles_present_without_calls(self):
++        self.assertEqual(len(SPECS), 16)
++        run = self.new()
++        self.assertEqual(run.status, 'QUEUED')
++        self.assertEqual(BackendRun.objects.count(), 0)
++        self.assertFalse(ExecutionTicket.objects.exists())
++        self.assertEqual(AnalysisRun.objects.get(event__pipeline=run, analyzer='1.02').status, 'READY')
++
++    def test_02_authentication_and_user_isolation_all_resource_routes(self):
++        run = self.new()
++        artifact = run.evidence.first()
++        urls = ['/workspace/', '/workspace/pipelines/' + str(run.pk) + '/', '/workspace/evidence/' + str(artifact.pk) + '/']
++        anon = Client()
++        for url in urls:
++            self.assertEqual(anon.get(url).status_code, 403)
++        self.client.force_login(self.bob)
++        self.assertNotContains(self.client.get('/workspace/'), 'Private project A')
++        for url in urls[1:]: self.assertEqual(self.client.get(url).status_code, 404)
++        for suffix in ('start', 'cancel', 'refresh', 'evidence', 'interventions'):
++            self.assertEqual(self.client.post(f'/workspace/pipelines/{run.pk}/{suffix}/').status_code, 404)
++
++    def test_03_prepare_then_start_real_simulation_failure_downstream_skipped(self):
++        run = self.finish()
++        self.assertEqual(run.status, 'FAILED')
++        self.assertEqual(run.jobs.get(job_key='tests').exit_code, 1)
++        self.assertEqual(run.jobs.get(job_key='delivery').status, 'SKIPPED')
++        self.assertTrue(run.events.filter(kind='job_failed').exists())
++        row = self.ready(run)
++        self.assertEqual(row.status, 'READY')
++        self.assertIn('AssertionError', row.input_snapshot['log'])
++        self.assertTrue(run.evidence.filter(kind='PIPELINE_HISTORY').exists())
++        self.assertFalse(run.evidence.filter(kind='TEST_EXECUTIONS').exists())
++        self.assertFalse(run.evidence.filter(kind='JOB_TIMINGS').exists())
++        self.assertEqual(BackendRun.objects.count(), 0)
++
++    def test_04_healthy_pipeline_measured_critical_path_input(self):
++        run = self.finish(healthy=True)
++        self.assertEqual(run.status, 'SUCCEEDED')
++        row = AnalysisRun.objects.get(event__pipeline=run, analyzer='4.09')
++        self.assertEqual(row.status, 'READY')
++        stats = row.input_snapshot['duration_statistics']
++        for job in run.jobs.all():
++            self.assertEqual(stats[job.job_key]['duration_s'], job.duration_ms/1000)
++            self.assertEqual(stats[job.job_key]['samples'], 1)
++        self.assertTrue(row.input_snapshot['metadata']['low_confidence'])
++
++    def test_05_request_replay_and_explicit_ticket_are_idempotent(self):
++        run = self.new()
++        again = new_pipeline(self.alice, self.repo.pk, run.commit_id, run.request_key)
++        self.assertEqual(run.pk, again.pk)
++        queue_pipeline(self.alice, run.pk); queue_pipeline(self.alice, run.pk)
++        self.assertEqual(ExecutionTicket.objects.count(), 1)
++        work_once()
++        self.assertFalse(work_once())
++
++    def test_06_collection_replay_preserves_immutable_evidence_and_events(self):
++        run = self.finish()
++        counts = Artifact.objects.count(), WorkflowEvent.objects.count(), AnalysisRun.objects.count()
++        collect_finished(self.alice, run.pk); refresh_plan(self.alice, run.pk)
++        self.assertEqual(counts, (Artifact.objects.count(), WorkflowEvent.objects.count(), AnalysisRun.objects.count()))
++        artifact = run.evidence.first()
++        artifact.payload = {'invented': True}
++        with self.assertRaises(ValidationError): artifact.save()
++        with self.assertRaises(ValidationError): Artifact.objects.filter(pk=artifact.pk).update(producer='overwrite')
++
++    def test_07_missing_data_has_actionable_messages(self):
++        run = self.finish()
++        row = AnalysisRun.objects.get(event__pipeline=run, analyzer='3.06')
++        self.assertEqual(row.status, 'WAITING_DATA')
++        self.assertTrue(any('COVERAGE_REPORT' in m for m in row.missing))
++        self.assertTrue(any('Connecteur' in m for m in row.missing))
++        self.assertContains(self.client.get(f'/workspace/pipelines/{run.pk}/'), 'Preuves à compléter')
++
++    def test_08_import_is_unverified_and_unblocks_only_matching_scope(self):
++        run = self.finish()
++        item = self.evidence(run)
++        refresh_plan(self.alice, run.pk)
++        self.assertEqual(item.origin, 'USER_IMPORT')
++        self.assertEqual(AnalysisRun.objects.get(event__pipeline=run, analyzer='2.02').status, 'READY')
++        other = self.new()
++        self.assertFalse(other.evidence.filter(pk=item.pk).exists())
++
++    def test_09_sensitive_payload_and_known_token_never_persist(self):
++        run = self.new()
++        before = Artifact.objects.count()
++        with self.assertRaises((ValidationError, ValueError)):
++            self.evidence(run, payload={'observations': TOKEN}, sensitive_values=(TOKEN,))
++        with self.assertRaises((ValidationError, ValueError)):
++            self.evidence(run, payload={'token': 'sensitive-data'})
++        self.assertEqual(Artifact.objects.count(), before)
++
++    def test_10_large_and_future_payloads_refused(self):
++        run = self.new()
++        with self.assertRaises(ValidationError): self.evidence(run, payload={'text': 'x'*200000})
++        with self.assertRaises(ValidationError):
++            import_evidence(self.alice, run.pk, kind='OBSERVATIONS', payload={'x': 1}, observed_at=timezone.now()+timedelta(days=1))
++
++    def test_11_no_backend_authorization_no_analysis_batch(self):
++        row = self.ready()
++        with self.assertRaises(AuthorizationUnavailable): submit_analysis(self.alice, self.client.session, row.pk)
++        self.assertEqual(BackendRun.objects.count(), 0)
++
++    def test_12_exact_authorization_and_frozen_inputs(self):
++        row = self.ready()
++        session = self.authorize()
++        with patch('console.services.Backend.catalog', return_value=[]):
++            submit_analysis(self.alice, session, row.pk)
++            submit_analysis(self.alice, session, row.pk)
++        row.refresh_from_db()
++        self.assertEqual(BackendRun.objects.count(), 1)
++        self.assertEqual(run_token(row.backend_run), TOKEN)
++        persisted = json.dumps(row.backend_run.plan) + json.dumps(row.backend_run.inputs) + json.dumps(row.result)
++        self.assertNotIn(TOKEN, persisted)
++        self.assertEqual(row.status, 'QUEUED')
++
++    def test_13_actual_worker_backend_viewer_refusal_is_failure(self):
++        row = self.ready()
++        session = self.authorize()
++        with patch('console.services.Backend.catalog', return_value=[]): submit_analysis(self.alice, session, row.pk)
++        with patch('console.services.Backend.catalog', return_value=[]), patch('console.services.Backend.submit', side_effect=BackendError('backend_operator_role_required', 403)) as submit:
++            call_command('portal_worker', once=True)
++            submit.assert_called_once()
++        row.refresh_from_db(); sync_analysis(row)
++        self.assertEqual(row.status, 'FAILED')
++        self.assertEqual(row.result, {})
++
++    def test_14_actual_worker_valid_result_to_rendered_ui(self):
++        row = self.ready()
++        session = self.authorize()
++        with patch('console.services.Backend.catalog', return_value=[]): submit_analysis(self.alice, session, row.pk)
++        payload = {'status': 'ok', 'analysis': {'summary': 'Assertion à vérifier.'}, 'facts': {},
++            'validation': {'source': 'rules', 'schema_ok': True, 'references_ok': True, 'numbers_ok': True},
++            'evidence_ids': ['LOG-001'], 'authorizes_execution': False}
++        with patch('console.services.Backend.catalog', return_value=[]), patch('console.services.Backend.submit', return_value={'job_id': 'a'*32}), patch('console.services.Backend.request', return_value={'state': 'completed', 'result': payload}), patch('console.management.commands.portal_worker.time.sleep'):
++            call_command('portal_worker', once=True)
++        self.assertEqual(self.client.post(f'/workspace/pipelines/{row.event.pipeline_id}/refresh/').status_code, 302)
++        row.refresh_from_db()
++        self.assertEqual(row.status, 'SUCCEEDED')
++        response = self.client.get(f'/workspace/pipelines/{row.event.pipeline_id}/')
++        self.assertContains(response, 'Assertion à vérifier.')
++        self.assertContains(response, 'modèle non communiqué')
++        self.assertNotContains(response, TOKEN)
++
++    def test_15_revoked_authorization_not_replaced_from_other_session(self):
++        row = self.ready()
++        session = self.authorize()
++        with patch('console.services.Backend.catalog', return_value=[]): submit_analysis(self.alice, session, row.pk)
++        disconnect_backend(session)
++        with patch('console.services.Backend.submit') as submit:
++            call_command('portal_worker', once=True)
++            submit.assert_not_called()
++        row.refresh_from_db(); sync_analysis(row)
++        self.assertEqual(row.status, 'FAILED')
++        self.assertEqual(self.client.get('/workspace/').status_code, 200)
++
++    def test_16_intervention_never_authorizes_execution(self):
++        run = self.new()
++        item = self.evidence(run, kind='ACTION_PROPOSAL', payload={'action': {'kind': 'restart'}, 'checks': {}})
++        proposal = propose(self.alice, run.pk, title='Revoir une proposition', artifact_id=item.pk)
++        self.assertFalse(proposal.authorizes_execution)
++        self.assertFalse(ExecutionTicket.objects.exists())
++        with self.assertRaises(ValidationError):
++            InterventionProposal.objects.create(pipeline=run, title='Forbidden', action_artifact=item, authorizes_execution=True)
++
++    def test_17_csrf_and_http_methods(self):
++        run = self.new()
++        csrf = Client(enforce_csrf_checks=True); csrf.force_login(self.alice)
++        self.assertEqual(csrf.post(f'/workspace/pipelines/{run.pk}/start/').status_code, 403)
++        self.assertEqual(self.client.get(f'/workspace/pipelines/{run.pk}/start/').status_code, 405)
++        self.assertFalse(ExecutionTicket.objects.exists())
++
++    def test_18_forms_reject_owner_injection(self):
++        run = self.new()
++        response = self.client.post(f'/workspace/repositories/{self.repo.pk}/new/', {
++            'repository': self.repo.pk, 'commit': run.commit_id, 'request_key': uuid.uuid4(), 'owner_user': self.bob.pk})
++        self.assertEqual(response.status_code, 400)
++        self.assertEqual(PipelineRun.objects.count(), 1)
++
++    def test_19_analytics_measured_and_scoped(self):
++        self.finish(healthy=True); self.finish()
++        rows, groups = analytics(self.alice)
++        self.assertEqual(len(rows), 2)
++        self.assertEqual(groups[0]['success_pct'], 50)
++        self.assertGreater(groups[0]['median_s'], 0)
++        self.assertEqual(analytics(self.bob), ([], []))
++        self.assertContains(self.client.get('/workspace/analytics/'), 'MTTR non calculé')
++
++    def test_20_no_implicit_execution_on_get(self):
++        run = self.new()
++        for path in ('/workspace/', f'/workspace/pipelines/{run.pk}/', '/workspace/objectives/investigation/', '/workspace/analytics/'):
++            self.assertEqual(self.client.get(path).status_code, 200)
++        self.assertFalse(ExecutionTicket.objects.exists())
++        self.assertEqual(BackendRun.objects.count(), 0)
++
++    def test_21_declared_missing_reference_does_not_escape_scope(self):
++        run = self.new()
++        row = AnalysisRun.objects.filter(event__pipeline=run).first()
++        row.evidence_ids = [str(uuid.uuid4())]
++        with self.assertRaises(ValidationError): row.save()
++
++    def test_22_real_repository_never_queued(self):
++        other = self.root / 'real'
++        shutil.copytree(self.fixture_path, other)
++        repo = register_repository(project=self.project, name='Real', path=other, kind='REAL')
++        GitReader(repo.pk, project_id=self.project.pk).import_commits(limit=1)
++        with self.assertRaises(ValidationError): new_pipeline(self.alice, repo.pk, repo.commits.first().pk, uuid.uuid4())
++        self.assertFalse(ExecutionTicket.objects.exists())
++
++    def test_23_prediction_closed_after_start(self):
++        run = self.finish()
++        row = AnalysisRun.objects.get(event__pipeline=run, analyzer='1.02')
++        self.assertEqual(row.status, 'WAITING_DATA')
++        self.assertTrue(any('déjà démarré' in m for m in row.missing))
++
++    def test_24_output_contract_cannot_authorize_execution(self):
++        row = self.ready(); session = self.authorize()
++        with patch('console.services.Backend.catalog', return_value=[]): submit_analysis(self.alice, session, row.pk)
++        row.refresh_from_db(); batch = row.backend_run
++        batch.state = 'completed'
++        batch.results = {'1.01': {'state': 'completed', 'result': {'status': 'ok', 'authorizes_execution': True}}}
++        batch.save(); sync_analysis(row)
++        self.assertEqual(row.status, 'FAILED')
++        self.assertFalse(row.result)
++
++    def test_25_incomplete_empty_input_not_ready(self):
++        run = self.new()
++        from delivery.services.evidence import emit
++        emit(run, 'job_failed', 'explicit-observed-failure')
++        self.evidence(run, payload={'observations': [], 'decision_at': timezone.now().isoformat()})
++        refresh_plan(self.alice, run.pk)
++        row = AnalysisRun.objects.get(event__pipeline=run, analyzer='2.02')
++        self.assertEqual(row.status, 'WAITING_DATA')
++
++    def test_26_proposals_retain_their_own_action(self):
++        run = self.new()
++        one = self.evidence(run, kind='ACTION_PROPOSAL', payload={'action': {'id': 'first', 'kind': 'restart'}, 'checks': {}})
++        p1 = propose(self.alice, run.pk, title='First proposal', artifact_id=one.pk)
++        two = self.evidence(run, kind='ACTION_PROPOSAL', payload={'action': {'id': 'second', 'kind': 'restart'}, 'checks': {}})
++        propose(self.alice, run.pk, title='Second proposal', artifact_id=two.pk)
++        refresh_plan(self.alice, run.pk)
++        row = AnalysisRun.objects.get(event__event_key='proposal:' + str(p1.pk), analyzer='2.01')
++        self.assertEqual(row.input_snapshot['action']['id'], 'first')
++
++    def test_27_failed_reference_validation_never_success(self):
++        row = self.ready(); session = self.authorize()
++        with patch('console.services.Backend.catalog', return_value=[]): submit_analysis(self.alice, session, row.pk)
++        row.refresh_from_db(); batch = row.backend_run
++        batch.state = 'completed'
++        batch.results = {'1.01': {'state': 'completed', 'result': {'status': 'ok', 'validation': {'references_ok': False}}}}
++        batch.save(); sync_analysis(row)
++        self.assertEqual(row.status, 'FAILED')
++        self.assertEqual(row.error_code, 'backend_validation_failed')
++
++    def test_28_evidence_foreign_job_refused(self):
++        run = self.new(); other = self.new()
++        artifact = run.evidence.first()
++        data = {k: getattr(artifact, k) for k in ('kind', 'payload', 'sha256', 'producer', 'origin', 'observed_at')}
++        with self.assertRaises(ValidationError):
++            Artifact.objects.create(pipeline=run, job=other.jobs.first(), dedup_key='f'*64, **data)
++
++    def test_29_synthetic_import_label_preserved(self):
++        run = self.new()
++        artifact = self.evidence(run, synthetic=True)
++        self.assertEqual(artifact.origin, 'SYNTHETIC_TEST')
++        self.assertContains(self.client.get(f'/workspace/evidence/{artifact.pk}/'), 'SYNTHETIC_TEST')
++
++    def test_30_integrity_tampering_detected_before_dispatch_and_display(self):
++        from django.db import models
++        run = self.new()
++        artifact = run.evidence.get(kind='GIT_DIFF_STATS')
++        models.QuerySet(model=Artifact).filter(pk=artifact.pk).update(payload={'additions': 999})
++        refresh_plan(self.alice, run.pk)
++        row = AnalysisRun.objects.get(event__pipeline=run, analyzer='1.02')
++        self.assertEqual(row.status, 'WAITING_DATA')
++        self.assertEqual(self.client.get(f'/workspace/evidence/{artifact.pk}/').status_code, 409)
++
++    def test_31_seeded_three_commit_journey_uses_real_runner(self):
++        from io import StringIO
++        from workflow.models import Repository
++        call_command('seed_delivery_demo', username=self.alice.username, stdout=StringIO())
++        repo = Repository.objects.exclude(pk=self.repo.pk).get()
++        self.assertEqual(repo.commits.count(), 3)
++        observed = {}
++        for label in ('healthy', 'regression', 'fixed'):
++            commit = next(c for c in repo.commits.all() if c.message.strip() == label)
++            response = self.client.post(f'/workspace/repositories/{repo.pk}/new/', {
++                'repository': repo.pk, 'commit': commit.pk, 'request_key': uuid.uuid4()})
++            self.assertEqual(response.status_code, 302)
++            run = PipelineRun.objects.get(commit=commit)
++            self.assertEqual(self.client.post(f'/workspace/pipelines/{run.pk}/start/').status_code, 302)
++            call_command('delivery_worker', once=True)
++            run.refresh_from_db()
++            observed[label] = run.status
++            page = self.client.get(f'/workspace/pipelines/{run.pk}/')
++            self.assertContains(page, 'Faits et preuves traçables')
++            self.assertTrue(run.evidence.filter(kind='JOB_LOG').exists())
++        self.assertEqual(observed, {'healthy': 'SUCCEEDED', 'regression': 'FAILED', 'fixed': 'SUCCEEDED'})
++        self.assertEqual(BackendRun.objects.count(), 0)
+--- /dev/null
++++ b/devops_portal/delivery/urls.py
+@@ -0,0 +1,17 @@
++from django.urls import path
++from . import views
++app_name = 'delivery'
++urlpatterns = [
++    path('', views.dashboard, name='dashboard'),
++    path('repositories/<uuid:repository_id>/new/', views.create, name='create'),
++    path('pipelines/<uuid:pk>/', views.pipeline, name='pipeline'),
++    path('pipelines/<uuid:pk>/start/', views.start, name='start'),
++    path('pipelines/<uuid:pk>/cancel/', views.cancel, name='cancel'),
++    path('pipelines/<uuid:pk>/refresh/', views.refresh, name='refresh'),
++    path('pipelines/<uuid:pk>/evidence/', views.upload, name='upload'),
++    path('pipelines/<uuid:pk>/interventions/', views.intervention, name='intervention'),
++    path('evidence/<uuid:pk>/', views.evidence, name='evidence'),
++    path('analyses/<uuid:pk>/submit/', views.submit, name='submit'),
++    path('objectives/<str:key>/', views.objective, name='objective'),
++    path('analytics/', views.trends, name='analytics'),
++]
+--- /dev/null
++++ b/devops_portal/delivery/views.py
+@@ -0,0 +1,189 @@
++import json
++import uuid
++from django import forms
++from django.core.exceptions import ValidationError
++from django.http import Http404, HttpResponse
++from django.shortcuts import render, redirect, get_object_or_404
++from django.views.decorators.http import require_GET, require_POST, require_http_methods
++from django.views.decorators.debug import sensitive_post_parameters
++from django.utils import timezone
++from console.authorization import AuthorizationUnavailable
++from console.services import BackendError
++from console.presentation import cards
++from workflow.models import Repository
++from workflow.views import django_identity, _form, _sensitive_values
++from workflow.services.portal import PortalInputError, display_text
++from workflow.services.pipelines import owned_pipeline, cancel_pipeline
++from delivery.models import Artifact, AnalysisRun, ExecutionTicket, encoded
++from delivery.forms import NewPipelineForm, EvidenceForm, ProposalForm
++from delivery.registry import SPECS, OBJECTIVES, title
++from delivery.services.workspace import analytics, new_pipeline, queue_pipeline, propose
++from delivery.services.evidence import import_evidence
++from delivery.services.dispatch import refresh_plan, submit_analysis, sync_analysis
++
++LABELS = {'QUEUED': 'En attente', 'RUNNING': 'En cours', 'SUCCEEDED': 'Terminé', 'FAILED': 'Échec',
++    'COMPLETED_WITH_ERRORS': 'Terminé avec erreurs', 'CANCELLED': 'Annulé', 'WAITING_ARTIFACT': 'Rapport requis',
++    'WAITING_DATA': 'Preuves à compléter', 'NEEDS_DATA': 'Informations insuffisantes', 'READY': 'Prêt à analyser',
++    'SKIPPED': 'Non exécuté : prérequis', 'TIMED_OUT': 'Délai dépassé'}
++
++
++def context(**kwargs):
++    return {'objectives': OBJECTIVES.items(), **kwargs}
++
++
++def notice(request, text, status=400):
++    return render(request, 'delivery/notice.html', context(message=text), status=status)
++
++
++@django_identity
++@require_GET
++def dashboard(request):
++    runs, cohorts = analytics(request.user)
++    repos = Repository.objects.filter(project__owner_user=request.user, project__owner_key__isnull=True).select_related('project').order_by('name')[:50]
++    return render(request, 'delivery/dashboard.html', context(runs=runs[:20], cohorts=cohorts, repositories=repos))
++
++
++@sensitive_post_parameters()
++@django_identity
++@require_http_methods(['GET', 'POST'])
++def create(request, repository_id):
++    repo = get_object_or_404(Repository, pk=repository_id, project__owner_user=request.user, project__owner_key__isnull=True)
++    form = _form(request, NewPipelineForm)
++    commits = list(repo.commits.order_by('-committed_at', '-created_at')[:100])
++    form.fields['commit'].widget = forms.Select(choices=[(str(c.pk), c.sha[:12] + ' · ' + display_text(c.message.splitlines()[0])[:100]) for c in commits])
++    if request.method == 'GET':
++        form.initial = {'repository': repo.pk, 'request_key': uuid.uuid4()}
++    if request.method == 'POST' and form.is_valid():
++        if form.cleaned_data['repository'] != repo.pk:
++            raise Http404()
++        if form.cleaned_data['commit'] not in {c.pk for c in commits}:
++            form.add_error('commit', 'Choisissez un commit dans la liste bornée de ce dépôt.')
++        else:
++            try:
++                run = new_pipeline(request.user, repo.pk, form.cleaned_data['commit'], form.cleaned_data['request_key'])
++                return redirect('delivery:pipeline', pk=run.pk)
++            except (ValidationError, PortalInputError):
++                form.add_error(None, 'Création refusée : dépôt de simulation valide requis, demande identique ou nouvelle clé nécessaire.')
++    return render(request, 'delivery/create.html', context(form=form, repository=repo), status=400 if request.method == 'POST' else 200)
++
++
++@django_identity
++@require_GET
++def pipeline(request, pk):
++    run = owned_pipeline(request.user, pk)
++    jobs = [{'job': j, 'label': LABELS[j.status], 'parents': [p.job_key for p in j.needs.all()]} for j in run.jobs.prefetch_related('needs').order_by('created_at')]
++    rows = []
++    for row in AnalysisRun.objects.filter(event__pipeline=run).select_related('event').order_by('analyzer', 'created_at'):
++        spec = SPECS[row.analyzer]
++        rendered = cards({row.analyzer: {'state': row.status, 'result': row.result}})[0]
++        if row.result and not isinstance(row.result.get('validation'), dict):
++            rendered['source'] = 'Moteur non communiqué par le backend'
++        rows.append({'row': row, 'title': title(row.analyzer), 'objective': OBJECTIVES[spec.objective],
++                     'label': LABELS[row.status], 'limit': spec.limit, 'card': rendered})
++    return render(request, 'delivery/pipeline.html', context(run=run, status=LABELS[run.status], jobs=jobs, rows=rows,
++        evidence=run.evidence.order_by('-created_at')[:100], evidence_form=EvidenceForm(initial={'observed_at': timezone.now()}),
++        proposal_form=ProposalForm(), interventions=run.interventions.all(), events=run.events.order_by('created_at'),
++        ticket=ExecutionTicket.objects.filter(pipeline=run).first()))
++
++
++@django_identity
++@require_POST
++def start(request, pk):
++    try:
++        queue_pipeline(request.user, pk)
++    except ValidationError:
++        return notice(request, 'Exécution refusée : seules les simulations en attente et autorisées peuvent démarrer.')
++    return redirect('delivery:pipeline', pk=pk)
++
++
++@django_identity
++@require_POST
++def cancel(request, pk):
++    cancel_pipeline(request.user, pk)
++    return redirect('delivery:pipeline', pk=pk)
++
++
++@django_identity
++@require_POST
++def refresh(request, pk):
++    run = owned_pipeline(request.user, pk)
++    refresh_plan(request.user, pk)
++    for row in AnalysisRun.objects.filter(event__pipeline=run, backend_run__isnull=False):
++        sync_analysis(row)
++    return redirect('delivery:pipeline', pk=pk)
++
++
++@sensitive_post_parameters()
++@django_identity
++@require_POST
++def upload(request, pk):
++    owned_pipeline(request.user, pk)
++    form = _form(request, EvidenceForm)
++    if form.is_valid():
++        try:
++            import_evidence(request.user, pk, **form.cleaned_data, sensitive_values=_sensitive_values(request))
++            refresh_plan(request.user, pk)
++            return redirect('delivery:pipeline', pk=pk)
++        except (ValidationError, PortalInputError):
++            pass
++    return notice(request, 'Preuve refusée : objet JSON public de moins de 192 Kio, type et date valides requis. Aucun secret.')
++
++
++@django_identity
++@require_GET
++def evidence(request, pk):
++    item = get_object_or_404(Artifact, pk=pk, pipeline__repository__project__owner_user=request.user,
++                             pipeline__repository__project__owner_key__isnull=True)
++    import hashlib
++    if hashlib.sha256(encoded(item.payload)).hexdigest() != item.sha256:
++        return notice(request, 'Empreinte de la preuve invalide.', status=409)
++    return render(request, 'delivery/evidence.html', context(item=item, body=json.dumps(item.payload, ensure_ascii=False, indent=2)))
++
++
++@django_identity
++@require_POST
++def submit(request, pk):
++    row = get_object_or_404(AnalysisRun, pk=pk, event__pipeline__repository__project__owner_user=request.user,
++                           event__pipeline__repository__project__owner_key__isnull=True)
++    try:
++        submit_analysis(request.user, request.session, pk)
++    except (AuthorizationUnavailable, BackendError):
++        return notice(request, 'Autorisation backend absente, expirée ou service indisponible. Vos projets restent accessibles. Connectez votre jeton depuis l’accueil.', status=403)
++    except (ValidationError, ValueError):
++        return notice(request, 'Analyse non lancée : complétez les preuves indiquées ou vérifiez le contenu fourni.')
++    return redirect('delivery:pipeline', pk=row.event.pipeline_id)
++
++
++@sensitive_post_parameters()
++@django_identity
++@require_POST
++def intervention(request, pk):
++    owned_pipeline(request.user, pk)
++    form = _form(request, ProposalForm)
++    if form.is_valid():
++        try:
++            propose(request.user, pk, **form.cleaned_data)
++            return redirect('delivery:pipeline', pk=pk)
++        except (ValidationError, PortalInputError):
++            pass
++    return notice(request, 'Proposition refusée : titre public et preuve ACTION_PROPOSAL de ce pipeline requis.')
++
++
++@django_identity
++@require_GET
++def objective(request, key):
++    if key not in OBJECTIVES:
++        raise Http404()
++    specs = [s for s in SPECS.values() if s.objective == key]
++    rows = AnalysisRun.objects.filter(event__pipeline__repository__project__owner_user=request.user,
++        event__pipeline__repository__project__owner_key__isnull=True,
++        analyzer__in=[s.identifier for s in specs]).select_related('event__pipeline__repository').order_by('-created_at')[:100]
++    return render(request, 'delivery/objective.html', context(title=OBJECTIVES[key], specs=[{'spec': s, 'title': title(s.identifier)} for s in specs],
++        rows=[{'row': r, 'title': title(r.analyzer), 'label': LABELS[r.status]} for r in rows]))
++
++
++@django_identity
++@require_GET
++def trends(request):
++    _, cohorts = analytics(request.user)
++    return render(request, 'delivery/analytics.html', context(cohorts=cohorts))

@@ -1,0 +1,72 @@
+{
+  "input": {
+    "decision_at": "2026-10-03T12:00:00Z",
+    "_fixture": true,
+    "provenance": "fictional_presentation_fixture",
+    "period_start": "2026-10-01T00:00:00Z",
+    "period_end": "2026-10-03T12:00:00Z",
+    "runs": [
+      {
+        "id": "r1",
+        "pipeline_type": "build",
+        "status": "success",
+        "duration_min": 10,
+        "finished_at": "2026-10-03T11:00:00Z",
+        "available_at": "2026-10-03T11:00:00Z"
+      },
+      {
+        "id": "r2",
+        "pipeline_type": "build",
+        "status": "cancelled",
+        "duration_min": 2,
+        "finished_at": "2026-10-03T11:00:00Z",
+        "available_at": "2026-10-03T11:00:00Z"
+      }
+    ],
+    "source_context": {
+      "run_id": "fixture-run-4.04",
+      "attempt_id": "fixture-attempt-1",
+      "commit_id": "fixture-commit",
+      "artifact_id": "fixture-artifact",
+      "environment_id": "fixture-lab"
+    }
+  },
+  "computed": {
+    "computed": {
+      "authorizes_execution": false,
+      "data": {
+        "cohorts": {
+          "build": {
+            "count": 2,
+            "failure_rate_excluding_cancelled": 0.0,
+            "median_duration_min": 6.0,
+            "statuses": {
+              "cancelled": 1,
+              "success": 1
+            }
+          }
+        },
+        "excluded": [],
+        "other_counts": {}
+      },
+      "decision": "descriptive",
+      "limitations": [
+        "Descriptive analysis; no large-scale throughput or causal trend claim."
+      ],
+      "required": [],
+      "status": "computed"
+    },
+    "contract": {
+      "version": "contracts-v1",
+      "missing": [],
+      "unknown_fields": [],
+      "source_identity_complete": true,
+      "source_verified": false
+    },
+    "schema_version": "contracts-v1",
+    "execution_scope": "hardened_local_lab",
+    "source_verified": false,
+    "authorizes_execution": false
+  },
+  "source": "fictional_manual_integration_fixture"
+}

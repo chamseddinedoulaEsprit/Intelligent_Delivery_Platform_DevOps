@@ -1,0 +1,8 @@
+{
+  "checked_at": "2026-10-19T21:13:03.213561+00:00",
+  "read_only": true,
+  "inference_tested": false,
+  "available": false,
+  "error_type": "OllamaError",
+  "meaning": "Availability unverified; deterministic supervisor remains usable."
+}

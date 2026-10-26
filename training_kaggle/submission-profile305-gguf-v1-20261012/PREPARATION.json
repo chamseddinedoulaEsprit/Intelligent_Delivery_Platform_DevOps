@@ -1,0 +1,14 @@
+{
+  "adapter_sha256": {
+    "adapter_config.json": "f81168664769bcdbbaecd71f6d65bbd824e262d81dda488148ca868db8672c20",
+    "adapter_model.safetensors": "ec3d95b524772759bacede50ea91f337d8d25d3fe117cd9413bd050d84070e90"
+  },
+  "base_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "notebook_sha256": "c40dcc2221545d893666e459c4045c6a6b127c6aed9982e1098f3e815a790e4f",
+  "conversion_executed": false,
+  "training_executed": false,
+  "expert_validated": false,
+  "profile_id": "3.05",
+  "source_kernel": "chamsdl/idp-profile-3-05-contract-v2",
+  "local_ollama_tag": "idp-qwen3-iac-305:contract-v2-q4_k_m"
+}

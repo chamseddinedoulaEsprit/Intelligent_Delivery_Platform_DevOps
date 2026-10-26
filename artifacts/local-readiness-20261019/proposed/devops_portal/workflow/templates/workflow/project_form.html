@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+<nav><a href="{% url 'workflow:project_list' %}">Mes projets</a></nav>
+<h1>Créer un projet</h1>
+<p>Vous serez le propriétaire de ce projet. Ne saisissez aucun secret dans son nom ou sa description.</p>
+<section><form method="post" action="{% url 'workflow:project_create' %}">{% csrf_token %}
+{{ form.as_p }}<button type="submit">Créer mon projet</button>
+</form></section>
+{% endblock %}

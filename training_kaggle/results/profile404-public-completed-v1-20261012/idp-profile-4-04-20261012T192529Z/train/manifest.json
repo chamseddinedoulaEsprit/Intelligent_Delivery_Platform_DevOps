@@ -1,0 +1,71 @@
+{
+  "profile_id": "4.04",
+  "name": "Large-Scale CI/CD Behavior Analysis",
+  "specialist_method": "cohort_analytics",
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "seed": 42,
+  "max_length": 2048,
+  "max_new_tokens": 512,
+  "rank": 8,
+  "alpha": 16,
+  "epochs": 2,
+  "learning_rate": 0.0001,
+  "smoke_steps": 2,
+  "quantization": "NF4 double quantization",
+  "compute_dtype": "float16",
+  "source_candidates": [
+    "LRTS",
+    "CI-Datasets"
+  ],
+  "status": "prepared_not_submitted",
+  "expert_validated": false,
+  "training_role": "French evidence-grounded advisory response; specialist calculation remains external",
+  "allowed_decisions": [
+    "needs_data",
+    "descriptive"
+  ],
+  "replacement_for": null,
+  "replacement_reason": null,
+  "tool_distillation": false,
+  "benchmark": "public_tool_source",
+  "trainer_amp_fp16": false,
+  "supervision": "observed_public_ci_metadata_tool_interpretation",
+  "split_unit": "repository",
+  "data_sha256": {
+    "train": "fff98d06d37eb6c230d0f8f0a55cb5954ddafec0a97e19f45adc56d17745d1c7",
+    "validation": "dc04c8334d37666fc9f7e1d75596751bd168319ca89bb516036cf6342f2c65b6",
+    "test": "c61d9d8c20da5c2ecec554ee74ee53cbef005a396cfa0fd1484a8463b8d2d546"
+  },
+  "stage": "train",
+  "gpu": "Tesla T4",
+  "peak_allocated_bytes": 5042347008,
+  "peak_reserved_bytes": 5760876544,
+  "gradient_checks": 4,
+  "adapter_weights_changed": true,
+  "training_metrics": {
+    "train_runtime": 181.8075,
+    "train_samples_per_second": 0.33,
+    "train_steps_per_second": 0.022,
+    "total_flos": 767202222741504.0,
+    "train_loss": 2.018330842256546,
+    "epoch": 2.0
+  },
+  "global_step": 4,
+  "semantic_review": "not_performed",
+  "packages": {
+    "torch": "2.11.0+cu128",
+    "transformers": "4.56.2",
+    "peft": "0.17.1",
+    "bitsandbytes": "0.47.0",
+    "datasets": "4.0.0",
+    "jsonschema": "4.26.0"
+  },
+  "validation_metrics": {
+    "eval_loss": 1.7856403589248657,
+    "eval_runtime": 34.6933,
+    "eval_samples_per_second": 1.729,
+    "eval_steps_per_second": 1.729,
+    "epoch": 2.0
+  }
+}

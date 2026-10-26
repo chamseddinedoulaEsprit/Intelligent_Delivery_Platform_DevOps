@@ -1,0 +1,39 @@
+[
+  {
+    "path": "/health/live",
+    "status": 200,
+    "bytes": 49,
+    "new_panel_reference": false,
+    "sha256": "916dd1b8473fd4c06644fdb6768e6cfaed8f9dd1205be29cc81654d950e2c016"
+  },
+  {
+    "path": "/",
+    "status": 200,
+    "bytes": 43535,
+    "new_panel_reference": true,
+    "sha256": "84f9be028cfcacb0928097d7a062241ba42d49fad643f80dccf1134687b34697"
+  },
+  {
+    "path": "/analysis/assets/hybrid-dashboard.js",
+    "status": 200,
+    "bytes": 5137,
+    "new_panel_reference": false,
+    "sha256": "a53181083da1b8757a135d9bf038947d288f60948ee78ef08b6d2e9de7d79757"
+  },
+  {
+    "path": "/analysis/critical-path",
+    "unauthenticated_status": 401
+  },
+  {
+    "path": "/analysis/change-coverage",
+    "unauthenticated_status": 401
+  },
+  {
+    "path": "/analysis/failure-excerpt",
+    "unauthenticated_status": 401
+  },
+  {
+    "path": "/analysis/flaky-test",
+    "unauthenticated_status": 401
+  }
+]

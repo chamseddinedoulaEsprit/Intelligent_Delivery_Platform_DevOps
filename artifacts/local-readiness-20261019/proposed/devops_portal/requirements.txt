@@ -1,0 +1,4 @@
+Django==5.2.18
+requests==2.32.5
+jsonschema==4.25.1
+scikit-learn==1.7.2

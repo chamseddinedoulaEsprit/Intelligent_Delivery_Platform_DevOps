@@ -1,0 +1,33 @@
+{
+  "reserve_ids": [
+    "Codec-13",
+    "Codec-14",
+    "Codec-15",
+    "Codec-16",
+    "Csv-13",
+    "Csv-14",
+    "Csv-15",
+    "Csv-16",
+    "Gson-13",
+    "Gson-14",
+    "Gson-15",
+    "Gson-16",
+    "JacksonCore-13",
+    "JacksonCore-14",
+    "JacksonCore-15",
+    "JacksonCore-16",
+    "JacksonDatabind-13",
+    "JacksonDatabind-14",
+    "JacksonDatabind-15",
+    "JacksonDatabind-16"
+  ],
+  "intersections": {
+    "v2_24": [],
+    "v1_18": [],
+    "validation_18": [],
+    "old_8": [],
+    "historical_reproduction": []
+  },
+  "all_active": true,
+  "references_read": false
+}

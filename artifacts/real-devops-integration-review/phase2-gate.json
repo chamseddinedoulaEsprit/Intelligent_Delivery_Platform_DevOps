@@ -1,0 +1,9 @@
+{
+  "user_final_approval": true,
+  "phase1_and_phase2_source_hashes_match": true,
+  "supervisor_0001_applied": true,
+  "integrity": "ok",
+  "regression_exit": 0,
+  "log": "phase2-regression.log",
+  "live_writes": 0
+}

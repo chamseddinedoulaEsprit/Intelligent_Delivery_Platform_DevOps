@@ -1,0 +1,285 @@
+{
+  "measured_at": "2026-10-13T01:51:18.472430+00:00",
+  "bytes": 28001267734,
+  "files": 282821,
+  "largest_directories": [
+    {
+      "path": "TOTAL",
+      "bytes": 28001267734,
+      "files": 282821
+    },
+    {
+      "path": "results",
+      "bytes": 14598482064,
+      "files": 5513
+    },
+    {
+      "path": "datasets",
+      "bytes": 10763182709,
+      "files": 257572
+    },
+    {
+      "path": "datasets/defects4j-reproduction-v3",
+      "bytes": 9271121916,
+      "files": 228943
+    },
+    {
+      "path": "datasets/defects4j-reproduction-v3/artifacts",
+      "bytes": 9022799154,
+      "files": 223588
+    },
+    {
+      "path": "local-tools",
+      "bytes": 2562179973,
+      "files": 18461
+    },
+    {
+      "path": "results/profile107-gguf-completed-v3-20261012",
+      "bytes": 2497524924,
+      "files": 62
+    },
+    {
+      "path": "results/profile107-gguf-completed-v3-20261012/ollama-profile107-gitbugs-v3-q4km",
+      "bytes": 2497450466,
+      "files": 60
+    },
+    {
+      "path": "results/qwen3-base-gguf-kaggle-output-v5-downloaded-20261012",
+      "bytes": 2497446984,
+      "files": 35
+    },
+    {
+      "path": "results/qwen3-base-gguf-kaggle-output-v5-downloaded-20261012/ollama-qwen3-base-q4km-rerun-v5",
+      "bytes": 2497446984,
+      "files": 35
+    },
+    {
+      "path": "results/profile403-gguf-completed-v1-20261012",
+      "bytes": 2497280091,
+      "files": 3
+    },
+    {
+      "path": "results/profile305-gguf-completed-v1-20261012",
+      "bytes": 2497280077,
+      "files": 3
+    },
+    {
+      "path": "results/profile403-gguf-completed-v1-20261012/ollama-profile403-nab-v1-q4km",
+      "bytes": 2497279828,
+      "files": 2
+    },
+    {
+      "path": "results/profile305-gguf-completed-v1-20261012/ollama-profile305-iac-v2-q4km",
+      "bytes": 2497279814,
+      "files": 2
+    },
+    {
+      "path": "local-tools/defects4j",
+      "bytes": 1998927489,
+      "files": 16731
+    },
+    {
+      "path": "local-tools/defects4j/project_repos",
+      "bytes": 1286472155,
+      "files": 6216
+    },
+    {
+      "path": "datasets/defects4j-frozen-test-reproduction-v1",
+      "bytes": 722506997,
+      "files": 17286
+    },
+    {
+      "path": "datasets/defects4j-frozen-test-reproduction-v1/artifacts",
+      "bytes": 722489679,
+      "files": 17281
+    },
+    {
+      "path": "local-tools/defects4j/framework",
+      "bytes": 548032363,
+      "files": 10432
+    },
+    {
+      "path": "results/defects4j-new-holdout-repro-attempt2",
+      "bytes": 521434873,
+      "files": 282
+    },
+    {
+      "path": "results/defects4j-new-holdout-repro-attempt2/new-holdout-reproduction",
+      "bytes": 521356100,
+      "files": 281
+    },
+    {
+      "path": "results/localization-24-input-builder-attempt4-progress",
+      "bytes": 490418444,
+      "files": 500
+    },
+    {
+      "path": "results/localization-24-input-builder-attempt4-progress/localization-24-inputs",
+      "bytes": 490418444,
+      "files": 500
+    },
+    {
+      "path": "results/localization-24-input-builder-attempt1",
+      "bytes": 488203395,
+      "files": 501
+    },
+    {
+      "path": "results/localization-24-input-builder-attempt4",
+      "bytes": 488172810,
+      "files": 501
+    }
+  ],
+  "large_files": [
+    {
+      "path": "results\\qwen3-base-gguf-kaggle-output-v5-downloaded-20261012\\ollama-qwen3-base-q4km-rerun-v5\\qwen3-4b-instruct-2507-bf16-q4_k_m.gguf",
+      "bytes": 2497279040
+    },
+    {
+      "path": "results\\profile403-gguf-completed-v1-20261012\\ollama-profile403-nab-v1-q4km\\idp-profile403-nab-v1-q4_k_m.gguf",
+      "bytes": 2497278816
+    },
+    {
+      "path": "results\\profile305-gguf-completed-v1-20261012\\ollama-profile305-iac-v2-q4km\\idp-profile305-iac-v2-q4_k_m.gguf",
+      "bytes": 2497278816
+    },
+    {
+      "path": "results\\profile107-gguf-completed-v3-20261012\\ollama-profile107-gitbugs-v3-q4km\\idp-profile107-gitbugs-v3-q4_k_m.gguf",
+      "bytes": 2497278816
+    },
+    {
+      "path": "local-tools\\defects4j\\project_repos\\defects4j-repos-v3.zip",
+      "bytes": 631727844
+    },
+    {
+      "path": "results\\defects4j-new-holdout-repro-attempt2\\new-holdout-reproduction\\jdk11.tar.gz",
+      "bytes": 195609919
+    },
+    {
+      "path": "local-tools\\jdk11.tar.gz",
+      "bytes": 195609919
+    },
+    {
+      "path": "local-tools\\defects4j\\project_repos\\closure-compiler.git\\objects\\pack\\pack-d5a2d4e1bdb65d18529092b5d6387ecd55d2a82f.pack",
+      "bytes": 186529689
+    },
+    {
+      "path": "datasets\\defects4j-reproduction-v3\\interrupted\\Closure-1-1791581664807782371\\worktree\\.git\\objects\\pack\\pack-d5a2d4e1bdb65d18529092b5d6387ecd55d2a82f.pack",
+      "bytes": 186529689
+    },
+    {
+      "path": "datasets\\defects4j-reproduction-v3\\artifacts\\Closure-8\\worktree\\.git\\objects\\pack\\pack-d5a2d4e1bdb65d18529092b5d6387ecd55d2a82f.pack",
+      "bytes": 186529689
+    },
+    {
+      "path": "datasets\\defects4j-reproduction-v3\\artifacts\\Closure-7\\worktree\\.git\\objects\\pack\\pack-d5a2d4e1bdb65d18529092b5d6387ecd55d2a82f.pack",
+      "bytes": 186529689
+    },
+    {
+      "path": "datasets\\defects4j-reproduction-v3\\artifacts\\Closure-6\\worktree\\.git\\objects\\pack\\pack-d5a2d4e1bdb65d18529092b5d6387ecd55d2a82f.pack",
+      "bytes": 186529689
+    },
+    {
+      "path": "datasets\\defects4j-reproduction-v3\\artifacts\\Closure-5\\worktree\\.git\\objects\\pack\\pack-d5a2d4e1bdb65d18529092b5d6387ecd55d2a82f.pack",
+      "bytes": 186529689
+    },
+    {
+      "path": "datasets\\defects4j-reproduction-v3\\artifacts\\Closure-4\\worktree\\.git\\objects\\pack\\pack-d5a2d4e1bdb65d18529092b5d6387ecd55d2a82f.pack",
+      "bytes": 186529689
+    },
+    {
+      "path": "datasets\\defects4j-reproduction-v3\\artifacts\\Closure-3\\worktree\\.git\\objects\\pack\\pack-d5a2d4e1bdb65d18529092b5d6387ecd55d2a82f.pack",
+      "bytes": 186529689
+    },
+    {
+      "path": "datasets\\defects4j-reproduction-v3\\artifacts\\Closure-2\\worktree\\.git\\objects\\pack\\pack-d5a2d4e1bdb65d18529092b5d6387ecd55d2a82f.pack",
+      "bytes": 186529689
+    },
+    {
+      "path": "datasets\\defects4j-reproduction-v3\\artifacts\\Closure-1\\worktree\\.git\\objects\\pack\\pack-d5a2d4e1bdb65d18529092b5d6387ecd55d2a82f.pack",
+      "bytes": 186529689
+    },
+    {
+      "path": "datasets\\defects4j-reproduction-v2\\artifacts\\Closure-1\\worktree\\.git\\objects\\pack\\pack-d5a2d4e1bdb65d18529092b5d6387ecd55d2a82f.pack",
+      "bytes": 186529689
+    },
+    {
+      "path": "results\\localization-24-input-builder-attempt5-progress\\localization-24-inputs\\defects4j\\.git\\objects\\pack\\pack-208c0c9a1292398e207c3b28279544e4e52be593.pack",
+      "bytes": 154008339
+    },
+    {
+      "path": "results\\localization-24-input-builder-attempt1\\localization-24-inputs\\defects4j\\.git\\objects\\pack\\pack-7c9e46e37614a50703e4a122efc00e7e6aa01ae9.pack",
+      "bytes": 154008145
+    },
+    {
+      "path": "results\\defects4j-new-holdout-repro-v1-completed\\new-holdout-reproduction\\defects4j\\.git\\objects\\pack\\pack-7c9e46e37614a50703e4a122efc00e7e6aa01ae9.pack",
+      "bytes": 154008145
+    },
+    {
+      "path": "results\\localization-24-input-builder-attempt4-progress\\localization-24-inputs\\defects4j\\.git\\objects\\pack\\pack-a5937e2b75ef1b584145da1b0056e9e4207e7fa1.pack",
+      "bytes": 154008143
+    },
+    {
+      "path": "results\\localization-24-input-builder-attempt4\\localization-24-inputs\\defects4j\\.git\\objects\\pack\\pack-a5937e2b75ef1b584145da1b0056e9e4207e7fa1.pack",
+      "bytes": 154008143
+    },
+    {
+      "path": "results\\localization-24-input-builder-attempt3\\localization-24-inputs\\defects4j\\.git\\objects\\pack\\pack-b72cb804bc4d3c70494eac60da5d938edd12460d.pack",
+      "bytes": 154008143
+    },
+    {
+      "path": "results\\localization-24-input-builder-attempt2\\localization-24-inputs\\defects4j\\.git\\objects\\pack\\pack-b72cb804bc4d3c70494eac60da5d938edd12460d.pack",
+      "bytes": 154008143
+    },
+    {
+      "path": "local-tools\\defects4j\\.git\\objects\\pack\\pack-a5937e2b75ef1b584145da1b0056e9e4207e7fa1.pack",
+      "bytes": 154008143
+    },
+    {
+      "path": "results\\defects4j-new-holdout-repro-attempt2\\new-holdout-reproduction\\jdk11\\jdk-11.0.32.1+1\\lib\\modules",
+      "bytes": 142998276
+    },
+    {
+      "path": "local-tools\\jdk11\\lib\\modules",
+      "bytes": 142998276
+    },
+    {
+      "path": "datasets\\defects4j-reproduction-v3\\artifacts\\Mockito-8\\worktree\\.gradle_local_home\\caches\\4.9\\generated-gradle-jars\\gradle-api-4.9.jar",
+      "bytes": 112789926
+    },
+    {
+      "path": "datasets\\defects4j-reproduction-v3\\artifacts\\Mockito-7\\worktree\\.gradle_local_home\\caches\\4.9\\generated-gradle-jars\\gradle-api-4.9.jar",
+      "bytes": 112789926
+    },
+    {
+      "path": "datasets\\defects4j-reproduction-v3\\artifacts\\Mockito-6\\worktree\\.gradle_local_home\\caches\\4.9\\generated-gradle-jars\\gradle-api-4.9.jar",
+      "bytes": 112789926
+    },
+    {
+      "path": "datasets\\defects4j-reproduction-v3\\artifacts\\Mockito-4\\worktree\\.gradle_local_home\\caches\\4.9\\generated-gradle-jars\\gradle-api-4.9.jar",
+      "bytes": 112789926
+    },
+    {
+      "path": "datasets\\defects4j-reproduction-v3\\artifacts\\Mockito-3\\worktree\\.gradle_local_home\\caches\\4.9\\generated-gradle-jars\\gradle-api-4.9.jar",
+      "bytes": 112789926
+    },
+    {
+      "path": "datasets\\defects4j-reproduction-v3\\artifacts\\Mockito-2\\worktree\\.gradle_local_home\\caches\\4.9\\generated-gradle-jars\\gradle-api-4.9.jar",
+      "bytes": 112789926
+    },
+    {
+      "path": "datasets\\defects4j-reproduction-v3\\artifacts\\Mockito-1\\worktree\\.gradle_local_home\\caches\\4.9\\generated-gradle-jars\\gradle-api-4.9.jar",
+      "bytes": 112789926
+    },
+    {
+      "path": "results\\localization-v2-reference-extraction-kaggle-v1-completed\\defects4j-source\\.git\\objects\\pack\\pack-138bb5f85c061a4b22584fea00ba2a4076f1de1f.pack",
+      "bytes": 108919302
+    },
+    {
+      "path": "datasets\\raw\\rcaeval\\RE3-SS.zip",
+      "bytes": 101485651
+    }
+  ],
+  "errors": [
+    "[WinError 1920] Le syst\u00e8me ne peut pas acc\u00e9der au fichier: 'C:\\\\Users\\\\chams\\\\OneDrive\\\\Bureau\\\\projetPIDEV\\\\Intelligent_Delivery_Platform_DevOps\\\\training_kaggle\\\\local-tools\\\\jdk11\\\\man\\\\ja'"
+  ]
+}

@@ -1,0 +1,574 @@
+{
+  "status": "prototype",
+  "seed": 42,
+  "source_sha256": "b6a89418e39e6144f4ac71496256474c7bc27651e099557fe074d7798da1e73e",
+  "license": "CC-BY-4.0",
+  "features": [
+    "files_changed",
+    "commit_size",
+    "additions",
+    "deletions",
+    "num_parents",
+    "is_merge",
+    "message_length",
+    "trigger_hour",
+    "trigger_weekday",
+    "previous_failure_rate",
+    "previous_failures",
+    "previous_runs",
+    "previous_duration"
+  ],
+  "selected_model": "logistic",
+  "selection_rule": "validation AP, then F1, then model order",
+  "validation_candidates": {
+    "logistic": {
+      "validation_selection": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "roc_auc": 0.7044946778431034,
+        "pr_auc_ap": 0.07291482598459699,
+        "pr_auc_trapezoid": 0.06951373274433954,
+        "brier": 0.029066586670150107,
+        "confusion_matrix_tn_fp_fn_tp": [
+          [
+            4181,
+            0
+          ],
+          [
+            129,
+            0
+          ]
+        ],
+        "cases": 4310,
+        "failure_cases": 129,
+        "calibration_bins": [
+          {
+            "n": 431,
+            "mean_probability": 0.036588409464450744,
+            "observed_failure_fraction": 0.016241299303944315
+          },
+          {
+            "n": 431,
+            "mean_probability": 0.0401096926652136,
+            "observed_failure_fraction": 0.01160092807424594
+          },
+          {
+            "n": 431,
+            "mean_probability": 0.041822739321620984,
+            "observed_failure_fraction": 0.016241299303944315
+          },
+          {
+            "n": 431,
+            "mean_probability": 0.044618213031743736,
+            "observed_failure_fraction": 0.002320185614849188
+          },
+          {
+            "n": 431,
+            "mean_probability": 0.046273242242688924,
+            "observed_failure_fraction": 0.016241299303944315
+          },
+          {
+            "n": 431,
+            "mean_probability": 0.0476604366596489,
+            "observed_failure_fraction": 0.018561484918793503
+          },
+          {
+            "n": 431,
+            "mean_probability": 0.04934227357608737,
+            "observed_failure_fraction": 0.018561484918793503
+          },
+          {
+            "n": 431,
+            "mean_probability": 0.053920348564058675,
+            "observed_failure_fraction": 0.058004640371229696
+          },
+          {
+            "n": 431,
+            "mean_probability": 0.06201831974208598,
+            "observed_failure_fraction": 0.06264501160092807
+          },
+          {
+            "n": 431,
+            "mean_probability": 0.09785088577014515,
+            "observed_failure_fraction": 0.07888631090487239
+          }
+        ]
+      },
+      "duration_s": 0.302120299951639
+    },
+    "random_forest": {
+      "validation_selection": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "roc_auc": 0.7352428575931355,
+        "pr_auc_ap": 0.0654320224875563,
+        "pr_auc_trapezoid": 0.0633471330001881,
+        "brier": 0.029298744954673377,
+        "confusion_matrix_tn_fp_fn_tp": [
+          [
+            4181,
+            0
+          ],
+          [
+            129,
+            0
+          ]
+        ],
+        "cases": 4310,
+        "failure_cases": 129,
+        "calibration_bins": [
+          {
+            "n": 431,
+            "mean_probability": 0.03606978155851211,
+            "observed_failure_fraction": 0.01160092807424594
+          },
+          {
+            "n": 431,
+            "mean_probability": 0.03941622303597793,
+            "observed_failure_fraction": 0.004640371229698376
+          },
+          {
+            "n": 431,
+            "mean_probability": 0.04100304353904185,
+            "observed_failure_fraction": 0.0
+          },
+          {
+            "n": 431,
+            "mean_probability": 0.04223066825844525,
+            "observed_failure_fraction": 0.013921113689095127
+          },
+          {
+            "n": 431,
+            "mean_probability": 0.04351840163368004,
+            "observed_failure_fraction": 0.016241299303944315
+          },
+          {
+            "n": 431,
+            "mean_probability": 0.0452017885121708,
+            "observed_failure_fraction": 0.013921113689095127
+          },
+          {
+            "n": 431,
+            "mean_probability": 0.0494303071801505,
+            "observed_failure_fraction": 0.030162412993039442
+          },
+          {
+            "n": 431,
+            "mean_probability": 0.06036521175040183,
+            "observed_failure_fraction": 0.0765661252900232
+          },
+          {
+            "n": 431,
+            "mean_probability": 0.07418171692312078,
+            "observed_failure_fraction": 0.06496519721577726
+          },
+          {
+            "n": 431,
+            "mean_probability": 0.11562818648122267,
+            "observed_failure_fraction": 0.06728538283062645
+          }
+        ]
+      },
+      "duration_s": 5.262114899989683
+    },
+    "xgboost": {
+      "validation_selection": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "roc_auc": 0.7186895683499923,
+        "pr_auc_ap": 0.062254191548821,
+        "pr_auc_trapezoid": 0.060212631970319674,
+        "brier": 0.029280240659893913,
+        "confusion_matrix_tn_fp_fn_tp": [
+          [
+            4181,
+            0
+          ],
+          [
+            129,
+            0
+          ]
+        ],
+        "cases": 4310,
+        "failure_cases": 129,
+        "calibration_bins": [
+          {
+            "n": 431,
+            "mean_probability": 0.03419276789150193,
+            "observed_failure_fraction": 0.0069605568445475635
+          },
+          {
+            "n": 431,
+            "mean_probability": 0.037469440029836154,
+            "observed_failure_fraction": 0.0069605568445475635
+          },
+          {
+            "n": 431,
+            "mean_probability": 0.039505465779524615,
+            "observed_failure_fraction": 0.013921113689095127
+          },
+          {
+            "n": 431,
+            "mean_probability": 0.04133902591163067,
+            "observed_failure_fraction": 0.0069605568445475635
+          },
+          {
+            "n": 431,
+            "mean_probability": 0.0432446908102264,
+            "observed_failure_fraction": 0.018561484918793503
+          },
+          {
+            "n": 431,
+            "mean_probability": 0.045482060238251965,
+            "observed_failure_fraction": 0.027842227378190254
+          },
+          {
+            "n": 431,
+            "mean_probability": 0.05040293469997802,
+            "observed_failure_fraction": 0.02320185614849188
+          },
+          {
+            "n": 431,
+            "mean_probability": 0.05986800419080851,
+            "observed_failure_fraction": 0.04640371229698376
+          },
+          {
+            "n": 431,
+            "mean_probability": 0.07634822703258155,
+            "observed_failure_fraction": 0.10208816705336426
+          },
+          {
+            "n": 431,
+            "mean_probability": 0.11154556282821172,
+            "observed_failure_fraction": 0.04640371229698376
+          }
+        ]
+      },
+      "duration_s": 1.0738266999833286
+    },
+    "lightgbm": {
+      "validation_selection": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "roc_auc": 0.7251297397418,
+        "pr_auc_ap": 0.06549836209308402,
+        "pr_auc_trapezoid": 0.0631170053187317,
+        "brier": 0.029146344671655798,
+        "confusion_matrix_tn_fp_fn_tp": [
+          [
+            4181,
+            0
+          ],
+          [
+            129,
+            0
+          ]
+        ],
+        "cases": 4310,
+        "failure_cases": 129,
+        "calibration_bins": [
+          {
+            "n": 431,
+            "mean_probability": 0.03197507416297096,
+            "observed_failure_fraction": 0.01160092807424594
+          },
+          {
+            "n": 431,
+            "mean_probability": 0.035031749970070226,
+            "observed_failure_fraction": 0.009280742459396751
+          },
+          {
+            "n": 431,
+            "mean_probability": 0.036858452662403146,
+            "observed_failure_fraction": 0.0
+          },
+          {
+            "n": 431,
+            "mean_probability": 0.038581256675239185,
+            "observed_failure_fraction": 0.0069605568445475635
+          },
+          {
+            "n": 431,
+            "mean_probability": 0.04032531863235626,
+            "observed_failure_fraction": 0.027842227378190254
+          },
+          {
+            "n": 431,
+            "mean_probability": 0.04296705566596861,
+            "observed_failure_fraction": 0.018561484918793503
+          },
+          {
+            "n": 431,
+            "mean_probability": 0.04783567114413361,
+            "observed_failure_fraction": 0.027842227378190254
+          },
+          {
+            "n": 431,
+            "mean_probability": 0.05822417177463886,
+            "observed_failure_fraction": 0.04640371229698376
+          },
+          {
+            "n": 431,
+            "mean_probability": 0.07516643676525919,
+            "observed_failure_fraction": 0.09976798143851508
+          },
+          {
+            "n": 431,
+            "mean_probability": 0.11462370206472679,
+            "observed_failure_fraction": 0.05104408352668213
+          }
+        ]
+      },
+      "duration_s": 0.8462993999710307
+    }
+  },
+  "test": {
+    "precision": 0.5789473684210527,
+    "recall": 0.7857142857142857,
+    "f1": 0.6666666666666666,
+    "roc_auc": 0.7472527472527473,
+    "pr_auc_ap": 0.5244894584014442,
+    "pr_auc_trapezoid": 0.6273065529812116,
+    "brier": 0.2301256169468119,
+    "confusion_matrix_tn_fp_fn_tp": [
+      [
+        18,
+        8
+      ],
+      [
+        3,
+        11
+      ]
+    ],
+    "cases": 40,
+    "failure_cases": 14,
+    "calibration_bins": [
+      {
+        "n": 4,
+        "mean_probability": 0.052925931400086675,
+        "observed_failure_fraction": 0.25
+      },
+      {
+        "n": 4,
+        "mean_probability": 0.052925931400086675,
+        "observed_failure_fraction": 0.0
+      },
+      {
+        "n": 4,
+        "mean_probability": 0.06064024231681203,
+        "observed_failure_fraction": 0.0
+      },
+      {
+        "n": 4,
+        "mean_probability": 0.07426883309833164,
+        "observed_failure_fraction": 0.0
+      },
+      {
+        "n": 4,
+        "mean_probability": 0.16222248534627,
+        "observed_failure_fraction": 0.25
+      },
+      {
+        "n": 4,
+        "mean_probability": 0.5117010780914066,
+        "observed_failure_fraction": 1.0
+      },
+      {
+        "n": 4,
+        "mean_probability": 0.5651005451050661,
+        "observed_failure_fraction": 0.5
+      },
+      {
+        "n": 4,
+        "mean_probability": 1.0,
+        "observed_failure_fraction": 0.25
+      },
+      {
+        "n": 4,
+        "mean_probability": 1.0,
+        "observed_failure_fraction": 0.5
+      },
+      {
+        "n": 4,
+        "mean_probability": 1.0,
+        "observed_failure_fraction": 0.75
+      }
+    ]
+  },
+  "test_constant_prior": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "roc_auc": 0.5,
+    "pr_auc_ap": 0.35,
+    "pr_auc_trapezoid": 0.675,
+    "brier": 0.28397276959999995,
+    "confusion_matrix_tn_fp_fn_tp": [
+      [
+        26,
+        0
+      ],
+      [
+        14,
+        0
+      ]
+    ],
+    "cases": 40,
+    "failure_cases": 14,
+    "calibration_bins": [
+      {
+        "n": 4,
+        "mean_probability": 0.11236,
+        "observed_failure_fraction": 0.25
+      },
+      {
+        "n": 4,
+        "mean_probability": 0.11236,
+        "observed_failure_fraction": 1.0
+      },
+      {
+        "n": 4,
+        "mean_probability": 0.11236,
+        "observed_failure_fraction": 0.25
+      },
+      {
+        "n": 4,
+        "mean_probability": 0.11236,
+        "observed_failure_fraction": 0.25
+      },
+      {
+        "n": 4,
+        "mean_probability": 0.11236,
+        "observed_failure_fraction": 0.0
+      },
+      {
+        "n": 4,
+        "mean_probability": 0.11236,
+        "observed_failure_fraction": 0.0
+      },
+      {
+        "n": 4,
+        "mean_probability": 0.11236,
+        "observed_failure_fraction": 0.25
+      },
+      {
+        "n": 4,
+        "mean_probability": 0.11236,
+        "observed_failure_fraction": 0.0
+      },
+      {
+        "n": 4,
+        "mean_probability": 0.11236,
+        "observed_failure_fraction": 0.75
+      },
+      {
+        "n": 4,
+        "mean_probability": 0.11236,
+        "observed_failure_fraction": 0.75
+      }
+    ]
+  },
+  "test_previous_observable_rate": {
+    "precision": 0.8,
+    "recall": 0.5714285714285714,
+    "f1": 0.6666666666666666,
+    "roc_auc": 0.8612637362637363,
+    "pr_auc_ap": 0.7296583850931677,
+    "pr_auc_trapezoid": 0.7801308263966049,
+    "brier": 0.13562499999999997,
+    "confusion_matrix_tn_fp_fn_tp": [
+      [
+        24,
+        2
+      ],
+      [
+        6,
+        8
+      ]
+    ],
+    "cases": 40,
+    "failure_cases": 14,
+    "calibration_bins": [
+      {
+        "n": 4,
+        "mean_probability": 0.05,
+        "observed_failure_fraction": 0.25
+      },
+      {
+        "n": 4,
+        "mean_probability": 0.05,
+        "observed_failure_fraction": 0.0
+      },
+      {
+        "n": 4,
+        "mean_probability": 0.0875,
+        "observed_failure_fraction": 0.0
+      },
+      {
+        "n": 4,
+        "mean_probability": 0.1,
+        "observed_failure_fraction": 0.0
+      },
+      {
+        "n": 4,
+        "mean_probability": 0.1375,
+        "observed_failure_fraction": 0.0
+      },
+      {
+        "n": 4,
+        "mean_probability": 0.15,
+        "observed_failure_fraction": 0.25
+      },
+      {
+        "n": 4,
+        "mean_probability": 0.3375,
+        "observed_failure_fraction": 0.75
+      },
+      {
+        "n": 4,
+        "mean_probability": 0.5125000000000001,
+        "observed_failure_fraction": 0.75
+      },
+      {
+        "n": 4,
+        "mean_probability": 0.65,
+        "observed_failure_fraction": 0.75
+      },
+      {
+        "n": 4,
+        "mean_probability": 0.65,
+        "observed_failure_fraction": 0.75
+      }
+    ]
+  },
+  "paired_bootstrap": {
+    "metric": "paired_average_precision_difference_vs_constant",
+    "project_clusters": 2,
+    "valid_draws": 1000,
+    "ci95": [
+      0.01091894216894218,
+      0.17448945840144425
+    ],
+    "limit": "few projects and same source mixture; not proof of transfer to this application"
+  },
+  "versions": {
+    "scikit-learn": "1.5.2",
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "xgboost": "3.0.5",
+    "lightgbm": "4.6.0",
+    "shap": "0.48.0"
+  },
+  "probability_calibration": "sigmoid fitted first chronological half val, selection on second",
+  "training_rows": 50000,
+  "test_evaluated_once": true,
+  "limitations": [
+    "mixed GHA/Travis sources",
+    "metadata updated_at is conservative availability proxy",
+    "no production probability guarantee"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "source": "lrts",
+  "repository": "lrtsuser/LRTS",
+  "profiles": [
+    "1.01",
+    "1.02",
+    "4.04"
+  ],
+  "files": [
+    {
+      "path": "LICENSE",
+      "sha256": "a5c13d2e9555a6788c6d036bde4d0f39f1bcb3f5fc7a14669a0518a66b70fbe3",
+      "bytes": 1065,
+      "url": "https://raw.githubusercontent.com/lrtsuser/LRTS/2c1b68e9b1d4ec6c4f304869e36af2e3168da889/LICENSE"
+    },
+    {
+      "path": "README.md",
+      "sha256": "e1ed716d7df00a4c3cec65042f0103e8baf6a94b2bd6164f69503a6b4d10e09b",
+      "bytes": 10313,
+      "url": "https://raw.githubusercontent.com/lrtsuser/LRTS/2c1b68e9b1d4ec6c4f304869e36af2e3168da889/README.md"
+    }
+  ],
+  "training_approved": false,
+  "human_review": "not_performed",
+  "revision": "2c1b68e9b1d4ec6c4f304869e36af2e3168da889",
+  "commit_date": "2026-09-26T21:19:25Z",
+  "license_spdx": "MIT",
+  "matching_files": 5,
+  "status": "acquisition_incomplete",
+  "error_type": "ValueError",
+  "error": "Bounded acquisition exceeded byte limit"
+}

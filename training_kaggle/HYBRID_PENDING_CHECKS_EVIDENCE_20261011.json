@@ -1,0 +1,15 @@
+{
+  "recorded_at": "2026-10-11T09:42:12.378836+00:00",
+  "test_returncode": 0,
+  "test_log": "test_file_naming_evidence_fails_negative_check (training_kaggle.test_hybrid_contract_checks.HybridContractTests.test_file_naming_evidence_fails_negative_check) ... ok\ntest_neutral_item_passes_mechanical_check_only (training_kaggle.test_hybrid_contract_checks.HybridContractTests.test_neutral_item_passes_mechanical_check_only) ... ok\ntest_null_accepted_for_both_statuses (training_kaggle.test_hybrid_contract_checks.HybridContractTests.test_null_accepted_for_both_statuses) ... ok\ntest_numeric_confidence_remains_rejected (training_kaggle.test_hybrid_contract_checks.HybridContractTests.test_numeric_confidence_remains_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.001s\n\nOK\n",
+  "sha256": {
+    "LOCALIZATION_ABSTENTION_BENCHMARK_PROTOCOL_ADDENDUM_3_20261011.md": "9e42940182461d0ca990b9e8973a22aa50ff71441b0e9c287cea6db5310bc9f6",
+    "LOCALIZATION_HYBRID_MODEL_COMPARISON_PROTOCOL_V1_20261011.md": "cc8bd8dab3026f054ba17571b1948c249efd563590b29f4483e8271a20a6738b",
+    "audit_abstention_evidence.py": "326b2691ce58bc2410c71248b2733d9a1bac4c9924981aa6d9dbed72bae5e54b",
+    "test_hybrid_contract_checks.py": "0d3ea4f84904f8a2b27ad14a63d8c80f8f35024d571d5da7763224af4c9152ee",
+    "collect_hybrid_development_artifacts.py": "bcd71b16bf7510aa887850d7ec76de3a85a69a6085b80dd4e340b83b951ab55b",
+    "results/hybrid-model-metadata-20261011/manifest.json": "5c888d6781f551511544ee36f528bc1488c6e453af443cf8cf521225c45873b5"
+  },
+  "generation_executed": false,
+  "sealed_cohort_processed": false
+}

@@ -1,0 +1,18 @@
+{
+  "gradient_checks.jsonl": "ccb4f75191e5a5f2bfa08189af74bb4837a15d15afbf3c2dc93d41ba312a7236",
+  "manifest.json": "05a625dead0cab687975bfe428c6767314b30c7b64fb159391b93b74f9626397",
+  "comparison.json": "69a87c7848f76cfaf3c650fbabc3c2b4affcdb682663d64464713c6a4f115985",
+  "test_generations.jsonl": "4b079968db78f98ca20172939ecaa1768dc34f63e8e6b6ec3bc225f68a504acc",
+  "lengths.json": "24bd0ad42b100a5db4c4f4f503cc5e90bedc47bfcb467c54784ea4194378aa64",
+  "adapter/merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+  "adapter/tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+  "adapter/vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+  "adapter/tokenizer_config.json": "6ea222687bb0c5b8b2f8df309357efc93c6f5bb5eb960270a9ac5d846a2780e5",
+  "adapter/chat_template.jinja": "64f85b198065d0fba2a81f37e10ed68161ce2c19a754c7100e67e0ca2ee9c326",
+  "adapter/training_args.bin": "2eeeb15b5b7f1d7ca8db9a43f2c516a9d047018cd1173830a4599433f13d6e5d",
+  "adapter/README.md": "0565b8046c1656c1818cff338e6e61b6f3d9aad19d0bae4f14fe422ea98a024b",
+  "adapter/adapter_model.safetensors": "ec3d95b524772759bacede50ea91f337d8d25d3fe117cd9413bd050d84070e90",
+  "adapter/adapter_config.json": "f81168664769bcdbbaecd71f6d65bbd824e262d81dda488148ca868db8672c20",
+  "adapter/added_tokens.json": "c0284b582e14987fbd3d5a2cb2bd139084371ed9acbae488829a1c900833c680",
+  "adapter/special_tokens_map.json": "a36726f7fe394c1324021cac4a9ee3ad6c4f6285c0d98721f9b0b95888ec9905"
+}

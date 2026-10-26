@@ -1,0 +1,12 @@
+[
+  {
+    "file": "integration-proposee.diff",
+    "exit_code": 0,
+    "message": ""
+  },
+  {
+    "file": "migration-proposee.diff",
+    "exit_code": 0,
+    "message": ""
+  }
+]

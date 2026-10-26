@@ -1,0 +1,322 @@
+{
+  "schema": "localization-ranking-inputs-v1",
+  "created_utc_date": "2026-10-10",
+  "source_inputs_sha256": "5dff483277eb1e64022fb232bbadd800549c722b43b0e8e33a88ae5e4085d45e",
+  "output_inputs_sha256": "690be1f903024325e2376632bc0e6f80d244e896f8b22ac3d64ecb755febad3f",
+  "rows_written": 18,
+  "rows_excluded": [],
+  "model_input_contains_oracle_fields": false,
+  "reference_files_opened": false,
+  "source_tree": "Defects4J buggy worktrees under artifacts/<incident>/worktree/src/main",
+  "retrieval": [
+    {
+      "incident_id": "Compress-1",
+      "project": "Compress",
+      "query_token_count": 72,
+      "existing_distinct_paths": 4,
+      "final_distinct_paths": 6,
+      "bm25_distractors_added": [
+        "src/main/java/org/apache/commons/compress/archivers/cpio/CpioArchiveOutputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveStreamFactory.java"
+      ],
+      "eligible_minimum_3_paths": true,
+      "bm25_parameters": {
+        "k1": 1.5,
+        "b": 0.75,
+        "query_term_cap": 2
+      }
+    },
+    {
+      "incident_id": "Compress-2",
+      "project": "Compress",
+      "query_token_count": 27,
+      "existing_distinct_paths": 4,
+      "final_distinct_paths": 6,
+      "bm25_distractors_added": [
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveStreamFactory.java",
+        "src/main/java/org/apache/commons/compress/changes/ChangeSet.java"
+      ],
+      "eligible_minimum_3_paths": true,
+      "bm25_parameters": {
+        "k1": 1.5,
+        "b": 0.75,
+        "query_term_cap": 2
+      }
+    },
+    {
+      "incident_id": "Compress-3",
+      "project": "Compress",
+      "query_token_count": 59,
+      "existing_distinct_paths": 1,
+      "final_distinct_paths": 3,
+      "bm25_distractors_added": [
+        "src/main/java/org/apache/commons/compress/archivers/tar/TarArchiveOutputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/cpio/CpioArchiveOutputStream.java"
+      ],
+      "eligible_minimum_3_paths": true,
+      "bm25_parameters": {
+        "k1": 1.5,
+        "b": 0.75,
+        "query_term_cap": 2
+      }
+    },
+    {
+      "incident_id": "Compress-4",
+      "project": "Compress",
+      "query_token_count": 650,
+      "existing_distinct_paths": 2,
+      "final_distinct_paths": 4,
+      "bm25_distractors_added": [
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveOutputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveInputStream.java"
+      ],
+      "eligible_minimum_3_paths": true,
+      "bm25_parameters": {
+        "k1": 1.5,
+        "b": 0.75,
+        "query_term_cap": 2
+      }
+    },
+    {
+      "incident_id": "Compress-5",
+      "project": "Compress",
+      "query_token_count": 88,
+      "existing_distinct_paths": 2,
+      "final_distinct_paths": 4,
+      "bm25_distractors_added": [
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveStreamFactory.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipFile.java"
+      ],
+      "eligible_minimum_3_paths": true,
+      "bm25_parameters": {
+        "k1": 1.5,
+        "b": 0.75,
+        "query_term_cap": 2
+      }
+    },
+    {
+      "incident_id": "Compress-6",
+      "project": "Compress",
+      "query_token_count": 48,
+      "existing_distinct_paths": 1,
+      "final_distinct_paths": 3,
+      "bm25_distractors_added": [
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveStreamFactory.java",
+        "src/main/java/org/apache/commons/compress/archivers/jar/JarArchiveEntry.java"
+      ],
+      "eligible_minimum_3_paths": true,
+      "bm25_parameters": {
+        "k1": 1.5,
+        "b": 0.75,
+        "query_term_cap": 2
+      }
+    },
+    {
+      "incident_id": "Compress-7",
+      "project": "Compress",
+      "query_token_count": 75,
+      "existing_distinct_paths": 1,
+      "final_distinct_paths": 3,
+      "bm25_distractors_added": [
+        "src/main/java/org/apache/commons/compress/archivers/tar/TarArchiveEntry.java",
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveStreamFactory.java"
+      ],
+      "eligible_minimum_3_paths": true,
+      "bm25_parameters": {
+        "k1": 1.5,
+        "b": 0.75,
+        "query_term_cap": 2
+      }
+    },
+    {
+      "incident_id": "Compress-8",
+      "project": "Compress",
+      "query_token_count": 66,
+      "existing_distinct_paths": 1,
+      "final_distinct_paths": 3,
+      "bm25_distractors_added": [
+        "src/main/java/org/apache/commons/compress/archivers/tar/TarArchiveEntry.java",
+        "src/main/java/org/apache/commons/compress/archivers/cpio/CpioArchiveEntry.java"
+      ],
+      "eligible_minimum_3_paths": true,
+      "bm25_parameters": {
+        "k1": 1.5,
+        "b": 0.75,
+        "query_term_cap": 2
+      }
+    },
+    {
+      "incident_id": "Jsoup-1",
+      "project": "Jsoup",
+      "query_token_count": 46,
+      "existing_distinct_paths": 2,
+      "final_distinct_paths": 4,
+      "bm25_distractors_added": [
+        "src/main/java/org/jsoup/safety/Cleaner.java",
+        "src/main/java/org/jsoup/parser/Parser.java"
+      ],
+      "eligible_minimum_3_paths": true,
+      "bm25_parameters": {
+        "k1": 1.5,
+        "b": 0.75,
+        "query_term_cap": 2
+      }
+    },
+    {
+      "incident_id": "Jsoup-2",
+      "project": "Jsoup",
+      "query_token_count": 54,
+      "existing_distinct_paths": 1,
+      "final_distinct_paths": 3,
+      "bm25_distractors_added": [
+        "src/main/java/org/jsoup/parser/Parser.java",
+        "src/main/java/org/jsoup/parser/Tag.java"
+      ],
+      "eligible_minimum_3_paths": true,
+      "bm25_parameters": {
+        "k1": 1.5,
+        "b": 0.75,
+        "query_term_cap": 2
+      }
+    },
+    {
+      "incident_id": "Jsoup-3",
+      "project": "Jsoup",
+      "query_token_count": 80,
+      "existing_distinct_paths": 3,
+      "final_distinct_paths": 5,
+      "bm25_distractors_added": [
+        "src/main/java/org/jsoup/parser/Parser.java",
+        "src/main/java/org/jsoup/select/Selector.java"
+      ],
+      "eligible_minimum_3_paths": true,
+      "bm25_parameters": {
+        "k1": 1.5,
+        "b": 0.75,
+        "query_term_cap": 2
+      }
+    },
+    {
+      "incident_id": "Jsoup-4",
+      "project": "Jsoup",
+      "query_token_count": 49,
+      "existing_distinct_paths": 0,
+      "final_distinct_paths": 3,
+      "bm25_distractors_added": [
+        "src/main/java/org/jsoup/parser/TokenQueue.java",
+        "src/main/java/org/jsoup/nodes/Attribute.java",
+        "src/main/java/org/jsoup/nodes/Entities.java"
+      ],
+      "eligible_minimum_3_paths": true,
+      "bm25_parameters": {
+        "k1": 1.5,
+        "b": 0.75,
+        "query_term_cap": 2
+      }
+    },
+    {
+      "incident_id": "Jsoup-5",
+      "project": "Jsoup",
+      "query_token_count": 51,
+      "existing_distinct_paths": 3,
+      "final_distinct_paths": 5,
+      "bm25_distractors_added": [
+        "src/main/java/org/jsoup/select/Selector.java",
+        "src/main/java/org/jsoup/nodes/Node.java"
+      ],
+      "eligible_minimum_3_paths": true,
+      "bm25_parameters": {
+        "k1": 1.5,
+        "b": 0.75,
+        "query_term_cap": 2
+      }
+    },
+    {
+      "incident_id": "Jsoup-6",
+      "project": "Jsoup",
+      "query_token_count": 66,
+      "existing_distinct_paths": 5,
+      "final_distinct_paths": 7,
+      "bm25_distractors_added": [
+        "src/main/java/org/jsoup/nodes/Element.java",
+        "src/main/java/org/jsoup/helper/HttpConnection.java"
+      ],
+      "eligible_minimum_3_paths": true,
+      "bm25_parameters": {
+        "k1": 1.5,
+        "b": 0.75,
+        "query_term_cap": 2
+      }
+    },
+    {
+      "incident_id": "Jsoup-7",
+      "project": "Jsoup",
+      "query_token_count": 50,
+      "existing_distinct_paths": 1,
+      "final_distinct_paths": 3,
+      "bm25_distractors_added": [
+        "src/main/java/org/jsoup/parser/Tag.java",
+        "src/main/java/org/jsoup/parser/Parser.java"
+      ],
+      "eligible_minimum_3_paths": true,
+      "bm25_parameters": {
+        "k1": 1.5,
+        "b": 0.75,
+        "query_term_cap": 2
+      }
+    },
+    {
+      "incident_id": "Jsoup-8",
+      "project": "Jsoup",
+      "query_token_count": 35,
+      "existing_distinct_paths": 3,
+      "final_distinct_paths": 5,
+      "bm25_distractors_added": [
+        "src/main/java/org/jsoup/nodes/TextNode.java",
+        "src/main/java/org/jsoup/nodes/Document.java"
+      ],
+      "eligible_minimum_3_paths": true,
+      "bm25_parameters": {
+        "k1": 1.5,
+        "b": 0.75,
+        "query_term_cap": 2
+      }
+    },
+    {
+      "incident_id": "Time-3",
+      "project": "Time",
+      "query_token_count": 124,
+      "existing_distinct_paths": 3,
+      "final_distinct_paths": 5,
+      "bm25_distractors_added": [
+        "src/main/java/org/joda/time/base/AbstractInterval.java",
+        "src/main/java/org/joda/time/ReadableInterval.java"
+      ],
+      "eligible_minimum_3_paths": true,
+      "bm25_parameters": {
+        "k1": 1.5,
+        "b": 0.75,
+        "query_term_cap": 2
+      }
+    },
+    {
+      "incident_id": "Time-4",
+      "project": "Time",
+      "query_token_count": 21,
+      "existing_distinct_paths": 2,
+      "final_distinct_paths": 4,
+      "bm25_distractors_added": [
+        "src/main/java/org/joda/time/format/ISODateTimeFormat.java",
+        "src/main/java/org/joda/time/DurationFieldType.java"
+      ],
+      "eligible_minimum_3_paths": true,
+      "bm25_parameters": {
+        "k1": 1.5,
+        "b": 0.75,
+        "query_term_cap": 2
+      }
+    }
+  ],
+  "metrics_not_computed": true,
+  "status": "inputs_frozen_before_reference_scoring"
+}

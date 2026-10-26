@@ -1,0 +1,14 @@
+{
+  "repository": "D2KLab/gha-dataset",
+  "revision": "f1cc6685cb58585eb0c619ea01b06c25bb10e131",
+  "files": [
+    {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/D2KLab/gha-dataset/f1cc6685cb58585eb0c619ea01b06c25bb10e131/README.md",
+      "sha256": "760b1098f6f7f295e5cd7f0a5e6ff2f9e7ca924e8459c3044be76c829ae272d6",
+      "bytes": 3270
+    }
+  ],
+  "training_approved": false,
+  "license_scope": "Repository notice does not automatically cover all upstream artifacts"
+}

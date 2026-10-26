@@ -1,0 +1,21 @@
+{
+  "checks": [
+    {
+      "log": "tests-all.log",
+      "exit_code": 0
+    },
+    {
+      "log": "migration-drift.log",
+      "exit_code": 0
+    },
+    {
+      "log": "checks.log",
+      "exit_code": 0
+    }
+  ],
+  "existing_files_changed": [],
+  "application_database_migrated": false,
+  "review_database": "SQLite memory",
+  "network_in_tests": "mocked; real HTTP forbidden",
+  "production_ready": false
+}

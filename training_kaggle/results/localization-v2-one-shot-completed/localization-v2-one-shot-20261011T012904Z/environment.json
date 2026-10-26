@@ -1,0 +1,8 @@
+{
+  "torch": "2.11.0+cu128",
+  "transformers": "4.56.2",
+  "bitsandbytes": "0.47.0",
+  "accelerate": "1.10.1",
+  "jsonschema": "4.26.0",
+  "gpu": "Tesla T4"
+}

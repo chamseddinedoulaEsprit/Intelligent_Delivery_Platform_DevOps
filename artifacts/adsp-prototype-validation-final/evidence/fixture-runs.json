@@ -1,0 +1,2884 @@
+[
+  {
+    "idea": "1.01",
+    "scenario": "primary",
+    "id": "56667287-9a25-4348-ae74-c4709ef12e4c",
+    "state": "COMPLETED",
+    "duration_ms": 2203,
+    "input_sha256": "1940a5485a6350a37a90ad67e0c5ab4277ce366159d96b7bc8c8c7f123822349",
+    "result_sha256": "09fc76e597e5ac86b4f808464f57348fa9e1d73e8e4dcb4fce99676768880a7e",
+    "result": {
+      "analyzer": "1.01",
+      "status": "ok",
+      "facts": {
+        "log": "DÉMONSTRATION SYNTHÉTIQUE\nBuild started\nAssertionError: assertion failed\nTests failed\n",
+        "line_count": 4,
+        "candidates": [
+          {
+            "evidence_id": "LOG-001",
+            "excerpt": "AssertionError: assertion failed",
+            "start_line": 3,
+            "end_line": 3,
+            "char_start": 40,
+            "char_end": 72,
+            "score": 0.5947897325463495
+          },
+          {
+            "evidence_id": "LOG-002",
+            "excerpt": "Build started",
+            "start_line": 2,
+            "end_line": 2,
+            "char_start": 26,
+            "char_end": 39,
+            "score": 0.43903703909789066
+          },
+          {
+            "evidence_id": "LOG-003",
+            "excerpt": "Tests failed",
+            "start_line": 4,
+            "end_line": 4,
+            "char_start": 73,
+            "char_end": 85,
+            "score": 0.2938899274441578
+          }
+        ],
+        "job_context": null,
+        "rule_result": null,
+        "model_sha256": "65c295bac7fe993562d6d6f2b8c4088c39bf20b1f10b44eef7a3ec8564fb6056",
+        "fallback_reason": null,
+        "evidence_ids": [
+          "LOG-001",
+          "LOG-002",
+          "LOG-003"
+        ],
+        "performance": {
+          "char_f1_val": 0.507,
+          "char_f1_project_cv": 0.25,
+          "status": "exploratory",
+          "display_label": "suggestion de passage"
+        },
+        "status": "ok"
+      },
+      "analysis": {
+        "summary": "Suggestion de passage à vérifier humainement.",
+        "family_hypothesis": "indeterminate",
+        "excerpt": "AssertionError: assertion failed",
+        "start_line": 3,
+        "end_line": 3,
+        "evidence_ids": [
+          "LOG-001"
+        ],
+        "caveats": [
+          "Suggestion de passage uniquement ; famille comme hypothèse non confirmée.",
+          "Performance exploratoire, pas de diagnostic ni de cause établie."
+        ]
+      },
+      "validation": {
+        "source": "rules",
+        "schema_ok": true,
+        "references_ok": true,
+        "numbers_ok": true,
+        "attempts": 0,
+        "transport_attempts": 0,
+        "errors": []
+      },
+      "evidence_ids": [
+        "LOG-001",
+        "LOG-002",
+        "LOG-003"
+      ],
+      "status_label": "prototype",
+      "authorizes_execution": false,
+      "classification_hypothesis": {
+        "status": "computed",
+        "decision": "tests",
+        "data": {
+          "matches": {
+            "tests": [
+              "FIXTURE-LOG"
+            ]
+          },
+          "excluded": [],
+          "phase": "unknown"
+        },
+        "limitations": [
+          "Rule-supported mechanism, not a trained classifier or confirmed root cause.",
+          "A generic traceback or connection refusal alone does not distinguish code, configuration and infrastructure."
+        ],
+        "required": [],
+        "authorizes_execution": false
+      }
+    },
+    "trace": [
+      {
+        "stage": "INPUT",
+        "status": "SUCCEEDED",
+        "detail": "Fixed, explicitly synthetic fixture; no user code"
+      },
+      {
+        "stage": "AUTHORIZATION",
+        "status": "SUCCEEDED",
+        "detail": "Django run_fixture permission; no 8005 request"
+      },
+      {
+        "stage": "MEMORY RETRIEVAL",
+        "status": "SUCCEEDED",
+        "references": [
+          "ad3007da-d6bf-4a13-a7fc-f47a8307dcd7",
+          "bc1023b2-424c-4534-96dd-1df00c3d63b1",
+          "c730273e-41fc-4ded-8a58-23c20c0767a1"
+        ],
+        "detail": "Owner-scoped prior lab references, no vector search"
+      },
+      {
+        "stage": "SUPERVISOR REGISTRY",
+        "status": "SUCCEEDED",
+        "detail": "fixed DEMO_FIXTURE only; real pipelines use existing authorized Supervisor",
+        "agent": "developer",
+        "tool": "run_validation_fixture"
+      },
+      {
+        "stage": "TOOL EXECUTION",
+        "status": "SUCCEEDED",
+        "engine": "TF-IDF excerpt + explicit regex family hypothesis",
+        "duration_ms": 2203,
+        "llm_inference": false
+      },
+      {
+        "stage": "OUTPUT VALIDATION",
+        "status": "SUCCEEDED",
+        "detail": "Structural/advisory checks; exact excerpt check for 1.01. No semantic accuracy certification."
+      },
+      {
+        "stage": "CONDITIONAL NEXT STEP",
+        "status": "SUCCEEDED",
+        "detail": "Human review"
+      },
+      {
+        "stage": "FINAL RESULT",
+        "status": "COMPLETED",
+        "detail": "Prototype only; real pipeline analyses require the separate 8005 authorization"
+      }
+    ]
+  },
+  {
+    "idea": "1.01",
+    "scenario": "missing",
+    "id": "184b627b-a768-48a3-947b-fd0ab0e6351f",
+    "state": "WAITING_DATA",
+    "duration_ms": 125,
+    "input_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "result_sha256": "d47cbfd09bf3d0b14954905dc17cf3d136f1e86dc451a8a41c977b180fc87478",
+    "result": {
+      "status": "needs_data",
+      "missing": [
+        "Required source observations"
+      ],
+      "authorizes_execution": false
+    },
+    "trace": [
+      {
+        "stage": "INPUT",
+        "status": "SUCCEEDED",
+        "detail": "Fixed, explicitly synthetic fixture; no user code"
+      },
+      {
+        "stage": "AUTHORIZATION",
+        "status": "SUCCEEDED",
+        "detail": "Django run_fixture permission; no 8005 request"
+      },
+      {
+        "stage": "MEMORY RETRIEVAL",
+        "status": "SUCCEEDED",
+        "references": [
+          "56667287-9a25-4348-ae74-c4709ef12e4c",
+          "ad3007da-d6bf-4a13-a7fc-f47a8307dcd7",
+          "bc1023b2-424c-4534-96dd-1df00c3d63b1"
+        ],
+        "detail": "Owner-scoped prior lab references, no vector search"
+      },
+      {
+        "stage": "SUPERVISOR REGISTRY",
+        "status": "SUCCEEDED",
+        "detail": "fixed DEMO_FIXTURE only; real pipelines use existing authorized Supervisor",
+        "agent": "developer",
+        "tool": "run_validation_fixture"
+      },
+      {
+        "stage": "TOOL EXECUTION",
+        "status": "SUCCEEDED",
+        "engine": "TF-IDF excerpt + explicit regex family hypothesis",
+        "duration_ms": 125,
+        "llm_inference": false
+      },
+      {
+        "stage": "OUTPUT VALIDATION",
+        "status": "BLOCKED",
+        "detail": "Structural/advisory checks; exact excerpt check for 1.01. No semantic accuracy certification."
+      },
+      {
+        "stage": "CONDITIONAL NEXT STEP",
+        "status": "SUCCEEDED",
+        "detail": "Collect missing evidence; do not retry or invent output"
+      },
+      {
+        "stage": "FINAL RESULT",
+        "status": "WAITING_DATA",
+        "detail": "Prototype only; real pipeline analyses require the separate 8005 authorization"
+      }
+    ]
+  },
+  {
+    "idea": "1.02",
+    "scenario": "primary",
+    "id": "fb128de4-0f42-4b5f-9463-4a18225f27f2",
+    "state": "COMPLETED",
+    "duration_ms": 422,
+    "input_sha256": "863daa07e7ba2e8691a83ab644f2d8154da5cee85cc2b775b1912992d30c81bc",
+    "result_sha256": "2eb9a5ef5efa522078b7a79fc59f9b340a15a71d8f82249efd32a194bfde5a78",
+    "result": {
+      "analyzer": "1.02",
+      "status": "ok",
+      "facts": {
+        "failure_probability": 0.6700377244698676,
+        "prediction": "FAILURE",
+        "risk_level": "MEDIUM",
+        "model": "logistic",
+        "model_sha256": "b2c96ffbb4a9489daf2d6b2110126ef97d5e40fdb776fdb105b123f8eb7a7494",
+        "original_model_sha256": "12a932929655883832cb0861fc50f3508d1781c77591f08bf691b615943d0340",
+        "missing_features_imputed": [
+          "additions",
+          "deletions",
+          "num_parents",
+          "is_merge",
+          "message_length",
+          "trigger_hour",
+          "trigger_weekday",
+          "previous_failures",
+          "previous_runs"
+        ],
+        "main_factors": [],
+        "evidence_ids": [
+          "MODEL-102"
+        ],
+        "calibration": "frozen validation sigmoid, portable arithmetic",
+        "limitations": [
+          "Exploratory model; no advantage demonstrated vs historical baseline.",
+          "Failure probability not validated for this application.",
+          "Risk categories are product policy."
+        ]
+      },
+      "analysis": {
+        "missing": []
+      },
+      "validation": {
+        "source": "rules",
+        "schema_ok": true,
+        "references_ok": true,
+        "numbers_ok": true,
+        "attempts": 0
+      },
+      "evidence_ids": [
+        "MODEL-102"
+      ],
+      "status_label": "prototype",
+      "authorizes_execution": false
+    },
+    "trace": [
+      {
+        "stage": "INPUT",
+        "status": "SUCCEEDED",
+        "detail": "Fixed, explicitly synthetic fixture; no user code"
+      },
+      {
+        "stage": "AUTHORIZATION",
+        "status": "SUCCEEDED",
+        "detail": "Django run_fixture permission; no 8005 request"
+      },
+      {
+        "stage": "MEMORY RETRIEVAL",
+        "status": "SUCCEEDED",
+        "references": [
+          "3c87b03e-ded2-43af-916f-088ae0ec089e",
+          "d58415a2-1c46-4f87-bef6-f1e51bac327e",
+          "e6850efc-dd12-475c-93c7-7ef16a0f5193"
+        ],
+        "detail": "Owner-scoped prior lab references, no vector search"
+      },
+      {
+        "stage": "SUPERVISOR REGISTRY",
+        "status": "SUCCEEDED",
+        "detail": "fixed DEMO_FIXTURE only; real pipelines use existing authorized Supervisor",
+        "agent": "developer",
+        "tool": "run_validation_fixture"
+      },
+      {
+        "stage": "TOOL EXECUTION",
+        "status": "SUCCEEDED",
+        "engine": "Frozen portable logistic regression",
+        "duration_ms": 422,
+        "llm_inference": false
+      },
+      {
+        "stage": "OUTPUT VALIDATION",
+        "status": "SUCCEEDED",
+        "detail": "Structural/advisory checks; exact excerpt check for 1.01. No semantic accuracy certification."
+      },
+      {
+        "stage": "CONDITIONAL NEXT STEP",
+        "status": "SUCCEEDED",
+        "detail": "Human review"
+      },
+      {
+        "stage": "FINAL RESULT",
+        "status": "COMPLETED",
+        "detail": "Prototype only; real pipeline analyses require the separate 8005 authorization"
+      }
+    ]
+  },
+  {
+    "idea": "1.02",
+    "scenario": "missing",
+    "id": "a08ce467-881f-436e-bfe2-9ed34f241421",
+    "state": "WAITING_DATA",
+    "duration_ms": 141,
+    "input_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "result_sha256": "d47cbfd09bf3d0b14954905dc17cf3d136f1e86dc451a8a41c977b180fc87478",
+    "result": {
+      "status": "needs_data",
+      "missing": [
+        "Required source observations"
+      ],
+      "authorizes_execution": false
+    },
+    "trace": [
+      {
+        "stage": "INPUT",
+        "status": "SUCCEEDED",
+        "detail": "Fixed, explicitly synthetic fixture; no user code"
+      },
+      {
+        "stage": "AUTHORIZATION",
+        "status": "SUCCEEDED",
+        "detail": "Django run_fixture permission; no 8005 request"
+      },
+      {
+        "stage": "MEMORY RETRIEVAL",
+        "status": "SUCCEEDED",
+        "references": [
+          "fb128de4-0f42-4b5f-9463-4a18225f27f2",
+          "3c87b03e-ded2-43af-916f-088ae0ec089e",
+          "d58415a2-1c46-4f87-bef6-f1e51bac327e"
+        ],
+        "detail": "Owner-scoped prior lab references, no vector search"
+      },
+      {
+        "stage": "SUPERVISOR REGISTRY",
+        "status": "SUCCEEDED",
+        "detail": "fixed DEMO_FIXTURE only; real pipelines use existing authorized Supervisor",
+        "agent": "developer",
+        "tool": "run_validation_fixture"
+      },
+      {
+        "stage": "TOOL EXECUTION",
+        "status": "SUCCEEDED",
+        "engine": "Frozen portable logistic regression",
+        "duration_ms": 141,
+        "llm_inference": false
+      },
+      {
+        "stage": "OUTPUT VALIDATION",
+        "status": "BLOCKED",
+        "detail": "Structural/advisory checks; exact excerpt check for 1.01. No semantic accuracy certification."
+      },
+      {
+        "stage": "CONDITIONAL NEXT STEP",
+        "status": "SUCCEEDED",
+        "detail": "Collect missing evidence; do not retry or invent output"
+      },
+      {
+        "stage": "FINAL RESULT",
+        "status": "WAITING_DATA",
+        "detail": "Prototype only; real pipeline analyses require the separate 8005 authorization"
+      }
+    ]
+  },
+  {
+    "idea": "1.04",
+    "scenario": "primary",
+    "id": "79f2244e-0b50-4350-914b-def50a598fa5",
+    "state": "COMPLETED",
+    "duration_ms": 2281,
+    "input_sha256": "91be9f61936f8545e0bb144731d4e5bd86a9315d84a964c469950391c937c0cb",
+    "result_sha256": "121edec8046742db4a4806e94fd19e1ad2d8efe4b62d59f21ee8f7908e3bb566",
+    "result": {
+      "analyzer": "1.04",
+      "status": "ok",
+      "facts": {
+        "status": "ok",
+        "observed_status": "flaky_observed",
+        "groups": [
+          {
+            "conditions": {
+              "test_id": "demo_test",
+              "commit_id": "demo-commit",
+              "environment_id": "demo-env",
+              "artifact_id": "demo-artifact",
+              "seed": "42",
+              "order_id": "fixed"
+            },
+            "attempts": 3,
+            "failures": 1,
+            "failure_pct": 33.333333333333336,
+            "observed_status": "flaky_observed"
+          }
+        ],
+        "minimum_reruns": 3,
+        "legacy_decision": "suspected_flaky",
+        "evidence": [
+          {
+            "evidence_id": "RUN-001",
+            "outcome": "pass",
+            "log": "Démonstration : test passed",
+            "code": ""
+          },
+          {
+            "evidence_id": "RUN-002",
+            "outcome": "fail",
+            "log": "Démonstration : connection timeout",
+            "code": ""
+          },
+          {
+            "evidence_id": "RUN-003",
+            "outcome": "pass",
+            "log": "Démonstration : test passed",
+            "code": ""
+          }
+        ],
+        "evidence_ids": [
+          "RUN-001",
+          "RUN-002",
+          "RUN-003"
+        ],
+        "excluded_attempts": [],
+        "synthetic": true,
+        "limitations": [
+          "Identical supplied controls do not prove all hidden conditions identical.",
+          "stable_observed means no contradiction observed, not guaranteed stability."
+        ]
+      },
+      "analysis": {
+        "summary": "Résultats contradictoires observés.",
+        "hypotheses": [
+          {
+            "category": "indeterminate",
+            "rationale": "Cause indéterminée avec les observations disponibles.",
+            "evidence_ids": [
+              "RUN-001",
+              "RUN-002",
+              "RUN-003"
+            ],
+            "quote": "",
+            "confirmed": false
+          }
+        ],
+        "evidence_ids": [
+          "RUN-001",
+          "RUN-002",
+          "RUN-003"
+        ],
+        "caveats": [
+          "Hypothèses non confirmées ; les reruns ne prouvent pas une cause."
+        ]
+      },
+      "validation": {
+        "source": "rules",
+        "schema_ok": true,
+        "references_ok": true,
+        "numbers_ok": true,
+        "attempts": 0,
+        "transport_attempts": 0,
+        "errors": []
+      },
+      "evidence_ids": [
+        "RUN-001",
+        "RUN-002",
+        "RUN-003"
+      ],
+      "status_label": "prototype",
+      "authorizes_execution": false
+    },
+    "trace": [
+      {
+        "stage": "INPUT",
+        "status": "SUCCEEDED",
+        "detail": "Fixed, explicitly synthetic fixture; no user code"
+      },
+      {
+        "stage": "AUTHORIZATION",
+        "status": "SUCCEEDED",
+        "detail": "Django run_fixture permission; no 8005 request"
+      },
+      {
+        "stage": "MEMORY RETRIEVAL",
+        "status": "SUCCEEDED",
+        "references": [
+          "90158021-0c90-40e5-be7a-06354d6e5bf7",
+          "256e2c48-0674-4ea0-b804-5c0c4baee110",
+          "cd84807d-ccef-42ee-b26d-29301a6f8aa4"
+        ],
+        "detail": "Owner-scoped prior lab references, no vector search"
+      },
+      {
+        "stage": "SUPERVISOR REGISTRY",
+        "status": "SUCCEEDED",
+        "detail": "fixed DEMO_FIXTURE only; real pipelines use existing authorized Supervisor",
+        "agent": "developer",
+        "tool": "run_validation_fixture"
+      },
+      {
+        "stage": "TOOL EXECUTION",
+        "status": "SUCCEEDED",
+        "engine": "Comparable rerun rules",
+        "duration_ms": 2281,
+        "llm_inference": false
+      },
+      {
+        "stage": "OUTPUT VALIDATION",
+        "status": "SUCCEEDED",
+        "detail": "Structural/advisory checks; exact excerpt check for 1.01. No semantic accuracy certification."
+      },
+      {
+        "stage": "CONDITIONAL NEXT STEP",
+        "status": "SUCCEEDED",
+        "detail": "Human review"
+      },
+      {
+        "stage": "FINAL RESULT",
+        "status": "COMPLETED",
+        "detail": "Prototype only; real pipeline analyses require the separate 8005 authorization"
+      }
+    ]
+  },
+  {
+    "idea": "1.04",
+    "scenario": "missing",
+    "id": "bb6af1f4-5819-4df4-9ee4-b67a97bf85cf",
+    "state": "WAITING_DATA",
+    "duration_ms": 109,
+    "input_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "result_sha256": "d47cbfd09bf3d0b14954905dc17cf3d136f1e86dc451a8a41c977b180fc87478",
+    "result": {
+      "status": "needs_data",
+      "missing": [
+        "Required source observations"
+      ],
+      "authorizes_execution": false
+    },
+    "trace": [
+      {
+        "stage": "INPUT",
+        "status": "SUCCEEDED",
+        "detail": "Fixed, explicitly synthetic fixture; no user code"
+      },
+      {
+        "stage": "AUTHORIZATION",
+        "status": "SUCCEEDED",
+        "detail": "Django run_fixture permission; no 8005 request"
+      },
+      {
+        "stage": "MEMORY RETRIEVAL",
+        "status": "SUCCEEDED",
+        "references": [
+          "79f2244e-0b50-4350-914b-def50a598fa5",
+          "90158021-0c90-40e5-be7a-06354d6e5bf7",
+          "256e2c48-0674-4ea0-b804-5c0c4baee110"
+        ],
+        "detail": "Owner-scoped prior lab references, no vector search"
+      },
+      {
+        "stage": "SUPERVISOR REGISTRY",
+        "status": "SUCCEEDED",
+        "detail": "fixed DEMO_FIXTURE only; real pipelines use existing authorized Supervisor",
+        "agent": "developer",
+        "tool": "run_validation_fixture"
+      },
+      {
+        "stage": "TOOL EXECUTION",
+        "status": "SUCCEEDED",
+        "engine": "Comparable rerun rules",
+        "duration_ms": 109,
+        "llm_inference": false
+      },
+      {
+        "stage": "OUTPUT VALIDATION",
+        "status": "BLOCKED",
+        "detail": "Structural/advisory checks; exact excerpt check for 1.01. No semantic accuracy certification."
+      },
+      {
+        "stage": "CONDITIONAL NEXT STEP",
+        "status": "SUCCEEDED",
+        "detail": "Collect missing evidence; do not retry or invent output"
+      },
+      {
+        "stage": "FINAL RESULT",
+        "status": "WAITING_DATA",
+        "detail": "Prototype only; real pipeline analyses require the separate 8005 authorization"
+      }
+    ]
+  },
+  {
+    "idea": "1.07",
+    "scenario": "primary",
+    "id": "58b6f06b-d4d2-4e39-adab-53b07bcb7268",
+    "state": "COMPLETED",
+    "duration_ms": 1968,
+    "input_sha256": "ae94e51948299b448934ee0de371276931fb289a299e1ee8e2452c81a7f1bd56",
+    "result_sha256": "071d0cda1fd159d537fc1e6cdc73d36ccd12ca41d9332e644da5ea44099960c8",
+    "result": {
+      "status": "computed",
+      "decision": "retrieved",
+      "data": {
+        "matches": [
+          {
+            "id": "historical-fixture",
+            "similarity": 0.5941,
+            "text": "Redis DB index is out of range configuration mismatch",
+            "historical_resolution": null
+          }
+        ]
+      },
+      "limitations": [
+        "Lexical relevance is not causal confirmation; engineer must validate applicability",
+        "Human must check applicability; no generated patch is executed."
+      ],
+      "required": [],
+      "authorizes_execution": false
+    },
+    "trace": [
+      {
+        "stage": "INPUT",
+        "status": "SUCCEEDED",
+        "detail": "Fixed, explicitly synthetic fixture; no user code"
+      },
+      {
+        "stage": "AUTHORIZATION",
+        "status": "SUCCEEDED",
+        "detail": "Django run_fixture permission; no 8005 request"
+      },
+      {
+        "stage": "MEMORY RETRIEVAL",
+        "status": "SUCCEEDED",
+        "references": [],
+        "detail": "Owner-scoped prior lab references, no vector search"
+      },
+      {
+        "stage": "SUPERVISOR REGISTRY",
+        "status": "SUCCEEDED",
+        "detail": "fixed DEMO_FIXTURE only; real pipelines use existing authorized Supervisor",
+        "agent": "developer",
+        "tool": "run_validation_fixture"
+      },
+      {
+        "stage": "TOOL EXECUTION",
+        "status": "SUCCEEDED",
+        "engine": "Temporal TF-IDF retrieval",
+        "duration_ms": 1968,
+        "llm_inference": false
+      },
+      {
+        "stage": "OUTPUT VALIDATION",
+        "status": "SUCCEEDED",
+        "detail": "Structural/advisory checks; exact excerpt check for 1.01. No semantic accuracy certification."
+      },
+      {
+        "stage": "CONDITIONAL NEXT STEP",
+        "status": "SUCCEEDED",
+        "detail": "Human review"
+      },
+      {
+        "stage": "FINAL RESULT",
+        "status": "COMPLETED",
+        "detail": "Prototype only; real pipeline analyses require the separate 8005 authorization"
+      }
+    ]
+  },
+  {
+    "idea": "1.07",
+    "scenario": "missing",
+    "id": "bb20e8a9-c946-431f-8b63-f8a87211fbd1",
+    "state": "WAITING_DATA",
+    "duration_ms": 266,
+    "input_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "result_sha256": "d47cbfd09bf3d0b14954905dc17cf3d136f1e86dc451a8a41c977b180fc87478",
+    "result": {
+      "status": "needs_data",
+      "missing": [
+        "Required source observations"
+      ],
+      "authorizes_execution": false
+    },
+    "trace": [
+      {
+        "stage": "INPUT",
+        "status": "SUCCEEDED",
+        "detail": "Fixed, explicitly synthetic fixture; no user code"
+      },
+      {
+        "stage": "AUTHORIZATION",
+        "status": "SUCCEEDED",
+        "detail": "Django run_fixture permission; no 8005 request"
+      },
+      {
+        "stage": "MEMORY RETRIEVAL",
+        "status": "SUCCEEDED",
+        "references": [
+          "58b6f06b-d4d2-4e39-adab-53b07bcb7268"
+        ],
+        "detail": "Owner-scoped prior lab references, no vector search"
+      },
+      {
+        "stage": "SUPERVISOR REGISTRY",
+        "status": "SUCCEEDED",
+        "detail": "fixed DEMO_FIXTURE only; real pipelines use existing authorized Supervisor",
+        "agent": "developer",
+        "tool": "run_validation_fixture"
+      },
+      {
+        "stage": "TOOL EXECUTION",
+        "status": "SUCCEEDED",
+        "engine": "Temporal TF-IDF retrieval",
+        "duration_ms": 266,
+        "llm_inference": false
+      },
+      {
+        "stage": "OUTPUT VALIDATION",
+        "status": "BLOCKED",
+        "detail": "Structural/advisory checks; exact excerpt check for 1.01. No semantic accuracy certification."
+      },
+      {
+        "stage": "CONDITIONAL NEXT STEP",
+        "status": "SUCCEEDED",
+        "detail": "Collect missing evidence; do not retry or invent output"
+      },
+      {
+        "stage": "FINAL RESULT",
+        "status": "WAITING_DATA",
+        "detail": "Prototype only; real pipeline analyses require the separate 8005 authorization"
+      }
+    ]
+  },
+  {
+    "idea": "2.01",
+    "scenario": "primary",
+    "id": "0a507f07-6d73-4035-adef-c62099575cab",
+    "state": "PARTIAL",
+    "duration_ms": 375,
+    "input_sha256": "aba8c5cdfc254b93d802580b3d7fc8d428cc9056af121754017738b8447b4b2d",
+    "result_sha256": "56b8cf8287c788d89731eb3930fffd75538be02d59cb681c77fb132040830821",
+    "result": {
+      "analyzer": "2.01",
+      "status": "needs_data",
+      "facts": {
+        "policy": {
+          "status": "computed",
+          "decision": "bounded",
+          "data": {
+            "risk_tier": "bounded",
+            "checks": {
+              "preconditions": true,
+              "backup": true,
+              "restoration_test": true,
+              "scope_verified": true
+            },
+            "evidence_completeness": 1.0,
+            "success_probability": null
+          },
+          "limitations": [
+            "Policy heuristic; evidence completeness is not confidence in successful repair."
+          ],
+          "required": [],
+          "authorizes_execution": false
+        },
+        "risk_score": null,
+        "probability_of_failure": null,
+        "expected_impact": null,
+        "confidence": null,
+        "evidence_ids": []
+      },
+      "analysis": {
+        "missing": [
+          "observed_matched_action_outcomes_and_impact",
+          "independently_evaluated_calibrated_model"
+        ],
+        "policy_tier_is_not_failure_probability": true
+      },
+      "validation": {
+        "source": "rules",
+        "schema_ok": true,
+        "references_ok": true,
+        "numbers_ok": true,
+        "attempts": 0
+      },
+      "evidence_ids": [],
+      "status_label": "prototype",
+      "authorizes_execution": false
+    },
+    "trace": [
+      {
+        "stage": "INPUT",
+        "status": "SUCCEEDED",
+        "detail": "Fixed, explicitly synthetic fixture; no user code"
+      },
+      {
+        "stage": "AUTHORIZATION",
+        "status": "SUCCEEDED",
+        "detail": "Django run_fixture permission; no 8005 request"
+      },
+      {
+        "stage": "MEMORY RETRIEVAL",
+        "status": "SUCCEEDED",
+        "references": [
+          "c51928c0-92ec-48eb-bf61-3cec4e240e30",
+          "407b639d-6de4-4609-8ccf-70b4ef7d3e08",
+          "8c96d2e5-738d-4330-9a05-944ef5e6e5fa"
+        ],
+        "detail": "Owner-scoped prior lab references, no vector search"
+      },
+      {
+        "stage": "SUPERVISOR REGISTRY",
+        "status": "SUCCEEDED",
+        "detail": "fixed DEMO_FIXTURE only; real pipelines use existing authorized Supervisor",
+        "agent": "investigation",
+        "tool": "run_validation_fixture"
+      },
+      {
+        "stage": "TOOL EXECUTION",
+        "status": "SUCCEEDED",
+        "engine": "Policy checks",
+        "duration_ms": 375,
+        "llm_inference": false
+      },
+      {
+        "stage": "OUTPUT VALIDATION",
+        "status": "BLOCKED",
+        "detail": "Structural/advisory checks; exact excerpt check for 1.01. No semantic accuracy certification."
+      },
+      {
+        "stage": "CONDITIONAL NEXT STEP",
+        "status": "SUCCEEDED",
+        "detail": "Collect missing evidence; do not retry or invent output"
+      },
+      {
+        "stage": "FINAL RESULT",
+        "status": "PARTIAL",
+        "detail": "Prototype only; real pipeline analyses require the separate 8005 authorization"
+      }
+    ]
+  },
+  {
+    "idea": "2.01",
+    "scenario": "missing",
+    "id": "66375586-bab2-4ab9-8f5b-0afa0857a87e",
+    "state": "WAITING_DATA",
+    "duration_ms": 141,
+    "input_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "result_sha256": "d47cbfd09bf3d0b14954905dc17cf3d136f1e86dc451a8a41c977b180fc87478",
+    "result": {
+      "status": "needs_data",
+      "missing": [
+        "Required source observations"
+      ],
+      "authorizes_execution": false
+    },
+    "trace": [
+      {
+        "stage": "INPUT",
+        "status": "SUCCEEDED",
+        "detail": "Fixed, explicitly synthetic fixture; no user code"
+      },
+      {
+        "stage": "AUTHORIZATION",
+        "status": "SUCCEEDED",
+        "detail": "Django run_fixture permission; no 8005 request"
+      },
+      {
+        "stage": "MEMORY RETRIEVAL",
+        "status": "SUCCEEDED",
+        "references": [
+          "0a507f07-6d73-4035-adef-c62099575cab",
+          "c51928c0-92ec-48eb-bf61-3cec4e240e30",
+          "407b639d-6de4-4609-8ccf-70b4ef7d3e08"
+        ],
+        "detail": "Owner-scoped prior lab references, no vector search"
+      },
+      {
+        "stage": "SUPERVISOR REGISTRY",
+        "status": "SUCCEEDED",
+        "detail": "fixed DEMO_FIXTURE only; real pipelines use existing authorized Supervisor",
+        "agent": "investigation",
+        "tool": "run_validation_fixture"
+      },
+      {
+        "stage": "TOOL EXECUTION",
+        "status": "SUCCEEDED",
+        "engine": "Policy checks",
+        "duration_ms": 141,
+        "llm_inference": false
+      },
+      {
+        "stage": "OUTPUT VALIDATION",
+        "status": "BLOCKED",
+        "detail": "Structural/advisory checks; exact excerpt check for 1.01. No semantic accuracy certification."
+      },
+      {
+        "stage": "CONDITIONAL NEXT STEP",
+        "status": "SUCCEEDED",
+        "detail": "Collect missing evidence; do not retry or invent output"
+      },
+      {
+        "stage": "FINAL RESULT",
+        "status": "WAITING_DATA",
+        "detail": "Prototype only; real pipeline analyses require the separate 8005 authorization"
+      }
+    ]
+  },
+  {
+    "idea": "2.02",
+    "scenario": "primary",
+    "id": "5df1fc13-7a2b-4ae7-bc23-4eb5f3113c20",
+    "state": "COMPLETED",
+    "duration_ms": 2281,
+    "input_sha256": "d149f011023d93704ed1b02ec43beb17ec12127c586bad83dd04e8bacef77de1",
+    "result_sha256": "e7a129755ba574d022a92078a6a7f733308b14071e9169b50267124f843032e7",
+    "result": {
+      "analyzer": "2.02",
+      "status": "ok",
+      "facts": {
+        "observations": [
+          {
+            "id": "DEMO-E1",
+            "available_at": "2026-10-03T11:00:00Z",
+            "service": "demo-payment",
+            "text": "Démonstration synthétique : mémoire élevée.",
+            "hypothesis_type": "memory"
+          }
+        ],
+        "candidate_services": [
+          "demo-payment"
+        ],
+        "candidate_types": [
+          "memory"
+        ],
+        "confirmed_cause": null,
+        "evidence_ids": [
+          "DEMO-E1"
+        ],
+        "status": "ok",
+        "limitations": [
+          "Supplied hypotheses remain unverified; causal confirmation requires a controlled intervention."
+        ]
+      },
+      "analysis": {
+        "root_cause_service": null,
+        "root_cause_type": null,
+        "confidence": null,
+        "explanation": "Observations sourcées disponibles ; aucune cause confirmée.",
+        "evidence_ids": [
+          "DEMO-E1"
+        ],
+        "hypothesis_only": true,
+        "caveats": [
+          "Hypothèses non confirmées, une intervention contrôlée reste nécessaire."
+        ]
+      },
+      "validation": {
+        "source": "rules",
+        "schema_ok": true,
+        "references_ok": true,
+        "numbers_ok": true,
+        "attempts": 0,
+        "transport_attempts": 0,
+        "errors": []
+      },
+      "evidence_ids": [
+        "DEMO-E1"
+      ],
+      "status_label": "prototype",
+      "authorizes_execution": false
+    },
+    "trace": [
+      {
+        "stage": "INPUT",
+        "status": "SUCCEEDED",
+        "detail": "Fixed, explicitly synthetic fixture; no user code"
+      },
+      {
+        "stage": "AUTHORIZATION",
+        "status": "SUCCEEDED",
+        "detail": "Django run_fixture permission; no 8005 request"
+      },
+      {
+        "stage": "MEMORY RETRIEVAL",
+        "status": "SUCCEEDED",
+        "references": [
+          "1bda6831-ae60-4d7d-8692-7b008560e046",
+          "b5f0c7a4-eb61-489d-871e-ccb78bbf1bf3",
+          "13f30671-76ad-4552-9d31-0b9472cd05f9"
+        ],
+        "detail": "Owner-scoped prior lab references, no vector search"
+      },
+      {
+        "stage": "SUPERVISOR REGISTRY",
+        "status": "SUCCEEDED",
+        "detail": "fixed DEMO_FIXTURE only; real pipelines use existing authorized Supervisor",
+        "agent": "investigation",
+        "tool": "run_validation_fixture"
+      },
+      {
+        "stage": "TOOL EXECUTION",
+        "status": "SUCCEEDED",
+        "engine": "Evidence-based hypothesis template; optional shared LLM",
+        "duration_ms": 2281,
+        "llm_inference": false
+      },
+      {
+        "stage": "OUTPUT VALIDATION",
+        "status": "SUCCEEDED",
+        "detail": "Structural/advisory checks; exact excerpt check for 1.01. No semantic accuracy certification."
+      },
+      {
+        "stage": "CONDITIONAL NEXT STEP",
+        "status": "SUCCEEDED",
+        "detail": "Human review"
+      },
+      {
+        "stage": "FINAL RESULT",
+        "status": "COMPLETED",
+        "detail": "Prototype only; real pipeline analyses require the separate 8005 authorization"
+      }
+    ]
+  },
+  {
+    "idea": "2.02",
+    "scenario": "missing",
+    "id": "0b1fa480-daa4-480e-9f7d-d053cd108ae3",
+    "state": "WAITING_DATA",
+    "duration_ms": 125,
+    "input_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "result_sha256": "d47cbfd09bf3d0b14954905dc17cf3d136f1e86dc451a8a41c977b180fc87478",
+    "result": {
+      "status": "needs_data",
+      "missing": [
+        "Required source observations"
+      ],
+      "authorizes_execution": false
+    },
+    "trace": [
+      {
+        "stage": "INPUT",
+        "status": "SUCCEEDED",
+        "detail": "Fixed, explicitly synthetic fixture; no user code"
+      },
+      {
+        "stage": "AUTHORIZATION",
+        "status": "SUCCEEDED",
+        "detail": "Django run_fixture permission; no 8005 request"
+      },
+      {
+        "stage": "MEMORY RETRIEVAL",
+        "status": "SUCCEEDED",
+        "references": [
+          "5df1fc13-7a2b-4ae7-bc23-4eb5f3113c20",
+          "1bda6831-ae60-4d7d-8692-7b008560e046",
+          "b5f0c7a4-eb61-489d-871e-ccb78bbf1bf3"
+        ],
+        "detail": "Owner-scoped prior lab references, no vector search"
+      },
+      {
+        "stage": "SUPERVISOR REGISTRY",
+        "status": "SUCCEEDED",
+        "detail": "fixed DEMO_FIXTURE only; real pipelines use existing authorized Supervisor",
+        "agent": "investigation",
+        "tool": "run_validation_fixture"
+      },
+      {
+        "stage": "TOOL EXECUTION",
+        "status": "SUCCEEDED",
+        "engine": "Evidence-based hypothesis template; optional shared LLM",
+        "duration_ms": 125,
+        "llm_inference": false
+      },
+      {
+        "stage": "OUTPUT VALIDATION",
+        "status": "BLOCKED",
+        "detail": "Structural/advisory checks; exact excerpt check for 1.01. No semantic accuracy certification."
+      },
+      {
+        "stage": "CONDITIONAL NEXT STEP",
+        "status": "SUCCEEDED",
+        "detail": "Collect missing evidence; do not retry or invent output"
+      },
+      {
+        "stage": "FINAL RESULT",
+        "status": "WAITING_DATA",
+        "detail": "Prototype only; real pipeline analyses require the separate 8005 authorization"
+      }
+    ]
+  },
+  {
+    "idea": "2.03",
+    "scenario": "primary",
+    "id": "17ba9e7d-65dd-4902-96c7-6d15bccdf051",
+    "state": "COMPLETED",
+    "duration_ms": 296,
+    "input_sha256": "bd0b1c40a599037adc1244bf992a5c02f44fbb26fc9c4c5cf008e2cfc6133770",
+    "result_sha256": "8a2806f50c84d63783d8e73f3db8d8f6ed10146c47dad1f208ad07f38315e92c",
+    "result": {
+      "status": "computed",
+      "decision": "localized",
+      "data": {
+        "ranked_locations": [
+          {
+            "location": "/services/vote/redis/db",
+            "matched_signatures": [
+              "DB index is out of range",
+              "redis db=99"
+            ],
+            "evidence_ids": [
+              "log-1"
+            ]
+          }
+        ],
+        "excluded": []
+      },
+      "limitations": [
+        "Evidence matching ranks investigation targets; it does not prove causality."
+      ],
+      "required": [],
+      "authorizes_execution": false
+    },
+    "trace": [
+      {
+        "stage": "INPUT",
+        "status": "SUCCEEDED",
+        "detail": "Fixed, explicitly synthetic fixture; no user code"
+      },
+      {
+        "stage": "AUTHORIZATION",
+        "status": "SUCCEEDED",
+        "detail": "Django run_fixture permission; no 8005 request"
+      },
+      {
+        "stage": "MEMORY RETRIEVAL",
+        "status": "SUCCEEDED",
+        "references": [
+          "5e112515-9770-4018-8f4c-9c638821403a",
+          "5d7b8aad-be89-4ad7-b0b7-0e0cf117a51e",
+          "7e458716-50e6-4291-85bc-2702451657bc"
+        ],
+        "detail": "Owner-scoped prior lab references, no vector search"
+      },
+      {
+        "stage": "SUPERVISOR REGISTRY",
+        "status": "SUCCEEDED",
+        "detail": "fixed DEMO_FIXTURE only; real pipelines use existing authorized Supervisor",
+        "agent": "investigation",
+        "tool": "run_validation_fixture"
+      },
+      {
+        "stage": "TOOL EXECUTION",
+        "status": "SUCCEEDED",
+        "engine": "Signature matching",
+        "duration_ms": 296,
+        "llm_inference": false
+      },
+      {
+        "stage": "OUTPUT VALIDATION",
+        "status": "SUCCEEDED",
+        "detail": "Structural/advisory checks; exact excerpt check for 1.01. No semantic accuracy certification."
+      },
+      {
+        "stage": "CONDITIONAL NEXT STEP",
+        "status": "SUCCEEDED",
+        "detail": "Human review"
+      },
+      {
+        "stage": "FINAL RESULT",
+        "status": "COMPLETED",
+        "detail": "Prototype only; real pipeline analyses require the separate 8005 authorization"
+      }
+    ]
+  },
+  {
+    "idea": "2.03",
+    "scenario": "missing",
+    "id": "9e74164b-6244-47e2-829b-7d6c9002115d",
+    "state": "WAITING_DATA",
+    "duration_ms": 140,
+    "input_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "result_sha256": "d47cbfd09bf3d0b14954905dc17cf3d136f1e86dc451a8a41c977b180fc87478",
+    "result": {
+      "status": "needs_data",
+      "missing": [
+        "Required source observations"
+      ],
+      "authorizes_execution": false
+    },
+    "trace": [
+      {
+        "stage": "INPUT",
+        "status": "SUCCEEDED",
+        "detail": "Fixed, explicitly synthetic fixture; no user code"
+      },
+      {
+        "stage": "AUTHORIZATION",
+        "status": "SUCCEEDED",
+        "detail": "Django run_fixture permission; no 8005 request"
+      },
+      {
+        "stage": "MEMORY RETRIEVAL",
+        "status": "SUCCEEDED",
+        "references": [
+          "17ba9e7d-65dd-4902-96c7-6d15bccdf051",
+          "5e112515-9770-4018-8f4c-9c638821403a",
+          "5d7b8aad-be89-4ad7-b0b7-0e0cf117a51e"
+        ],
+        "detail": "Owner-scoped prior lab references, no vector search"
+      },
+      {
+        "stage": "SUPERVISOR REGISTRY",
+        "status": "SUCCEEDED",
+        "detail": "fixed DEMO_FIXTURE only; real pipelines use existing authorized Supervisor",
+        "agent": "investigation",
+        "tool": "run_validation_fixture"
+      },
+      {
+        "stage": "TOOL EXECUTION",
+        "status": "SUCCEEDED",
+        "engine": "Signature matching",
+        "duration_ms": 140,
+        "llm_inference": false
+      },
+      {
+        "stage": "OUTPUT VALIDATION",
+        "status": "BLOCKED",
+        "detail": "Structural/advisory checks; exact excerpt check for 1.01. No semantic accuracy certification."
+      },
+      {
+        "stage": "CONDITIONAL NEXT STEP",
+        "status": "SUCCEEDED",
+        "detail": "Collect missing evidence; do not retry or invent output"
+      },
+      {
+        "stage": "FINAL RESULT",
+        "status": "WAITING_DATA",
+        "detail": "Prototype only; real pipeline analyses require the separate 8005 authorization"
+      }
+    ]
+  },
+  {
+    "idea": "2.08",
+    "scenario": "primary",
+    "id": "8593ef40-d12a-4ba1-8298-1f9cda20b1a8",
+    "state": "PARTIAL",
+    "duration_ms": 406,
+    "input_sha256": "d5f9d07f201820d3ca765fbf17b34671b334a8097dff5161f99cc926067184ce",
+    "result_sha256": "02455a2becb48aaca2d69b9b734cadc122fb6f9820c33ee94c5fd9e32aa94ff2",
+    "result": {
+      "analyzer": "2.08",
+      "status": "needs_data",
+      "facts": {
+        "policy_ranking": {
+          "status": "computed",
+          "decision": "ranked",
+          "data": {
+            "ranked": [
+              {
+                "id": "restart-worker",
+                "reversible": true,
+                "support_count": 1,
+                "estimated_cost": 0.0
+              }
+            ],
+            "rejected": [
+              {
+                "id": "unsafe",
+                "decision": "denied",
+                "reasons": [
+                  "environment_not_allowed"
+                ]
+              }
+            ]
+          },
+          "limitations": [
+            "Ranking heuristic; evidence IDs and cost estimates require operator review."
+          ],
+          "required": [],
+          "authorizes_execution": false
+        },
+        "learned_ranking": null,
+        "top1_success_probability": null,
+        "evidence_ids": [
+          "log-1"
+        ]
+      },
+      "analysis": {
+        "ranking_kind": "heuristic_policy_only",
+        "missing": [
+          "multiple_executed_comparable_actions_per_incident",
+          "measured_success_duration_impact",
+          "independent_relevance_grades"
+        ]
+      },
+      "validation": {
+        "source": "rules",
+        "schema_ok": true,
+        "references_ok": true,
+        "numbers_ok": true,
+        "attempts": 0
+      },
+      "evidence_ids": [
+        "log-1"
+      ],
+      "status_label": "prototype",
+      "authorizes_execution": false
+    },
+    "trace": [
+      {
+        "stage": "INPUT",
+        "status": "SUCCEEDED",
+        "detail": "Fixed, explicitly synthetic fixture; no user code"
+      },
+      {
+        "stage": "AUTHORIZATION",
+        "status": "SUCCEEDED",
+        "detail": "Django run_fixture permission; no 8005 request"
+      },
+      {
+        "stage": "MEMORY RETRIEVAL",
+        "status": "SUCCEEDED",
+        "references": [
+          "f8a86a7a-95fc-49f6-a573-be7ee1ea040a",
+          "02b80b96-4e4d-485d-a9a9-59a0288feb7b",
+          "88df00e4-a112-4dc3-a444-42c88d0f09e0"
+        ],
+        "detail": "Owner-scoped prior lab references, no vector search"
+      },
+      {
+        "stage": "SUPERVISOR REGISTRY",
+        "status": "SUCCEEDED",
+        "detail": "fixed DEMO_FIXTURE only; real pipelines use existing authorized Supervisor",
+        "agent": "investigation",
+        "tool": "run_validation_fixture"
+      },
+      {
+        "stage": "TOOL EXECUTION",
+        "status": "SUCCEEDED",
+        "engine": "Policy filtering and deterministic ranking",
+        "duration_ms": 406,
+        "llm_inference": false
+      },
+      {
+        "stage": "OUTPUT VALIDATION",
+        "status": "BLOCKED",
+        "detail": "Structural/advisory checks; exact excerpt check for 1.01. No semantic accuracy certification."
+      },
+      {
+        "stage": "CONDITIONAL NEXT STEP",
+        "status": "SUCCEEDED",
+        "detail": "Collect missing evidence; do not retry or invent output"
+      },
+      {
+        "stage": "FINAL RESULT",
+        "status": "PARTIAL",
+        "detail": "Prototype only; real pipeline analyses require the separate 8005 authorization"
+      }
+    ]
+  },
+  {
+    "idea": "2.08",
+    "scenario": "missing",
+    "id": "e70d2cb5-a96a-4652-a9a2-a80f21b39871",
+    "state": "WAITING_DATA",
+    "duration_ms": 125,
+    "input_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "result_sha256": "d47cbfd09bf3d0b14954905dc17cf3d136f1e86dc451a8a41c977b180fc87478",
+    "result": {
+      "status": "needs_data",
+      "missing": [
+        "Required source observations"
+      ],
+      "authorizes_execution": false
+    },
+    "trace": [
+      {
+        "stage": "INPUT",
+        "status": "SUCCEEDED",
+        "detail": "Fixed, explicitly synthetic fixture; no user code"
+      },
+      {
+        "stage": "AUTHORIZATION",
+        "status": "SUCCEEDED",
+        "detail": "Django run_fixture permission; no 8005 request"
+      },
+      {
+        "stage": "MEMORY RETRIEVAL",
+        "status": "SUCCEEDED",
+        "references": [
+          "8593ef40-d12a-4ba1-8298-1f9cda20b1a8",
+          "f8a86a7a-95fc-49f6-a573-be7ee1ea040a",
+          "02b80b96-4e4d-485d-a9a9-59a0288feb7b"
+        ],
+        "detail": "Owner-scoped prior lab references, no vector search"
+      },
+      {
+        "stage": "SUPERVISOR REGISTRY",
+        "status": "SUCCEEDED",
+        "detail": "fixed DEMO_FIXTURE only; real pipelines use existing authorized Supervisor",
+        "agent": "investigation",
+        "tool": "run_validation_fixture"
+      },
+      {
+        "stage": "TOOL EXECUTION",
+        "status": "SUCCEEDED",
+        "engine": "Policy filtering and deterministic ranking",
+        "duration_ms": 125,
+        "llm_inference": false
+      },
+      {
+        "stage": "OUTPUT VALIDATION",
+        "status": "BLOCKED",
+        "detail": "Structural/advisory checks; exact excerpt check for 1.01. No semantic accuracy certification."
+      },
+      {
+        "stage": "CONDITIONAL NEXT STEP",
+        "status": "SUCCEEDED",
+        "detail": "Collect missing evidence; do not retry or invent output"
+      },
+      {
+        "stage": "FINAL RESULT",
+        "status": "WAITING_DATA",
+        "detail": "Prototype only; real pipeline analyses require the separate 8005 authorization"
+      }
+    ]
+  },
+  {
+    "idea": "3.03",
+    "scenario": "primary",
+    "id": "33818268-1d1a-40e1-9ade-4a6cc8678dfc",
+    "state": "PARTIAL",
+    "duration_ms": 531,
+    "input_sha256": "b590fb00d8cc9dd824ba52627b3732b714061b140065bc0e166edd768774ac2b",
+    "result_sha256": "35a4c425288e5b17f17c1035f9f1c60c2ec3e8ca235d62afe27bca3d302c9f9c",
+    "result": {
+      "analyzer": "3.03",
+      "status": "needs_data",
+      "facts": {
+        "findings": [
+          {
+            "package_id": "PyPI:requests@2.32.3",
+            "package": "requests",
+            "version": "2.32.3",
+            "vulnerability": "GHSA-9hjg-9r4m-mvj7",
+            "aliases": [
+              "CVE-2024-47081",
+              "PYSEC-2026-1872"
+            ],
+            "severity": "MODERATE",
+            "severity_vectors": [
+              {
+                "type": "CVSS_V3",
+                "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:N/A:N"
+              }
+            ],
+            "dependency_type": "DIRECT",
+            "dependency_path": [
+              "PyPI:requests@2.32.3"
+            ],
+            "fixed_versions_declared": [
+              "2.32.4"
+            ],
+            "fixed_version": null,
+            "exploit_available": null,
+            "exposure": null,
+            "risk_score": null,
+            "evidence_id": "GHSA-9hjg-9r4m-mvj7",
+            "limitation": "Fixed events are ecosystem ranges, not a tested upgrade recommendation."
+          },
+          {
+            "package_id": "PyPI:requests@2.32.3",
+            "package": "requests",
+            "version": "2.32.3",
+            "vulnerability": "GHSA-gc5v-m9x4-r6x2",
+            "aliases": [
+              "CVE-2026-25645",
+              "PYSEC-2026-2275"
+            ],
+            "severity": "MODERATE",
+            "severity_vectors": [
+              {
+                "type": "CVSS_V3",
+                "score": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:N/I:H/A:N"
+              }
+            ],
+            "dependency_type": "DIRECT",
+            "dependency_path": [
+              "PyPI:requests@2.32.3"
+            ],
+            "fixed_versions_declared": [
+              "2.33.0"
+            ],
+            "fixed_version": null,
+            "exploit_available": null,
+            "exposure": null,
+            "risk_score": null,
+            "evidence_id": "GHSA-gc5v-m9x4-r6x2",
+            "limitation": "Fixed events are ecosystem ranges, not a tested upgrade recommendation."
+          },
+          {
+            "package_id": "PyPI:requests@2.32.3",
+            "package": "requests",
+            "version": "2.32.3",
+            "vulnerability": "PYSEC-2026-1872",
+            "aliases": [
+              "CVE-2024-47081",
+              "GHSA-9hjg-9r4m-mvj7"
+            ],
+            "severity": "UNKNOWN",
+            "severity_vectors": [
+              {
+                "type": "CVSS_V3",
+                "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:N/A:N"
+              }
+            ],
+            "dependency_type": "DIRECT",
+            "dependency_path": [
+              "PyPI:requests@2.32.3"
+            ],
+            "fixed_versions_declared": [
+              "2.32.4"
+            ],
+            "fixed_version": null,
+            "exploit_available": null,
+            "exposure": null,
+            "risk_score": null,
+            "evidence_id": "PYSEC-2026-1872",
+            "limitation": "Fixed events are ecosystem ranges, not a tested upgrade recommendation."
+          },
+          {
+            "package_id": "PyPI:requests@2.32.3",
+            "package": "requests",
+            "version": "2.32.3",
+            "vulnerability": "PYSEC-2026-2275",
+            "aliases": [
+              "CVE-2026-25645",
+              "GHSA-gc5v-m9x4-r6x2"
+            ],
+            "severity": "UNKNOWN",
+            "severity_vectors": [
+              {
+                "type": "CVSS_V3",
+                "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:N"
+              }
+            ],
+            "dependency_type": "DIRECT",
+            "dependency_path": [
+              "PyPI:requests@2.32.3"
+            ],
+            "fixed_versions_declared": [
+              "2.33.0"
+            ],
+            "fixed_version": null,
+            "exploit_available": null,
+            "exposure": null,
+            "risk_score": null,
+            "evidence_id": "PYSEC-2026-2275",
+            "limitation": "Fixed events are ecosystem ranges, not a tested upgrade recommendation."
+          },
+          {
+            "package_id": "PyPI:Flask@3.0.3",
+            "package": "Flask",
+            "version": "3.0.3",
+            "vulnerability": "GHSA-68rp-wp8r-4726",
+            "aliases": [
+              "CVE-2026-27205",
+              "PYSEC-2026-2151"
+            ],
+            "severity": "LOW",
+            "severity_vectors": [
+              {
+                "type": "CVSS_V4",
+                "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N"
+              }
+            ],
+            "dependency_type": "DIRECT",
+            "dependency_path": [
+              "PyPI:Flask@3.0.3"
+            ],
+            "fixed_versions_declared": [],
+            "fixed_version": null,
+            "exploit_available": null,
+            "exposure": null,
+            "risk_score": null,
+            "evidence_id": "GHSA-68rp-wp8r-4726",
+            "limitation": "Fixed events are ecosystem ranges, not a tested upgrade recommendation."
+          },
+          {
+            "package_id": "PyPI:Flask@3.0.3",
+            "package": "Flask",
+            "version": "3.0.3",
+            "vulnerability": "PYSEC-2026-2151",
+            "aliases": [
+              "CVE-2026-27205",
+              "GHSA-68rp-wp8r-4726"
+            ],
+            "severity": "UNKNOWN",
+            "severity_vectors": [
+              {
+                "type": "CVSS_V3",
+                "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:N/A:N"
+              }
+            ],
+            "dependency_type": "DIRECT",
+            "dependency_path": [
+              "PyPI:Flask@3.0.3"
+            ],
+            "fixed_versions_declared": [],
+            "fixed_version": null,
+            "exploit_available": null,
+            "exposure": null,
+            "risk_score": null,
+            "evidence_id": "PYSEC-2026-2151",
+            "limitation": "Fixed events are ecosystem ranges, not a tested upgrade recommendation."
+          }
+        ],
+        "packages_queried": 2,
+        "query_failures": [],
+        "transitives_complete": false,
+        "missing": [
+          "requirements_without_lock_has_no_transitive_graph"
+        ],
+        "unreachable_package_ids": [],
+        "database_as_of": "2026-10-21T09:43:02.004422+00:00",
+        "evidence_ids": [
+          "GHSA-68rp-wp8r-4726",
+          "GHSA-9hjg-9r4m-mvj7",
+          "GHSA-gc5v-m9x4-r6x2",
+          "PYSEC-2026-1872",
+          "PYSEC-2026-2151",
+          "PYSEC-2026-2275"
+        ]
+      },
+      "analysis": {
+        "summary": "OSV version queries; partial results remain visible.",
+        "no_known_match_is_not_security_guarantee": true
+      },
+      "validation": {
+        "source": "rules",
+        "schema_ok": true,
+        "references_ok": true,
+        "numbers_ok": true,
+        "attempts": 0
+      },
+      "evidence_ids": [
+        "GHSA-68rp-wp8r-4726",
+        "GHSA-9hjg-9r4m-mvj7",
+        "GHSA-gc5v-m9x4-r6x2",
+        "PYSEC-2026-1872",
+        "PYSEC-2026-2151",
+        "PYSEC-2026-2275"
+      ],
+      "status_label": "prototype",
+      "authorizes_execution": false,
+      "historical_osv_snapshots": [
+        {
+          "file": "aabbf13575a89d83e9193be96f2dfd352170eecf9d30b366bf048bc2848b7a3f.json",
+          "response_sha256": "1489752c597a673b15f4dd1069506526c3ad5b5a6a99f69e474063d4b30ec786",
+          "fetched_at_epoch": 1791907746.1677468
+        },
+        {
+          "file": "8b49d8760ee75208c21760f113dd913c0fd12438f626087236d5389f705b5e5e.json",
+          "response_sha256": "c6fbc740ffee3a5320828078f182cb47fdbf426f9c9910a36a6f13e26d7d1e5d",
+          "fetched_at_epoch": 1791907744.9441805
+        }
+      ],
+      "security_as_of": "historical snapshots only"
+    },
+    "trace": [
+      {
+        "stage": "INPUT",
+        "status": "SUCCEEDED",
+        "detail": "Fixed, explicitly synthetic fixture; no user code"
+      },
+      {
+        "stage": "AUTHORIZATION",
+        "status": "SUCCEEDED",
+        "detail": "Django run_fixture permission; no 8005 request"
+      },
+      {
+        "stage": "MEMORY RETRIEVAL",
+        "status": "SUCCEEDED",
+        "references": [
+          "3c2013ae-c434-4f6e-ae71-4eac8bad31a5",
+          "f7530715-475b-4514-a6ff-8af154082975",
+          "165968d0-f683-489f-b30d-38071efa7594"
+        ],
+        "detail": "Owner-scoped prior lab references, no vector search"
+      },
+      {
+        "stage": "SUPERVISOR REGISTRY",
+        "status": "SUCCEEDED",
+        "detail": "fixed DEMO_FIXTURE only; real pipelines use existing authorized Supervisor",
+        "agent": "security",
+        "tool": "run_validation_fixture"
+      },
+      {
+        "stage": "TOOL EXECUTION",
+        "status": "SUCCEEDED",
+        "engine": "OSV snapshot matching and advisory gate",
+        "duration_ms": 531,
+        "llm_inference": false
+      },
+      {
+        "stage": "OUTPUT VALIDATION",
+        "status": "BLOCKED",
+        "detail": "Structural/advisory checks; exact excerpt check for 1.01. No semantic accuracy certification."
+      },
+      {
+        "stage": "CONDITIONAL NEXT STEP",
+        "status": "SUCCEEDED",
+        "detail": "Collect missing evidence; do not retry or invent output"
+      },
+      {
+        "stage": "FINAL RESULT",
+        "status": "PARTIAL",
+        "detail": "Prototype only; real pipeline analyses require the separate 8005 authorization"
+      }
+    ]
+  },
+  {
+    "idea": "3.03",
+    "scenario": "missing",
+    "id": "2a64270f-157a-4902-ada7-89804cc35000",
+    "state": "WAITING_DATA",
+    "duration_ms": 125,
+    "input_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "result_sha256": "d47cbfd09bf3d0b14954905dc17cf3d136f1e86dc451a8a41c977b180fc87478",
+    "result": {
+      "status": "needs_data",
+      "missing": [
+        "Required source observations"
+      ],
+      "authorizes_execution": false
+    },
+    "trace": [
+      {
+        "stage": "INPUT",
+        "status": "SUCCEEDED",
+        "detail": "Fixed, explicitly synthetic fixture; no user code"
+      },
+      {
+        "stage": "AUTHORIZATION",
+        "status": "SUCCEEDED",
+        "detail": "Django run_fixture permission; no 8005 request"
+      },
+      {
+        "stage": "MEMORY RETRIEVAL",
+        "status": "SUCCEEDED",
+        "references": [
+          "33818268-1d1a-40e1-9ade-4a6cc8678dfc",
+          "3c2013ae-c434-4f6e-ae71-4eac8bad31a5",
+          "f7530715-475b-4514-a6ff-8af154082975"
+        ],
+        "detail": "Owner-scoped prior lab references, no vector search"
+      },
+      {
+        "stage": "SUPERVISOR REGISTRY",
+        "status": "SUCCEEDED",
+        "detail": "fixed DEMO_FIXTURE only; real pipelines use existing authorized Supervisor",
+        "agent": "security",
+        "tool": "run_validation_fixture"
+      },
+      {
+        "stage": "TOOL EXECUTION",
+        "status": "SUCCEEDED",
+        "engine": "OSV snapshot matching and advisory gate",
+        "duration_ms": 125,
+        "llm_inference": false
+      },
+      {
+        "stage": "OUTPUT VALIDATION",
+        "status": "BLOCKED",
+        "detail": "Structural/advisory checks; exact excerpt check for 1.01. No semantic accuracy certification."
+      },
+      {
+        "stage": "CONDITIONAL NEXT STEP",
+        "status": "SUCCEEDED",
+        "detail": "Collect missing evidence; do not retry or invent output"
+      },
+      {
+        "stage": "FINAL RESULT",
+        "status": "WAITING_DATA",
+        "detail": "Prototype only; real pipeline analyses require the separate 8005 authorization"
+      }
+    ]
+  },
+  {
+    "idea": "3.04",
+    "scenario": "primary",
+    "id": "f713827b-3c75-44e2-bbca-d0320de6d7b7",
+    "state": "COMPLETED",
+    "duration_ms": 1953,
+    "input_sha256": "d93a6e65650a4a798819b1e38df0cecd5558495781a735797fd02f3dadced52e",
+    "result_sha256": "e4420bda57252067969b4149fb4eeeec6b353bf26059001296b6a2a6eee9dd10",
+    "result": {
+      "analyzer": "3.04",
+      "status": "ok",
+      "facts": {
+        "drift_detected": false,
+        "changes": [],
+        "violations": [],
+        "severity": "UNKNOWN",
+        "drift_score": null,
+        "reference_version": "demo-reference",
+        "evidence_ids": [],
+        "change_approval_known": false
+      },
+      "analysis": {
+        "summary": "Structural differences, not proof of unauthorized change.",
+        "misconfiguration": null,
+        "limitations": [
+          "Differences need owner adjudication; approved/ignored paths are exact JSON Pointers supplied by the operator"
+        ]
+      },
+      "validation": {
+        "source": "rules",
+        "schema_ok": true,
+        "references_ok": true,
+        "numbers_ok": true,
+        "attempts": 0
+      },
+      "evidence_ids": [],
+      "status_label": "prototype",
+      "authorizes_execution": false,
+      "adapter_field_mapping": {
+        "source_field": "change approval indicator",
+        "destination_field": "change_approval_known",
+        "reason": "Existing broad credential-key guard; boolean meaning preserved"
+      }
+    },
+    "trace": [
+      {
+        "stage": "INPUT",
+        "status": "SUCCEEDED",
+        "detail": "Fixed, explicitly synthetic fixture; no user code"
+      },
+      {
+        "stage": "AUTHORIZATION",
+        "status": "SUCCEEDED",
+        "detail": "Django run_fixture permission; no 8005 request"
+      },
+      {
+        "stage": "MEMORY RETRIEVAL",
+        "status": "SUCCEEDED",
+        "references": [
+          "23ba02a1-aada-4f02-91cd-eee12aa7eab9",
+          "76bb87f2-c09f-4896-87dc-e2a9ad4be8aa",
+          "b3f206cd-ac28-4638-b691-cbbd9d3a94b6"
+        ],
+        "detail": "Owner-scoped prior lab references, no vector search"
+      },
+      {
+        "stage": "SUPERVISOR REGISTRY",
+        "status": "SUCCEEDED",
+        "detail": "fixed DEMO_FIXTURE only; real pipelines use existing authorized Supervisor",
+        "agent": "security",
+        "tool": "run_validation_fixture"
+      },
+      {
+        "stage": "TOOL EXECUTION",
+        "status": "SUCCEEDED",
+        "engine": "Structured configuration diff",
+        "duration_ms": 1953,
+        "llm_inference": false
+      },
+      {
+        "stage": "OUTPUT VALIDATION",
+        "status": "SUCCEEDED",
+        "detail": "Structural/advisory checks; exact excerpt check for 1.01. No semantic accuracy certification."
+      },
+      {
+        "stage": "CONDITIONAL NEXT STEP",
+        "status": "SUCCEEDED",
+        "detail": "Human review"
+      },
+      {
+        "stage": "FINAL RESULT",
+        "status": "COMPLETED",
+        "detail": "Prototype only; real pipeline analyses require the separate 8005 authorization"
+      }
+    ]
+  },
+  {
+    "idea": "3.04",
+    "scenario": "missing",
+    "id": "9a9e6ce6-ab39-4b3b-b712-fd17e77ac3c3",
+    "state": "WAITING_DATA",
+    "duration_ms": 125,
+    "input_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "result_sha256": "d47cbfd09bf3d0b14954905dc17cf3d136f1e86dc451a8a41c977b180fc87478",
+    "result": {
+      "status": "needs_data",
+      "missing": [
+        "Required source observations"
+      ],
+      "authorizes_execution": false
+    },
+    "trace": [
+      {
+        "stage": "INPUT",
+        "status": "SUCCEEDED",
+        "detail": "Fixed, explicitly synthetic fixture; no user code"
+      },
+      {
+        "stage": "AUTHORIZATION",
+        "status": "SUCCEEDED",
+        "detail": "Django run_fixture permission; no 8005 request"
+      },
+      {
+        "stage": "MEMORY RETRIEVAL",
+        "status": "SUCCEEDED",
+        "references": [
+          "f713827b-3c75-44e2-bbca-d0320de6d7b7",
+          "23ba02a1-aada-4f02-91cd-eee12aa7eab9",
+          "76bb87f2-c09f-4896-87dc-e2a9ad4be8aa"
+        ],
+        "detail": "Owner-scoped prior lab references, no vector search"
+      },
+      {
+        "stage": "SUPERVISOR REGISTRY",
+        "status": "SUCCEEDED",
+        "detail": "fixed DEMO_FIXTURE only; real pipelines use existing authorized Supervisor",
+        "agent": "security",
+        "tool": "run_validation_fixture"
+      },
+      {
+        "stage": "TOOL EXECUTION",
+        "status": "SUCCEEDED",
+        "engine": "Structured configuration diff",
+        "duration_ms": 125,
+        "llm_inference": false
+      },
+      {
+        "stage": "OUTPUT VALIDATION",
+        "status": "BLOCKED",
+        "detail": "Structural/advisory checks; exact excerpt check for 1.01. No semantic accuracy certification."
+      },
+      {
+        "stage": "CONDITIONAL NEXT STEP",
+        "status": "SUCCEEDED",
+        "detail": "Collect missing evidence; do not retry or invent output"
+      },
+      {
+        "stage": "FINAL RESULT",
+        "status": "WAITING_DATA",
+        "detail": "Prototype only; real pipeline analyses require the separate 8005 authorization"
+      }
+    ]
+  },
+  {
+    "idea": "3.05",
+    "scenario": "primary",
+    "id": "294dd820-033e-451c-a572-a8821b2b1ecf",
+    "state": "COMPLETED",
+    "duration_ms": 375,
+    "input_sha256": "39972b0f55d601d0fbcde7bbb79c10bab85fadd06a96b9c358260eb3975e946b",
+    "result_sha256": "0ad91d75fc66474c098dcf42d7157ca0e5d80392437ec0c8e1ace390d566c87e",
+    "result": {
+      "status": "computed",
+      "decision": "misconfiguration",
+      "data": {
+        "findings": [
+          {
+            "resource": "ssh",
+            "rule": "public_ssh"
+          }
+        ],
+        "unsupported_or_missing": []
+      },
+      "limitations": [
+        "Bounded analyzer for normalized security-group and storage resources only; not a complete IaC scanner."
+      ],
+      "required": [],
+      "authorizes_execution": false
+    },
+    "trace": [
+      {
+        "stage": "INPUT",
+        "status": "SUCCEEDED",
+        "detail": "Fixed, explicitly synthetic fixture; no user code"
+      },
+      {
+        "stage": "AUTHORIZATION",
+        "status": "SUCCEEDED",
+        "detail": "Django run_fixture permission; no 8005 request"
+      },
+      {
+        "stage": "MEMORY RETRIEVAL",
+        "status": "SUCCEEDED",
+        "references": [],
+        "detail": "Owner-scoped prior lab references, no vector search"
+      },
+      {
+        "stage": "SUPERVISOR REGISTRY",
+        "status": "SUCCEEDED",
+        "detail": "fixed DEMO_FIXTURE only; real pipelines use existing authorized Supervisor",
+        "agent": "security",
+        "tool": "run_validation_fixture"
+      },
+      {
+        "stage": "TOOL EXECUTION",
+        "status": "SUCCEEDED",
+        "engine": "Bounded IaC static rules",
+        "duration_ms": 375,
+        "llm_inference": false
+      },
+      {
+        "stage": "OUTPUT VALIDATION",
+        "status": "SUCCEEDED",
+        "detail": "Structural/advisory checks; exact excerpt check for 1.01. No semantic accuracy certification."
+      },
+      {
+        "stage": "CONDITIONAL NEXT STEP",
+        "status": "SUCCEEDED",
+        "detail": "Human review"
+      },
+      {
+        "stage": "FINAL RESULT",
+        "status": "COMPLETED",
+        "detail": "Prototype only; real pipeline analyses require the separate 8005 authorization"
+      }
+    ]
+  },
+  {
+    "idea": "3.05",
+    "scenario": "missing",
+    "id": "666207d2-0418-4803-beab-0c9b7ae46b89",
+    "state": "WAITING_DATA",
+    "duration_ms": 219,
+    "input_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "result_sha256": "d47cbfd09bf3d0b14954905dc17cf3d136f1e86dc451a8a41c977b180fc87478",
+    "result": {
+      "status": "needs_data",
+      "missing": [
+        "Required source observations"
+      ],
+      "authorizes_execution": false
+    },
+    "trace": [
+      {
+        "stage": "INPUT",
+        "status": "SUCCEEDED",
+        "detail": "Fixed, explicitly synthetic fixture; no user code"
+      },
+      {
+        "stage": "AUTHORIZATION",
+        "status": "SUCCEEDED",
+        "detail": "Django run_fixture permission; no 8005 request"
+      },
+      {
+        "stage": "MEMORY RETRIEVAL",
+        "status": "SUCCEEDED",
+        "references": [
+          "294dd820-033e-451c-a572-a8821b2b1ecf"
+        ],
+        "detail": "Owner-scoped prior lab references, no vector search"
+      },
+      {
+        "stage": "SUPERVISOR REGISTRY",
+        "status": "SUCCEEDED",
+        "detail": "fixed DEMO_FIXTURE only; real pipelines use existing authorized Supervisor",
+        "agent": "security",
+        "tool": "run_validation_fixture"
+      },
+      {
+        "stage": "TOOL EXECUTION",
+        "status": "SUCCEEDED",
+        "engine": "Bounded IaC static rules",
+        "duration_ms": 219,
+        "llm_inference": false
+      },
+      {
+        "stage": "OUTPUT VALIDATION",
+        "status": "BLOCKED",
+        "detail": "Structural/advisory checks; exact excerpt check for 1.01. No semantic accuracy certification."
+      },
+      {
+        "stage": "CONDITIONAL NEXT STEP",
+        "status": "SUCCEEDED",
+        "detail": "Collect missing evidence; do not retry or invent output"
+      },
+      {
+        "stage": "FINAL RESULT",
+        "status": "WAITING_DATA",
+        "detail": "Prototype only; real pipeline analyses require the separate 8005 authorization"
+      }
+    ]
+  },
+  {
+    "idea": "3.06",
+    "scenario": "primary",
+    "id": "3651ef73-9d16-465c-90d4-82d3a7c4e806",
+    "state": "COMPLETED",
+    "duration_ms": 406,
+    "input_sha256": "423accd271c22a00b9c849f9ac083ed167675e2bc569f9135414c5d5b4b8dbd0",
+    "result_sha256": "7fd14b16ccc2914cddeedb880e0d0b418465ef0c54fdeddc6ea9dc342dffb63a",
+    "result": {
+      "status": "computed",
+      "decision": "coverage_gaps",
+      "data": {
+        "uncovered_changed_lines": {
+          "demo/app.py": [
+            11
+          ]
+        },
+        "missing_coverage_files": []
+      },
+      "limitations": [
+        "Executable-line coverage does not prove assertion quality."
+      ],
+      "required": [],
+      "authorizes_execution": false
+    },
+    "trace": [
+      {
+        "stage": "INPUT",
+        "status": "SUCCEEDED",
+        "detail": "Fixed, explicitly synthetic fixture; no user code"
+      },
+      {
+        "stage": "AUTHORIZATION",
+        "status": "SUCCEEDED",
+        "detail": "Django run_fixture permission; no 8005 request"
+      },
+      {
+        "stage": "MEMORY RETRIEVAL",
+        "status": "SUCCEEDED",
+        "references": [],
+        "detail": "Owner-scoped prior lab references, no vector search"
+      },
+      {
+        "stage": "SUPERVISOR REGISTRY",
+        "status": "SUCCEEDED",
+        "detail": "fixed DEMO_FIXTURE only; real pipelines use existing authorized Supervisor",
+        "agent": "security",
+        "tool": "run_validation_fixture"
+      },
+      {
+        "stage": "TOOL EXECUTION",
+        "status": "SUCCEEDED",
+        "engine": "Version-bound coverage diff",
+        "duration_ms": 406,
+        "llm_inference": false
+      },
+      {
+        "stage": "OUTPUT VALIDATION",
+        "status": "SUCCEEDED",
+        "detail": "Structural/advisory checks; exact excerpt check for 1.01. No semantic accuracy certification."
+      },
+      {
+        "stage": "CONDITIONAL NEXT STEP",
+        "status": "SUCCEEDED",
+        "detail": "Human review"
+      },
+      {
+        "stage": "FINAL RESULT",
+        "status": "COMPLETED",
+        "detail": "Prototype only; real pipeline analyses require the separate 8005 authorization"
+      }
+    ]
+  },
+  {
+    "idea": "3.06",
+    "scenario": "missing",
+    "id": "d7bd7c53-9864-4186-9e56-a4fb86fd22ae",
+    "state": "WAITING_DATA",
+    "duration_ms": 234,
+    "input_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "result_sha256": "d47cbfd09bf3d0b14954905dc17cf3d136f1e86dc451a8a41c977b180fc87478",
+    "result": {
+      "status": "needs_data",
+      "missing": [
+        "Required source observations"
+      ],
+      "authorizes_execution": false
+    },
+    "trace": [
+      {
+        "stage": "INPUT",
+        "status": "SUCCEEDED",
+        "detail": "Fixed, explicitly synthetic fixture; no user code"
+      },
+      {
+        "stage": "AUTHORIZATION",
+        "status": "SUCCEEDED",
+        "detail": "Django run_fixture permission; no 8005 request"
+      },
+      {
+        "stage": "MEMORY RETRIEVAL",
+        "status": "SUCCEEDED",
+        "references": [
+          "3651ef73-9d16-465c-90d4-82d3a7c4e806"
+        ],
+        "detail": "Owner-scoped prior lab references, no vector search"
+      },
+      {
+        "stage": "SUPERVISOR REGISTRY",
+        "status": "SUCCEEDED",
+        "detail": "fixed DEMO_FIXTURE only; real pipelines use existing authorized Supervisor",
+        "agent": "security",
+        "tool": "run_validation_fixture"
+      },
+      {
+        "stage": "TOOL EXECUTION",
+        "status": "SUCCEEDED",
+        "engine": "Version-bound coverage diff",
+        "duration_ms": 234,
+        "llm_inference": false
+      },
+      {
+        "stage": "OUTPUT VALIDATION",
+        "status": "BLOCKED",
+        "detail": "Structural/advisory checks; exact excerpt check for 1.01. No semantic accuracy certification."
+      },
+      {
+        "stage": "CONDITIONAL NEXT STEP",
+        "status": "SUCCEEDED",
+        "detail": "Collect missing evidence; do not retry or invent output"
+      },
+      {
+        "stage": "FINAL RESULT",
+        "status": "WAITING_DATA",
+        "detail": "Prototype only; real pipeline analyses require the separate 8005 authorization"
+      }
+    ]
+  },
+  {
+    "idea": "4.02",
+    "scenario": "primary",
+    "id": "6a466c53-f29b-49d6-9f2f-e29ee18ded46",
+    "state": "PARTIAL",
+    "duration_ms": 391,
+    "input_sha256": "83c2522274271bc7123448054d201f9a370e30e499a79fed63699b52e12dbf32",
+    "result_sha256": "b33cc22c4284430de3b6add69b03882a1644cdbfb5048a996da9fea628d27fd3",
+    "result": {
+      "analyzer": "4.02",
+      "status": "needs_data",
+      "facts": {
+        "deterministic_propagation": {
+          "status": "computed",
+          "decision": "propagated",
+          "data": {
+            "potentially_affected": [
+              "release",
+              "test"
+            ],
+            "blocked_by_hard_dependencies": [
+              "release",
+              "test"
+            ],
+            "unknown_edges": [],
+            "owners": {
+              "release": "ops",
+              "test": "qa"
+            },
+            "observed_unhealthy": []
+          },
+          "limitations": [
+            "Potential reachability is not confirmed impact; blocking depends on supplied edge semantics and cache validity."
+          ],
+          "required": [],
+          "authorizes_execution": false
+        },
+        "downstream_failure_probability": null,
+        "propagated_risk_score": null,
+        "gnn_comparison": "not_executed_no_admissible_labeled_snapshots",
+        "evidence_ids": []
+      },
+      "analysis": {
+        "summary": "Potential reachability and observed blocking are distinct from predicted failure.",
+        "missing": [
+          "timestamped_dependency_snapshots_with_outcomes",
+          "independent_test_for_classical_vs_GNN"
+        ]
+      },
+      "validation": {
+        "source": "rules",
+        "schema_ok": true,
+        "references_ok": true,
+        "numbers_ok": true,
+        "attempts": 0
+      },
+      "evidence_ids": [],
+      "status_label": "prototype",
+      "authorizes_execution": false
+    },
+    "trace": [
+      {
+        "stage": "INPUT",
+        "status": "SUCCEEDED",
+        "detail": "Fixed, explicitly synthetic fixture; no user code"
+      },
+      {
+        "stage": "AUTHORIZATION",
+        "status": "SUCCEEDED",
+        "detail": "Django run_fixture permission; no 8005 request"
+      },
+      {
+        "stage": "MEMORY RETRIEVAL",
+        "status": "SUCCEEDED",
+        "references": [
+          "cf9f7a5f-f8b7-456e-8a15-26574f5a937b",
+          "5d0e21a8-2724-4aac-b193-59e8f63fd4a0",
+          "17873c4f-fc5a-41ef-bfae-540bb6a1145d"
+        ],
+        "detail": "Owner-scoped prior lab references, no vector search"
+      },
+      {
+        "stage": "SUPERVISOR REGISTRY",
+        "status": "SUCCEEDED",
+        "detail": "fixed DEMO_FIXTURE only; real pipelines use existing authorized Supervisor",
+        "agent": "delivery",
+        "tool": "run_validation_fixture"
+      },
+      {
+        "stage": "TOOL EXECUTION",
+        "status": "SUCCEEDED",
+        "engine": "Typed graph reachability",
+        "duration_ms": 391,
+        "llm_inference": false
+      },
+      {
+        "stage": "OUTPUT VALIDATION",
+        "status": "BLOCKED",
+        "detail": "Structural/advisory checks; exact excerpt check for 1.01. No semantic accuracy certification."
+      },
+      {
+        "stage": "CONDITIONAL NEXT STEP",
+        "status": "SUCCEEDED",
+        "detail": "Collect missing evidence; do not retry or invent output"
+      },
+      {
+        "stage": "FINAL RESULT",
+        "status": "PARTIAL",
+        "detail": "Prototype only; real pipeline analyses require the separate 8005 authorization"
+      }
+    ]
+  },
+  {
+    "idea": "4.02",
+    "scenario": "missing",
+    "id": "acb8ce2d-67c3-481c-a5d0-023fb4af4666",
+    "state": "WAITING_DATA",
+    "duration_ms": 140,
+    "input_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "result_sha256": "d47cbfd09bf3d0b14954905dc17cf3d136f1e86dc451a8a41c977b180fc87478",
+    "result": {
+      "status": "needs_data",
+      "missing": [
+        "Required source observations"
+      ],
+      "authorizes_execution": false
+    },
+    "trace": [
+      {
+        "stage": "INPUT",
+        "status": "SUCCEEDED",
+        "detail": "Fixed, explicitly synthetic fixture; no user code"
+      },
+      {
+        "stage": "AUTHORIZATION",
+        "status": "SUCCEEDED",
+        "detail": "Django run_fixture permission; no 8005 request"
+      },
+      {
+        "stage": "MEMORY RETRIEVAL",
+        "status": "SUCCEEDED",
+        "references": [
+          "6a466c53-f29b-49d6-9f2f-e29ee18ded46",
+          "cf9f7a5f-f8b7-456e-8a15-26574f5a937b",
+          "5d0e21a8-2724-4aac-b193-59e8f63fd4a0"
+        ],
+        "detail": "Owner-scoped prior lab references, no vector search"
+      },
+      {
+        "stage": "SUPERVISOR REGISTRY",
+        "status": "SUCCEEDED",
+        "detail": "fixed DEMO_FIXTURE only; real pipelines use existing authorized Supervisor",
+        "agent": "delivery",
+        "tool": "run_validation_fixture"
+      },
+      {
+        "stage": "TOOL EXECUTION",
+        "status": "SUCCEEDED",
+        "engine": "Typed graph reachability",
+        "duration_ms": 140,
+        "llm_inference": false
+      },
+      {
+        "stage": "OUTPUT VALIDATION",
+        "status": "BLOCKED",
+        "detail": "Structural/advisory checks; exact excerpt check for 1.01. No semantic accuracy certification."
+      },
+      {
+        "stage": "CONDITIONAL NEXT STEP",
+        "status": "SUCCEEDED",
+        "detail": "Collect missing evidence; do not retry or invent output"
+      },
+      {
+        "stage": "FINAL RESULT",
+        "status": "WAITING_DATA",
+        "detail": "Prototype only; real pipeline analyses require the separate 8005 authorization"
+      }
+    ]
+  },
+  {
+    "idea": "4.03",
+    "scenario": "primary",
+    "id": "ab95eba6-756f-4e02-99e8-813b1c8098dc",
+    "state": "COMPLETED",
+    "duration_ms": 328,
+    "input_sha256": "5f8026348bd4b06ac1537ce8d732d7e9342b5de7243b6977b67f841e9b793be2",
+    "result_sha256": "357ba94b88ecdbb2652981dd31576f0abfdfa4930f238391973e754d85abbb93",
+    "result": {
+      "status": "computed",
+      "decision": "anomaly_signal",
+      "data": {
+        "median": 10.0,
+        "MAD": 1.0,
+        "threshold": 4.4478,
+        "value": 30.0,
+        "eligible_count": 6,
+        "excluded": []
+      },
+      "limitations": [
+        "Deviation signal, not a failure probability; persistence and seasonal validation remain required."
+      ],
+      "required": [],
+      "authorizes_execution": false
+    },
+    "trace": [
+      {
+        "stage": "INPUT",
+        "status": "SUCCEEDED",
+        "detail": "Fixed, explicitly synthetic fixture; no user code"
+      },
+      {
+        "stage": "AUTHORIZATION",
+        "status": "SUCCEEDED",
+        "detail": "Django run_fixture permission; no 8005 request"
+      },
+      {
+        "stage": "MEMORY RETRIEVAL",
+        "status": "SUCCEEDED",
+        "references": [
+          "695ec400-bfb9-4b84-a59a-cd9a15139d2c",
+          "d50f8b55-6612-4417-aac1-994c244505c3",
+          "774a8c0b-4dfc-4d11-a03e-c16aad34ec8f"
+        ],
+        "detail": "Owner-scoped prior lab references, no vector search"
+      },
+      {
+        "stage": "SUPERVISOR REGISTRY",
+        "status": "SUCCEEDED",
+        "detail": "fixed DEMO_FIXTURE only; real pipelines use existing authorized Supervisor",
+        "agent": "delivery",
+        "tool": "run_validation_fixture"
+      },
+      {
+        "stage": "TOOL EXECUTION",
+        "status": "SUCCEEDED",
+        "engine": "Median and MAD",
+        "duration_ms": 328,
+        "llm_inference": false
+      },
+      {
+        "stage": "OUTPUT VALIDATION",
+        "status": "SUCCEEDED",
+        "detail": "Structural/advisory checks; exact excerpt check for 1.01. No semantic accuracy certification."
+      },
+      {
+        "stage": "CONDITIONAL NEXT STEP",
+        "status": "SUCCEEDED",
+        "detail": "Human review"
+      },
+      {
+        "stage": "FINAL RESULT",
+        "status": "COMPLETED",
+        "detail": "Prototype only; real pipeline analyses require the separate 8005 authorization"
+      }
+    ]
+  },
+  {
+    "idea": "4.03",
+    "scenario": "missing",
+    "id": "2ed091f9-96cd-49e6-9aa7-e8e7a75d5795",
+    "state": "WAITING_DATA",
+    "duration_ms": 125,
+    "input_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "result_sha256": "d47cbfd09bf3d0b14954905dc17cf3d136f1e86dc451a8a41c977b180fc87478",
+    "result": {
+      "status": "needs_data",
+      "missing": [
+        "Required source observations"
+      ],
+      "authorizes_execution": false
+    },
+    "trace": [
+      {
+        "stage": "INPUT",
+        "status": "SUCCEEDED",
+        "detail": "Fixed, explicitly synthetic fixture; no user code"
+      },
+      {
+        "stage": "AUTHORIZATION",
+        "status": "SUCCEEDED",
+        "detail": "Django run_fixture permission; no 8005 request"
+      },
+      {
+        "stage": "MEMORY RETRIEVAL",
+        "status": "SUCCEEDED",
+        "references": [
+          "ab95eba6-756f-4e02-99e8-813b1c8098dc",
+          "695ec400-bfb9-4b84-a59a-cd9a15139d2c",
+          "d50f8b55-6612-4417-aac1-994c244505c3"
+        ],
+        "detail": "Owner-scoped prior lab references, no vector search"
+      },
+      {
+        "stage": "SUPERVISOR REGISTRY",
+        "status": "SUCCEEDED",
+        "detail": "fixed DEMO_FIXTURE only; real pipelines use existing authorized Supervisor",
+        "agent": "delivery",
+        "tool": "run_validation_fixture"
+      },
+      {
+        "stage": "TOOL EXECUTION",
+        "status": "SUCCEEDED",
+        "engine": "Median and MAD",
+        "duration_ms": 125,
+        "llm_inference": false
+      },
+      {
+        "stage": "OUTPUT VALIDATION",
+        "status": "BLOCKED",
+        "detail": "Structural/advisory checks; exact excerpt check for 1.01. No semantic accuracy certification."
+      },
+      {
+        "stage": "CONDITIONAL NEXT STEP",
+        "status": "SUCCEEDED",
+        "detail": "Collect missing evidence; do not retry or invent output"
+      },
+      {
+        "stage": "FINAL RESULT",
+        "status": "WAITING_DATA",
+        "detail": "Prototype only; real pipeline analyses require the separate 8005 authorization"
+      }
+    ]
+  },
+  {
+    "idea": "4.04",
+    "scenario": "primary",
+    "id": "cf03932e-ae77-45e0-95d8-e9341a33eef5",
+    "state": "COMPLETED",
+    "duration_ms": 312,
+    "input_sha256": "944fe11bd7d46f09f2f4afc5fcad204beb4cf76f781e594fe0e7b001529db032",
+    "result_sha256": "dc9e10b18d1f8cc88af8a3b471a48a2d5e1d22b4b9956152545e00e0bbdf400b",
+    "result": {
+      "status": "computed",
+      "decision": "descriptive",
+      "data": {
+        "cohorts": {
+          "build": {
+            "count": 2,
+            "statuses": {
+              "success": 1,
+              "cancelled": 1
+            },
+            "failure_rate_excluding_cancelled": 0.0,
+            "median_duration_min": 6.0
+          }
+        },
+        "excluded": [],
+        "other_counts": {}
+      },
+      "limitations": [
+        "Descriptive analysis; no large-scale throughput or causal trend claim."
+      ],
+      "required": [],
+      "authorizes_execution": false
+    },
+    "trace": [
+      {
+        "stage": "INPUT",
+        "status": "SUCCEEDED",
+        "detail": "Fixed, explicitly synthetic fixture; no user code"
+      },
+      {
+        "stage": "AUTHORIZATION",
+        "status": "SUCCEEDED",
+        "detail": "Django run_fixture permission; no 8005 request"
+      },
+      {
+        "stage": "MEMORY RETRIEVAL",
+        "status": "SUCCEEDED",
+        "references": [
+          "9c67ec73-98ac-415b-a1c4-a30e1cfc8630",
+          "1baf0b37-314c-4494-8522-37a36b341fbf",
+          "66bea5e1-4df5-4154-9705-90cd5dc7454e"
+        ],
+        "detail": "Owner-scoped prior lab references, no vector search"
+      },
+      {
+        "stage": "SUPERVISOR REGISTRY",
+        "status": "SUCCEEDED",
+        "detail": "fixed DEMO_FIXTURE only; real pipelines use existing authorized Supervisor",
+        "agent": "delivery",
+        "tool": "run_validation_fixture"
+      },
+      {
+        "stage": "TOOL EXECUTION",
+        "status": "SUCCEEDED",
+        "engine": "Deduplicated descriptive aggregations",
+        "duration_ms": 312,
+        "llm_inference": false
+      },
+      {
+        "stage": "OUTPUT VALIDATION",
+        "status": "SUCCEEDED",
+        "detail": "Structural/advisory checks; exact excerpt check for 1.01. No semantic accuracy certification."
+      },
+      {
+        "stage": "CONDITIONAL NEXT STEP",
+        "status": "SUCCEEDED",
+        "detail": "Human review"
+      },
+      {
+        "stage": "FINAL RESULT",
+        "status": "COMPLETED",
+        "detail": "Prototype only; real pipeline analyses require the separate 8005 authorization"
+      }
+    ]
+  },
+  {
+    "idea": "4.04",
+    "scenario": "missing",
+    "id": "2eedf350-ee38-40ed-9bbe-12ecf01fdb7a",
+    "state": "WAITING_DATA",
+    "duration_ms": 141,
+    "input_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "result_sha256": "d47cbfd09bf3d0b14954905dc17cf3d136f1e86dc451a8a41c977b180fc87478",
+    "result": {
+      "status": "needs_data",
+      "missing": [
+        "Required source observations"
+      ],
+      "authorizes_execution": false
+    },
+    "trace": [
+      {
+        "stage": "INPUT",
+        "status": "SUCCEEDED",
+        "detail": "Fixed, explicitly synthetic fixture; no user code"
+      },
+      {
+        "stage": "AUTHORIZATION",
+        "status": "SUCCEEDED",
+        "detail": "Django run_fixture permission; no 8005 request"
+      },
+      {
+        "stage": "MEMORY RETRIEVAL",
+        "status": "SUCCEEDED",
+        "references": [
+          "cf03932e-ae77-45e0-95d8-e9341a33eef5",
+          "9c67ec73-98ac-415b-a1c4-a30e1cfc8630",
+          "1baf0b37-314c-4494-8522-37a36b341fbf"
+        ],
+        "detail": "Owner-scoped prior lab references, no vector search"
+      },
+      {
+        "stage": "SUPERVISOR REGISTRY",
+        "status": "SUCCEEDED",
+        "detail": "fixed DEMO_FIXTURE only; real pipelines use existing authorized Supervisor",
+        "agent": "delivery",
+        "tool": "run_validation_fixture"
+      },
+      {
+        "stage": "TOOL EXECUTION",
+        "status": "SUCCEEDED",
+        "engine": "Deduplicated descriptive aggregations",
+        "duration_ms": 141,
+        "llm_inference": false
+      },
+      {
+        "stage": "OUTPUT VALIDATION",
+        "status": "BLOCKED",
+        "detail": "Structural/advisory checks; exact excerpt check for 1.01. No semantic accuracy certification."
+      },
+      {
+        "stage": "CONDITIONAL NEXT STEP",
+        "status": "SUCCEEDED",
+        "detail": "Collect missing evidence; do not retry or invent output"
+      },
+      {
+        "stage": "FINAL RESULT",
+        "status": "WAITING_DATA",
+        "detail": "Prototype only; real pipeline analyses require the separate 8005 authorization"
+      }
+    ]
+  },
+  {
+    "idea": "4.09",
+    "scenario": "primary",
+    "id": "7788c4b2-92cb-4037-8164-003edf864059",
+    "state": "COMPLETED",
+    "duration_ms": 360,
+    "input_sha256": "170dc7ecaf087058b6a39b6cc769ddb8846971b5e4e56be3b12a7341d9398d44",
+    "result_sha256": "86bee3d89393d54b7815d0f09c2949583558d839ffc7da210f3bf6560ada0e2a",
+    "result": {
+      "status": "computed",
+      "decision": "critical_path",
+      "data": {
+        "duration_min": 21.0,
+        "path": [
+          "build",
+          "test",
+          "release"
+        ],
+        "slack_min": {
+          "build": 0.0,
+          "test": 0.0,
+          "release": 0.0
+        }
+      },
+      "limitations": [
+        "DAG model assumes no resource contention."
+      ],
+      "required": [],
+      "authorizes_execution": false
+    },
+    "trace": [
+      {
+        "stage": "INPUT",
+        "status": "SUCCEEDED",
+        "detail": "Fixed, explicitly synthetic fixture; no user code"
+      },
+      {
+        "stage": "AUTHORIZATION",
+        "status": "SUCCEEDED",
+        "detail": "Django run_fixture permission; no 8005 request"
+      },
+      {
+        "stage": "MEMORY RETRIEVAL",
+        "status": "SUCCEEDED",
+        "references": [],
+        "detail": "Owner-scoped prior lab references, no vector search"
+      },
+      {
+        "stage": "SUPERVISOR REGISTRY",
+        "status": "SUCCEEDED",
+        "detail": "fixed DEMO_FIXTURE only; real pipelines use existing authorized Supervisor",
+        "agent": "delivery",
+        "tool": "run_validation_fixture"
+      },
+      {
+        "stage": "TOOL EXECUTION",
+        "status": "SUCCEEDED",
+        "engine": "Critical-path algorithm on a DAG",
+        "duration_ms": 360,
+        "llm_inference": false
+      },
+      {
+        "stage": "OUTPUT VALIDATION",
+        "status": "SUCCEEDED",
+        "detail": "Structural/advisory checks; exact excerpt check for 1.01. No semantic accuracy certification."
+      },
+      {
+        "stage": "CONDITIONAL NEXT STEP",
+        "status": "SUCCEEDED",
+        "detail": "Human review"
+      },
+      {
+        "stage": "FINAL RESULT",
+        "status": "COMPLETED",
+        "detail": "Prototype only; real pipeline analyses require the separate 8005 authorization"
+      }
+    ]
+  },
+  {
+    "idea": "4.09",
+    "scenario": "missing",
+    "id": "21fcc0a4-30e5-429c-b37d-8a6c4a419fe4",
+    "state": "WAITING_DATA",
+    "duration_ms": 250,
+    "input_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "result_sha256": "d47cbfd09bf3d0b14954905dc17cf3d136f1e86dc451a8a41c977b180fc87478",
+    "result": {
+      "status": "needs_data",
+      "missing": [
+        "Required source observations"
+      ],
+      "authorizes_execution": false
+    },
+    "trace": [
+      {
+        "stage": "INPUT",
+        "status": "SUCCEEDED",
+        "detail": "Fixed, explicitly synthetic fixture; no user code"
+      },
+      {
+        "stage": "AUTHORIZATION",
+        "status": "SUCCEEDED",
+        "detail": "Django run_fixture permission; no 8005 request"
+      },
+      {
+        "stage": "MEMORY RETRIEVAL",
+        "status": "SUCCEEDED",
+        "references": [
+          "7788c4b2-92cb-4037-8164-003edf864059"
+        ],
+        "detail": "Owner-scoped prior lab references, no vector search"
+      },
+      {
+        "stage": "SUPERVISOR REGISTRY",
+        "status": "SUCCEEDED",
+        "detail": "fixed DEMO_FIXTURE only; real pipelines use existing authorized Supervisor",
+        "agent": "delivery",
+        "tool": "run_validation_fixture"
+      },
+      {
+        "stage": "TOOL EXECUTION",
+        "status": "SUCCEEDED",
+        "engine": "Critical-path algorithm on a DAG",
+        "duration_ms": 250,
+        "llm_inference": false
+      },
+      {
+        "stage": "OUTPUT VALIDATION",
+        "status": "BLOCKED",
+        "detail": "Structural/advisory checks; exact excerpt check for 1.01. No semantic accuracy certification."
+      },
+      {
+        "stage": "CONDITIONAL NEXT STEP",
+        "status": "SUCCEEDED",
+        "detail": "Collect missing evidence; do not retry or invent output"
+      },
+      {
+        "stage": "FINAL RESULT",
+        "status": "WAITING_DATA",
+        "detail": "Prototype only; real pipeline analyses require the separate 8005 authorization"
+      }
+    ]
+  }
+]

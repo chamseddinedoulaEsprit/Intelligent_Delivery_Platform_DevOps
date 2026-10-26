@@ -1,0 +1,131 @@
+{
+  "passed": true,
+  "phase1_hashes_match": true,
+  "artifacts": 86,
+  "blocked_analyses": 10,
+  "changes": [
+    {
+      "path": "devops_portal/delivery/templates/delivery/pipeline.html",
+      "before": "9fe70251dbdfa55cd3456394c6b7a3d59f20751c067960e0f3fb1616a6719747",
+      "after": "cae433a720e2bb0798108c9a1e4c2859a0455939875babcecf1ebd7301ae6560"
+    },
+    {
+      "path": "devops_portal/portal/settings.py",
+      "before": "01acd89e4c6d835c206079217beb3901f9a4192ede41fd8e8c6c2505e58e8f9d",
+      "after": "3cde9f473c0757493c58fb187c91aecdb87832b0c82f9bd323627ba65c84a883"
+    },
+    {
+      "path": "devops_portal/portal/urls.py",
+      "before": "4ce77f8af1a0f6f8658a07947b8f9b5972a88a37d38f909cb46129a5646048c8",
+      "after": "0b9cdb0a35f311c8ada1f23e3f599c59279ffcea970829b20e9feb0be53243a9"
+    },
+    {
+      "path": "devops_portal/supervisor/__init__.py",
+      "before": null,
+      "after": "e63278893617064c27e4e8b9d3b523c449b933570925bb9865721f64e326008c"
+    },
+    {
+      "path": "devops_portal/supervisor/advisor.py",
+      "before": null,
+      "after": "5e78bd6a8e7a2356fbb0030918a74fb3f5e56dfdd87b4f43fe74c79bbfcec05a"
+    },
+    {
+      "path": "devops_portal/supervisor/apps.py",
+      "before": null,
+      "after": "853c72a7b12afda476e9ec1cba88b360edcd286ee9c2d8f40d1a8a38ee51f0bc"
+    },
+    {
+      "path": "devops_portal/supervisor/migrations/0001_initial.py",
+      "before": null,
+      "after": "b2871f349041ef8a1cf50491eda5ab691e17192ee70ef5e09687fc22dcbfdb6d"
+    },
+    {
+      "path": "devops_portal/supervisor/migrations/__init__.py",
+      "before": null,
+      "after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "devops_portal/supervisor/models.py",
+      "before": null,
+      "after": "02bd2c028d91f4d1ef02d664e6eb24f266f7ab7984038ebfea9e1d0cf40e8e8f"
+    },
+    {
+      "path": "devops_portal/supervisor/registry.py",
+      "before": null,
+      "after": "447a6d3b78bdb79385b1c5bc35c0129336ee73cb2756f5abe1957b332a60becd"
+    },
+    {
+      "path": "devops_portal/supervisor/schema_settings.py",
+      "before": null,
+      "after": "4f88e7995a439294d26b2fe9ae0882293c903602bd418c550ce46d12a2bf8b22"
+    },
+    {
+      "path": "devops_portal/supervisor/services.py",
+      "before": null,
+      "after": "1acabc0ee87e38f91c96957d0fe7218a9d4f41b84603796dceaccefa3e842f1b"
+    },
+    {
+      "path": "devops_portal/supervisor/templates/supervisor/detail.html",
+      "before": null,
+      "after": "cc23fd5f88d895623ab7490392820caa5125a6935c14c79ae2e349fa93e145a1"
+    },
+    {
+      "path": "devops_portal/supervisor/templates/supervisor/start.html",
+      "before": null,
+      "after": "b19642368702ecb9ed377c012e9475a7bd633d701e025e5f0ac3af160b992769"
+    },
+    {
+      "path": "devops_portal/supervisor/test_advisor.py",
+      "before": null,
+      "after": "aa18af47c189a5aa07032abad8e1b08acd3b8974dfa9cd02f418f9cdc6508530"
+    },
+    {
+      "path": "devops_portal/supervisor/test_settings.py",
+      "before": null,
+      "after": "da02fc00244665346807c64e9bb7dca991c22c1357281e48c5e6d6328811b832"
+    },
+    {
+      "path": "devops_portal/supervisor/tests.py",
+      "before": null,
+      "after": "a1a42665e77a72d98b469942c32ae990975833c35ffc70c03978e248acc6e498"
+    },
+    {
+      "path": "devops_portal/supervisor/tools.py",
+      "before": null,
+      "after": "0c2442478ffd24a3b9aaeb536367f79195ec6e1d4e4f2d884f985a73d0232f23"
+    },
+    {
+      "path": "devops_portal/supervisor/urls.py",
+      "before": null,
+      "after": "e20396ba2c9ac183155503deaf5f5a1065150bc6830b0c6b2e76316555e47f37"
+    },
+    {
+      "path": "devops_portal/supervisor/views.py",
+      "before": null,
+      "after": "024e1d5e81e61c955a97783ea044c84014fe5ec31bfc1a05066d937e5d952064"
+    }
+  ],
+  "patch_sha256": "07ebe917d39785585f23434a2915dc7502386a43af86403223438d110c01d4ae",
+  "backup_sha256": "a79e5ca50122d62fb94fea9a802f151f63f28f10b93f6cd0e5cd0271f15ba16e",
+  "restore_rehearsal_integrity": "ok",
+  "restored_rows_identical": true,
+  "migration_plan": [
+    [
+      "supervisor",
+      "0001_initial",
+      false
+    ]
+  ],
+  "migration_operations": [
+    "CreateModel",
+    "CreateModel",
+    "AddConstraint",
+    "AddConstraint",
+    "AddConstraint",
+    "AddConstraint",
+    "AddConstraint",
+    "AddConstraint"
+  ],
+  "sql_sha256": "a038d9192faa981e6aec7c66f48d947ec29ba14b03f275a3418289051029b45d",
+  "live_writes": 0
+}

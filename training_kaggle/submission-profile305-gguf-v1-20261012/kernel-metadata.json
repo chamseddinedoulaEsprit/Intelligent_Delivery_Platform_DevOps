@@ -1,0 +1,15 @@
+{
+  "id": "chamsdl/idp-profile305-iac-v2-gguf",
+  "title": "IDP Profile305 IaC V2 GGUF",
+  "code_file": "conversion.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [
+    "chamsdl/idp-profile-3-05-contract-v2"
+  ]
+}

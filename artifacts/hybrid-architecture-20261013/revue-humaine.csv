@@ -1,0 +1,7 @@
+analyzer,model,provenance,pertinence_1_5,preuves_pertinentes,hypotheses_prudentes,commentaire
+4.09,llama3.1:8b,public_pinned_workflow_measured_durations,,,,
+4.09,idp-qwen3-code-localization-base:q4_k_m,public_pinned_workflow_measured_durations,,,,
+1.01,llama3.1:8b,LogChunks_validation_first_row,,,,
+1.01,idp-qwen3-code-localization-base:q4_k_m,LogChunks_validation_first_row,,,,
+1.04,llama3.1:8b,explicitly_synthetic_reruns,,,,
+3.06,,bloqué : coverage.py absent,,,,

@@ -1,0 +1,46 @@
+{
+  "profile_id": "2.08",
+  "name": "AI Remediation Ranking",
+  "specialist_method": "admissible_ranking",
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "seed": 42,
+  "max_length": 2048,
+  "max_new_tokens": 512,
+  "rank": 8,
+  "alpha": 16,
+  "epochs": 2,
+  "learning_rate": 0.0001,
+  "smoke_steps": 2,
+  "quantization": "NF4 double quantization",
+  "compute_dtype": "float16",
+  "source_candidates": [
+    "internal admissible actions and outcomes"
+  ],
+  "status": "prepared_not_submitted",
+  "expert_validated": false,
+  "training_role": "French evidence-grounded advisory response; specialist calculation remains external",
+  "allowed_decisions": [
+    "needs_data",
+    "ranked",
+    "no_admissible_action"
+  ],
+  "replacement_for": null,
+  "replacement_reason": null,
+  "tool_distillation": true,
+  "supervision": "synthetic_contract_curriculum_not_domain_training",
+  "independent_real_test": false,
+  "related_templates_across_splits": true,
+  "data_sha256": {
+    "train": "38b5426969bacf63c9972fd44507534b6ff430d628e827d66c1ef4231109fb88",
+    "validation": "972ea4fe761a195893e86033a081b624d17f0c11346027c327060e8307e96e38",
+    "test": "d0d9eb0e2a6a564f02be2d71c8fad5de80ae75c7fea6876f8c1b8036a76a4b18"
+  },
+  "rows": {
+    "train": 32,
+    "validation": 8,
+    "test": 8
+  },
+  "training_executed": false,
+  "notebook_sha256": "c29b18c65ceb0661b6de0ebc0c4095a3c7cda5996a29c19bb21cf75363476284"
+}

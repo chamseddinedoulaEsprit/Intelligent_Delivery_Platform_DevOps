@@ -1,0 +1,18 @@
+{
+  "rows": 74,
+  "checks_passed": {
+    "trigger_tests_match": 74,
+    "exception_types_match": 74,
+    "error_messages_exact_match": 65,
+    "source_hashes_match": 74,
+    "source_excerpts_match": 74,
+    "trace_hash_matches": 74,
+    "evidence_ids_unique": 74,
+    "schema_valid": 74,
+    "project_notices_found": 73,
+    "targeted_secret_screen_passed": 74
+  },
+  "human_approved_rows": 0,
+  "training_executed": false,
+  "queue_sha256": "95ff9abe7dc45e4e30857847c8579c644f5a6ecdc23e5966f89f089e7266c63e"
+}

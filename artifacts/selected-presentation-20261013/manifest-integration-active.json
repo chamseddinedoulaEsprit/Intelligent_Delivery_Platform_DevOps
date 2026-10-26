@@ -1,0 +1,15 @@
+{
+  "model_workflow\\server.py": "fcde29ae29b321b0bff56edada910848026326fa974fb2b30be6a66b593f572d",
+  "tests_hybrid\\test_presentation_integration.py": "f93a7f0acb9da2a215c6054fc493dfd6b27f8e7377137268aab6d6925ce2708e",
+  "model_workflow\\selected_dashboard.html": "4ce516a9c4d994a93bb37290915d5d9500bd22b763ee4750adc9a2829be67b0f",
+  "model_workflow\\selected_dashboard.js": "d9303e515edfdef75028651240470e303cb18153a72b57d08a6b98f94939206f",
+  "model_workflow\\selected_portfolio.py": "babc7663358e85af5494d39243ec2681759ca17b7f6e3be5f6926acb552c4043",
+  "model_workflow\\selected_presentation_extension.py": "771cd64715b6a182caf37faeb9eabdbf909f34b19e6def263fa9f2a1d214d0e0",
+  "tests_selected_presentation\\test_dropdown.js": "4292523076cbc55d1b9616c3366cb15cf60a8aaf4574efb03d35ba07d7e3ae78",
+  "tests_selected_presentation\\test_dropdown.py": "d52f68e385f2209526eee10301c01100f086f5a223cd75f7132947cd654b9d03",
+  "tests_selected_presentation\\test_portfolio.py": "cfbdbcdbd9c7fcb4dd036d21500a70a053a0401df7ef4e14e925beab2268fe3d",
+  "artifacts\\selected-presentation-20261013\\rapport-integration-active.md": "f35dbe53d1fb9537db8893630af0ba54e042b6a659e8adbe81fa67c9e890bd9b",
+  "artifacts\\selected-presentation-20261013\\live-http-verification.json": "44d62bc2ccaac2bb76d8a56413d526efbd8d7794f223731136683492c81fe09f",
+  "artifacts\\selected-presentation-20261013\\scenarios.json": "356e499ab67ae8f8bc1778aba9ccdd7a90bf1c85066eb78ef1e7d3cc7debf4db",
+  "artifacts\\selected-presentation-20261013\\integration-proposee.diff": "f70d89586acbcda23e64b5878988054cc4bcdc8263a628bfddb8d0c22360a1fe"
+}

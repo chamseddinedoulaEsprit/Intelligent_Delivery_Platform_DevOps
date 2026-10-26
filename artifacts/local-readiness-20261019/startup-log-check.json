@@ -1,0 +1,18 @@
+{
+  "server.err.log": {
+    "exists": true,
+    "bytes": 1301,
+    "traceback_present": true,
+    "review": "Expected PermissionDenied from the unauthenticated GET /workspace/ probe (HTTP 403); not a startup failure."
+  },
+  "worker.err.log": {
+    "exists": true,
+    "bytes": 0,
+    "traceback_present": false
+  },
+  "delivery-worker.err.log": {
+    "exists": true,
+    "bytes": 0,
+    "traceback_present": false
+  }
+}

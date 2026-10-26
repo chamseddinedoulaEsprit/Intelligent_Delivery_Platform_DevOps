@@ -1,0 +1,5902 @@
+{
+  "annotations": 797,
+  "candidates": [
+    {
+      "log": "C#/NancyFx@Nancy/failed/375658615.log",
+      "project": "NancyFx/Nancy",
+      "sha": "c2a5254a657aa72739d571918f6d5d33b7eb324f",
+      "log_hash": "ecb802a1fb610ff4e6904eec4672e3b09ec40ad096d722a844e936172a5932f4",
+      "checkout_evidence": [
+        "c2a5254a657aa72739d571918f6d5d33b7eb324f"
+      ],
+      "chunk_start": 59396
+    },
+    {
+      "log": "C#/powershell@PowerShell/failed/535986685.log",
+      "project": "powershell/PowerShell",
+      "sha": "9d0b9d1f6b20f3db9a77c444174bd18ed1a172ee",
+      "log_hash": "b0e77839a46edb265749ea82293b0b8da08440973e55510f31b4c1538f544657",
+      "checkout_evidence": [
+        "9d0b9d1f6b20f3db9a77c444174bd18ed1a172ee"
+      ],
+      "chunk_start": 36698
+    },
+    {
+      "log": "C#/powershell@PowerShell/failed/535987243.log",
+      "project": "powershell/PowerShell",
+      "sha": "5672c4ead95b6f2d894aecb2355615e9c559aae9",
+      "log_hash": "ea93131f0bdea5714288dbafd5fa19fb69b4b7aa88d04685550f6ba1cbc4ff5a",
+      "checkout_evidence": [
+        "5672c4ead95b6f2d894aecb2355615e9c559aae9"
+      ],
+      "chunk_start": 60158
+    },
+    {
+      "log": "C#/powershell@PowerShell/failed/536509309.log",
+      "project": "powershell/PowerShell",
+      "sha": "cd9e953c54ebcf806da4f6af2b836393beca846c",
+      "log_hash": "f9796a374657413cc4e7cb645cb8abad86e6f8881e8c3dc060da3a13cbecb4de",
+      "checkout_evidence": [
+        "cd9e953c54ebcf806da4f6af2b836393beca846c"
+      ],
+      "chunk_start": 161187
+    },
+    {
+      "log": "C#/powershell@PowerShell/failed/536510132.log",
+      "project": "powershell/PowerShell",
+      "sha": "1abbbbe903ab97655e02a187226a793d632aabcf",
+      "log_hash": "1393242da53713ed981285045391ad2bc55d12474b0975a7094e1ab16197cf87",
+      "checkout_evidence": [
+        "1abbbbe903ab97655e02a187226a793d632aabcf"
+      ],
+      "chunk_start": 54184
+    },
+    {
+      "log": "C#/powershell@PowerShell/failed/547432425.log",
+      "project": "powershell/PowerShell",
+      "sha": "3e01204f18ca3405196aadaf9339ae62ac08f718",
+      "log_hash": "10680ba021d61e08ca556076aabc6e10417bf368fd2b0b973d46d1ebf06746da",
+      "checkout_evidence": [
+        "3e01204f18ca3405196aadaf9339ae62ac08f718"
+      ],
+      "chunk_start": 55669
+    },
+    {
+      "log": "C/git@git/failed/564416725.log",
+      "project": "git/git",
+      "sha": "4f099647e281d4dd69c84f3560f02c693e755bea",
+      "log_hash": "cc472e5aff49bee061f7839585341f7d57aea92c75a2ce821bfde367a5fa7c32",
+      "checkout_evidence": [
+        "4f099647e281d4dd69c84f3560f02c693e755bea"
+      ],
+      "chunk_start": 295141
+    },
+    {
+      "log": "C/git@git/failed/564815538.log",
+      "project": "git/git",
+      "sha": "201a12afbe3b0c834f6ffc2fe24d5bcf051c9df6",
+      "log_hash": "b5257f3b8707acd728f5b3ef7b6073492e4a8598a675f1b45796df3771b8f225",
+      "checkout_evidence": [
+        "201a12afbe3b0c834f6ffc2fe24d5bcf051c9df6"
+      ],
+      "chunk_start": 295141
+    },
+    {
+      "log": "C/git@git/failed/565119978.log",
+      "project": "git/git",
+      "sha": "5efadd506424c9419847e753a5e005841fb85dec",
+      "log_hash": "05ddbe0f27eee1c9704143a3f78b1ce24500329f75935f3733788b47f634ac7d",
+      "checkout_evidence": [
+        "5efadd506424c9419847e753a5e005841fb85dec"
+      ],
+      "chunk_start": 295881
+    },
+    {
+      "log": "C/git@git/failed/565692415.log",
+      "project": "git/git",
+      "sha": "58ddabced2da0a1a4b63dab74cf0d317a44f81ee",
+      "log_hash": "e358320196deb3635c7b0e780193d72fe8e4db552378131c0368760c98cbc8ba",
+      "checkout_evidence": [
+        "58ddabced2da0a1a4b63dab74cf0d317a44f81ee"
+      ],
+      "chunk_start": 295609
+    },
+    {
+      "log": "C/git@git/failed/565709337.log",
+      "project": "git/git",
+      "sha": "393a9dd0f9762c69f753a8fa0bc89c203c6b4e9e",
+      "log_hash": "190c1e303e6403c9f3d7e80c9e19fcbb5ad9d48afa78c3a27d19fd62ec88aaa0",
+      "checkout_evidence": [
+        "393a9dd0f9762c69f753a8fa0bc89c203c6b4e9e"
+      ],
+      "chunk_start": 295611
+    },
+    {
+      "log": "C/git@git/failed/566150972.log",
+      "project": "git/git",
+      "sha": "50258ccaa8f2f7760683db68d8b5f194d87671bf",
+      "log_hash": "7c85216a0956e1ff7ae1d66473070cece1f9e05accde6632d0a58fcf02e1ac4f",
+      "checkout_evidence": [
+        "50258ccaa8f2f7760683db68d8b5f194d87671bf"
+      ],
+      "chunk_start": 295612
+    },
+    {
+      "log": "C/git@git/failed/566701284.log",
+      "project": "git/git",
+      "sha": "145705dc885fb2317832c4d92f7a701ed3ea1aa5",
+      "log_hash": "315ea3b85da6746ef72c52236c1ea28dd71d01cf270ad71e6e4f0a8dc24b9ba0",
+      "checkout_evidence": [
+        "145705dc885fb2317832c4d92f7a701ed3ea1aa5"
+      ],
+      "chunk_start": 49563
+    },
+    {
+      "log": "C/php@php-src/failed/529279089.log",
+      "project": "php/php-src",
+      "sha": "40b2ffe201895438015ecdff6d7bcb04ab841a5c",
+      "log_hash": "7da92252a0701f65999e0da45c3fb2b88922840322c0597492b7339ca3f6b4ac",
+      "checkout_evidence": [
+        "40b2ffe201895438015ecdff6d7bcb04ab841a5c"
+      ],
+      "chunk_start": 1510789
+    },
+    {
+      "log": "C/php@php-src/failed/531062743.log",
+      "project": "php/php-src",
+      "sha": "330d773b3c891642c255cadc515637cfe6647459",
+      "log_hash": "75214ed4d2564eaee0f66acaeeee2bbd17c2bd5710ec8bc9c8b507b0d3225cb9",
+      "checkout_evidence": [
+        "330d773b3c891642c255cadc515637cfe6647459"
+      ],
+      "chunk_start": 1168712
+    },
+    {
+      "log": "C/php@php-src/failed/531216112.log",
+      "project": "php/php-src",
+      "sha": "cc5c51e7f0732067f105d13c6d355fcab5965c2f",
+      "log_hash": "d2b8bb393fc46f307a5ecf3c270dc1ea7e9b5a5430f70462cdc333d69e996359",
+      "checkout_evidence": [
+        "cc5c51e7f0732067f105d13c6d355fcab5965c2f"
+      ],
+      "chunk_start": 262733
+    },
+    {
+      "log": "C/php@php-src/failed/531576999.log",
+      "project": "php/php-src",
+      "sha": "f95b27c6f63eaa0d580180f34643c35f8bbc5ddd",
+      "log_hash": "b79f6f31be5f2b5a559f1fd13d600e2904d7e2545524e3f1cae6dcc542770e30",
+      "checkout_evidence": [
+        "f95b27c6f63eaa0d580180f34643c35f8bbc5ddd"
+      ],
+      "chunk_start": 262671
+    },
+    {
+      "log": "C/vim@vim/failed/555378073.log",
+      "project": "vim/vim",
+      "sha": "56a63120992cc3e1f50d654a3f8aeace40bf12ef",
+      "log_hash": "ef2d125888a72e47f3713161952643e5bbe30117185cd1b14ded00d08b6481f0",
+      "checkout_evidence": [
+        "56a63120992cc3e1f50d654a3f8aeace40bf12ef"
+      ],
+      "chunk_start": 394157
+    },
+    {
+      "log": "C/vim@vim/failed/555392625.log",
+      "project": "vim/vim",
+      "sha": "d84b2c3d88b08722dd4f686256a22c26788ea122",
+      "log_hash": "c8ca4eadeb197ce2e54838e0f7c433aa0193a81d32e523fd8bca9139af68b648",
+      "checkout_evidence": [
+        "d84b2c3d88b08722dd4f686256a22c26788ea122"
+      ],
+      "chunk_start": 392546
+    },
+    {
+      "log": "C/vim@vim/failed/555423918.log",
+      "project": "vim/vim",
+      "sha": "3f3e954d9676e374f222a18786c78e50af5041cb",
+      "log_hash": "134074d38e8aa68246450a505f7f21357a798d947ea3cf967e150e367aff0178",
+      "checkout_evidence": [
+        "3f3e954d9676e374f222a18786c78e50af5041cb"
+      ],
+      "chunk_start": 392848
+    },
+    {
+      "log": "CSS/google@material-design-icons/failed/92806560.log",
+      "project": "google/material-design-icons",
+      "sha": "de79291f702ad40774f3a91a11d378d4505d7e39",
+      "log_hash": "d4bdad7c942c92a50377e0691569791717313e42a3aaf4d9714a8b8dd1f20630",
+      "checkout_evidence": [
+        "de79291f702ad40774f3a91a11d378d4505d7e39"
+      ],
+      "chunk_start": 18821
+    },
+    {
+      "log": "CSS/google@material-design-icons/failed/92807014.log",
+      "project": "google/material-design-icons",
+      "sha": "153d128b46de8a56cae3110d5c96eefc31946882",
+      "log_hash": "8c8b09a47efd8f76171d6ff03a707485838877eb32adc2bf73e668e8e249b448",
+      "checkout_evidence": [
+        "153d128b46de8a56cae3110d5c96eefc31946882"
+      ],
+      "chunk_start": 21802
+    },
+    {
+      "log": "CSS/google@material-design-icons/failed/92809009.log",
+      "project": "google/material-design-icons",
+      "sha": "07c59185a9dbb1713e9fc3363347c5d87a55b45c",
+      "log_hash": "c48eb8354301b075f7513b1823bf3bd421a0f7685e9accc77abd60a07bc5dd3e",
+      "checkout_evidence": [
+        "07c59185a9dbb1713e9fc3363347c5d87a55b45c"
+      ],
+      "chunk_start": 18742
+    },
+    {
+      "log": "CSS/google@material-design-icons/failed/92809205.log",
+      "project": "google/material-design-icons",
+      "sha": "07c59185a9dbb1713e9fc3363347c5d87a55b45c",
+      "log_hash": "95057ef9412fb6cbabaea05020032f4f7223d29f32b29c50489410ee77cfe6b7",
+      "checkout_evidence": [
+        "07c59185a9dbb1713e9fc3363347c5d87a55b45c"
+      ],
+      "chunk_start": 22036
+    },
+    {
+      "log": "CSS/google@material-design-icons/failed/92810143.log",
+      "project": "google/material-design-icons",
+      "sha": "8a8e4c251b4c3e4d91bceb0ed265d8a1e86db2aa",
+      "log_hash": "21cdb2df98ee1463599fee51f819a00400fd43b120a475455a6eb60cb86f91b5",
+      "checkout_evidence": [
+        "8a8e4c251b4c3e4d91bceb0ed265d8a1e86db2aa"
+      ],
+      "chunk_start": 18872
+    },
+    {
+      "log": "CSS/google@material-design-icons/failed/96448414.log",
+      "project": "google/material-design-icons",
+      "sha": "544e3bf63ca05927ff16750a41f868ea2789e743",
+      "log_hash": "4d733f5b5ec5f3fe35bff435c3d1a90b08e19c89d1d15af97dbb75909f7a52d7",
+      "checkout_evidence": [
+        "544e3bf63ca05927ff16750a41f868ea2789e743"
+      ],
+      "chunk_start": 18927
+    },
+    {
+      "log": "CSS/google@material-design-icons/failed/99516227.log",
+      "project": "google/material-design-icons",
+      "sha": "92ef56832e6c4e93da15ec64b2da163ca8af37ac",
+      "log_hash": "1aa9cb2492908dc0a029b67c3bed7830ba37a554d431cec7ffb052be5058b8a1",
+      "checkout_evidence": [
+        "92ef56832e6c4e93da15ec64b2da163ca8af37ac"
+      ],
+      "chunk_start": 20535
+    },
+    {
+      "log": "CSS/jgthms@bulma/failed/534214736.log",
+      "project": "jgthms/bulma",
+      "sha": "f74b0781c7b5c3aa07fbddc8784603b29585e78e",
+      "log_hash": "0c2d75d08cd9a0da4eb74ed7e8debf4a1a73f9a97bd1545b3010ade00e57b9e5",
+      "checkout_evidence": [
+        "f74b0781c7b5c3aa07fbddc8784603b29585e78e"
+      ],
+      "chunk_start": 35743
+    },
+    {
+      "log": "CSS/twbs@bootstrap/failed/565973566.log",
+      "project": "twbs/bootstrap",
+      "sha": "1ea0504319fe592e64a1bec2338902cf7c068fd0",
+      "log_hash": "18617916c89ecada794c2a3639a6795c768d121dc517237a245a0b063a4e48f2",
+      "checkout_evidence": [
+        "1ea0504319fe592e64a1bec2338902cf7c068fd0"
+      ],
+      "chunk_start": 21803
+    },
+    {
+      "log": "CSS/twbs@bootstrap/failed/566522647.log",
+      "project": "twbs/bootstrap",
+      "sha": "ff5713802d3d87229854fc32114e5c1b6bb081a4",
+      "log_hash": "8340d04a5d4796286e4a4058bb340341344d360c047dc45047d553a9436a98f3",
+      "checkout_evidence": [
+        "ff5713802d3d87229854fc32114e5c1b6bb081a4"
+      ],
+      "chunk_start": 20697
+    },
+    {
+      "log": "CSS/twbs@bootstrap/failed/566876747.log",
+      "project": "twbs/bootstrap",
+      "sha": "6f732b8857de69e6da49ea436bd7d196fed04722",
+      "log_hash": "329992a69fe874f1ea350e41226f46cf102d34bb1e6a2a6d5c3b202892bbc23e",
+      "checkout_evidence": [
+        "6f732b8857de69e6da49ea436bd7d196fed04722"
+      ],
+      "chunk_start": 20699
+    },
+    {
+      "log": "CSS/twbs@bootstrap/failed/567309401.log",
+      "project": "twbs/bootstrap",
+      "sha": "02bc181bdc1085de6f6ec41eefb0ddd1424cdfac",
+      "log_hash": "0cf44f0e36152a0c582b42805cab9a661510ee11bcf1b9a2dc39eaa815170bce",
+      "checkout_evidence": [
+        "02bc181bdc1085de6f6ec41eefb0ddd1424cdfac"
+      ],
+      "chunk_start": 12063
+    },
+    {
+      "log": "Clojure/LightTable@LightTable/failed/557182503.log",
+      "project": "LightTable/LightTable",
+      "sha": "b5fa40a609f9883b6d5197967866a1f496dfa00a",
+      "log_hash": "be52c35c1bf67079cde9c6107e7772a06ca04d54fe874d79b60f36a9d383523d",
+      "checkout_evidence": [
+        "b5fa40a609f9883b6d5197967866a1f496dfa00a"
+      ],
+      "chunk_start": 22906
+    },
+    {
+      "log": "Clojure/LightTable@LightTable/failed/557187552.log",
+      "project": "LightTable/LightTable",
+      "sha": "82072c3dba66946b69e6aa8a9396f579b2cd3225",
+      "log_hash": "1d72c50897c63669f7190342739bdcde565e91c667f9d2f6ccd6bf969cc422af",
+      "checkout_evidence": [
+        "82072c3dba66946b69e6aa8a9396f579b2cd3225"
+      ],
+      "chunk_start": 22905
+    },
+    {
+      "log": "Clojure/LightTable@LightTable/failed/557191599.log",
+      "project": "LightTable/LightTable",
+      "sha": "369127efc1d0546985e6e342f8005c2ad388e84e",
+      "log_hash": "873444787580f6282a19d2fcf474d42cd449ce8753efeb215633214b1e793521",
+      "checkout_evidence": [
+        "369127efc1d0546985e6e342f8005c2ad388e84e"
+      ],
+      "chunk_start": 23218
+    },
+    {
+      "log": "Clojure/LightTable@LightTable/failed/557192585.log",
+      "project": "LightTable/LightTable",
+      "sha": "23af9470aa120e166e4bf6ea10cef1b4178490db",
+      "log_hash": "aa526fbfee750f897464c6558f69230419fc1432b0b32d4fc58c24c715c3cf56",
+      "checkout_evidence": [
+        "23af9470aa120e166e4bf6ea10cef1b4178490db"
+      ],
+      "chunk_start": 23218
+    },
+    {
+      "log": "Clojure/LightTable@LightTable/failed/557196001.log",
+      "project": "LightTable/LightTable",
+      "sha": "7afd6b2c8fad7b975a89ec082094a966893ea6b9",
+      "log_hash": "079511363cf0639eaaba28e41a955c32510c1ba7f1ce435aa718debeb4f98fc6",
+      "checkout_evidence": [
+        "7afd6b2c8fad7b975a89ec082094a966893ea6b9"
+      ],
+      "chunk_start": 23230
+    },
+    {
+      "log": "Clojure/technomancy@leiningen/failed/239339113.log",
+      "project": "technomancy/leiningen",
+      "sha": "63305fcccdd5535e884f046c16f1a5c284b7146f",
+      "log_hash": "301153e87d30a887d9ef66a2662d800cc08e4fba42dec7e2298bbc9c33e63774",
+      "checkout_evidence": [
+        "63305fcccdd5535e884f046c16f1a5c284b7146f"
+      ],
+      "chunk_start": 36709
+    },
+    {
+      "log": "Clojure/technomancy@leiningen/failed/239432824.log",
+      "project": "technomancy/leiningen",
+      "sha": "e1d27074e5d85d2bb7ae83719442e14ac4331396",
+      "log_hash": "bb5bc4ed3c6b2244e242f6805a5e6132e095578df842ebf4232742a9ebb88092",
+      "checkout_evidence": [
+        "e1d27074e5d85d2bb7ae83719442e14ac4331396"
+      ],
+      "chunk_start": 16371
+    },
+    {
+      "log": "Clojure/technomancy@leiningen/failed/240096317.log",
+      "project": "technomancy/leiningen",
+      "sha": "ed22c494894803a9ee8f4117f82c526a16b3448f",
+      "log_hash": "5197902bd99c1d7dce60d34df0fae20fdc51746bb3cbf08a8ad3692b89812b68",
+      "checkout_evidence": [
+        "ed22c494894803a9ee8f4117f82c526a16b3448f"
+      ],
+      "chunk_start": 16410
+    },
+    {
+      "log": "Clojure/technomancy@leiningen/failed/243016828.log",
+      "project": "technomancy/leiningen",
+      "sha": "52980074e8476725c97c5bea4e7f1c59c78ce147",
+      "log_hash": "0c7f8579f75ff6cd2bd2106c2378e88225653e660d65c65b06dc344e48e983ab",
+      "checkout_evidence": [
+        "52980074e8476725c97c5bea4e7f1c59c78ce147"
+      ],
+      "chunk_start": 16480
+    },
+    {
+      "log": "Clojure/technomancy@leiningen/failed/243309632.log",
+      "project": "technomancy/leiningen",
+      "sha": "afd3dee22aecf3e853409931e0557cad6be35ada",
+      "log_hash": "e6d1f5b3ee312f9272784d572a63c1e978bc600ea4333feacaf582a6aee9777f",
+      "checkout_evidence": [
+        "afd3dee22aecf3e853409931e0557cad6be35ada"
+      ],
+      "chunk_start": 16411
+    },
+    {
+      "log": "CoffeeScript/Atom@atom/failed/529072794.log",
+      "project": "Atom/atom",
+      "sha": "5169fc1f9e09179619bf0b65a4336eb5cb149ca9",
+      "log_hash": "69c21addb09fbabfd160f6fce13c3e6074f3f292380c8317dcbee30e659ae2eb",
+      "checkout_evidence": [
+        "5169fc1f9e09179619bf0b65a4336eb5cb149ca9"
+      ],
+      "chunk_start": 373297
+    },
+    {
+      "log": "CoffeeScript/Atom@atom/failed/544693739.log",
+      "project": "Atom/atom",
+      "sha": "6c83a23a26e0328cff593fbfb76b78677f8d2bf6",
+      "log_hash": "c563c107c7fd81f15e751a8ca04d3b60bd8e4dd7dc0f559adcd2cc5b992e851b",
+      "checkout_evidence": [
+        "6c83a23a26e0328cff593fbfb76b78677f8d2bf6"
+      ],
+      "chunk_start": 77971
+    },
+    {
+      "log": "CoffeeScript/Atom@atom/failed/544815664.log",
+      "project": "Atom/atom",
+      "sha": "22c578e8244cf62745271c56ae5918f4ca40e1fe",
+      "log_hash": "10c778579732e17e2c48026bc94a7e170735059efde1fe5f0bfffecadc61a536",
+      "checkout_evidence": [
+        "22c578e8244cf62745271c56ae5918f4ca40e1fe"
+      ],
+      "chunk_start": 77539
+    },
+    {
+      "log": "CoffeeScript/Atom@atom/failed/544909524.log",
+      "project": "Atom/atom",
+      "sha": "39b3e46ec300f8b0c3bf3f04cb17a2dfb111c40a",
+      "log_hash": "d37aca29178261674a0101a092b12c5ce147b41816e7178ac979b05b7cd37d65",
+      "checkout_evidence": [
+        "39b3e46ec300f8b0c3bf3f04cb17a2dfb111c40a"
+      ],
+      "chunk_start": 77543
+    },
+    {
+      "log": "CoffeeScript/Atom@atom/failed/544911466.log",
+      "project": "Atom/atom",
+      "sha": "1887be970a3551868d6fad4ce5e3e5be1f290e1d",
+      "log_hash": "711e6b30ee9a1d5d5a91c4711f795c61372d1cff17b006b0d9632d664c8882df",
+      "checkout_evidence": [
+        "1887be970a3551868d6fad4ce5e3e5be1f290e1d"
+      ],
+      "chunk_start": 75766
+    },
+    {
+      "log": "CoffeeScript/Atom@atom/failed/544911934.log",
+      "project": "Atom/atom",
+      "sha": "adfd5d782b204be5724b3b168bdc263a243141dc",
+      "log_hash": "b48e46ccfb3a9e86e483beb691fc7381dec555111d6149010f562c876a24f003",
+      "checkout_evidence": [
+        "adfd5d782b204be5724b3b168bdc263a243141dc"
+      ],
+      "chunk_start": 77837
+    },
+    {
+      "log": "CoffeeScript/Atom@atom/failed/544955015.log",
+      "project": "Atom/atom",
+      "sha": "0bb7978387d23b8d22aa0d37c1d187f0ebb04a8e",
+      "log_hash": "fc266315de0006cb6f4392e37d4798bb748c11beff619d14e6e40af0180d54bb",
+      "checkout_evidence": [
+        "0bb7978387d23b8d22aa0d37c1d187f0ebb04a8e"
+      ],
+      "chunk_start": 40577
+    },
+    {
+      "log": "CoffeeScript/Atom@atom/failed/544967051.log",
+      "project": "Atom/atom",
+      "sha": "1b9c04b81ad3a46df07b96a35b6bfa1f4928df56",
+      "log_hash": "94e32bf1f9689f023af2a0646e3940a79355fe6ce698d6d39e9cddce79326f16",
+      "checkout_evidence": [
+        "1b9c04b81ad3a46df07b96a35b6bfa1f4928df56"
+      ],
+      "chunk_start": 40578
+    },
+    {
+      "log": "CoffeeScript/Atom@atom/failed/544967184.log",
+      "project": "Atom/atom",
+      "sha": "1eeb07e276ed45aa56181cddca9fba4ce80618c8",
+      "log_hash": "8ea87215f035838e68569b68e299f8068aa482b65e890ed980f4ccbd3d9581c5",
+      "checkout_evidence": [
+        "1eeb07e276ed45aa56181cddca9fba4ce80618c8"
+      ],
+      "chunk_start": 40577
+    },
+    {
+      "log": "CoffeeScript/Atom@atom/failed/544975039.log",
+      "project": "Atom/atom",
+      "sha": "86de0a5e8575ac0ffb97542bd135e3c3cf24dc65",
+      "log_hash": "caf4ac806635749968b98046ef6f2d7d222cb3d7200a124c604d61236ed828be",
+      "checkout_evidence": [
+        "86de0a5e8575ac0ffb97542bd135e3c3cf24dc65"
+      ],
+      "chunk_start": 40577
+    },
+    {
+      "log": "Elixir/elixir-lang@elixir/failed/574602754.log",
+      "project": "elixir-lang/elixir",
+      "sha": "6856e890295a046a81871c00b6f19bf99ed969e9",
+      "log_hash": "f287e2507d0310e70d040c6944583eb2dbe4116bfbe99c17928bb0c9feb1dcab",
+      "checkout_evidence": [
+        "6856e890295a046a81871c00b6f19bf99ed969e9"
+      ],
+      "chunk_start": 26011
+    },
+    {
+      "log": "Erlang/erlang@otp/failed/550114180.log",
+      "project": "erlang/otp",
+      "sha": "09abac433a59f0644316a54f61ade7132db673d1",
+      "log_hash": "615c12e0af8bfb2335d1cf4989a1461ed2c71ce048c3a3dc249c1470ccb1554a",
+      "checkout_evidence": [
+        "09abac433a59f0644316a54f61ade7132db673d1"
+      ],
+      "chunk_start": 148661
+    },
+    {
+      "log": "Erlang/erlang@otp/failed/551677118.log",
+      "project": "erlang/otp",
+      "sha": "42ab20bfe6cfaf7e08b97ba0fbfffa86da6dc821",
+      "log_hash": "6c827e889bec6349566aeae8646f2d826415497362c5c5a73d9df59d25c1b098",
+      "checkout_evidence": [
+        "42ab20bfe6cfaf7e08b97ba0fbfffa86da6dc821"
+      ],
+      "chunk_start": 171088
+    },
+    {
+      "log": "Erlang/processone@ejabberd/failed/554568247.log",
+      "project": "processone/ejabberd",
+      "sha": "b3caade0a015e99657b5eedfef80a32710a4e31b",
+      "log_hash": "36f081d9afcd9ad113dcc35fee62286bbe0adf7cf558bb010a070d602f5fda26",
+      "checkout_evidence": [
+        "b3caade0a015e99657b5eedfef80a32710a4e31b"
+      ],
+      "chunk_start": 146501
+    },
+    {
+      "log": "Erlang/processone@ejabberd/failed/556990927.log",
+      "project": "processone/ejabberd",
+      "sha": "d1b5844d64015f6c224beceb68f9a6cfbf462034",
+      "log_hash": "a3df0d499ddb1f3b90020b6a0464deafffbcc8d994a89cf1a806a0ff2797b899",
+      "checkout_evidence": [
+        "d1b5844d64015f6c224beceb68f9a6cfbf462034"
+      ],
+      "chunk_start": 204878
+    },
+    {
+      "log": "Erlang/processone@ejabberd/failed/557756393.log",
+      "project": "processone/ejabberd",
+      "sha": "53dacb382590ec9fc350c18754c04aa822bbaadf",
+      "log_hash": "58ee8c6deac1113bb1efb639abced1158908bfe071ece21f99178cd91f02190c",
+      "checkout_evidence": [
+        "53dacb382590ec9fc350c18754c04aa822bbaadf"
+      ],
+      "chunk_start": 784885
+    },
+    {
+      "log": "Erlang/processone@ejabberd/failed/558529443.log",
+      "project": "processone/ejabberd",
+      "sha": "cd36bb6eda74f319b2115fcbbf5551ba7b20fe90",
+      "log_hash": "64373fc688461586ffbc5cdaef89beaa1511bd89f780e44476959c293e843c4d",
+      "checkout_evidence": [
+        "cd36bb6eda74f319b2115fcbbf5551ba7b20fe90"
+      ],
+      "chunk_start": 177314
+    },
+    {
+      "log": "Erlang/processone@ejabberd/failed/566947386.log",
+      "project": "processone/ejabberd",
+      "sha": "b50e7161eef2ee7213fb07b8430bf4f7783fe3fc",
+      "log_hash": "b0a774e1dcc48603ba2af938fb8644222f2a5f029e317ac645d28423b0491a81",
+      "checkout_evidence": [
+        "b50e7161eef2ee7213fb07b8430bf4f7783fe3fc"
+      ],
+      "chunk_start": 760829
+    },
+    {
+      "log": "Erlang/processone@ejabberd/failed/570754006.log",
+      "project": "processone/ejabberd",
+      "sha": "8f8f53a595609aea6886533fcd81a05bb1bbcdf7",
+      "log_hash": "001155f40a011361817c2ec150e29a15570a934f3de4d0e6f822bcfe193a01a0",
+      "checkout_evidence": [
+        "8f8f53a595609aea6886533fcd81a05bb1bbcdf7"
+      ],
+      "chunk_start": 762992
+    },
+    {
+      "log": "Erlang/rabbitmq@rabbitmq-server/failed/571552147.log",
+      "project": "rabbitmq/rabbitmq-server",
+      "sha": "5dad9a1b9e47c9dcf45032910ab81281046716be",
+      "log_hash": "0f6979590ceb9e7f08f970fadcc586a6845bc3d3f7dd91a5e131e18d2fc394ae",
+      "checkout_evidence": [
+        "5dad9a1b9e47c9dcf45032910ab81281046716be"
+      ],
+      "chunk_start": 80697
+    },
+    {
+      "log": "Erlang/rabbitmq@rabbitmq-server/failed/572773115.log",
+      "project": "rabbitmq/rabbitmq-server",
+      "sha": "3c3600160d27a770dd1b3e269a5f30800ee4ef99",
+      "log_hash": "8d55207d313ef62138d5a76d6e0f556d006c015a5f745afd1ab74cd6f7e2457a",
+      "checkout_evidence": [
+        "3c3600160d27a770dd1b3e269a5f30800ee4ef99"
+      ],
+      "chunk_start": 75317
+    },
+    {
+      "log": "Erlang/rabbitmq@rabbitmq-server/failed/572967302.log",
+      "project": "rabbitmq/rabbitmq-server",
+      "sha": "5a8d5233703b2c5503df9ebcb6d3e54bf97dd952",
+      "log_hash": "d9dcebe00a56dbb860edabc1be03f024e8c15d806aa6ed469929c5e7dc92a2e9",
+      "checkout_evidence": [
+        "5a8d5233703b2c5503df9ebcb6d3e54bf97dd952"
+      ],
+      "chunk_start": 74970
+    },
+    {
+      "log": "Erlang/rabbitmq@rabbitmq-server/failed/572968583.log",
+      "project": "rabbitmq/rabbitmq-server",
+      "sha": "2a891a0fc5ed942fc38aa7101636ed1e73a8cc67",
+      "log_hash": "e81a075afce276e2c0855d1fb602b8f3d5e8534cfb1ff0eea93989594f58ae7c",
+      "checkout_evidence": [
+        "2a891a0fc5ed942fc38aa7101636ed1e73a8cc67"
+      ],
+      "chunk_start": 75127
+    },
+    {
+      "log": "Go/ethereum@go-ethereum/failed/566352197.log",
+      "project": "ethereum/go-ethereum",
+      "sha": "e46a01d56c190badd6b71a4fba6c886fcee1059b",
+      "log_hash": "fed48a2efb47248127e107d2101d41c4405a9d42cb8a882ebd5151000212e833",
+      "checkout_evidence": [
+        "e46a01d56c190badd6b71a4fba6c886fcee1059b"
+      ],
+      "chunk_start": 70388
+    },
+    {
+      "log": "Go/ethereum@go-ethereum/failed/566644156.log",
+      "project": "ethereum/go-ethereum",
+      "sha": "e46a01d56c190badd6b71a4fba6c886fcee1059b",
+      "log_hash": "3d832dcab6abb2ac9d63d2bc6fab7a195f193a5812e4482557f692cddd550fac",
+      "checkout_evidence": [
+        "e46a01d56c190badd6b71a4fba6c886fcee1059b"
+      ],
+      "chunk_start": 43158
+    },
+    {
+      "log": "Go/ethereum@go-ethereum/failed/566824752.log",
+      "project": "ethereum/go-ethereum",
+      "sha": "947f5f2b152e18dfab2bec72c99ef76e1d851764",
+      "log_hash": "0e20fce8a96b08d6a8771413e4b682f8a6b509b767d0bf08befb9442c1dd067d",
+      "checkout_evidence": [
+        "947f5f2b152e18dfab2bec72c99ef76e1d851764"
+      ],
+      "chunk_start": 68235
+    },
+    {
+      "log": "Go/ethereum@go-ethereum/failed/567288450.log",
+      "project": "ethereum/go-ethereum",
+      "sha": "a7de796840eeb267e298bcc98cdaa3a538234bef",
+      "log_hash": "7c9e7eb88c6791a01e96e816fa8bd0a24eb48095aa4629fe3583bb615770562f",
+      "checkout_evidence": [
+        "a7de796840eeb267e298bcc98cdaa3a538234bef"
+      ],
+      "chunk_start": 68560
+    },
+    {
+      "log": "HTML/google@web-starter-kit/failed/348091008.log",
+      "project": "google/web-starter-kit",
+      "sha": "06b491cc5acef64597ca5c9c3506711da9215dbf",
+      "log_hash": "45aae6e846f9a7e22bd7c7ae330f00699a5b6707d7ffb8e64da6809f233251b9",
+      "checkout_evidence": [
+        "06b491cc5acef64597ca5c9c3506711da9215dbf"
+      ],
+      "chunk_start": 101620
+    },
+    {
+      "log": "HTML/google@web-starter-kit/failed/348092162.log",
+      "project": "google/web-starter-kit",
+      "sha": "05945f5988eaeea8fb66b99b7542780cc37d7d27",
+      "log_hash": "1400e1050e655d1d976418c67cfaf34db774a762e8cafa2263116be52cbe9647",
+      "checkout_evidence": [
+        "05945f5988eaeea8fb66b99b7542780cc37d7d27"
+      ],
+      "chunk_start": 101511
+    },
+    {
+      "log": "HTML/google@web-starter-kit/failed/348293982.log",
+      "project": "google/web-starter-kit",
+      "sha": "2d1f48326c8c9d18ee9150ba09c63c45b1aaafd1",
+      "log_hash": "7779f83855c7f654104b3201362bff9cb3a877428f8b99150eb68393fafa9530",
+      "checkout_evidence": [
+        "2d1f48326c8c9d18ee9150ba09c63c45b1aaafd1"
+      ],
+      "chunk_start": 106365
+    },
+    {
+      "log": "Haskell/jgm@pandoc/failed/479981799.log",
+      "project": "jgm/pandoc",
+      "sha": "9fc85b584fb178ea8d77d7b5a0f9b94d340c6b1a",
+      "log_hash": "91e6d00598e5c8c46747308baf5fd0b73e98ec3cb7a96ebaafbcc12394811ea1",
+      "checkout_evidence": [
+        "9fc85b584fb178ea8d77d7b5a0f9b94d340c6b1a"
+      ],
+      "chunk_start": 113110
+    },
+    {
+      "log": "Haskell/jgm@pandoc/failed/479984913.log",
+      "project": "jgm/pandoc",
+      "sha": "62c51161442ed26ac9f9c780da2c34281deae971",
+      "log_hash": "1d776c2027cac71a75a50b8d30ce97539cb4f51839dd19db3fd0f6b4bebd30bd",
+      "checkout_evidence": [
+        "62c51161442ed26ac9f9c780da2c34281deae971"
+      ],
+      "chunk_start": 112089
+    },
+    {
+      "log": "Haskell/jgm@pandoc/failed/480080048.log",
+      "project": "jgm/pandoc",
+      "sha": "c37ec44f4872cba6e37c9f3ffd520cf1a78ae415",
+      "log_hash": "3c5115cdb2cb8fcd80029839e04472f99cbe6eb4ba471349e82afa5b6c767d61",
+      "checkout_evidence": [
+        "c37ec44f4872cba6e37c9f3ffd520cf1a78ae415"
+      ],
+      "chunk_start": 115922
+    },
+    {
+      "log": "Haskell/jgm@pandoc/failed/480334631.log",
+      "project": "jgm/pandoc",
+      "sha": "02a21117fb6c24767346100022727e0c5751ad8d",
+      "log_hash": "d949225fca93d74e8b9aac00470584326d2af91a7821dcd0b9cbe4c2fc1740c2",
+      "checkout_evidence": [
+        "02a21117fb6c24767346100022727e0c5751ad8d"
+      ],
+      "chunk_start": 212231
+    },
+    {
+      "log": "Haskell/jgm@pandoc/failed/483247329.log",
+      "project": "jgm/pandoc",
+      "sha": "395ea03069167568f8fccb018c794bd43a787b94",
+      "log_hash": "6eda76eadc1a6fb0d1e1e09687f3d3ba8bb11afd254ffe37ebd9325987a837bf",
+      "checkout_evidence": [
+        "395ea03069167568f8fccb018c794bd43a787b94"
+      ],
+      "chunk_start": 116651
+    },
+    {
+      "log": "Haskell/koalaman@shellcheck/failed/469308814.log",
+      "project": "koalaman/shellcheck",
+      "sha": "ecd61bfc6835c9a3d83a058cd8becb93e41c2a5d",
+      "log_hash": "7c17e62ed097dd36bd32ec841b88d0bb6da72932dbeda245e840792232260661",
+      "checkout_evidence": [
+        "ecd61bfc6835c9a3d83a058cd8becb93e41c2a5d"
+      ],
+      "chunk_start": 141880
+    },
+    {
+      "log": "Haskell/koalaman@shellcheck/failed/501296412.log",
+      "project": "koalaman/shellcheck",
+      "sha": "581bcc3907ab98e919a7dd60566810a928c46b95",
+      "log_hash": "2963207bbbd60400c95d65985b39d927d868ada2ba048749f147aa7c60f291dc",
+      "checkout_evidence": [
+        "581bcc3907ab98e919a7dd60566810a928c46b95"
+      ],
+      "chunk_start": 123936
+    },
+    {
+      "log": "Haskell/koalaman@shellcheck/failed/501296929.log",
+      "project": "koalaman/shellcheck",
+      "sha": "4dfb3fce9c11f718f54f8908490cf8ee1290dd94",
+      "log_hash": "a460325d79652680e786132915d70b56ea3ba19580850655856b2d3e5d55dd2d",
+      "checkout_evidence": [
+        "4dfb3fce9c11f718f54f8908490cf8ee1290dd94"
+      ],
+      "chunk_start": 123831
+    },
+    {
+      "log": "Haskell/koalaman@shellcheck/failed/540436118.log",
+      "project": "koalaman/shellcheck",
+      "sha": "9f0ef5983afddabc2bf5c5f62b11471e651224fc",
+      "log_hash": "2197a85bf6f4c0f5f5ca15592be5e151fd5dcf148bdd9755aa6a2cf564887b3c",
+      "checkout_evidence": [
+        "9f0ef5983afddabc2bf5c5f62b11471e651224fc"
+      ],
+      "chunk_start": 119196
+    },
+    {
+      "log": "Haskell/koalaman@shellcheck/failed/553130518.log",
+      "project": "koalaman/shellcheck",
+      "sha": "9e6b07dbba46a66c22e8460c8c37ae2624b8252b",
+      "log_hash": "7c24fb948ab5853258c26bd31858ab325b28e38a525591198aa78e58ab43cdf3",
+      "checkout_evidence": [
+        "9e6b07dbba46a66c22e8460c8c37ae2624b8252b"
+      ],
+      "chunk_start": 153323
+    },
+    {
+      "log": "Haskell/koalaman@shellcheck/failed/563353767.log",
+      "project": "koalaman/shellcheck",
+      "sha": "e7807f0247e2c9eb019c4946d10c7e1cc7bde555",
+      "log_hash": "4ad5b758177b0951f5053661136e22541453e0861f87bd5cdd3aaa32e31d7f3a",
+      "checkout_evidence": [
+        "e7807f0247e2c9eb019c4946d10c7e1cc7bde555"
+      ],
+      "chunk_start": 54624
+    },
+    {
+      "log": "Haskell/koalaman@shellcheck/failed/563381753.log",
+      "project": "koalaman/shellcheck",
+      "sha": "0eaef95db85a0a47733c52e677eab8576d98adaa",
+      "log_hash": "1d126d60a0939cbc426497dbdd16ab94e0eda3123b5d2ff4e9cd539ac49c7903",
+      "checkout_evidence": [
+        "0eaef95db85a0a47733c52e677eab8576d98adaa"
+      ],
+      "chunk_start": 14826
+    },
+    {
+      "log": "Haskell/purescript@purescript/failed/549434310.log",
+      "project": "purescript/purescript",
+      "sha": "39c067c340720c9b2ff09856047eef53c6c8304d",
+      "log_hash": "50f10401402674a713abf9c12c3bfed8b38857796ff654018168d50c53937f46",
+      "checkout_evidence": [
+        "39c067c340720c9b2ff09856047eef53c6c8304d"
+      ],
+      "chunk_start": 249608
+    },
+    {
+      "log": "Haskell/purescript@purescript/failed/549447715.log",
+      "project": "purescript/purescript",
+      "sha": "b210a1cb901962122114621b490de2bb171d2c6d",
+      "log_hash": "d239c102fe5830c7941e8ed9e3da206e2c9815aee88572a0fd69aa009e1315f9",
+      "checkout_evidence": [
+        "b210a1cb901962122114621b490de2bb171d2c6d"
+      ],
+      "chunk_start": 212601
+    },
+    {
+      "log": "Haskell/purescript@purescript/failed/551305362.log",
+      "project": "purescript/purescript",
+      "sha": "8a4c049add5ff2c00a9ed6733f6bb5ab0af63b70",
+      "log_hash": "c1495b741bcba1db331f5acd075a3e8378983d3e8b2d68bf84c3e69fa15343d1",
+      "checkout_evidence": [
+        "8a4c049add5ff2c00a9ed6733f6bb5ab0af63b70"
+      ],
+      "chunk_start": 621074
+    },
+    {
+      "log": "Java/ReactiveX@RxJava/failed/561008032.log",
+      "project": "ReactiveX/RxJava",
+      "sha": "e4eee64bf7b1e78a75b712130bdec12f340bb443",
+      "log_hash": "7222e542dc0851df8b3b4a0e469c6f1c75f51f7f1ee5e623247a412a6da54271",
+      "checkout_evidence": [
+        "e4eee64bf7b1e78a75b712130bdec12f340bb443"
+      ],
+      "chunk_start": 21244
+    },
+    {
+      "log": "Java/iluwatar@java-design-patterns/failed/565304449.log",
+      "project": "iluwatar/java-design-patterns",
+      "sha": "7b8b94b871f274cd413953a616922537597de6f1",
+      "log_hash": "70d2e559a48c3560ca54025bb2269cbb84114afd2eb3c53a76653e2e1d4107cd",
+      "checkout_evidence": [
+        "7b8b94b871f274cd413953a616922537597de6f1"
+      ],
+      "chunk_start": 33810
+    },
+    {
+      "log": "Java/iluwatar@java-design-patterns/failed/565659321.log",
+      "project": "iluwatar/java-design-patterns",
+      "sha": "5e3abf0d6a335f499966bf737b808b8d4ebaaabb",
+      "log_hash": "57bf53b9b68c4ab8fce88fb73486247bf1ba5cc7c94515c75ce0f7e26fe375a1",
+      "checkout_evidence": [
+        "5e3abf0d6a335f499966bf737b808b8d4ebaaabb"
+      ],
+      "chunk_start": 33474
+    },
+    {
+      "log": "Java/square@retrofit/failed/403602199.log",
+      "project": "square/retrofit",
+      "sha": "450464cec1dd200108fa39e578b1eca53090dbc4",
+      "log_hash": "1af973bc182ba7075c5eeb5b88e39404c66d9c9651af222cff437c1c8ae49608",
+      "checkout_evidence": [
+        "450464cec1dd200108fa39e578b1eca53090dbc4"
+      ],
+      "chunk_start": 110081
+    },
+    {
+      "log": "JavaScript/FreeCodeCamp@freecodecamp/failed/566340191.log",
+      "project": "FreeCodeCamp/freecodecamp",
+      "sha": "53b40a413a70881add3d8e25612bb2e79d0d5274",
+      "log_hash": "6336dd4dbb5b1509fa329b62a1779e4a18f25c8cd74ed1cc78903c2b7cf2904b",
+      "checkout_evidence": [
+        "53b40a413a70881add3d8e25612bb2e79d0d5274"
+      ],
+      "chunk_start": 306331
+    },
+    {
+      "log": "JavaScript/FreeCodeCamp@freecodecamp/failed/566116668.log",
+      "project": "FreeCodeCamp/freecodecamp",
+      "sha": "151bef7036279fa06ad7687f17a1e8a22e4d309d",
+      "log_hash": "c64648af6eac9001ff57158ce6bd3631d3ce518fec078947fddb88f8723db36a",
+      "checkout_evidence": [
+        "151bef7036279fa06ad7687f17a1e8a22e4d309d"
+      ],
+      "chunk_start": 306220
+    },
+    {
+      "log": "Lisp/emacs-tw@awesome-emacs/failed/537024011.log",
+      "project": "emacs-tw/awesome-emacs",
+      "sha": "4f1540c2b10b41f4ce22292fab6367ea3e5fbb47",
+      "log_hash": "8f797fe33214521a5c367fbf2085acd6a3331fc43f98ba26f8900cd12db92e5b",
+      "checkout_evidence": [
+        "4f1540c2b10b41f4ce22292fab6367ea3e5fbb47"
+      ],
+      "chunk_start": 62314
+    },
+    {
+      "log": "Lisp/emacs-tw@awesome-emacs/failed/543405275.log",
+      "project": "emacs-tw/awesome-emacs",
+      "sha": "9a8f047e820d94470f81e99036b60eda43b6280f",
+      "log_hash": "801f523664a3b20918fe5be7e6e66ba4ddb498a025985fe684164e267561f490",
+      "checkout_evidence": [
+        "9a8f047e820d94470f81e99036b60eda43b6280f"
+      ],
+      "chunk_start": 62185
+    },
+    {
+      "log": "Lisp/emacs-tw@awesome-emacs/failed/565318712.log",
+      "project": "emacs-tw/awesome-emacs",
+      "sha": "42f14327abc7e1c890adbbb8d38d1cebdde8e0dc",
+      "log_hash": "ad062851e581735fd95b37246c56058eacd081d13bc971406efe11338514d3e9",
+      "checkout_evidence": [
+        "42f14327abc7e1c890adbbb8d38d1cebdde8e0dc"
+      ],
+      "chunk_start": 52042
+    },
+    {
+      "log": "Lisp/purcell@emacs.d/failed/495247642.log",
+      "project": "purcell/emacs.d",
+      "sha": "641d9b66da90eccb4d5d3293b8477dc092948df5",
+      "log_hash": "504c788ed059ef2c69cc16f52bcfee509c8c8580f57cd4a5a351e6b904f61ccd",
+      "checkout_evidence": [
+        "641d9b66da90eccb4d5d3293b8477dc092948df5"
+      ],
+      "chunk_start": 35227
+    },
+    {
+      "log": "Lisp/purcell@emacs.d/failed/495316554.log",
+      "project": "purcell/emacs.d",
+      "sha": "e6fd6807730e6161bbd705901de27f2fdd432c71",
+      "log_hash": "4daf93c15d57dd922fdd9b5a38ec4db1541848505067b7519a0ae4c2898453a1",
+      "checkout_evidence": [
+        "e6fd6807730e6161bbd705901de27f2fdd432c71"
+      ],
+      "chunk_start": 35170
+    },
+    {
+      "log": "Lisp/purcell@emacs.d/failed/515415388.log",
+      "project": "purcell/emacs.d",
+      "sha": "7a274d16788106ba9d59be0259e871a5e17eaf20",
+      "log_hash": "a55fac8924e39cd676cc52113add4693028d641570d1a47b979fc1c5c880a0a7",
+      "checkout_evidence": [
+        "7a274d16788106ba9d59be0259e871a5e17eaf20"
+      ],
+      "chunk_start": 45867
+    },
+    {
+      "log": "Lisp/purcell@emacs.d/failed/515415960.log",
+      "project": "purcell/emacs.d",
+      "sha": "612efb08aa2b446b91c2a617a7f3d31e0eac7b1a",
+      "log_hash": "d501bc39c7903cd3c82e9f96b372c234efb3038d8d282b00b68c0fd4c577e9a6",
+      "checkout_evidence": [
+        "612efb08aa2b446b91c2a617a7f3d31e0eac7b1a"
+      ],
+      "chunk_start": 38695
+    },
+    {
+      "log": "Lisp/purcell@emacs.d/failed/515416520.log",
+      "project": "purcell/emacs.d",
+      "sha": "019893695e91e32f45ffb0b9d4712e30e17c9e6c",
+      "log_hash": "45a0a4909988cfc49386a025514923df8398e08013a777042d4f37629c2d6d9e",
+      "checkout_evidence": [
+        "019893695e91e32f45ffb0b9d4712e30e17c9e6c"
+      ],
+      "chunk_start": 38799
+    },
+    {
+      "log": "Lisp/purcell@emacs.d/failed/533616131.log",
+      "project": "purcell/emacs.d",
+      "sha": "27809f1a799ededb4d272f61949aa0c23b0f3c8c",
+      "log_hash": "bae21cd118ddffd88e0b5f0f995256896c4caad0f8b1ea4a597b93eb2b6fdada",
+      "checkout_evidence": [
+        "27809f1a799ededb4d272f61949aa0c23b0f3c8c"
+      ],
+      "chunk_start": 34562
+    },
+    {
+      "log": "Lisp/purcell@emacs.d/failed/570347231.log",
+      "project": "purcell/emacs.d",
+      "sha": "14f645a9bde04498ce2b60de268c2cbafa13604a",
+      "log_hash": "47f30e0ecc0f9c6a6c9bb6831b2d3688639beb39494caa211350252288a8bb37",
+      "checkout_evidence": [
+        "14f645a9bde04498ce2b60de268c2cbafa13604a"
+      ],
+      "chunk_start": 30079
+    },
+    {
+      "log": "Lua/cmusatyalab@openface/failed/199278645.log",
+      "project": "cmusatyalab/openface",
+      "sha": "ccb9b8ec11d1d6b5b5ddb401aef9b7ab31527416",
+      "log_hash": "bb5efe7624eee0204815680000932ed0311da744a6439d67d14291a9a1bb6a24",
+      "checkout_evidence": [
+        "ccb9b8ec11d1d6b5b5ddb401aef9b7ab31527416"
+      ],
+      "chunk_start": 214484
+    },
+    {
+      "log": "Lua/cmusatyalab@openface/failed/199281591.log",
+      "project": "cmusatyalab/openface",
+      "sha": "4ee2cd34fe6a569b12f46cc4945aa0832ba3959c",
+      "log_hash": "175e31687f4bb2ded2827a8e0fb885dc42033caefaf15da7b8fd2fcf114c8a34",
+      "checkout_evidence": [
+        "4ee2cd34fe6a569b12f46cc4945aa0832ba3959c"
+      ],
+      "chunk_start": 214538
+    },
+    {
+      "log": "Lua/cmusatyalab@openface/failed/199282796.log",
+      "project": "cmusatyalab/openface",
+      "sha": "6848378f40dfa039bceb92242ca3cc7ed97ac6b8",
+      "log_hash": "e9c6f79dd5dd6b95a7fc885552210ba9caaa33c4a53b7f14e4a61f21baa1d307",
+      "checkout_evidence": [
+        "6848378f40dfa039bceb92242ca3cc7ed97ac6b8"
+      ],
+      "chunk_start": 214929
+    },
+    {
+      "log": "Lua/cmusatyalab@openface/failed/199292219.log",
+      "project": "cmusatyalab/openface",
+      "sha": "320cf3d728f83eec992acdb330890e3a0d3fe536",
+      "log_hash": "eb7475b8123fc10b26777c36a5a638d36739a6e1a6cc55e869f33ac56adf4d96",
+      "checkout_evidence": [
+        "320cf3d728f83eec992acdb330890e3a0d3fe536"
+      ],
+      "chunk_start": 215423
+    },
+    {
+      "log": "Lua/cmusatyalab@openface/failed/225393266.log",
+      "project": "cmusatyalab/openface",
+      "sha": "71ee6ee7477be8fe2a2865b5b60fdfef52cf5783",
+      "log_hash": "e62f4dd78385e6f681d6580db0f98a4469f3161862b54d781ee5c511f97adb90",
+      "checkout_evidence": [
+        "71ee6ee7477be8fe2a2865b5b60fdfef52cf5783"
+      ],
+      "chunk_start": 221133
+    },
+    {
+      "log": "Objective-C/dkhamsing@open-source-ios-apps/failed/555180400.log",
+      "project": "dkhamsing/open-source-ios-apps",
+      "sha": "b35aa3f223476bfc8cbb7f4b934b94733e55d819",
+      "log_hash": "f23738b32209bbe075c3549f641043fd06a728e27fefad4c09f9684074197e3c",
+      "checkout_evidence": [
+        "b35aa3f223476bfc8cbb7f4b934b94733e55d819"
+      ],
+      "chunk_start": 418480
+    },
+    {
+      "log": "Objective-C/dkhamsing@open-source-ios-apps/failed/560605858.log",
+      "project": "dkhamsing/open-source-ios-apps",
+      "sha": "5f0471b928790cdbed445925c4d05c87a9679032",
+      "log_hash": "4bb02f0166ab16f94d0ad427ca380f25b010e75061b1b97aba5ba574ee9e7825",
+      "checkout_evidence": [
+        "5f0471b928790cdbed445925c4d05c87a9679032"
+      ],
+      "chunk_start": 418445
+    },
+    {
+      "log": "Objective-C/dkhamsing@open-source-ios-apps/failed/562351363.log",
+      "project": "dkhamsing/open-source-ios-apps",
+      "sha": "e5a4ebd887ca5a00d6e7afd6c307a09ab2f0eb81",
+      "log_hash": "073b1625c385a833f4a80b16e8de93385db0fb1d31f3667b54b3e6e55f985879",
+      "checkout_evidence": [
+        "e5a4ebd887ca5a00d6e7afd6c307a09ab2f0eb81"
+      ],
+      "chunk_start": 418824
+    },
+    {
+      "log": "Objective-C/dkhamsing@open-source-ios-apps/failed/562459124.log",
+      "project": "dkhamsing/open-source-ios-apps",
+      "sha": "687f378c32ee2e0c9138d7470c4b00ac093cbe32",
+      "log_hash": "878bd7d7be89bcb40e998169e7ea8f7c0cba8b619fec55bb24a824cdf218bf1d",
+      "checkout_evidence": [
+        "687f378c32ee2e0c9138d7470c4b00ac093cbe32"
+      ],
+      "chunk_start": 419303
+    },
+    {
+      "log": "Objective-C/dkhamsing@open-source-ios-apps/failed/562461418.log",
+      "project": "dkhamsing/open-source-ios-apps",
+      "sha": "c8badf3d1e595794dfbfd1d540a515f088bbd6d4",
+      "log_hash": "cd0cc3ec63a1b068f263f192a1b9bae40d883c26f1f7af39ac4f9fe792a191aa",
+      "checkout_evidence": [
+        "c8badf3d1e595794dfbfd1d540a515f088bbd6d4"
+      ],
+      "chunk_start": 418812
+    },
+    {
+      "log": "Objective-C/dkhamsing@open-source-ios-apps/failed/562475166.log",
+      "project": "dkhamsing/open-source-ios-apps",
+      "sha": "e4a466bd9b50b4b00e04a81ff04b6ef419dfbba1",
+      "log_hash": "19bf3f9234bb284392c33310a99cb946774135c7ac75a92bd0874b9ba8649913",
+      "checkout_evidence": [
+        "e4a466bd9b50b4b00e04a81ff04b6ef419dfbba1"
+      ],
+      "chunk_start": 419299
+    },
+    {
+      "log": "Objective-C/dkhamsing@open-source-ios-apps/failed/562475335.log",
+      "project": "dkhamsing/open-source-ios-apps",
+      "sha": "80d16e2285f312d87d4c6247cb9052b337e95f1f",
+      "log_hash": "8ecb55fcbea58b2d5c8ae02bd48112b2aa182afe0e0cb45728cab8168ca06080",
+      "checkout_evidence": [
+        "80d16e2285f312d87d4c6247cb9052b337e95f1f"
+      ],
+      "chunk_start": 419342
+    },
+    {
+      "log": "PHP/bcit-ci@CodeIgniter/failed/476896825.log",
+      "project": "bcit-ci/CodeIgniter",
+      "sha": "a17b88c13d564bb7a9b5bec37836658e267e5f4e",
+      "log_hash": "111e591ddb0be11f940e55642f06ab3fbc645a6659bdddd73bec08c04d521bdb",
+      "checkout_evidence": [
+        "a17b88c13d564bb7a9b5bec37836658e267e5f4e"
+      ],
+      "chunk_start": 27514
+    },
+    {
+      "log": "PHP/composer@composer/failed/551282890.log",
+      "project": "composer/composer",
+      "sha": "d2fa1e1319e012c54c3a066a72aa55257339dce0",
+      "log_hash": "bd181c94b116f2020e26bfb5168b36a1d32f02f9bf76898d6bdd48200bdf2bab",
+      "checkout_evidence": [
+        "d2fa1e1319e012c54c3a066a72aa55257339dce0"
+      ],
+      "chunk_start": 21147
+    },
+    {
+      "log": "PHP/composer@composer/failed/566904372.log",
+      "project": "composer/composer",
+      "sha": "1002fb12fcb42fbfefd1bafee44587b4cf07cc08",
+      "log_hash": "216465a7838fd580b8640cefaf2bc17c61d8601309a125f773c3b096661e6f39",
+      "checkout_evidence": [
+        "1002fb12fcb42fbfefd1bafee44587b4cf07cc08"
+      ],
+      "chunk_start": 61819
+    },
+    {
+      "log": "PHP/composer@composer/failed/566982103.log",
+      "project": "composer/composer",
+      "sha": "9ee345ed29985e4e5b1142bf4442910aab8fa684",
+      "log_hash": "79979b2d31a8be3c4ef81d1411c3d67c7e6b3a22f78700a282d1d471da18de06",
+      "checkout_evidence": [
+        "9ee345ed29985e4e5b1142bf4442910aab8fa684"
+      ],
+      "chunk_start": 61882
+    },
+    {
+      "log": "PHP/composer@composer/failed/567101801.log",
+      "project": "composer/composer",
+      "sha": "bfee701f9b601ce0fadfd9982d1b18cfd9728019",
+      "log_hash": "2c521d233361b834cd4026d3e6161c564adef21f9b9f4cda2c384349ba400ba9",
+      "checkout_evidence": [
+        "bfee701f9b601ce0fadfd9982d1b18cfd9728019"
+      ],
+      "chunk_start": 21615
+    },
+    {
+      "log": "PHP/composer@composer/failed/565348117.log",
+      "project": "composer/composer",
+      "sha": "1a391b572cc82b681ce9f52b6db6aa87718fb137",
+      "log_hash": "1b71b21d60008b4080a6e22c26b77e40e61d9dfbfdc49736525beb47ff1d5227",
+      "checkout_evidence": [
+        "1a391b572cc82b681ce9f52b6db6aa87718fb137"
+      ],
+      "chunk_start": 16345
+    },
+    {
+      "log": "Perl/jlord@git-it-electron/failed/295480897.log",
+      "project": "jlord/git-it-electron",
+      "sha": "750eafc53d4fecf04a4821d31eccc257fad99294",
+      "log_hash": "2a95c1d6d681cfd1755e7380a3a35547b235afca467df95950f40828e4e2debe",
+      "checkout_evidence": [
+        "750eafc53d4fecf04a4821d31eccc257fad99294"
+      ],
+      "chunk_start": 35751
+    },
+    {
+      "log": "Perl/major@MySQLTuner-perl/failed/431782730.log",
+      "project": "major/MySQLTuner-perl",
+      "sha": "a1f988da02931a6cbf7405b3ab09b31592b751ff",
+      "log_hash": "1475ca1a2ce332600ff632302f2dfbf8c19593261d875a2b46876c9c6f4c4bc4",
+      "checkout_evidence": [
+        "a1f988da02931a6cbf7405b3ab09b31592b751ff"
+      ],
+      "chunk_start": 47110
+    },
+    {
+      "log": "Perl/sjdy521@Mojo-Webqq/failed/332708478.log",
+      "project": "sjdy521/Mojo-Webqq",
+      "sha": "434f33c271f8ad76a8143738b0d2402974fa1f49",
+      "log_hash": "d793a9c72bca190f7a35a82322b0c73ab4cf83b996a40cebecb9e00ba8a6a206",
+      "checkout_evidence": [
+        "434f33c271f8ad76a8143738b0d2402974fa1f49"
+      ],
+      "chunk_start": 38137
+    },
+    {
+      "log": "Perl/sjdy521@Mojo-Webqq/failed/341246416.log",
+      "project": "sjdy521/Mojo-Webqq",
+      "sha": "5463cf76b1195588145d016c4261c10f65d60dd5",
+      "log_hash": "130990850c945ecfca066493280fdd7113bc0e2fe0f4c2c512a753b710ef3053",
+      "checkout_evidence": [
+        "5463cf76b1195588145d016c4261c10f65d60dd5"
+      ],
+      "chunk_start": 37857
+    },
+    {
+      "log": "Perl/sjdy521@Mojo-Webqq/failed/345524470.log",
+      "project": "sjdy521/Mojo-Webqq",
+      "sha": "41ca273fc648de396bddf0f32bd92fd649267b80",
+      "log_hash": "709a38eaf94f3fd318562b319aa7e48cc7865a9c78c2d7d6b0c0730a7125436d",
+      "checkout_evidence": [
+        "41ca273fc648de396bddf0f32bd92fd649267b80"
+      ],
+      "chunk_start": 37621
+    },
+    {
+      "log": "Perl/sjdy521@Mojo-Webqq/failed/347585795.log",
+      "project": "sjdy521/Mojo-Webqq",
+      "sha": "3e077a06c57f049882693a65364efe9640864968",
+      "log_hash": "df9929b20d0ebf205668b55215287867fe084c9ca9df6e7ac9924c848d7bb23d",
+      "checkout_evidence": [
+        "3e077a06c57f049882693a65364efe9640864968"
+      ],
+      "chunk_start": 37508
+    },
+    {
+      "log": "Perl/sjdy521@Mojo-Webqq/failed/367594701.log",
+      "project": "sjdy521/Mojo-Webqq",
+      "sha": "d0e2e1b72ecf6b01e39df8de23ac72895554a201",
+      "log_hash": "c36aedab0a0d7d3618a9f245dcf6e6b13ff76f830d07dc82c36331a8b90e3d2b",
+      "checkout_evidence": [
+        "d0e2e1b72ecf6b01e39df8de23ac72895554a201"
+      ],
+      "chunk_start": 37683
+    },
+    {
+      "log": "Perl/sjdy521@Mojo-Webqq/failed/368688524.log",
+      "project": "sjdy521/Mojo-Webqq",
+      "sha": "04d4a2b70a9e623afc067db91b5a0169e96be42b",
+      "log_hash": "c0c79b9ed29bf6f313929565967f04171aed6549315c3a6fd5104b26dc9516c4",
+      "checkout_evidence": [
+        "04d4a2b70a9e623afc067db91b5a0169e96be42b"
+      ],
+      "chunk_start": 37590
+    },
+    {
+      "log": "Perl/sjdy521@Mojo-Webqq/failed/369927984.log",
+      "project": "sjdy521/Mojo-Webqq",
+      "sha": "56dc99e3faa1786c24e19ee16f1455ecd3125546",
+      "log_hash": "14003deddfccd5c197177f3e8805c851d9a4793bdb39353970ba02bc30b4a879",
+      "checkout_evidence": [
+        "56dc99e3faa1786c24e19ee16f1455ecd3125546"
+      ],
+      "chunk_start": 37689
+    },
+    {
+      "log": "Perl/sjdy521@Mojo-Webqq/failed/369957693.log",
+      "project": "sjdy521/Mojo-Webqq",
+      "sha": "411ff3341b125a1ab0a41d5004a28b4640364ac1",
+      "log_hash": "fb400f6846da5291c6ee6ad9433e9f81ec6826934264a1736c5523fd8167793e",
+      "checkout_evidence": [
+        "411ff3341b125a1ab0a41d5004a28b4640364ac1"
+      ],
+      "chunk_start": 37490
+    },
+    {
+      "log": "Perl/sjdy521@Mojo-Webqq/failed/373752512.log",
+      "project": "sjdy521/Mojo-Webqq",
+      "sha": "49948f1150fe23919312f8507b83f5c7453e0800",
+      "log_hash": "a3c261630898b48cc10ac36345d32563ba4a83ede783c469b2bc859014cd0a0a",
+      "checkout_evidence": [
+        "49948f1150fe23919312f8507b83f5c7453e0800"
+      ],
+      "chunk_start": 36866
+    },
+    {
+      "log": "PowerShell/pester@Pester/failed/555401304.log",
+      "project": "pester/Pester",
+      "sha": "2f6c6d279d51b38f0a30cde29a40c1e76eeeb198",
+      "log_hash": "d7cfdd07ca77d0392683a07e4a2e656682a9041c55ff7366ed4d558077bd82ba",
+      "checkout_evidence": [
+        "2f6c6d279d51b38f0a30cde29a40c1e76eeeb198"
+      ],
+      "chunk_start": 62647
+    },
+    {
+      "log": "PowerShell/pester@Pester/failed/555419018.log",
+      "project": "pester/Pester",
+      "sha": "3c2b90a44db9479ec7930ea76e0a936b971d317f",
+      "log_hash": "5311e1bfaa1966bbad6293c22b1834266ad11dd6939579937636a2fdc6a41e4e",
+      "checkout_evidence": [
+        "3c2b90a44db9479ec7930ea76e0a936b971d317f"
+      ],
+      "chunk_start": 62749
+    },
+    {
+      "log": "Python/vinta@awesome-python/failed/126421712.log",
+      "project": "vinta/awesome-python",
+      "sha": "ecefc46acc051fa7e6bdd40b51d1dff9e84bf48e",
+      "log_hash": "28a0a39112e5b962586342bb6a0af04cad074e06bd96ac77c4122461f65b2447",
+      "checkout_evidence": [
+        "ecefc46acc051fa7e6bdd40b51d1dff9e84bf48e"
+      ],
+      "chunk_start": 48752
+    },
+    {
+      "log": "R/rstudio@shiny/failed/574875945.log",
+      "project": "rstudio/shiny",
+      "sha": "5f2d1a0b26339b06be464c80aabdcc9e90cbf896",
+      "log_hash": "fa428e9db8a8b2547bf4794fe0fc1673534428119ffe55041b03ae858d9225fa",
+      "checkout_evidence": [
+        "5f2d1a0b26339b06be464c80aabdcc9e90cbf896"
+      ],
+      "chunk_start": 65517
+    },
+    {
+      "log": "R/rstudio@shiny/failed/574887432.log",
+      "project": "rstudio/shiny",
+      "sha": "c337d21ca873a4186aa529c3fa852f4b858739c3",
+      "log_hash": "f44c852213839141f04621d88496ab632078bfaead326b8a20a4439a78f95c36",
+      "checkout_evidence": [
+        "c337d21ca873a4186aa529c3fa852f4b858739c3"
+      ],
+      "chunk_start": 93108
+    },
+    {
+      "log": "R/rstudio@shiny/failed/574891057.log",
+      "project": "rstudio/shiny",
+      "sha": "726f4caea82b869ac32ede9dbcc2f9ae9317660e",
+      "log_hash": "762ba01e24e4b6c564a24f9f9c94d215cd7c1beedef0e04a023fc01e0e1db1ed",
+      "checkout_evidence": [
+        "726f4caea82b869ac32ede9dbcc2f9ae9317660e"
+      ],
+      "chunk_start": 92692
+    },
+    {
+      "log": "R/rstudio@shiny/failed/575046224.log",
+      "project": "rstudio/shiny",
+      "sha": "5f2d1a0b26339b06be464c80aabdcc9e90cbf896",
+      "log_hash": "1e48170c4ddf83756bd8293c1472fc1d4a18a15e10d30c793de69cd5e17bf20e",
+      "checkout_evidence": [
+        "5f2d1a0b26339b06be464c80aabdcc9e90cbf896"
+      ],
+      "chunk_start": 67242
+    },
+    {
+      "log": "R/rstudio@shiny/failed/575511001.log",
+      "project": "rstudio/shiny",
+      "sha": "35459b8b71f9882ab574043800ea8381cb6b4731",
+      "log_hash": "ddb19800c1c3b37f9323cfb30fdff4519110abe5321b818c3b7f2f963e9b3bf1",
+      "checkout_evidence": [
+        "35459b8b71f9882ab574043800ea8381cb6b4731"
+      ],
+      "chunk_start": 26146
+    },
+    {
+      "log": "R/rstudio@shiny/failed/575521370.log",
+      "project": "rstudio/shiny",
+      "sha": "dc6f1a0c107b3b7d7b032f60bc6451f342ed94f9",
+      "log_hash": "ce8a0e5837dc93d70176a04465615d053f06fc14abef721f035a2b19b16ac904",
+      "checkout_evidence": [
+        "dc6f1a0c107b3b7d7b032f60bc6451f342ed94f9"
+      ],
+      "chunk_start": 26187
+    },
+    {
+      "log": "R/rstudio@shiny/failed/575541227.log",
+      "project": "rstudio/shiny",
+      "sha": "c7a8a4e30fc0220fabb73dc2018414a386ead72a",
+      "log_hash": "0eb2741536aec197ce06b8470e8354065902730731e713f56383c56d62026243",
+      "checkout_evidence": [
+        "c7a8a4e30fc0220fabb73dc2018414a386ead72a"
+      ],
+      "chunk_start": 25820
+    },
+    {
+      "log": "R/twitter@AnomalyDetection/failed/45992929.log",
+      "project": "twitter/AnomalyDetection",
+      "sha": "bea8b03e71e26790d6fd626b5085e2fa636f57cf",
+      "log_hash": "b15c527d3740e8ef09a53457f24e5db2c61d361c3d0709462275a9667d7da99c",
+      "checkout_evidence": [
+        "bea8b03e71e26790d6fd626b5085e2fa636f57cf"
+      ],
+      "chunk_start": 67298
+    },
+    {
+      "log": "R/twitter@AnomalyDetection/failed/45994776.log",
+      "project": "twitter/AnomalyDetection",
+      "sha": "21d9b7f8673b1189ca377da4c040de63e5c90c35",
+      "log_hash": "7caa030f4ffddb5bfc7ea47650da35302aa30bf534cd2727e5573b78fc4c6e52",
+      "checkout_evidence": [
+        "21d9b7f8673b1189ca377da4c040de63e5c90c35"
+      ],
+      "chunk_start": 63558
+    },
+    {
+      "log": "R/twitter@AnomalyDetection/failed/56908634.log",
+      "project": "twitter/AnomalyDetection",
+      "sha": "b00ed87608bb70d45bb9ddc1eb1255a1544224e3",
+      "log_hash": "803b8fb5036d78462578dbed26b246bfed4cc721f8e0e9ccc3f3cd1f9b4b0523",
+      "checkout_evidence": [
+        "b00ed87608bb70d45bb9ddc1eb1255a1544224e3"
+      ],
+      "chunk_start": 67537
+    },
+    {
+      "log": "R/twitter@AnomalyDetection/failed/57281902.log",
+      "project": "twitter/AnomalyDetection",
+      "sha": "1b55845f2fa4b7d82ac26fc7a39c05b82cb929f2",
+      "log_hash": "604a1ffda266749eb58f033c825aa1f234b8dcc6a8a3626d8b762e6f21c3b1bb",
+      "checkout_evidence": [
+        "1b55845f2fa4b7d82ac26fc7a39c05b82cb929f2"
+      ],
+      "chunk_start": 73400
+    },
+    {
+      "log": "Ruby/jekyll@jekyll/failed/565960060.log",
+      "project": "jekyll/jekyll",
+      "sha": "f3a03a14cd26ff716809f1bb01dde95f56d7890a",
+      "log_hash": "71344469b27f768bb5a366dc2b836d216e49a4e8f8ae23d01b93dfb2bfc58a99",
+      "checkout_evidence": [
+        "f3a03a14cd26ff716809f1bb01dde95f56d7890a"
+      ],
+      "chunk_start": 20411
+    },
+    {
+      "log": "Ruby/jekyll@jekyll/failed/566659348.log",
+      "project": "jekyll/jekyll",
+      "sha": "b55927e8f71b5d3cd6258f7f0d08962dd759cf7d",
+      "log_hash": "cc20683082d04ca0789ea4b21b0d28ce5d968be1de3c7318f0a9f91932a2c2ec",
+      "checkout_evidence": [
+        "b55927e8f71b5d3cd6258f7f0d08962dd759cf7d"
+      ],
+      "chunk_start": 121898
+    },
+    {
+      "log": "Ruby/jekyll@jekyll/failed/567204630.log",
+      "project": "jekyll/jekyll",
+      "sha": "07270c7cfd94aa1b5cfbbd8b9d2e5aedfe203a0b",
+      "log_hash": "c362d374d0a7b53cf98456fbce66c7085f29b435bef1d5f8fb9bc0c516518887",
+      "checkout_evidence": [
+        "07270c7cfd94aa1b5cfbbd8b9d2e5aedfe203a0b"
+      ],
+      "chunk_start": 22922
+    },
+    {
+      "log": "Ruby/rails@rails/failed/517100249.log",
+      "project": "rails/rails",
+      "sha": "e836efcc567940bfd76838c276fb1b459eaf8787",
+      "log_hash": "2e7cdd7e1092775ed4447a5391e2d826e06308f6ef1cac1a8ee11ac1fd76c2f2",
+      "checkout_evidence": [
+        "e836efcc567940bfd76838c276fb1b459eaf8787"
+      ],
+      "chunk_start": 124284
+    },
+    {
+      "log": "Ruby/rails@rails/failed/517367844.log",
+      "project": "rails/rails",
+      "sha": "e9d6b85f3e834ceea2aeabe4cbaa96a7c73eb896",
+      "log_hash": "a01571a6c16e7dd6fe5e19303dc4c48b6d8c9f94f8c36d8f7b4ec940109cfa40",
+      "checkout_evidence": [
+        "e9d6b85f3e834ceea2aeabe4cbaa96a7c73eb896"
+      ],
+      "chunk_start": 80608
+    },
+    {
+      "log": "Ruby/rails@rails/failed/517367909.log",
+      "project": "rails/rails",
+      "sha": "ac6aa32f7cf66264ba87eabed7c042bb60bcf3a2",
+      "log_hash": "af487546cb969ba137f43d5c9e3e0f698834beb1c49fd5ba2ac75996deb365d1",
+      "checkout_evidence": [
+        "ac6aa32f7cf66264ba87eabed7c042bb60bcf3a2"
+      ],
+      "chunk_start": 40588
+    },
+    {
+      "log": "Ruby/rails@rails/failed/517368002.log",
+      "project": "rails/rails",
+      "sha": "13de946b2a0a008b393e066f7c830837bf756e2d",
+      "log_hash": "776cb0b9330cbdb3d89f0077b6a33667aa2c4dc8f1b7f2fe6a3125c40137fb1b",
+      "checkout_evidence": [
+        "13de946b2a0a008b393e066f7c830837bf756e2d"
+      ],
+      "chunk_start": 125880
+    },
+    {
+      "log": "Rust/BurntSushi@ripgrep/failed/524197508.log",
+      "project": "BurntSushi/ripgrep",
+      "sha": "36b276c6d0e6e8e84a7d74cfda7933ba714e88a0",
+      "log_hash": "8faab2882ce2d3a38589d929f8acad7e4347923c009d2dba80d4afcd1fc0634d",
+      "checkout_evidence": [
+        "36b276c6d0e6e8e84a7d74cfda7933ba714e88a0"
+      ],
+      "chunk_start": 69942
+    },
+    {
+      "log": "Rust/BurntSushi@ripgrep/failed/524343295.log",
+      "project": "BurntSushi/ripgrep",
+      "sha": "36b276c6d0e6e8e84a7d74cfda7933ba714e88a0",
+      "log_hash": "6676a2d8d5ba583a24d69066f654c64f62efb95663790d21c02cc2d4cc320f64",
+      "checkout_evidence": [
+        "36b276c6d0e6e8e84a7d74cfda7933ba714e88a0"
+      ],
+      "chunk_start": 69918
+    },
+    {
+      "log": "Rust/redox-os@redox/failed/357884038.log",
+      "project": "redox-os/redox",
+      "sha": "93187f1adc3d11cd970e1244d30326685984fc9e",
+      "log_hash": "af02326a15cb1e42fbad04be72df41ac2465762923b0717b0a842a898d99016a",
+      "checkout_evidence": [
+        "93187f1adc3d11cd970e1244d30326685984fc9e"
+      ],
+      "chunk_start": 235870
+    },
+    {
+      "log": "Rust/redox-os@redox/failed/360624245.log",
+      "project": "redox-os/redox",
+      "sha": "14cb323603916b09985ebd29cd62f1ec15a2cd2e",
+      "log_hash": "d2a446d5377c2b752727419a0c1291dc297185b64e4891d8b44ae4ff08c04059",
+      "checkout_evidence": [
+        "14cb323603916b09985ebd29cd62f1ec15a2cd2e"
+      ],
+      "chunk_start": 339680
+    },
+    {
+      "log": "Rust/redox-os@redox/failed/360652670.log",
+      "project": "redox-os/redox",
+      "sha": "0a3101a221f522da750916072468252ce260ac0f",
+      "log_hash": "ed1fe4d17379caf38d953bb54c884d58c91fc2f4feea8f4737a4a1e96900582c",
+      "checkout_evidence": [
+        "0a3101a221f522da750916072468252ce260ac0f"
+      ],
+      "chunk_start": 338729
+    },
+    {
+      "log": "Rust/redox-os@redox/failed/387097804.log",
+      "project": "redox-os/redox",
+      "sha": "ad256494105fbf636836593d7bfad4bb4796a5e1",
+      "log_hash": "194374a5e12b911f02018bf772201aeac7bb0d1dc73932a7e42e12daccd52694",
+      "checkout_evidence": [
+        "ad256494105fbf636836593d7bfad4bb4796a5e1"
+      ],
+      "chunk_start": 265663
+    },
+    {
+      "log": "Rust/redox-os@redox/failed/391353410.log",
+      "project": "redox-os/redox",
+      "sha": "c92ff762f0aa9ffc0a0aff090aa225ac334b2258",
+      "log_hash": "f6e701eccfbac5c402a152f4570187eb2f187d8382b88fb3825637ed4cdf550f",
+      "checkout_evidence": [
+        "c92ff762f0aa9ffc0a0aff090aa225ac334b2258"
+      ],
+      "chunk_start": 68516
+    },
+    {
+      "log": "Scala/twitter@finagle/failed/565063041.log",
+      "project": "twitter/finagle",
+      "sha": "9b30ef9977862332419411737a5f84b3d3f3c12a",
+      "log_hash": "4b0a5c769f36701a72795bb1721199f9f95268769c4c9852249233f10411b08d",
+      "checkout_evidence": [
+        "9b30ef9977862332419411737a5f84b3d3f3c12a"
+      ],
+      "chunk_start": 444114
+    },
+    {
+      "log": "Scala/twitter@finagle/failed/566247562.log",
+      "project": "twitter/finagle",
+      "sha": "e67c2503291123fc15de64712f05224e0f05e700",
+      "log_hash": "509910152d6c3b5fea3914eaa017693313bbe9abcf66ade11d107c1276ae9d61",
+      "checkout_evidence": [
+        "e67c2503291123fc15de64712f05224e0f05e700"
+      ],
+      "chunk_start": 110001
+    },
+    {
+      "log": "Scala/twitter@finagle/failed/567152415.log",
+      "project": "twitter/finagle",
+      "sha": "b576e601b62b80303a8bea95d122e0e05a9c52bb",
+      "log_hash": "4420400d910ee18af14a6e2969d161132bc623f63ac752c4d781903bb459863d",
+      "checkout_evidence": [
+        "b576e601b62b80303a8bea95d122e0e05a9c52bb"
+      ],
+      "chunk_start": 456426
+    },
+    {
+      "log": "Swift/SwiftyJSON@SwiftyJSON/failed/347096816.log",
+      "project": "SwiftyJSON/SwiftyJSON",
+      "sha": "06d50132581d7cee122a18dd3bbc412295211102",
+      "log_hash": "b3c4c29116bfefdebdb52e6ef3e1c08ad9311402617b8692fcf26bc71a22f665",
+      "checkout_evidence": [
+        "06d50132581d7cee122a18dd3bbc412295211102"
+      ],
+      "chunk_start": 36233
+    },
+    {
+      "log": "Swift/vsouza@awesome-ios/failed/557856885.log",
+      "project": "vsouza/awesome-ios",
+      "sha": "1caafc91bae0fb7acaef80ab952e00e39f36ebc7",
+      "log_hash": "9c9820290d79aa8bf7e9ecb37d88184e4caffa8b29d7ae50697ee5baa8d9fff3",
+      "checkout_evidence": [
+        "1caafc91bae0fb7acaef80ab952e00e39f36ebc7"
+      ],
+      "chunk_start": 168994
+    },
+    {
+      "log": "Swift/vsouza@awesome-ios/failed/557945079.log",
+      "project": "vsouza/awesome-ios",
+      "sha": "a23292f498d34113ed69d9bf0c850b9a409e153e",
+      "log_hash": "762ec05deab4940bb0aba8f4e6463e4aa59f0b83925f434540c66694868fab47",
+      "checkout_evidence": [
+        "a23292f498d34113ed69d9bf0c850b9a409e153e"
+      ],
+      "chunk_start": 168888
+    },
+    {
+      "log": "Swift/vsouza@awesome-ios/failed/560497551.log",
+      "project": "vsouza/awesome-ios",
+      "sha": "c494fa2aef3836128f8b1ee81da989b175029262",
+      "log_hash": "42660bf8676b1e5dcaf51964d9d3b3d63c9ccb8426e9846c0ee9bf02ae0f2e2e",
+      "checkout_evidence": [
+        "c494fa2aef3836128f8b1ee81da989b175029262"
+      ],
+      "chunk_start": 168987
+    },
+    {
+      "log": "Swift/vsouza@awesome-ios/failed/561711374.log",
+      "project": "vsouza/awesome-ios",
+      "sha": "abd2a0f5ca4ff0a2382b3379d5ff3bad5d2ca490",
+      "log_hash": "7f27d8a7e9c109ed537d60cbbb015e1619eb1e18fd77c5ea0a038b68564098d6",
+      "checkout_evidence": [
+        "abd2a0f5ca4ff0a2382b3379d5ff3bad5d2ca490"
+      ],
+      "chunk_start": 168960
+    },
+    {
+      "log": "TeX/cplusplus@draft/failed/566217161.log",
+      "project": "cplusplus/draft",
+      "sha": "f57ee485be2c37c08bbe6282c52b96cc238e6111",
+      "log_hash": "c4424efdf3a272b00d8a5627949fc7656193da7a6e9502d1db62fda89eed6afa",
+      "checkout_evidence": [
+        "f57ee485be2c37c08bbe6282c52b96cc238e6111"
+      ],
+      "chunk_start": 46465
+    },
+    {
+      "log": "TeX/cplusplus@draft/failed/566236411.log",
+      "project": "cplusplus/draft",
+      "sha": "6a1396f12b020860c5dc21682e59ac956d4c5eda",
+      "log_hash": "cb06e903823b99f52914d3b9d94c567e09196aebf93271faa2f0b6ad2d4480b0",
+      "checkout_evidence": [
+        "6a1396f12b020860c5dc21682e59ac956d4c5eda"
+      ],
+      "chunk_start": 46896
+    },
+    {
+      "log": "TeX/cplusplus@draft/failed/566259827.log",
+      "project": "cplusplus/draft",
+      "sha": "e34263d6d198068209e5b3152592baa9022d9563",
+      "log_hash": "9a0ec4b402cb3518f1bc3317e97f493ea9d1499b5fa6c9e5a19c188d1d01ff2e",
+      "checkout_evidence": [
+        "e34263d6d198068209e5b3152592baa9022d9563"
+      ],
+      "chunk_start": 49584
+    },
+    {
+      "log": "TeX/cplusplus@draft/failed/566261609.log",
+      "project": "cplusplus/draft",
+      "sha": "e873059d22cce99a26c8062f68bc90a2d1113fd9",
+      "log_hash": "73d4de544263d8de66d6e498d41d450d5bfc40d1727395912ffa5400d4a0d34d",
+      "checkout_evidence": [
+        "e873059d22cce99a26c8062f68bc90a2d1113fd9"
+      ],
+      "chunk_start": 49740
+    },
+    {
+      "log": "TeX/cplusplus@draft/failed/566741544.log",
+      "project": "cplusplus/draft",
+      "sha": "60c981bf562d006d654836e07b3d2459b0a4fff4",
+      "log_hash": "9ce64c15be9e61a17c83c6698cbf27e623873bfe90fcf0bec360a64fb8954690",
+      "checkout_evidence": [
+        "60c981bf562d006d654836e07b3d2459b0a4fff4"
+      ],
+      "chunk_start": 49366
+    },
+    {
+      "log": "TeX/cplusplus@draft/failed/568620326.log",
+      "project": "cplusplus/draft",
+      "sha": "0c4e105a50922dc70884293ff1af6a109ac66333",
+      "log_hash": "393438a339633a5b870a3365c6153d5f68e23e7e50abee21cb477e02d91016f4",
+      "checkout_evidence": [
+        "0c4e105a50922dc70884293ff1af6a109ac66333"
+      ],
+      "chunk_start": 49420
+    },
+    {
+      "log": "TeX/cplusplus@draft/failed/568621273.log",
+      "project": "cplusplus/draft",
+      "sha": "80b67679354991dd068cf3cbca8dcc5b8fbc221e",
+      "log_hash": "45d51c597875948655d36976f3408d0ac58910918b6690e0919ee94490732359",
+      "checkout_evidence": [
+        "80b67679354991dd068cf3cbca8dcc5b8fbc221e"
+      ],
+      "chunk_start": 49478
+    },
+    {
+      "log": "TeX/soulmachine@leetcode/failed/172062089.log",
+      "project": "soulmachine/leetcode",
+      "sha": "f4f7a4abef4f95dd25906c3f40f471f8c8461364",
+      "log_hash": "c1af6db06b9f7fcd38682baa46f84cd2f9e19473baca2d0fbb529925aab08ce1",
+      "checkout_evidence": [
+        "f4f7a4abef4f95dd25906c3f40f471f8c8461364"
+      ],
+      "chunk_start": 14659
+    },
+    {
+      "log": "TeX/soulmachine@leetcode/failed/224191374.log",
+      "project": "soulmachine/leetcode",
+      "sha": "256581f3e24dd756646b8fc6027781b197e2d5d3",
+      "log_hash": "5a8ee393290dbbe0d15f8232771457017174dca74bf55c311c97dad0b555b946",
+      "checkout_evidence": [
+        "256581f3e24dd756646b8fc6027781b197e2d5d3"
+      ],
+      "chunk_start": 17201
+    },
+    {
+      "log": "TeX/soulmachine@leetcode/failed/224191504.log",
+      "project": "soulmachine/leetcode",
+      "sha": "20d388d40e37bb2141cddb1a73729e2340ea39ac",
+      "log_hash": "449dd383e414c7445b54361a71c32fa79704810b50ab8be3fa4c86efa8686400",
+      "checkout_evidence": [
+        "20d388d40e37bb2141cddb1a73729e2340ea39ac"
+      ],
+      "chunk_start": 17233
+    },
+    {
+      "log": "TeX/soulmachine@leetcode/failed/224191617.log",
+      "project": "soulmachine/leetcode",
+      "sha": "719ef7f644e522b4d4900ce6a5776d552a33abb6",
+      "log_hash": "33283ef0accdcd90a102b9c9414e893be9cb605c3348558b39086516f4f4037f",
+      "checkout_evidence": [
+        "719ef7f644e522b4d4900ce6a5776d552a33abb6"
+      ],
+      "chunk_start": 17370
+    },
+    {
+      "log": "TeX/soulmachine@leetcode/failed/224192148.log",
+      "project": "soulmachine/leetcode",
+      "sha": "9ce370b515b89b3e7304cd1c979bbe3a6e6faf26",
+      "log_hash": "4528cb01facf8d6473cb3463c15c67cd72659dd1cd7db3c4f375675f552128bd",
+      "checkout_evidence": [
+        "9ce370b515b89b3e7304cd1c979bbe3a6e6faf26"
+      ],
+      "chunk_start": 17495
+    },
+    {
+      "log": "TeX/soulmachine@leetcode/failed/250792311.log",
+      "project": "soulmachine/leetcode",
+      "sha": "de8fd9d43b578bed05542488b4e753ef588517c6",
+      "log_hash": "008760bb9ca248f2926c731f14fbfd4a1a5412631ba650c768099e2f859c3ffb",
+      "checkout_evidence": [
+        "de8fd9d43b578bed05542488b4e753ef588517c6"
+      ],
+      "chunk_start": 15163
+    },
+    {
+      "log": "TypeScript/angular@angular/failed/502325280.log",
+      "project": "angular/angular",
+      "sha": "36cbfb1771e6033b90a63a24cf80a778856694d3",
+      "log_hash": "bdcf8f2ab5a8d11339d61bb6a7f868d07d2e9437d769f5f21c084165747bd3d8",
+      "checkout_evidence": [
+        "36cbfb1771e6033b90a63a24cf80a778856694d3"
+      ],
+      "chunk_start": 195203
+    },
+    {
+      "log": "TypeScript/angular@angular/failed/502325876.log",
+      "project": "angular/angular",
+      "sha": "d8b63d0b8347317d13f432e82d1aec47a53ad927",
+      "log_hash": "869d71f0036ea13c575c419b48964330a804ff81680175d2a23d3b3dc91b3d5b",
+      "checkout_evidence": [
+        "d8b63d0b8347317d13f432e82d1aec47a53ad927"
+      ],
+      "chunk_start": 169831
+    },
+    {
+      "log": "TypeScript/angular@angular/failed/504754325.log",
+      "project": "angular/angular",
+      "sha": "ca20f571b8c94d61b3bbd30e034e70819a093f97",
+      "log_hash": "4bfd973dd70026ad56d6562434f81ff84c1a3cd4e28be82c4f6009813f0839d9",
+      "checkout_evidence": [
+        "ca20f571b8c94d61b3bbd30e034e70819a093f97"
+      ],
+      "chunk_start": 35132
+    },
+    {
+      "log": "VimL/junegunn@vim-plug/failed/413520039.log",
+      "project": "junegunn/vim-plug",
+      "sha": "c975e85ab5418dbb98484a232c744807f90a1922",
+      "log_hash": "0b9ac48fa7df7b57ae6a1f49650cff0c947d2b0fc4ceaca47e430ea29c6e3df8",
+      "checkout_evidence": [
+        "c975e85ab5418dbb98484a232c744807f90a1922"
+      ],
+      "chunk_start": 141168
+    },
+    {
+      "log": "VimL/junegunn@vim-plug/failed/427001960.log",
+      "project": "junegunn/vim-plug",
+      "sha": "f222674a86315417eb33c28fe13d063c48ac9f75",
+      "log_hash": "453a339919ea2d6013400d36fe6a5ea8cd764f569cb3c8eb1449ced30ff625f8",
+      "checkout_evidence": [
+        "f222674a86315417eb33c28fe13d063c48ac9f75"
+      ],
+      "chunk_start": 118054
+    },
+    {
+      "log": "VimL/junegunn@vim-plug/failed/427130117.log",
+      "project": "junegunn/vim-plug",
+      "sha": "8a957ccd802589943de2aa3d70b3c8152bb41eea",
+      "log_hash": "f9b1db02ab578f33d05607f8c23086520e1eaec7899e5a279a6d5f46abc28520",
+      "checkout_evidence": [
+        "8a957ccd802589943de2aa3d70b3c8152bb41eea"
+      ],
+      "chunk_start": 118183
+    },
+    {
+      "log": "VimL/mhinz@vim-galore/failed/374778890.log",
+      "project": "mhinz/vim-galore",
+      "sha": "b33121b108e77d97cd78e1fb6efe4ab42d8796ae",
+      "log_hash": "9b40e6ba339c607dea1a69221672165ace7a5f1d4430612003bd07461e9230ce",
+      "checkout_evidence": [
+        "b33121b108e77d97cd78e1fb6efe4ab42d8796ae"
+      ],
+      "chunk_start": 25065
+    },
+    {
+      "log": "VimL/mhinz@vim-galore/failed/374779116.log",
+      "project": "mhinz/vim-galore",
+      "sha": "9624d75150ae77d34d0a13ec89b0889a8355f1aa",
+      "log_hash": "2e3343426481a3365b270b64a49292ec250aef0def909f412ee7e9097d63b326",
+      "checkout_evidence": [
+        "9624d75150ae77d34d0a13ec89b0889a8355f1aa"
+      ],
+      "chunk_start": 25100
+    },
+    {
+      "log": "VimL/mhinz@vim-galore/failed/374779422.log",
+      "project": "mhinz/vim-galore",
+      "sha": "f6ac1588021cf303ead9022062151b424297eb69",
+      "log_hash": "07534fea811ce753f927bf077088ce6a9e3b759bea97d4a5603f851b3a26b32e",
+      "checkout_evidence": [
+        "f6ac1588021cf303ead9022062151b424297eb69"
+      ],
+      "chunk_start": 25066
+    },
+    {
+      "log": "VimL/mhinz@vim-galore/failed/374779992.log",
+      "project": "mhinz/vim-galore",
+      "sha": "e320f56360972160ed92aebed9083eaa58e6873d",
+      "log_hash": "f0f2bea2f9bc27f3bfc999c7b3065f1cc1ce879e81476950c4b4c3914357eccc",
+      "checkout_evidence": [
+        "e320f56360972160ed92aebed9083eaa58e6873d"
+      ],
+      "chunk_start": 25064
+    },
+    {
+      "log": "VimL/mhinz@vim-galore/failed/374781325.log",
+      "project": "mhinz/vim-galore",
+      "sha": "1e78da0d90454fe3347d380dca4d1675badfadf1",
+      "log_hash": "1317270757d2110b404b5af1af9d07c553a99b544595e6b0b98cd807cd8b8ab9",
+      "checkout_evidence": [
+        "1e78da0d90454fe3347d380dca4d1675badfadf1"
+      ],
+      "chunk_start": 25029
+    },
+    {
+      "log": "VimL/mhinz@vim-galore/failed/403259414.log",
+      "project": "mhinz/vim-galore",
+      "sha": "8bc1efb762ee0b6df94996913816387922eefe75",
+      "log_hash": "7f2f8f2e09c044f931ea39409cdccdb9fdf9bef00a50b6ea459655a8668cd28b",
+      "checkout_evidence": [
+        "8bc1efb762ee0b6df94996913816387922eefe75"
+      ],
+      "chunk_start": 25065
+    },
+    {
+      "log": "VimL/neovim@neovim/failed/567659224.log",
+      "project": "neovim/neovim",
+      "sha": "a724209b5a34e40fe2fff338ff7c5db2bc395bbc",
+      "log_hash": "db85d8bbf15d37b7e14bd33026f30e54987a37e17b2fcc23719db66f0cbd44c8",
+      "checkout_evidence": [
+        "a724209b5a34e40fe2fff338ff7c5db2bc395bbc"
+      ],
+      "chunk_start": 608687
+    },
+    {
+      "log": "VimL/neovim@neovim/failed/567681636.log",
+      "project": "neovim/neovim",
+      "sha": "45c34bd84aa512b262f9d60e3f25f547cb5c189a",
+      "log_hash": "79d45b223352c8fed0b19650f81382a24735d3338ea4fe47a78ecfd848145c6d",
+      "checkout_evidence": [
+        "45c34bd84aa512b262f9d60e3f25f547cb5c189a"
+      ],
+      "chunk_start": 608767
+    },
+    {
+      "log": "VimL/neovim@neovim/failed/567681970.log",
+      "project": "neovim/neovim",
+      "sha": "6871445dfe80939df81517870f0b29a2b40dd9d9",
+      "log_hash": "09da2cd1f2167972d0c30cac2185c67acc5ff533aacb5f3ecc921dfb94262832",
+      "checkout_evidence": [
+        "6871445dfe80939df81517870f0b29a2b40dd9d9"
+      ],
+      "chunk_start": 608386
+    }
+  ],
+  "exclusions": [
+    {
+      "log": "C#/NancyFx@Nancy/failed/375800180.log",
+      "project": "NancyFx/Nancy",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "C#/NancyFx@Nancy/failed/377324945.log",
+      "project": "NancyFx/Nancy",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "C#/NancyFx@Nancy/failed/382556234.log",
+      "project": "NancyFx/Nancy",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "C#/NancyFx@Nancy/failed/386536177.log",
+      "project": "NancyFx/Nancy",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "C#/NancyFx@Nancy/failed/405164163.log",
+      "project": "NancyFx/Nancy",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "C#/NancyFx@Nancy/failed/421691530.log",
+      "project": "NancyFx/Nancy",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "C#/NancyFx@Nancy/failed/433641108.log",
+      "project": "NancyFx/Nancy",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "C#/NancyFx@Nancy/failed/461393228.log",
+      "project": "NancyFx/Nancy",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "C#/NancyFx@Nancy/failed/533080176.log",
+      "project": "NancyFx/Nancy",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "C#/powershell@PowerShell/failed/535985298.log",
+      "project": "powershell/PowerShell",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "C#/powershell@PowerShell/failed/535987256.log",
+      "project": "powershell/PowerShell",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "C#/powershell@PowerShell/failed/536509314.log",
+      "project": "powershell/PowerShell",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "C#/powershell@PowerShell/failed/536510159.log",
+      "project": "powershell/PowerShell",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "C#/powershell@PowerShell/failed/547432434.log",
+      "project": "powershell/PowerShell",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "C++/BVLC@caffe/failed/214074807.log",
+      "project": "BVLC/caffe",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "C++/BVLC@caffe/failed/214077363.log",
+      "project": "BVLC/caffe",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "C++/BVLC@caffe/failed/214247336.log",
+      "project": "BVLC/caffe",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "C++/BVLC@caffe/failed/214320399.log",
+      "project": "BVLC/caffe",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "C++/BVLC@caffe/failed/214320609.log",
+      "project": "BVLC/caffe",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "C++/BVLC@caffe/failed/214327990.log",
+      "project": "BVLC/caffe",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "C++/BVLC@caffe/failed/214329485.log",
+      "project": "BVLC/caffe",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "C++/BVLC@caffe/failed/221812641.log",
+      "project": "BVLC/caffe",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "C++/bitcoin@bitcoin/failed/567118690.log",
+      "project": "bitcoin/bitcoin",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "C++/bitcoin@bitcoin/failed/567119401.log",
+      "project": "bitcoin/bitcoin",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "C++/bitcoin@bitcoin/failed/567143552.log",
+      "project": "bitcoin/bitcoin",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "C++/bitcoin@bitcoin/failed/567144565.log",
+      "project": "bitcoin/bitcoin",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "C++/bitcoin@bitcoin/failed/567190249.log",
+      "project": "bitcoin/bitcoin",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "C++/bitcoin@bitcoin/failed/567191495.log",
+      "project": "bitcoin/bitcoin",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "C++/bitcoin@bitcoin/failed/567199364.log",
+      "project": "bitcoin/bitcoin",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "C++/bitcoin@bitcoin/failed/567200607.log",
+      "project": "bitcoin/bitcoin",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "C++/bitcoin@bitcoin/failed/567200724.log",
+      "project": "bitcoin/bitcoin",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "C++/bitcoin@bitcoin/failed/567204447.log",
+      "project": "bitcoin/bitcoin",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "C++/electron@electron/failed/303140404.log",
+      "project": "electron/electron",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "C++/electron@electron/failed/303144317.log",
+      "project": "electron/electron",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "C++/electron@electron/failed/303153628.log",
+      "project": "electron/electron",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "C++/electron@electron/failed/303172126.log",
+      "project": "electron/electron",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "C++/electron@electron/failed/303174572.log",
+      "project": "electron/electron",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "C++/electron@electron/failed/303176966.log",
+      "project": "electron/electron",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "C++/electron@electron/failed/303184368.log",
+      "project": "electron/electron",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "C++/electron@electron/failed/303191669.log",
+      "project": "electron/electron",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "C++/electron@electron/failed/303192562.log",
+      "project": "electron/electron",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "C++/electron@electron/failed/303195467.log",
+      "project": "electron/electron",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "C/git@git/failed/565956904.log",
+      "project": "git/git",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "C/git@git/failed/565962321.log",
+      "project": "git/git",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "C/git@git/failed/565980859.log",
+      "project": "git/git",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "C/php@php-src/failed/529330924.log",
+      "project": "php/php-src",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "C/php@php-src/failed/529942305.log",
+      "project": "php/php-src",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "C/php@php-src/failed/530444639.log",
+      "project": "php/php-src",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "C/php@php-src/failed/530446443.log",
+      "project": "php/php-src",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "C/php@php-src/failed/530453165.log",
+      "project": "php/php-src",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "C/php@php-src/failed/530655545.log",
+      "project": "php/php-src",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "C/vim@vim/failed/556831164.log",
+      "project": "vim/vim",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "C/vim@vim/failed/557005417.log",
+      "project": "vim/vim",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "C/vim@vim/failed/557328684.log",
+      "project": "vim/vim",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "C/vim@vim/failed/557413766.log",
+      "project": "vim/vim",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "C/vim@vim/failed/557480996.log",
+      "project": "vim/vim",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "C/vim@vim/failed/557500309.log",
+      "project": "vim/vim",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "C/vim@vim/failed/557785733.log",
+      "project": "vim/vim",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "CSS/google@material-design-icons/failed/93320805.log",
+      "project": "google/material-design-icons",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "CSS/google@material-design-icons/failed/96429687.log",
+      "project": "google/material-design-icons",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "CSS/google@material-design-icons/failed/97618287.log",
+      "project": "google/material-design-icons",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "CSS/jgthms@bulma/failed/373686035.log",
+      "project": "jgthms/bulma",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "CSS/jgthms@bulma/failed/406362104.log",
+      "project": "jgthms/bulma",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "CSS/jgthms@bulma/failed/437082455.log",
+      "project": "jgthms/bulma",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "CSS/jgthms@bulma/failed/438531930.log",
+      "project": "jgthms/bulma",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "CSS/jgthms@bulma/failed/513332094.log",
+      "project": "jgthms/bulma",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "CSS/jgthms@bulma/failed/534204380.log",
+      "project": "jgthms/bulma",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "CSS/jgthms@bulma/failed/534209066.log",
+      "project": "jgthms/bulma",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "CSS/jgthms@bulma/failed/534210704.log",
+      "project": "jgthms/bulma",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "CSS/jgthms@bulma/failed/534211385.log",
+      "project": "jgthms/bulma",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "CSS/twbs@bootstrap/failed/565940461.log",
+      "project": "twbs/bootstrap",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "CSS/twbs@bootstrap/failed/566160487.log",
+      "project": "twbs/bootstrap",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "CSS/twbs@bootstrap/failed/566773003.log",
+      "project": "twbs/bootstrap",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "CSS/twbs@bootstrap/failed/566979072.log",
+      "project": "twbs/bootstrap",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "CSS/twbs@bootstrap/failed/567306350.log",
+      "project": "twbs/bootstrap",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "CSS/twbs@bootstrap/failed/567309876.log",
+      "project": "twbs/bootstrap",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Clojure/LightTable@LightTable/failed/557182511.log",
+      "project": "LightTable/LightTable",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Clojure/LightTable@LightTable/failed/557187564.log",
+      "project": "LightTable/LightTable",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Clojure/LightTable@LightTable/failed/557191614.log",
+      "project": "LightTable/LightTable",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Clojure/LightTable@LightTable/failed/557192591.log",
+      "project": "LightTable/LightTable",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Clojure/LightTable@LightTable/failed/557196013.log",
+      "project": "LightTable/LightTable",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Clojure/technomancy@leiningen/failed/239201655.log",
+      "project": "technomancy/leiningen",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Clojure/technomancy@leiningen/failed/239388390.log",
+      "project": "technomancy/leiningen",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Clojure/technomancy@leiningen/failed/242689049.log",
+      "project": "technomancy/leiningen",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Clojure/technomancy@leiningen/failed/242695567.log",
+      "project": "technomancy/leiningen",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Clojure/technomancy@leiningen/failed/243103322.log",
+      "project": "technomancy/leiningen",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "CoffeeScript/jashkenas@coffeescript/failed/393178870.log",
+      "project": "jashkenas/coffeescript",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "CoffeeScript/jashkenas@coffeescript/failed/420204574.log",
+      "project": "jashkenas/coffeescript",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "CoffeeScript/jashkenas@coffeescript/failed/424049621.log",
+      "project": "jashkenas/coffeescript",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "CoffeeScript/jashkenas@coffeescript/failed/429651194.log",
+      "project": "jashkenas/coffeescript",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "CoffeeScript/jashkenas@coffeescript/failed/450920846.log",
+      "project": "jashkenas/coffeescript",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "CoffeeScript/jashkenas@coffeescript/failed/460615864.log",
+      "project": "jashkenas/coffeescript",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "CoffeeScript/jashkenas@coffeescript/failed/461415014.log",
+      "project": "jashkenas/coffeescript",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "CoffeeScript/jashkenas@coffeescript/failed/507400442.log",
+      "project": "jashkenas/coffeescript",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "CoffeeScript/jashkenas@coffeescript/failed/530674905.log",
+      "project": "jashkenas/coffeescript",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "CoffeeScript/jashkenas@coffeescript/failed/534448088.log",
+      "project": "jashkenas/coffeescript",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "CoffeeScript/postcss@autoprefixer/failed/460085832.log",
+      "project": "postcss/autoprefixer",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "CoffeeScript/postcss@autoprefixer/failed/460092373.log",
+      "project": "postcss/autoprefixer",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "CoffeeScript/postcss@autoprefixer/failed/462651213.log",
+      "project": "postcss/autoprefixer",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "CoffeeScript/postcss@autoprefixer/failed/468714887.log",
+      "project": "postcss/autoprefixer",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "CoffeeScript/postcss@autoprefixer/failed/468796607.log",
+      "project": "postcss/autoprefixer",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "CoffeeScript/postcss@autoprefixer/failed/474577649.log",
+      "project": "postcss/autoprefixer",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "CoffeeScript/postcss@autoprefixer/failed/502902139.log",
+      "project": "postcss/autoprefixer",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "CoffeeScript/postcss@autoprefixer/failed/524727137.log",
+      "project": "postcss/autoprefixer",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "CoffeeScript/postcss@autoprefixer/failed/547185725.log",
+      "project": "postcss/autoprefixer",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "CoffeeScript/postcss@autoprefixer/failed/554480449.log",
+      "project": "postcss/autoprefixer",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Elixir/elixir-lang@elixir/failed/569217362.log",
+      "project": "elixir-lang/elixir",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Elixir/elixir-lang@elixir/failed/570287145.log",
+      "project": "elixir-lang/elixir",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Elixir/elixir-lang@elixir/failed/570288186.log",
+      "project": "elixir-lang/elixir",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Elixir/elixir-lang@elixir/failed/571777147.log",
+      "project": "elixir-lang/elixir",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Elixir/elixir-lang@elixir/failed/571935145.log",
+      "project": "elixir-lang/elixir",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Elixir/elixir-lang@elixir/failed/572202401.log",
+      "project": "elixir-lang/elixir",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Elixir/elixir-lang@elixir/failed/572202566.log",
+      "project": "elixir-lang/elixir",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Elixir/elixir-lang@elixir/failed/574387148.log",
+      "project": "elixir-lang/elixir",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Elixir/elixir-lang@elixir/failed/574613709.log",
+      "project": "elixir-lang/elixir",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Elixir/h4cc@awesome-elixir/failed/504854205.log",
+      "project": "h4cc/awesome-elixir",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Elixir/h4cc@awesome-elixir/failed/506226859.log",
+      "project": "h4cc/awesome-elixir",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Elixir/h4cc@awesome-elixir/failed/508448705.log",
+      "project": "h4cc/awesome-elixir",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Elixir/h4cc@awesome-elixir/failed/513413329.log",
+      "project": "h4cc/awesome-elixir",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Elixir/h4cc@awesome-elixir/failed/513586826.log",
+      "project": "h4cc/awesome-elixir",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Elixir/h4cc@awesome-elixir/failed/549739957.log",
+      "project": "h4cc/awesome-elixir",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Elixir/h4cc@awesome-elixir/failed/557164268.log",
+      "project": "h4cc/awesome-elixir",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Elixir/h4cc@awesome-elixir/failed/566095816.log",
+      "project": "h4cc/awesome-elixir",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Elixir/h4cc@awesome-elixir/failed/569345345.log",
+      "project": "h4cc/awesome-elixir",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Elixir/h4cc@awesome-elixir/failed/569347444.log",
+      "project": "h4cc/awesome-elixir",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Elixir/phoenixframework@phoenix/failed/565138076.log",
+      "project": "phoenixframework/phoenix",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Elixir/phoenixframework@phoenix/failed/565197107.log",
+      "project": "phoenixframework/phoenix",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Elixir/phoenixframework@phoenix/failed/566184515.log",
+      "project": "phoenixframework/phoenix",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Elixir/phoenixframework@phoenix/failed/566758567.log",
+      "project": "phoenixframework/phoenix",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Elixir/phoenixframework@phoenix/failed/567963167.log",
+      "project": "phoenixframework/phoenix",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Elixir/phoenixframework@phoenix/failed/568235687.log",
+      "project": "phoenixframework/phoenix",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Elixir/phoenixframework@phoenix/failed/569223522.log",
+      "project": "phoenixframework/phoenix",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Elixir/phoenixframework@phoenix/failed/569820075.log",
+      "project": "phoenixframework/phoenix",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Elixir/phoenixframework@phoenix/failed/569825053.log",
+      "project": "phoenixframework/phoenix",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Elixir/phoenixframework@phoenix/failed/571349384.log",
+      "project": "phoenixframework/phoenix",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Erlang/erlang@otp/failed/546804521.log",
+      "project": "erlang/otp",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Erlang/erlang@otp/failed/546984181.log",
+      "project": "erlang/otp",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Erlang/erlang@otp/failed/546987224.log",
+      "project": "erlang/otp",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Erlang/erlang@otp/failed/552509993.log",
+      "project": "erlang/otp",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Erlang/erlang@otp/failed/553211512.log",
+      "project": "erlang/otp",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Erlang/erlang@otp/failed/554431291.log",
+      "project": "erlang/otp",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Erlang/erlang@otp/failed/554692041.log",
+      "project": "erlang/otp",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Erlang/erlang@otp/failed/555761574.log",
+      "project": "erlang/otp",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Erlang/processone@ejabberd/failed/555654050.log",
+      "project": "processone/ejabberd",
+      "reason": "annotation_multiple_occurrences"
+    },
+    {
+      "log": "Erlang/processone@ejabberd/failed/555699963.log",
+      "project": "processone/ejabberd",
+      "reason": "annotation_multiple_occurrences"
+    },
+    {
+      "log": "Erlang/processone@ejabberd/failed/555702367.log",
+      "project": "processone/ejabberd",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Erlang/processone@ejabberd/failed/557787572.log",
+      "project": "processone/ejabberd",
+      "reason": "annotation_multiple_occurrences"
+    },
+    {
+      "log": "Erlang/rabbitmq@rabbitmq-server/failed/571748388.log",
+      "project": "rabbitmq/rabbitmq-server",
+      "reason": "annotation_multiple_occurrences"
+    },
+    {
+      "log": "Erlang/rabbitmq@rabbitmq-server/failed/571753140.log",
+      "project": "rabbitmq/rabbitmq-server",
+      "reason": "annotation_multiple_occurrences"
+    },
+    {
+      "log": "Erlang/rabbitmq@rabbitmq-server/failed/571806905.log",
+      "project": "rabbitmq/rabbitmq-server",
+      "reason": "annotation_multiple_occurrences"
+    },
+    {
+      "log": "Erlang/rabbitmq@rabbitmq-server/failed/571824621.log",
+      "project": "rabbitmq/rabbitmq-server",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Erlang/rabbitmq@rabbitmq-server/failed/572222015.log",
+      "project": "rabbitmq/rabbitmq-server",
+      "reason": "annotation_multiple_occurrences"
+    },
+    {
+      "log": "Erlang/rabbitmq@rabbitmq-server/failed/572773664.log",
+      "project": "rabbitmq/rabbitmq-server",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Go/avelino@awesome-go/failed/552235410.log",
+      "project": "avelino/awesome-go",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Go/avelino@awesome-go/failed/553491785.log",
+      "project": "avelino/awesome-go",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Go/avelino@awesome-go/failed/554941726.log",
+      "project": "avelino/awesome-go",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Go/avelino@awesome-go/failed/556378971.log",
+      "project": "avelino/awesome-go",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Go/avelino@awesome-go/failed/556757260.log",
+      "project": "avelino/awesome-go",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Go/avelino@awesome-go/failed/560328897.log",
+      "project": "avelino/awesome-go",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Go/avelino@awesome-go/failed/560330322.log",
+      "project": "avelino/awesome-go",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Go/avelino@awesome-go/failed/566068072.log",
+      "project": "avelino/awesome-go",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Go/avelino@awesome-go/failed/566530398.log",
+      "project": "avelino/awesome-go",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Go/avelino@awesome-go/failed/567188064.log",
+      "project": "avelino/awesome-go",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Go/ethereum@go-ethereum/failed/566009484.log",
+      "project": "ethereum/go-ethereum",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Go/ethereum@go-ethereum/failed/566363943.log",
+      "project": "ethereum/go-ethereum",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Go/ethereum@go-ethereum/failed/566442292.log",
+      "project": "ethereum/go-ethereum",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Go/ethereum@go-ethereum/failed/566757022.log",
+      "project": "ethereum/go-ethereum",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Go/ethereum@go-ethereum/failed/566991375.log",
+      "project": "ethereum/go-ethereum",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Go/ethereum@go-ethereum/failed/567003594.log",
+      "project": "ethereum/go-ethereum",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Go/getlantern@lantern/failed/519285064.log",
+      "project": "getlantern/lantern",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "5.3.4"
+      ]
+    },
+    {
+      "log": "Go/getlantern@lantern/failed/523736302.log",
+      "project": "getlantern/lantern",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Go/getlantern@lantern/failed/523736319.log",
+      "project": "getlantern/lantern",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Go/getlantern@lantern/failed/525179932.log",
+      "project": "getlantern/lantern",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Go/getlantern@lantern/failed/525801901.log",
+      "project": "getlantern/lantern",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Go/getlantern@lantern/failed/533946484.log",
+      "project": "getlantern/lantern",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Go/getlantern@lantern/failed/540998534.log",
+      "project": "getlantern/lantern",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Go/getlantern@lantern/failed/545341186.log",
+      "project": "getlantern/lantern",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Go/getlantern@lantern/failed/547502360.log",
+      "project": "getlantern/lantern",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Go/getlantern@lantern/failed/548427808.log",
+      "project": "getlantern/lantern",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "HTML/google@web-starter-kit/failed/345084081.log",
+      "project": "google/web-starter-kit",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "HTML/google@web-starter-kit/failed/348096455.log",
+      "project": "google/web-starter-kit",
+      "reason": "annotation_multiple_occurrences"
+    },
+    {
+      "log": "HTML/google@web-starter-kit/failed/348097360.log",
+      "project": "google/web-starter-kit",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "HTML/google@web-starter-kit/failed/398798677.log",
+      "project": "google/web-starter-kit",
+      "reason": "annotation_multiple_occurrences"
+    },
+    {
+      "log": "HTML/google@web-starter-kit/failed/398800704.log",
+      "project": "google/web-starter-kit",
+      "reason": "annotation_multiple_occurrences"
+    },
+    {
+      "log": "HTML/google@web-starter-kit/failed/411570811.log",
+      "project": "google/web-starter-kit",
+      "reason": "annotation_multiple_occurrences"
+    },
+    {
+      "log": "HTML/google@web-starter-kit/failed/537108381.log",
+      "project": "google/web-starter-kit",
+      "reason": "annotation_multiple_occurrences"
+    },
+    {
+      "log": "HTML/necolas@normalize.css/failed/123680531.log",
+      "project": "necolas/normalize.css",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "HTML/necolas@normalize.css/failed/140173233.log",
+      "project": "necolas/normalize.css",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "HTML/necolas@normalize.css/failed/189952473.log",
+      "project": "necolas/normalize.css",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "HTML/necolas@normalize.css/failed/225771405.log",
+      "project": "necolas/normalize.css",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "HTML/necolas@normalize.css/failed/227807878.log",
+      "project": "necolas/normalize.css",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "HTML/necolas@normalize.css/failed/227808098.log",
+      "project": "necolas/normalize.css",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "HTML/necolas@normalize.css/failed/227809620.log",
+      "project": "necolas/normalize.css",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "HTML/necolas@normalize.css/failed/235227190.log",
+      "project": "necolas/normalize.css",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "HTML/necolas@normalize.css/failed/443134971.log",
+      "project": "necolas/normalize.css",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "HTML/necolas@normalize.css/failed/448205109.log",
+      "project": "necolas/normalize.css",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Haskell/jgm@pandoc/failed/480326509.log",
+      "project": "jgm/pandoc",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Haskell/jgm@pandoc/failed/480353000.log",
+      "project": "jgm/pandoc",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Haskell/jgm@pandoc/failed/481351360.log",
+      "project": "jgm/pandoc",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Haskell/jgm@pandoc/failed/483377953.log",
+      "project": "jgm/pandoc",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Haskell/jgm@pandoc/failed/483389926.log",
+      "project": "jgm/pandoc",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Haskell/koalaman@shellcheck/failed/471475140.log",
+      "project": "koalaman/shellcheck",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Haskell/koalaman@shellcheck/failed/540421319.log",
+      "project": "koalaman/shellcheck",
+      "reason": "annotation_multiple_occurrences"
+    },
+    {
+      "log": "Haskell/koalaman@shellcheck/failed/549543406.log",
+      "project": "koalaman/shellcheck",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Haskell/purescript@purescript/failed/549463948.log",
+      "project": "purescript/purescript",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Haskell/purescript@purescript/failed/569639746.log",
+      "project": "purescript/purescript",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Haskell/purescript@purescript/failed/573089600.log",
+      "project": "purescript/purescript",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Haskell/purescript@purescript/failed/573124345.log",
+      "project": "purescript/purescript",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Haskell/purescript@purescript/failed/574008409.log",
+      "project": "purescript/purescript",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Haskell/purescript@purescript/failed/574246808.log",
+      "project": "purescript/purescript",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Haskell/purescript@purescript/failed/574278226.log",
+      "project": "purescript/purescript",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Java/ReactiveX@RxJava/failed/561016934.log",
+      "project": "ReactiveX/RxJava",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Java/ReactiveX@RxJava/failed/562514757.log",
+      "project": "ReactiveX/RxJava",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Java/ReactiveX@RxJava/failed/563267830.log",
+      "project": "ReactiveX/RxJava",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Java/ReactiveX@RxJava/failed/564360281.log",
+      "project": "ReactiveX/RxJava",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Java/ReactiveX@RxJava/failed/564360351.log",
+      "project": "ReactiveX/RxJava",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Java/ReactiveX@RxJava/failed/565360975.log",
+      "project": "ReactiveX/RxJava",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Java/ReactiveX@RxJava/failed/565366738.log",
+      "project": "ReactiveX/RxJava",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Java/ReactiveX@RxJava/failed/565371172.log",
+      "project": "ReactiveX/RxJava",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Java/ReactiveX@RxJava/failed/565378954.log",
+      "project": "ReactiveX/RxJava",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Java/iluwatar@java-design-patterns/failed/544453998.log",
+      "project": "iluwatar/java-design-patterns",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Java/iluwatar@java-design-patterns/failed/564609653.log",
+      "project": "iluwatar/java-design-patterns",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Java/iluwatar@java-design-patterns/failed/564623643.log",
+      "project": "iluwatar/java-design-patterns",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Java/iluwatar@java-design-patterns/failed/564633185.log",
+      "project": "iluwatar/java-design-patterns",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Java/iluwatar@java-design-patterns/failed/565118220.log",
+      "project": "iluwatar/java-design-patterns",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Java/iluwatar@java-design-patterns/failed/565203161.log",
+      "project": "iluwatar/java-design-patterns",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Java/iluwatar@java-design-patterns/failed/565237143.log",
+      "project": "iluwatar/java-design-patterns",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Java/iluwatar@java-design-patterns/failed/565283745.log",
+      "project": "iluwatar/java-design-patterns",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Java/square@retrofit/failed/456148330.log",
+      "project": "square/retrofit",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Java/square@retrofit/failed/457858424.log",
+      "project": "square/retrofit",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Java/square@retrofit/failed/482509524.log",
+      "project": "square/retrofit",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Java/square@retrofit/failed/482520685.log",
+      "project": "square/retrofit",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Java/square@retrofit/failed/484944937.log",
+      "project": "square/retrofit",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Java/square@retrofit/failed/484991823.log",
+      "project": "square/retrofit",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Java/square@retrofit/failed/485715287.log",
+      "project": "square/retrofit",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Java/square@retrofit/failed/494086613.log",
+      "project": "square/retrofit",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Java/square@retrofit/failed/553410971.log",
+      "project": "square/retrofit",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "JavaScript/FreeCodeCamp@freecodecamp/failed/566612949.log",
+      "project": "FreeCodeCamp/freecodecamp",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "JavaScript/FreeCodeCamp@freecodecamp/failed/566340236.log",
+      "project": "FreeCodeCamp/freecodecamp",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "JavaScript/FreeCodeCamp@freecodecamp/failed/566312689.log",
+      "project": "FreeCodeCamp/freecodecamp",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "JavaScript/FreeCodeCamp@freecodecamp/failed/566207163.log",
+      "project": "FreeCodeCamp/freecodecamp",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "JavaScript/FreeCodeCamp@freecodecamp/failed/566117171.log",
+      "project": "FreeCodeCamp/freecodecamp",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "JavaScript/FreeCodeCamp@freecodecamp/failed/565987238.log",
+      "project": "FreeCodeCamp/freecodecamp",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "JavaScript/FreeCodeCamp@freecodecamp/failed/564792682.log",
+      "project": "FreeCodeCamp/freecodecamp",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "JavaScript/FreeCodeCamp@freecodecamp/failed/564664934.log",
+      "project": "FreeCodeCamp/freecodecamp",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "JavaScript/airbnb@javascript/failed/563286141.log",
+      "project": "airbnb/javascript",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "JavaScript/airbnb@javascript/failed/563282619.log",
+      "project": "airbnb/javascript",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "JavaScript/airbnb@javascript/failed/563272067.log",
+      "project": "airbnb/javascript",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "JavaScript/airbnb@javascript/failed/563268407.log",
+      "project": "airbnb/javascript",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "JavaScript/airbnb@javascript/failed/562099876.log",
+      "project": "airbnb/javascript",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "JavaScript/airbnb@javascript/failed/556132210.log",
+      "project": "airbnb/javascript",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "JavaScript/airbnb@javascript/failed/556129904.log",
+      "project": "airbnb/javascript",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "JavaScript/airbnb@javascript/failed/556126724.log",
+      "project": "airbnb/javascript",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "JavaScript/airbnb@javascript/failed/556125301.log",
+      "project": "airbnb/javascript",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "JavaScript/airbnb@javascript/failed/543923279.log",
+      "project": "airbnb/javascript",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Lisp/emacs-tw@awesome-emacs/failed/536981552.log",
+      "project": "emacs-tw/awesome-emacs",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Lisp/emacs-tw@awesome-emacs/failed/542563687.log",
+      "project": "emacs-tw/awesome-emacs",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Lisp/emacs-tw@awesome-emacs/failed/547360333.log",
+      "project": "emacs-tw/awesome-emacs",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Lisp/emacs-tw@awesome-emacs/failed/547364057.log",
+      "project": "emacs-tw/awesome-emacs",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Lisp/emacs-tw@awesome-emacs/failed/547370322.log",
+      "project": "emacs-tw/awesome-emacs",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Lisp/emacs-tw@awesome-emacs/failed/559751801.log",
+      "project": "emacs-tw/awesome-emacs",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Lisp/emacs-tw@awesome-emacs/failed/571137445.log",
+      "project": "emacs-tw/awesome-emacs",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Lisp/purcell@emacs.d/failed/495224858.log",
+      "project": "purcell/emacs.d",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Lisp/purcell@emacs.d/failed/495429346.log",
+      "project": "purcell/emacs.d",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Lisp/purcell@emacs.d/failed/516445189.log",
+      "project": "purcell/emacs.d",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Lisp/syl20bnr@spacemacs/failed/401963443.log",
+      "project": "syl20bnr/spacemacs",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Lisp/syl20bnr@spacemacs/failed/406017855.log",
+      "project": "syl20bnr/spacemacs",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Lisp/syl20bnr@spacemacs/failed/407363615.log",
+      "project": "syl20bnr/spacemacs",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Lisp/syl20bnr@spacemacs/failed/407365973.log",
+      "project": "syl20bnr/spacemacs",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Lisp/syl20bnr@spacemacs/failed/408716954.log",
+      "project": "syl20bnr/spacemacs",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Lisp/syl20bnr@spacemacs/failed/414825827.log",
+      "project": "syl20bnr/spacemacs",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Lisp/syl20bnr@spacemacs/failed/423196443.log",
+      "project": "syl20bnr/spacemacs",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Lisp/syl20bnr@spacemacs/failed/423196972.log",
+      "project": "syl20bnr/spacemacs",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Lisp/syl20bnr@spacemacs/failed/425035597.log",
+      "project": "syl20bnr/spacemacs",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Lisp/syl20bnr@spacemacs/failed/425152084.log",
+      "project": "syl20bnr/spacemacs",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Lua/cmusatyalab@openface/failed/196472359.log",
+      "project": "cmusatyalab/openface",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Lua/cmusatyalab@openface/failed/204083712.log",
+      "project": "cmusatyalab/openface",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Lua/cmusatyalab@openface/failed/204084152.log",
+      "project": "cmusatyalab/openface",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Lua/cmusatyalab@openface/failed/204084833.log",
+      "project": "cmusatyalab/openface",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Lua/cmusatyalab@openface/failed/204085173.log",
+      "project": "cmusatyalab/openface",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Lua/luvit@luvit/failed/164750101.log",
+      "project": "luvit/luvit",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Lua/luvit@luvit/failed/232600361.log",
+      "project": "luvit/luvit",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Lua/luvit@luvit/failed/232600805.log",
+      "project": "luvit/luvit",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Lua/luvit@luvit/failed/232600827.log",
+      "project": "luvit/luvit",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Lua/luvit@luvit/failed/232608416.log",
+      "project": "luvit/luvit",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Lua/luvit@luvit/failed/232608427.log",
+      "project": "luvit/luvit",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Lua/luvit@luvit/failed/232608779.log",
+      "project": "luvit/luvit",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Lua/luvit@luvit/failed/232608784.log",
+      "project": "luvit/luvit",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Lua/luvit@luvit/failed/232671380.log",
+      "project": "luvit/luvit",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Lua/luvit@luvit/failed/243281814.log",
+      "project": "luvit/luvit",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Lua/martanne@vis/failed/234575042.log",
+      "project": "martanne/vis",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Lua/martanne@vis/failed/243273341.log",
+      "project": "martanne/vis",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Lua/martanne@vis/failed/243935654.log",
+      "project": "martanne/vis",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Lua/martanne@vis/failed/250243946.log",
+      "project": "martanne/vis",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Lua/martanne@vis/failed/326976847.log",
+      "project": "martanne/vis",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Lua/martanne@vis/failed/341760702.log",
+      "project": "martanne/vis",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Lua/martanne@vis/failed/346413726.log",
+      "project": "martanne/vis",
+      "reason": "annotation_multiple_occurrences"
+    },
+    {
+      "log": "Lua/martanne@vis/failed/346425105.log",
+      "project": "martanne/vis",
+      "reason": "annotation_multiple_occurrences"
+    },
+    {
+      "log": "Lua/martanne@vis/failed/352061292.log",
+      "project": "martanne/vis",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Lua/martanne@vis/failed/496555781.log",
+      "project": "martanne/vis",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Objective-C/ReactiveCocoa@ReactiveCocoa/failed/522129648.log",
+      "project": "ReactiveCocoa/ReactiveCocoa",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Objective-C/ReactiveCocoa@ReactiveCocoa/failed/522133183.log",
+      "project": "ReactiveCocoa/ReactiveCocoa",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Objective-C/ReactiveCocoa@ReactiveCocoa/failed/522357694.log",
+      "project": "ReactiveCocoa/ReactiveCocoa",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Objective-C/ReactiveCocoa@ReactiveCocoa/failed/525349639.log",
+      "project": "ReactiveCocoa/ReactiveCocoa",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Objective-C/ReactiveCocoa@ReactiveCocoa/failed/530618863.log",
+      "project": "ReactiveCocoa/ReactiveCocoa",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Objective-C/ReactiveCocoa@ReactiveCocoa/failed/546036140.log",
+      "project": "ReactiveCocoa/ReactiveCocoa",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Objective-C/ReactiveCocoa@ReactiveCocoa/failed/551975915.log",
+      "project": "ReactiveCocoa/ReactiveCocoa",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Objective-C/ReactiveCocoa@ReactiveCocoa/failed/567078470.log",
+      "project": "ReactiveCocoa/ReactiveCocoa",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Objective-C/ReactiveCocoa@ReactiveCocoa/failed/567078868.log",
+      "project": "ReactiveCocoa/ReactiveCocoa",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Objective-C/ReactiveCocoa@ReactiveCocoa/failed/567093056.log",
+      "project": "ReactiveCocoa/ReactiveCocoa",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Objective-C/Realm@realm-cocoa/failed/527416812.log",
+      "project": "Realm/realm-cocoa",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Objective-C/Realm@realm-cocoa/failed/538275604.log",
+      "project": "Realm/realm-cocoa",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Objective-C/Realm@realm-cocoa/failed/545920250.log",
+      "project": "Realm/realm-cocoa",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Objective-C/Realm@realm-cocoa/failed/550555722.log",
+      "project": "Realm/realm-cocoa",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Objective-C/Realm@realm-cocoa/failed/550968986.log",
+      "project": "Realm/realm-cocoa",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Objective-C/Realm@realm-cocoa/failed/551400027.log",
+      "project": "Realm/realm-cocoa",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Objective-C/Realm@realm-cocoa/failed/552057535.log",
+      "project": "Realm/realm-cocoa",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Objective-C/Realm@realm-cocoa/failed/552059876.log",
+      "project": "Realm/realm-cocoa",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Objective-C/Realm@realm-cocoa/failed/552207105.log",
+      "project": "Realm/realm-cocoa",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Objective-C/Realm@realm-cocoa/failed/557018463.log",
+      "project": "Realm/realm-cocoa",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Objective-C/dkhamsing@open-source-ios-apps/failed/561971122.log",
+      "project": "dkhamsing/open-source-ios-apps",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Objective-C/dkhamsing@open-source-ios-apps/failed/562459179.log",
+      "project": "dkhamsing/open-source-ios-apps",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Objective-C/dkhamsing@open-source-ios-apps/failed/562461458.log",
+      "project": "dkhamsing/open-source-ios-apps",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "PHP/bcit-ci@CodeIgniter/failed/496514022.log",
+      "project": "bcit-ci/CodeIgniter",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "PHP/bcit-ci@CodeIgniter/failed/496530269.log",
+      "project": "bcit-ci/CodeIgniter",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "PHP/bcit-ci@CodeIgniter/failed/507107253.log",
+      "project": "bcit-ci/CodeIgniter",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "PHP/bcit-ci@CodeIgniter/failed/507195141.log",
+      "project": "bcit-ci/CodeIgniter",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "PHP/bcit-ci@CodeIgniter/failed/507199842.log",
+      "project": "bcit-ci/CodeIgniter",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "PHP/bcit-ci@CodeIgniter/failed/514356719.log",
+      "project": "bcit-ci/CodeIgniter",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "PHP/bcit-ci@CodeIgniter/failed/523143840.log",
+      "project": "bcit-ci/CodeIgniter",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "PHP/bcit-ci@CodeIgniter/failed/523684642.log",
+      "project": "bcit-ci/CodeIgniter",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "PHP/bcit-ci@CodeIgniter/failed/532942148.log",
+      "project": "bcit-ci/CodeIgniter",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "PHP/composer@composer/failed/547576002.log",
+      "project": "composer/composer",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "PHP/composer@composer/failed/547593737.log",
+      "project": "composer/composer",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "PHP/composer@composer/failed/547594407.log",
+      "project": "composer/composer",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "PHP/composer@composer/failed/558512461.log",
+      "project": "composer/composer",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "PHP/composer@composer/failed/566643668.log",
+      "project": "composer/composer",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "PHP/symfony@symfony/failed/566997029.log",
+      "project": "symfony/symfony",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "PHP/symfony@symfony/failed/567025178.log",
+      "project": "symfony/symfony",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "PHP/symfony@symfony/failed/567032141.log",
+      "project": "symfony/symfony",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "PHP/symfony@symfony/failed/567049674.log",
+      "project": "symfony/symfony",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "PHP/symfony@symfony/failed/567128138.log",
+      "project": "symfony/symfony",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "PHP/symfony@symfony/failed/567139043.log",
+      "project": "symfony/symfony",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "PHP/symfony@symfony/failed/567140275.log",
+      "project": "symfony/symfony",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "PHP/symfony@symfony/failed/567235789.log",
+      "project": "symfony/symfony",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "PHP/symfony@symfony/failed/567055431.log",
+      "project": "symfony/symfony",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "PHP/symfony@symfony/failed/567128940.log",
+      "project": "symfony/symfony",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Perl/jlord@git-it-electron/failed/189032546.log",
+      "project": "jlord/git-it-electron",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Perl/jlord@git-it-electron/failed/189032849.log",
+      "project": "jlord/git-it-electron",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Perl/jlord@git-it-electron/failed/189033034.log",
+      "project": "jlord/git-it-electron",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Perl/jlord@git-it-electron/failed/189034096.log",
+      "project": "jlord/git-it-electron",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Perl/jlord@git-it-electron/failed/189034833.log",
+      "project": "jlord/git-it-electron",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Perl/jlord@git-it-electron/failed/356703873.log",
+      "project": "jlord/git-it-electron",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Perl/jlord@git-it-electron/failed/376184199.log",
+      "project": "jlord/git-it-electron",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Perl/jlord@git-it-electron/failed/496567160.log",
+      "project": "jlord/git-it-electron",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Perl/jlord@git-it-electron/failed/506436018.log",
+      "project": "jlord/git-it-electron",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Perl/major@MySQLTuner-perl/failed/384377175.log",
+      "project": "major/MySQLTuner-perl",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Perl/major@MySQLTuner-perl/failed/384620013.log",
+      "project": "major/MySQLTuner-perl",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Perl/major@MySQLTuner-perl/failed/388254510.log",
+      "project": "major/MySQLTuner-perl",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Perl/major@MySQLTuner-perl/failed/388281863.log",
+      "project": "major/MySQLTuner-perl",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Perl/major@MySQLTuner-perl/failed/398179596.log",
+      "project": "major/MySQLTuner-perl",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Perl/major@MySQLTuner-perl/failed/398216503.log",
+      "project": "major/MySQLTuner-perl",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Perl/major@MySQLTuner-perl/failed/398217092.log",
+      "project": "major/MySQLTuner-perl",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Perl/major@MySQLTuner-perl/failed/400483306.log",
+      "project": "major/MySQLTuner-perl",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Perl/major@MySQLTuner-perl/failed/400750582.log",
+      "project": "major/MySQLTuner-perl",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Perl/sjdy521@Mojo-Webqq/failed/367594706.log",
+      "project": "sjdy521/Mojo-Webqq",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "v2.1.9"
+      ]
+    },
+    {
+      "log": "PowerShell/pester@Pester/failed/555251409.log",
+      "project": "pester/Pester",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "PowerShell/pester@Pester/failed/555401307.log",
+      "project": "pester/Pester",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "PowerShell/pester@Pester/failed/555419060.log",
+      "project": "pester/Pester",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "PowerShell/pester@Pester/failed/562258202.log",
+      "project": "pester/Pester",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "PowerShell/pester@Pester/failed/562381289.log",
+      "project": "pester/Pester",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "PowerShell/pester@Pester/failed/571685455.log",
+      "project": "pester/Pester",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "PowerShell/pester@Pester/failed/571956551.log",
+      "project": "pester/Pester",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "PowerShell/pester@Pester/failed/572257652.log",
+      "project": "pester/Pester",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Python/nvbn@thefuck/failed/530361507.log",
+      "project": "nvbn/thefuck",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Python/nvbn@thefuck/failed/534333188.log",
+      "project": "nvbn/thefuck",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Python/nvbn@thefuck/failed/537373579.log",
+      "project": "nvbn/thefuck",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Python/nvbn@thefuck/failed/537374319.log",
+      "project": "nvbn/thefuck",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Python/nvbn@thefuck/failed/540933341.log",
+      "project": "nvbn/thefuck",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Python/nvbn@thefuck/failed/540934200.log",
+      "project": "nvbn/thefuck",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Python/nvbn@thefuck/failed/540939093.log",
+      "project": "nvbn/thefuck",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Python/nvbn@thefuck/failed/540943480.log",
+      "project": "nvbn/thefuck",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Python/nvbn@thefuck/failed/545320732.log",
+      "project": "nvbn/thefuck",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Python/nvbn@thefuck/failed/554824331.log",
+      "project": "nvbn/thefuck",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Python/scikit-learn@scikit-learn/failed/562395304.log",
+      "project": "scikit-learn/scikit-learn",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Python/scikit-learn@scikit-learn/failed/562396459.log",
+      "project": "scikit-learn/scikit-learn",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Python/scikit-learn@scikit-learn/failed/562398767.log",
+      "project": "scikit-learn/scikit-learn",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Python/scikit-learn@scikit-learn/failed/562416451.log",
+      "project": "scikit-learn/scikit-learn",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Python/scikit-learn@scikit-learn/failed/562417178.log",
+      "project": "scikit-learn/scikit-learn",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Python/scikit-learn@scikit-learn/failed/562431016.log",
+      "project": "scikit-learn/scikit-learn",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Python/scikit-learn@scikit-learn/failed/562431227.log",
+      "project": "scikit-learn/scikit-learn",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Python/scikit-learn@scikit-learn/failed/562438953.log",
+      "project": "scikit-learn/scikit-learn",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Python/scikit-learn@scikit-learn/failed/562444501.log",
+      "project": "scikit-learn/scikit-learn",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Python/scikit-learn@scikit-learn/failed/562456534.log",
+      "project": "scikit-learn/scikit-learn",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Python/vinta@awesome-python/failed/125301582.log",
+      "project": "vinta/awesome-python",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Python/vinta@awesome-python/failed/125333673.log",
+      "project": "vinta/awesome-python",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Python/vinta@awesome-python/failed/125491392.log",
+      "project": "vinta/awesome-python",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Python/vinta@awesome-python/failed/125541453.log",
+      "project": "vinta/awesome-python",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Python/vinta@awesome-python/failed/125721156.log",
+      "project": "vinta/awesome-python",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Python/vinta@awesome-python/failed/125752429.log",
+      "project": "vinta/awesome-python",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Python/vinta@awesome-python/failed/125769913.log",
+      "project": "vinta/awesome-python",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Python/vinta@awesome-python/failed/125934220.log",
+      "project": "vinta/awesome-python",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Python/vinta@awesome-python/failed/126281496.log",
+      "project": "vinta/awesome-python",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "R/rstudio@shiny/failed/573996615.log",
+      "project": "rstudio/shiny",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "R/rstudio@shiny/failed/575046237.log",
+      "project": "rstudio/shiny",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "R/rstudio@shiny/failed/575510992.log",
+      "project": "rstudio/shiny",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "R/twitter@AnomalyDetection/failed/46403875.log",
+      "project": "twitter/AnomalyDetection",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "R/twitter@AnomalyDetection/failed/48330777.log",
+      "project": "twitter/AnomalyDetection",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "R/twitter@AnomalyDetection/failed/57198542.log",
+      "project": "twitter/AnomalyDetection",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "R/twitter@AnomalyDetection/failed/74461732.log",
+      "project": "twitter/AnomalyDetection",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "R/twitter@AnomalyDetection/failed/74708143.log",
+      "project": "twitter/AnomalyDetection",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Ruby/discourse@discourse/failed/565586706.log",
+      "project": "discourse/discourse",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Ruby/discourse@discourse/failed/565656484.log",
+      "project": "discourse/discourse",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Ruby/discourse@discourse/failed/565888088.log",
+      "project": "discourse/discourse",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Ruby/discourse@discourse/failed/565999589.log",
+      "project": "discourse/discourse",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Ruby/discourse@discourse/failed/566028969.log",
+      "project": "discourse/discourse",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Ruby/discourse@discourse/failed/566299833.log",
+      "project": "discourse/discourse",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Ruby/discourse@discourse/failed/566325071.log",
+      "project": "discourse/discourse",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Ruby/discourse@discourse/failed/566356317.log",
+      "project": "discourse/discourse",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Ruby/discourse@discourse/failed/566815121.log",
+      "project": "discourse/discourse",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Ruby/discourse@discourse/failed/566876907.log",
+      "project": "discourse/discourse",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Ruby/jekyll@jekyll/failed/557871100.log",
+      "project": "jekyll/jekyll",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Ruby/jekyll@jekyll/failed/558414447.log",
+      "project": "jekyll/jekyll",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Ruby/jekyll@jekyll/failed/558541567.log",
+      "project": "jekyll/jekyll",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Ruby/jekyll@jekyll/failed/558544016.log",
+      "project": "jekyll/jekyll",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Ruby/jekyll@jekyll/failed/558598688.log",
+      "project": "jekyll/jekyll",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Ruby/jekyll@jekyll/failed/562218280.log",
+      "project": "jekyll/jekyll",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Ruby/jekyll@jekyll/failed/567184725.log",
+      "project": "jekyll/jekyll",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Ruby/rails@rails/failed/517022106.log",
+      "project": "rails/rails",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Ruby/rails@rails/failed/517085282.log",
+      "project": "rails/rails",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Ruby/rails@rails/failed/517209604.log",
+      "project": "rails/rails",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Ruby/rails@rails/failed/517220648.log",
+      "project": "rails/rails",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Ruby/rails@rails/failed/517221606.log",
+      "project": "rails/rails",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Ruby/rails@rails/failed/517286749.log",
+      "project": "rails/rails",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Rust/BurntSushi@ripgrep/failed/524430085.log",
+      "project": "BurntSushi/ripgrep",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Rust/BurntSushi@ripgrep/failed/524433448.log",
+      "project": "BurntSushi/ripgrep",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Rust/BurntSushi@ripgrep/failed/524435666.log",
+      "project": "BurntSushi/ripgrep",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Rust/BurntSushi@ripgrep/failed/524438701.log",
+      "project": "BurntSushi/ripgrep",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Rust/BurntSushi@ripgrep/failed/524440676.log",
+      "project": "BurntSushi/ripgrep",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Rust/BurntSushi@ripgrep/failed/524443210.log",
+      "project": "BurntSushi/ripgrep",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Rust/BurntSushi@ripgrep/failed/524445021.log",
+      "project": "BurntSushi/ripgrep",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Rust/BurntSushi@ripgrep/failed/524447299.log",
+      "project": "BurntSushi/ripgrep",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Rust/jwilm@alacritty/failed/562114003.log",
+      "project": "jwilm/alacritty",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Rust/jwilm@alacritty/failed/579346432.log",
+      "project": "jwilm/alacritty",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Rust/jwilm@alacritty/failed/563821312.log",
+      "project": "jwilm/alacritty",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Rust/jwilm@alacritty/failed/564267025.log",
+      "project": "jwilm/alacritty",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Rust/jwilm@alacritty/failed/564272806.log",
+      "project": "jwilm/alacritty",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Rust/jwilm@alacritty/failed/564527447.log",
+      "project": "jwilm/alacritty",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Rust/jwilm@alacritty/failed/564632044.log",
+      "project": "jwilm/alacritty",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Rust/jwilm@alacritty/failed/565672174.log",
+      "project": "jwilm/alacritty",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Rust/jwilm@alacritty/failed/566679217.log",
+      "project": "jwilm/alacritty",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Rust/jwilm@alacritty/failed/567130646.log",
+      "project": "jwilm/alacritty",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Rust/redox-os@redox/failed/371852012.log",
+      "project": "redox-os/redox",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Rust/redox-os@redox/failed/372586589.log",
+      "project": "redox-os/redox",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Rust/redox-os@redox/failed/387092985.log",
+      "project": "redox-os/redox",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Rust/redox-os@redox/failed/387097216.log",
+      "project": "redox-os/redox",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Rust/redox-os@redox/failed/387174339.log",
+      "project": "redox-os/redox",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Scala/akka@akka/failed/560939223.log",
+      "project": "akka/akka",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Scala/akka@akka/failed/562463188.log",
+      "project": "akka/akka",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Scala/akka@akka/failed/562556292.log",
+      "project": "akka/akka",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Scala/akka@akka/failed/563433903.log",
+      "project": "akka/akka",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Scala/akka@akka/failed/563894866.log",
+      "project": "akka/akka",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Scala/akka@akka/failed/564856230.log",
+      "project": "akka/akka",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Scala/akka@akka/failed/564946313.log",
+      "project": "akka/akka",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Scala/akka@akka/failed/565243172.log",
+      "project": "akka/akka",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Scala/akka@akka/failed/565853641.log",
+      "project": "akka/akka",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Scala/akka@akka/failed/566318733.log",
+      "project": "akka/akka",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Scala/scala@scala/failed/566675131.log",
+      "project": "scala/scala",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Scala/scala@scala/failed/566726054.log",
+      "project": "scala/scala",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Scala/scala@scala/failed/566805126.log",
+      "project": "scala/scala",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Scala/scala@scala/failed/566852148.log",
+      "project": "scala/scala",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Scala/scala@scala/failed/566866822.log",
+      "project": "scala/scala",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Scala/scala@scala/failed/567060744.log",
+      "project": "scala/scala",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Scala/scala@scala/failed/567103817.log",
+      "project": "scala/scala",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Scala/scala@scala/failed/567119813.log",
+      "project": "scala/scala",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Scala/scala@scala/failed/567174876.log",
+      "project": "scala/scala",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Scala/scala@scala/failed/567184269.log",
+      "project": "scala/scala",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Scala/twitter@finagle/failed/572992106.log",
+      "project": "twitter/finagle",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Scala/twitter@finagle/failed/565192758.log",
+      "project": "twitter/finagle",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Scala/twitter@finagle/failed/565242073.log",
+      "project": "twitter/finagle",
+      "reason": "annotation_multiple_occurrences"
+    },
+    {
+      "log": "Scala/twitter@finagle/failed/565253029.log",
+      "project": "twitter/finagle",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Scala/twitter@finagle/failed/565592331.log",
+      "project": "twitter/finagle",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Scala/twitter@finagle/failed/566723155.log",
+      "project": "twitter/finagle",
+      "reason": "annotation_multiple_occurrences"
+    },
+    {
+      "log": "Scala/twitter@finagle/failed/567176660.log",
+      "project": "twitter/finagle",
+      "reason": "annotation_multiple_occurrences"
+    },
+    {
+      "log": "Shell/Tj@git-extras/failed/525540804.log",
+      "project": "Tj/git-extras",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Shell/Tj@git-extras/failed/525541415.log",
+      "project": "Tj/git-extras",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Shell/Tj@git-extras/failed/525870481.log",
+      "project": "Tj/git-extras",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Shell/Tj@git-extras/failed/528375040.log",
+      "project": "Tj/git-extras",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Shell/Tj@git-extras/failed/529154891.log",
+      "project": "Tj/git-extras",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Shell/Tj@git-extras/failed/529606677.log",
+      "project": "Tj/git-extras",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Shell/Tj@git-extras/failed/529608067.log",
+      "project": "Tj/git-extras",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Shell/Tj@git-extras/failed/540384347.log",
+      "project": "Tj/git-extras",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Shell/Tj@git-extras/failed/540384622.log",
+      "project": "Tj/git-extras",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Shell/Tj@git-extras/failed/562612733.log",
+      "project": "Tj/git-extras",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Shell/jwilder@nginx-proxy/failed/534527355.log",
+      "project": "jwilder/nginx-proxy",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Shell/jwilder@nginx-proxy/failed/549357727.log",
+      "project": "jwilder/nginx-proxy",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Shell/jwilder@nginx-proxy/failed/553283911.log",
+      "project": "jwilder/nginx-proxy",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Shell/jwilder@nginx-proxy/failed/561337553.log",
+      "project": "jwilder/nginx-proxy",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Shell/jwilder@nginx-proxy/failed/565135948.log",
+      "project": "jwilder/nginx-proxy",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Shell/jwilder@nginx-proxy/failed/565138449.log",
+      "project": "jwilder/nginx-proxy",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Shell/jwilder@nginx-proxy/failed/565138602.log",
+      "project": "jwilder/nginx-proxy",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Shell/jwilder@nginx-proxy/failed/565146113.log",
+      "project": "jwilder/nginx-proxy",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Shell/jwilder@nginx-proxy/failed/565363151.log",
+      "project": "jwilder/nginx-proxy",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Shell/jwilder@nginx-proxy/failed/565363656.log",
+      "project": "jwilder/nginx-proxy",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Shell/tldr-pages@tldr/failed/563696877.log",
+      "project": "tldr-pages/tldr",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Shell/tldr-pages@tldr/failed/564862983.log",
+      "project": "tldr-pages/tldr",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Shell/tldr-pages@tldr/failed/564864762.log",
+      "project": "tldr-pages/tldr",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Shell/tldr-pages@tldr/failed/564866008.log",
+      "project": "tldr-pages/tldr",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Shell/tldr-pages@tldr/failed/564867534.log",
+      "project": "tldr-pages/tldr",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Shell/tldr-pages@tldr/failed/564868148.log",
+      "project": "tldr-pages/tldr",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Shell/tldr-pages@tldr/failed/564869043.log",
+      "project": "tldr-pages/tldr",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Shell/tldr-pages@tldr/failed/564870496.log",
+      "project": "tldr-pages/tldr",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Shell/tldr-pages@tldr/failed/566346797.log",
+      "project": "tldr-pages/tldr",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Shell/tldr-pages@tldr/failed/566487257.log",
+      "project": "tldr-pages/tldr",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Swift/Alamofire@Alamofire/failed/552510229.log",
+      "project": "Alamofire/Alamofire",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Swift/Alamofire@Alamofire/failed/553190487.log",
+      "project": "Alamofire/Alamofire",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Swift/Alamofire@Alamofire/failed/555938247.log",
+      "project": "Alamofire/Alamofire",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Swift/Alamofire@Alamofire/failed/556020562.log",
+      "project": "Alamofire/Alamofire",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Swift/Alamofire@Alamofire/failed/556112835.log",
+      "project": "Alamofire/Alamofire",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Swift/Alamofire@Alamofire/failed/559137810.log",
+      "project": "Alamofire/Alamofire",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Swift/Alamofire@Alamofire/failed/562608867.log",
+      "project": "Alamofire/Alamofire",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Swift/Alamofire@Alamofire/failed/566151224.log",
+      "project": "Alamofire/Alamofire",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Swift/Alamofire@Alamofire/failed/566230265.log",
+      "project": "Alamofire/Alamofire",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Swift/Alamofire@Alamofire/failed/566793591.log",
+      "project": "Alamofire/Alamofire",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Swift/SwiftyJSON@SwiftyJSON/failed/364917910.log",
+      "project": "SwiftyJSON/SwiftyJSON",
+      "reason": "annotation_multiple_occurrences"
+    },
+    {
+      "log": "Swift/SwiftyJSON@SwiftyJSON/failed/364918572.log",
+      "project": "SwiftyJSON/SwiftyJSON",
+      "reason": "annotation_multiple_occurrences"
+    },
+    {
+      "log": "Swift/SwiftyJSON@SwiftyJSON/failed/431807215.log",
+      "project": "SwiftyJSON/SwiftyJSON",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Swift/SwiftyJSON@SwiftyJSON/failed/431807746.log",
+      "project": "SwiftyJSON/SwiftyJSON",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Swift/SwiftyJSON@SwiftyJSON/failed/431812608.log",
+      "project": "SwiftyJSON/SwiftyJSON",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Swift/SwiftyJSON@SwiftyJSON/failed/431817062.log",
+      "project": "SwiftyJSON/SwiftyJSON",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Swift/SwiftyJSON@SwiftyJSON/failed/431821442.log",
+      "project": "SwiftyJSON/SwiftyJSON",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Swift/SwiftyJSON@SwiftyJSON/failed/431826490.log",
+      "project": "SwiftyJSON/SwiftyJSON",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Swift/SwiftyJSON@SwiftyJSON/failed/512286699.log",
+      "project": "SwiftyJSON/SwiftyJSON",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "Swift/vsouza@awesome-ios/failed/557890661.log",
+      "project": "vsouza/awesome-ios",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Swift/vsouza@awesome-ios/failed/558884711.log",
+      "project": "vsouza/awesome-ios",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Swift/vsouza@awesome-ios/failed/565882693.log",
+      "project": "vsouza/awesome-ios",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Swift/vsouza@awesome-ios/failed/566627090.log",
+      "project": "vsouza/awesome-ios",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Swift/vsouza@awesome-ios/failed/566908885.log",
+      "project": "vsouza/awesome-ios",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "Swift/vsouza@awesome-ios/failed/566968587.log",
+      "project": "vsouza/awesome-ios",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "TeX/adambard@learnxinyminutes-docs/failed/448963603.log",
+      "project": "adambard/learnxinyminutes-docs",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "TeX/adambard@learnxinyminutes-docs/failed/487309865.log",
+      "project": "adambard/learnxinyminutes-docs",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "TeX/adambard@learnxinyminutes-docs/failed/491868630.log",
+      "project": "adambard/learnxinyminutes-docs",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "TeX/adambard@learnxinyminutes-docs/failed/559434441.log",
+      "project": "adambard/learnxinyminutes-docs",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "TeX/adambard@learnxinyminutes-docs/failed/559469687.log",
+      "project": "adambard/learnxinyminutes-docs",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "TeX/adambard@learnxinyminutes-docs/failed/559475600.log",
+      "project": "adambard/learnxinyminutes-docs",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "TeX/adambard@learnxinyminutes-docs/failed/559637917.log",
+      "project": "adambard/learnxinyminutes-docs",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "TeX/adambard@learnxinyminutes-docs/failed/559642811.log",
+      "project": "adambard/learnxinyminutes-docs",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "TeX/adambard@learnxinyminutes-docs/failed/559652409.log",
+      "project": "adambard/learnxinyminutes-docs",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "TeX/adambard@learnxinyminutes-docs/failed/572950271.log",
+      "project": "adambard/learnxinyminutes-docs",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "TeX/cplusplus@draft/failed/568239097.log",
+      "project": "cplusplus/draft",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "TeX/cplusplus@draft/failed/568376150.log",
+      "project": "cplusplus/draft",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "TeX/cplusplus@draft/failed/568621492.log",
+      "project": "cplusplus/draft",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "TeX/soulmachine@leetcode/failed/245016628.log",
+      "project": "soulmachine/leetcode",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "TeX/soulmachine@leetcode/failed/245420059.log",
+      "project": "soulmachine/leetcode",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "TeX/soulmachine@leetcode/failed/302364749.log",
+      "project": "soulmachine/leetcode",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "TeX/soulmachine@leetcode/failed/306325878.log",
+      "project": "soulmachine/leetcode",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "TypeScript/Microsoft@TypeScript/failed/566234931.log",
+      "project": "Microsoft/TypeScript",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "TypeScript/Microsoft@TypeScript/failed/566236265.log",
+      "project": "Microsoft/TypeScript",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "TypeScript/Microsoft@TypeScript/failed/566547811.log",
+      "project": "Microsoft/TypeScript",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "TypeScript/Microsoft@TypeScript/failed/566574811.log",
+      "project": "Microsoft/TypeScript",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "TypeScript/Microsoft@TypeScript/failed/566591714.log",
+      "project": "Microsoft/TypeScript",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "TypeScript/Microsoft@TypeScript/failed/566744351.log",
+      "project": "Microsoft/TypeScript",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "TypeScript/Microsoft@TypeScript/failed/566745214.log",
+      "project": "Microsoft/TypeScript",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "TypeScript/Microsoft@TypeScript/failed/567134594.log",
+      "project": "Microsoft/TypeScript",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "TypeScript/Microsoft@TypeScript/failed/567323035.log",
+      "project": "Microsoft/TypeScript",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "TypeScript/Microsoft@TypeScript/failed/567573637.log",
+      "project": "Microsoft/TypeScript",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "TypeScript/Microsoft@vscode/failed/374142911.log",
+      "project": "Microsoft/vscode",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "TypeScript/Microsoft@vscode/failed/374149107.log",
+      "project": "Microsoft/vscode",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "TypeScript/Microsoft@vscode/failed/374196125.log",
+      "project": "Microsoft/vscode",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "TypeScript/Microsoft@vscode/failed/374222868.log",
+      "project": "Microsoft/vscode",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "TypeScript/Microsoft@vscode/failed/374263682.log",
+      "project": "Microsoft/vscode",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "TypeScript/Microsoft@vscode/failed/374267223.log",
+      "project": "Microsoft/vscode",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "TypeScript/Microsoft@vscode/failed/374276530.log",
+      "project": "Microsoft/vscode",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "TypeScript/Microsoft@vscode/failed/374277077.log",
+      "project": "Microsoft/vscode",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "TypeScript/Microsoft@vscode/failed/374281279.log",
+      "project": "Microsoft/vscode",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "TypeScript/Microsoft@vscode/failed/374286928.log",
+      "project": "Microsoft/vscode",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "TypeScript/angular@angular/failed/476567056.log",
+      "project": "angular/angular",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "TypeScript/angular@angular/failed/476594458.log",
+      "project": "angular/angular",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "TypeScript/angular@angular/failed/476598534.log",
+      "project": "angular/angular",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "TypeScript/angular@angular/failed/499899891.log",
+      "project": "angular/angular",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "TypeScript/angular@angular/failed/502664562.log",
+      "project": "angular/angular",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "TypeScript/angular@angular/failed/502677197.log",
+      "project": "angular/angular",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "TypeScript/angular@angular/failed/504763230.log",
+      "project": "angular/angular",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "VimL/junegunn@vim-plug/failed/398587466.log",
+      "project": "junegunn/vim-plug",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "VimL/junegunn@vim-plug/failed/427130135.log",
+      "project": "junegunn/vim-plug",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "VimL/junegunn@vim-plug/failed/445184806.log",
+      "project": "junegunn/vim-plug",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "VimL/junegunn@vim-plug/failed/446003299.log",
+      "project": "junegunn/vim-plug",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "VimL/junegunn@vim-plug/failed/499351600.log",
+      "project": "junegunn/vim-plug",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "VimL/junegunn@vim-plug/failed/551582171.log",
+      "project": "junegunn/vim-plug",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "VimL/junegunn@vim-plug/failed/567393250.log",
+      "project": "junegunn/vim-plug",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "VimL/mhinz@vim-galore/failed/374803396.log",
+      "project": "mhinz/vim-galore",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "v1.3"
+      ]
+    },
+    {
+      "log": "VimL/mhinz@vim-galore/failed/417699186.log",
+      "project": "mhinz/vim-galore",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "VimL/mhinz@vim-galore/failed/430784580.log",
+      "project": "mhinz/vim-galore",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "VimL/mhinz@vim-galore/failed/443978045.log",
+      "project": "mhinz/vim-galore",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "VimL/neovim@neovim/failed/567614596.log",
+      "project": "neovim/neovim",
+      "reason": "annotation_multiple_occurrences"
+    },
+    {
+      "log": "VimL/neovim@neovim/failed/567670361.log",
+      "project": "neovim/neovim",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "VimL/neovim@neovim/failed/567682531.log",
+      "project": "neovim/neovim",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "VimL/neovim@neovim/failed/567686448.log",
+      "project": "neovim/neovim",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "VimL/neovim@neovim/failed/567689244.log",
+      "project": "neovim/neovim",
+      "reason": "missing_or_ambiguous_explicit_checkout_sha",
+      "checkout_values": [
+        "FETCH_HEAD"
+      ]
+    },
+    {
+      "log": "VimL/neovim@neovim/failed/567689318.log",
+      "project": "neovim/neovim",
+      "reason": "annotation_not_aligned"
+    },
+    {
+      "log": "VimL/neovim@neovim/failed/567711736.log",
+      "project": "neovim/neovim",
+      "reason": "annotation_not_aligned"
+    }
+  ]
+}

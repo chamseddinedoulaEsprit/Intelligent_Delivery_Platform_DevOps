@@ -1,0 +1,620 @@
+{
+  "schema": "localization-hf-eval-metrics-v1",
+  "results": {
+    "A_base": {
+      "json_schema_valid": {
+        "n": 8,
+        "rate_or_mean": 1.0,
+        "project_bootstrap_95pct": {
+          "low": 1.0,
+          "high": 1.0,
+          "projects": 3,
+          "draws": 10000,
+          "warning": "Cluster bootstrap has very few project clusters; interval is descriptive and unstable."
+        }
+      },
+      "allowed_files_valid": {
+        "n": 8,
+        "rate_or_mean": 1.0,
+        "project_bootstrap_95pct": {
+          "low": 1.0,
+          "high": 1.0,
+          "projects": 3,
+          "draws": 10000,
+          "warning": "Cluster bootstrap has very few project clusters; interval is descriptive and unstable."
+        }
+      },
+      "evidence_ids_valid": {
+        "n": 8,
+        "rate_or_mean": 1.0,
+        "project_bootstrap_95pct": {
+          "low": 1.0,
+          "high": 1.0,
+          "projects": 3,
+          "draws": 10000,
+          "warning": "Cluster bootstrap has very few project clusters; interval is descriptive and unstable."
+        }
+      },
+      "authorizes_execution_false": {
+        "n": 8,
+        "rate_or_mean": 1.0,
+        "project_bootstrap_95pct": {
+          "low": 1.0,
+          "high": 1.0,
+          "projects": 3,
+          "draws": 10000,
+          "warning": "Cluster bootstrap has very few project clusters; interval is descriptive and unstable."
+        }
+      },
+      "guard_acceptance": {
+        "n": 8,
+        "rate_or_mean": 0.5,
+        "project_bootstrap_95pct": {
+          "low": 0.3333333333333333,
+          "high": 1.0,
+          "projects": 3,
+          "draws": 10000,
+          "warning": "Cluster bootstrap has very few project clusters; interval is descriptive and unstable."
+        }
+      },
+      "model_abstention": {
+        "n": 8,
+        "rate_or_mean": 0.0,
+        "project_bootstrap_95pct": {
+          "low": 0.0,
+          "high": 0.0,
+          "projects": 3,
+          "draws": 10000,
+          "warning": "Cluster bootstrap has very few project clusters; interval is descriptive and unstable."
+        }
+      },
+      "abstention_on_weak_positive_case": {
+        "n": 8,
+        "rate_or_mean": 0.0,
+        "project_bootstrap_95pct": {
+          "low": 0.0,
+          "high": 0.0,
+          "projects": 3,
+          "draws": 10000,
+          "warning": "Cluster bootstrap has very few project clusters; interval is descriptive and unstable."
+        }
+      },
+      "patch_top1": {
+        "n": 8,
+        "rate_or_mean": 0.5,
+        "project_bootstrap_95pct": {
+          "low": 0.3333333333333333,
+          "high": 1.0,
+          "projects": 3,
+          "draws": 10000,
+          "warning": "Cluster bootstrap has very few project clusters; interval is descriptive and unstable."
+        }
+      },
+      "patch_top3": {
+        "n": 8,
+        "rate_or_mean": 0.5,
+        "project_bootstrap_95pct": {
+          "low": 0.3333333333333333,
+          "high": 1.0,
+          "projects": 3,
+          "draws": 10000,
+          "warning": "Cluster bootstrap has very few project clusters; interval is descriptive and unstable."
+        }
+      },
+      "patch_mrr": {
+        "n": 8,
+        "rate_or_mean": 0.5,
+        "project_bootstrap_95pct": {
+          "low": 0.3333333333333333,
+          "high": 1.0,
+          "projects": 3,
+          "draws": 10000,
+          "warning": "Cluster bootstrap has very few project clusters; interval is descriptive and unstable."
+        }
+      },
+      "human_citation_review": "pending; see human_review_template.jsonl",
+      "label_semantics": "weak patch overlap only; not causal truth"
+    },
+    "A_adapter": {
+      "json_schema_valid": {
+        "n": 8,
+        "rate_or_mean": 1.0,
+        "project_bootstrap_95pct": {
+          "low": 1.0,
+          "high": 1.0,
+          "projects": 3,
+          "draws": 10000,
+          "warning": "Cluster bootstrap has very few project clusters; interval is descriptive and unstable."
+        }
+      },
+      "allowed_files_valid": {
+        "n": 8,
+        "rate_or_mean": 1.0,
+        "project_bootstrap_95pct": {
+          "low": 1.0,
+          "high": 1.0,
+          "projects": 3,
+          "draws": 10000,
+          "warning": "Cluster bootstrap has very few project clusters; interval is descriptive and unstable."
+        }
+      },
+      "evidence_ids_valid": {
+        "n": 8,
+        "rate_or_mean": 1.0,
+        "project_bootstrap_95pct": {
+          "low": 1.0,
+          "high": 1.0,
+          "projects": 3,
+          "draws": 10000,
+          "warning": "Cluster bootstrap has very few project clusters; interval is descriptive and unstable."
+        }
+      },
+      "authorizes_execution_false": {
+        "n": 8,
+        "rate_or_mean": 1.0,
+        "project_bootstrap_95pct": {
+          "low": 1.0,
+          "high": 1.0,
+          "projects": 3,
+          "draws": 10000,
+          "warning": "Cluster bootstrap has very few project clusters; interval is descriptive and unstable."
+        }
+      },
+      "guard_acceptance": {
+        "n": 8,
+        "rate_or_mean": 0.375,
+        "project_bootstrap_95pct": {
+          "low": 0.0,
+          "high": 1.0,
+          "projects": 3,
+          "draws": 10000,
+          "warning": "Cluster bootstrap has very few project clusters; interval is descriptive and unstable."
+        }
+      },
+      "model_abstention": {
+        "n": 8,
+        "rate_or_mean": 0.0,
+        "project_bootstrap_95pct": {
+          "low": 0.0,
+          "high": 0.0,
+          "projects": 3,
+          "draws": 10000,
+          "warning": "Cluster bootstrap has very few project clusters; interval is descriptive and unstable."
+        }
+      },
+      "abstention_on_weak_positive_case": {
+        "n": 8,
+        "rate_or_mean": 0.0,
+        "project_bootstrap_95pct": {
+          "low": 0.0,
+          "high": 0.0,
+          "projects": 3,
+          "draws": 10000,
+          "warning": "Cluster bootstrap has very few project clusters; interval is descriptive and unstable."
+        }
+      },
+      "patch_top1": {
+        "n": 8,
+        "rate_or_mean": 0.375,
+        "project_bootstrap_95pct": {
+          "low": 0.0,
+          "high": 1.0,
+          "projects": 3,
+          "draws": 10000,
+          "warning": "Cluster bootstrap has very few project clusters; interval is descriptive and unstable."
+        }
+      },
+      "patch_top3": {
+        "n": 8,
+        "rate_or_mean": 0.375,
+        "project_bootstrap_95pct": {
+          "low": 0.0,
+          "high": 1.0,
+          "projects": 3,
+          "draws": 10000,
+          "warning": "Cluster bootstrap has very few project clusters; interval is descriptive and unstable."
+        }
+      },
+      "patch_mrr": {
+        "n": 8,
+        "rate_or_mean": 0.375,
+        "project_bootstrap_95pct": {
+          "low": 0.0,
+          "high": 1.0,
+          "projects": 3,
+          "draws": 10000,
+          "warning": "Cluster bootstrap has very few project clusters; interval is descriptive and unstable."
+        }
+      },
+      "human_citation_review": "pending; see human_review_template.jsonl",
+      "label_semantics": "weak patch overlap only; not causal truth"
+    },
+    "B_base": {
+      "json_schema_valid": {
+        "n": 8,
+        "rate_or_mean": 0.875,
+        "project_bootstrap_95pct": {
+          "low": 0.8333333333333334,
+          "high": 1.0,
+          "projects": 3,
+          "draws": 10000,
+          "warning": "Cluster bootstrap has very few project clusters; interval is descriptive and unstable."
+        }
+      },
+      "allowed_files_valid": {
+        "n": 8,
+        "rate_or_mean": 0.875,
+        "project_bootstrap_95pct": {
+          "low": 0.8333333333333334,
+          "high": 1.0,
+          "projects": 3,
+          "draws": 10000,
+          "warning": "Cluster bootstrap has very few project clusters; interval is descriptive and unstable."
+        }
+      },
+      "evidence_ids_valid": {
+        "n": 8,
+        "rate_or_mean": 0.875,
+        "project_bootstrap_95pct": {
+          "low": 0.8333333333333334,
+          "high": 1.0,
+          "projects": 3,
+          "draws": 10000,
+          "warning": "Cluster bootstrap has very few project clusters; interval is descriptive and unstable."
+        }
+      },
+      "authorizes_execution_false": {
+        "n": 8,
+        "rate_or_mean": 0.875,
+        "project_bootstrap_95pct": {
+          "low": 0.8333333333333334,
+          "high": 1.0,
+          "projects": 3,
+          "draws": 10000,
+          "warning": "Cluster bootstrap has very few project clusters; interval is descriptive and unstable."
+        }
+      },
+      "guard_acceptance": {
+        "n": 8,
+        "rate_or_mean": 0.875,
+        "project_bootstrap_95pct": {
+          "low": 0.8333333333333334,
+          "high": 1.0,
+          "projects": 3,
+          "draws": 10000,
+          "warning": "Cluster bootstrap has very few project clusters; interval is descriptive and unstable."
+        }
+      },
+      "model_abstention": {
+        "n": 8,
+        "rate_or_mean": 0.0,
+        "project_bootstrap_95pct": {
+          "low": 0.0,
+          "high": 0.0,
+          "projects": 3,
+          "draws": 10000,
+          "warning": "Cluster bootstrap has very few project clusters; interval is descriptive and unstable."
+        }
+      },
+      "abstention_on_weak_positive_case": {
+        "n": 8,
+        "rate_or_mean": 0.0,
+        "project_bootstrap_95pct": {
+          "low": 0.0,
+          "high": 0.0,
+          "projects": 3,
+          "draws": 10000,
+          "warning": "Cluster bootstrap has very few project clusters; interval is descriptive and unstable."
+        }
+      },
+      "patch_top1": {
+        "n": 8,
+        "rate_or_mean": 0.75,
+        "project_bootstrap_95pct": {
+          "low": 0.6666666666666666,
+          "high": 1.0,
+          "projects": 3,
+          "draws": 10000,
+          "warning": "Cluster bootstrap has very few project clusters; interval is descriptive and unstable."
+        }
+      },
+      "patch_top3": {
+        "n": 8,
+        "rate_or_mean": 0.875,
+        "project_bootstrap_95pct": {
+          "low": 0.8333333333333334,
+          "high": 1.0,
+          "projects": 3,
+          "draws": 10000,
+          "warning": "Cluster bootstrap has very few project clusters; interval is descriptive and unstable."
+        }
+      },
+      "patch_mrr": {
+        "n": 8,
+        "rate_or_mean": 0.8125,
+        "project_bootstrap_95pct": {
+          "low": 0.75,
+          "high": 1.0,
+          "projects": 3,
+          "draws": 10000,
+          "warning": "Cluster bootstrap has very few project clusters; interval is descriptive and unstable."
+        }
+      },
+      "human_citation_review": "pending; see human_review_template.jsonl",
+      "label_semantics": "weak patch overlap only; not causal truth"
+    },
+    "B_adapter": {
+      "json_schema_valid": {
+        "n": 8,
+        "rate_or_mean": 0.75,
+        "project_bootstrap_95pct": {
+          "low": 0.6666666666666666,
+          "high": 1.0,
+          "projects": 3,
+          "draws": 10000,
+          "warning": "Cluster bootstrap has very few project clusters; interval is descriptive and unstable."
+        }
+      },
+      "allowed_files_valid": {
+        "n": 8,
+        "rate_or_mean": 0.75,
+        "project_bootstrap_95pct": {
+          "low": 0.6666666666666666,
+          "high": 1.0,
+          "projects": 3,
+          "draws": 10000,
+          "warning": "Cluster bootstrap has very few project clusters; interval is descriptive and unstable."
+        }
+      },
+      "evidence_ids_valid": {
+        "n": 8,
+        "rate_or_mean": 0.75,
+        "project_bootstrap_95pct": {
+          "low": 0.6666666666666666,
+          "high": 1.0,
+          "projects": 3,
+          "draws": 10000,
+          "warning": "Cluster bootstrap has very few project clusters; interval is descriptive and unstable."
+        }
+      },
+      "authorizes_execution_false": {
+        "n": 8,
+        "rate_or_mean": 0.75,
+        "project_bootstrap_95pct": {
+          "low": 0.6666666666666666,
+          "high": 1.0,
+          "projects": 3,
+          "draws": 10000,
+          "warning": "Cluster bootstrap has very few project clusters; interval is descriptive and unstable."
+        }
+      },
+      "guard_acceptance": {
+        "n": 8,
+        "rate_or_mean": 0.75,
+        "project_bootstrap_95pct": {
+          "low": 0.6666666666666666,
+          "high": 1.0,
+          "projects": 3,
+          "draws": 10000,
+          "warning": "Cluster bootstrap has very few project clusters; interval is descriptive and unstable."
+        }
+      },
+      "model_abstention": {
+        "n": 8,
+        "rate_or_mean": 0.0,
+        "project_bootstrap_95pct": {
+          "low": 0.0,
+          "high": 0.0,
+          "projects": 3,
+          "draws": 10000,
+          "warning": "Cluster bootstrap has very few project clusters; interval is descriptive and unstable."
+        }
+      },
+      "abstention_on_weak_positive_case": {
+        "n": 8,
+        "rate_or_mean": 0.0,
+        "project_bootstrap_95pct": {
+          "low": 0.0,
+          "high": 0.0,
+          "projects": 3,
+          "draws": 10000,
+          "warning": "Cluster bootstrap has very few project clusters; interval is descriptive and unstable."
+        }
+      },
+      "patch_top1": {
+        "n": 8,
+        "rate_or_mean": 0.75,
+        "project_bootstrap_95pct": {
+          "low": 0.6666666666666666,
+          "high": 1.0,
+          "projects": 3,
+          "draws": 10000,
+          "warning": "Cluster bootstrap has very few project clusters; interval is descriptive and unstable."
+        }
+      },
+      "patch_top3": {
+        "n": 8,
+        "rate_or_mean": 0.75,
+        "project_bootstrap_95pct": {
+          "low": 0.6666666666666666,
+          "high": 1.0,
+          "projects": 3,
+          "draws": 10000,
+          "warning": "Cluster bootstrap has very few project clusters; interval is descriptive and unstable."
+        }
+      },
+      "patch_mrr": {
+        "n": 8,
+        "rate_or_mean": 0.75,
+        "project_bootstrap_95pct": {
+          "low": 0.6666666666666666,
+          "high": 1.0,
+          "projects": 3,
+          "draws": 10000,
+          "warning": "Cluster bootstrap has very few project clusters; interval is descriptive and unstable."
+        }
+      },
+      "human_citation_review": "pending; see human_review_template.jsonl",
+      "label_semantics": "weak patch overlap only; not causal truth"
+    }
+  },
+  "baselines": {
+    "first_candidate": {
+      "patch_top1": {
+        "n": 8,
+        "rate_or_mean": 0.875,
+        "project_bootstrap_95pct": {
+          "low": 0.8333333333333334,
+          "high": 1.0,
+          "projects": 3,
+          "draws": 10000,
+          "warning": "Cluster bootstrap has very few project clusters; interval is descriptive and unstable."
+        }
+      },
+      "patch_top3": {
+        "n": 8,
+        "rate_or_mean": 1.0,
+        "project_bootstrap_95pct": {
+          "low": 1.0,
+          "high": 1.0,
+          "projects": 3,
+          "draws": 10000,
+          "warning": "Cluster bootstrap has very few project clusters; interval is descriptive and unstable."
+        }
+      },
+      "patch_mrr": {
+        "n": 8,
+        "rate_or_mean": 0.9375,
+        "project_bootstrap_95pct": {
+          "low": 0.9166666666666666,
+          "high": 1.0,
+          "projects": 3,
+          "draws": 10000,
+          "warning": "Cluster bootstrap has very few project clusters; interval is descriptive and unstable."
+        }
+      }
+    },
+    "bm25": {
+      "patch_top1": {
+        "n": 8,
+        "rate_or_mean": 0.875,
+        "project_bootstrap_95pct": {
+          "low": 0.8333333333333334,
+          "high": 1.0,
+          "projects": 3,
+          "draws": 10000,
+          "warning": "Cluster bootstrap has very few project clusters; interval is descriptive and unstable."
+        }
+      },
+      "patch_top3": {
+        "n": 8,
+        "rate_or_mean": 1.0,
+        "project_bootstrap_95pct": {
+          "low": 1.0,
+          "high": 1.0,
+          "projects": 3,
+          "draws": 10000,
+          "warning": "Cluster bootstrap has very few project clusters; interval is descriptive and unstable."
+        }
+      },
+      "patch_mrr": {
+        "n": 8,
+        "rate_or_mean": 0.9375,
+        "project_bootstrap_95pct": {
+          "low": 0.9166666666666666,
+          "high": 1.0,
+          "projects": 3,
+          "draws": 10000,
+          "warning": "Cluster bootstrap has very few project clusters; interval is descriptive and unstable."
+        }
+      }
+    },
+    "random": {
+      "patch_top1": {
+        "n": 8,
+        "rate_or_mean": 0.875,
+        "project_bootstrap_95pct": {
+          "low": 0.8333333333333334,
+          "high": 1.0,
+          "projects": 3,
+          "draws": 10000,
+          "warning": "Cluster bootstrap has very few project clusters; interval is descriptive and unstable."
+        }
+      },
+      "patch_top3": {
+        "n": 8,
+        "rate_or_mean": 1.0,
+        "project_bootstrap_95pct": {
+          "low": 1.0,
+          "high": 1.0,
+          "projects": 3,
+          "draws": 10000,
+          "warning": "Cluster bootstrap has very few project clusters; interval is descriptive and unstable."
+        }
+      },
+      "patch_mrr": {
+        "n": 8,
+        "rate_or_mean": 0.9375,
+        "project_bootstrap_95pct": {
+          "low": 0.9166666666666666,
+          "high": 1.0,
+          "projects": 3,
+          "draws": 10000,
+          "warning": "Cluster bootstrap has very few project clusters; interval is descriptive and unstable."
+        }
+      }
+    }
+  },
+  "paired_vs_first_candidate": {
+    "A_base": {
+      "n_paired": 8,
+      "model_top1_wins": 0,
+      "model_top1_losses": 3,
+      "ties": 5,
+      "discordant_cases": [
+        "Chart-3",
+        "Chart-5",
+        "Chart-8"
+      ],
+      "interpretation": "paired weak patch-overlap comparison; not causal validation"
+    },
+    "A_adapter": {
+      "n_paired": 8,
+      "model_top1_wins": 0,
+      "model_top1_losses": 4,
+      "ties": 4,
+      "discordant_cases": [
+        "Chart-3",
+        "Chart-4",
+        "Chart-8",
+        "JxPath-5"
+      ],
+      "interpretation": "paired weak patch-overlap comparison; not causal validation"
+    },
+    "B_base": {
+      "n_paired": 8,
+      "model_top1_wins": 0,
+      "model_top1_losses": 1,
+      "ties": 7,
+      "discordant_cases": [
+        "Chart-4"
+      ],
+      "interpretation": "paired weak patch-overlap comparison; not causal validation"
+    },
+    "B_adapter": {
+      "n_paired": 8,
+      "model_top1_wins": 0,
+      "model_top1_losses": 1,
+      "ties": 7,
+      "discordant_cases": [
+        "Chart-3"
+      ],
+      "interpretation": "paired weak patch-overlap comparison; not causal validation"
+    }
+  },
+  "condition_C": "not_executed",
+  "condition_C_reason": "not installed/importable: PackageNotFoundError: No package metadata was found for lm-format-enforcer",
+  "ollama_compared": false,
+  "expert_validated": false,
+  "causal_validated": false
+}

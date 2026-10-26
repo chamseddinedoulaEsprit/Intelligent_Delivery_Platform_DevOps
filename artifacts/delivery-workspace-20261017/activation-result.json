@@ -1,0 +1,40 @@
+{
+  "activated": true,
+  "sqlite_integrity": "ok",
+  "foreign_key_violations": 0,
+  "migrations": [
+    [
+      "delivery",
+      "0001_evidence_workflow"
+    ],
+    [
+      "workflow",
+      "0001_initial"
+    ],
+    [
+      "workflow",
+      "0002_pipeline_runs"
+    ]
+  ],
+  "applied_source_hashes_match": true,
+  "tests": {
+    "total": 146,
+    "passed": 145,
+    "skipped": 1
+  },
+  "migration_drift": "No changes detected",
+  "backup": "devops_portal\\runtime\\backups\\before-delivery-20261017T235726448719Z.sqlite3",
+  "backup_sha256": "984e5ddf6f3019b808bd3ab4562d68032cd0a7a9dd9d5501fcd8e03bed4167f2",
+  "live_checks": {
+    "/health/": {
+      "http_status": 200
+    },
+    "/": {
+      "http_status": 200,
+      "login_page_present": true
+    },
+    "/workspace/": {
+      "http_status": 403
+    }
+  }
+}

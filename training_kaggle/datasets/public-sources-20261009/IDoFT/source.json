@@ -1,0 +1,50 @@
+{
+  "repository": "TestingResearchIllinois/idoft",
+  "revision": "4903dc9233eead4e4191c66f9ed0b14eea091052",
+  "files": [
+    {
+      "path": "readme.md",
+      "url": "https://raw.githubusercontent.com/TestingResearchIllinois/idoft/4903dc9233eead4e4191c66f9ed0b14eea091052/readme.md",
+      "sha256": "4949220df1a944481354c428e9986bbbebf2891c914dc170668f033eadcb9a81",
+      "bytes": 19400
+    },
+    {
+      "path": "gr-data.csv",
+      "url": "https://raw.githubusercontent.com/TestingResearchIllinois/idoft/4903dc9233eead4e4191c66f9ed0b14eea091052/gr-data.csv",
+      "sha256": "ad10192d4c691aad89fcbbf532aa5db1823f157f97720b036d55079875ed1ae9",
+      "bytes": 244381
+    },
+    {
+      "path": "odr-tests.csv",
+      "url": "https://raw.githubusercontent.com/TestingResearchIllinois/idoft/4903dc9233eead4e4191c66f9ed0b14eea091052/odr-tests.csv",
+      "sha256": "a5686d5ae70b85498768880651d01bcad7061ec86c249030e741d32911316851",
+      "bytes": 636709
+    },
+    {
+      "path": "pr-data.csv",
+      "url": "https://raw.githubusercontent.com/TestingResearchIllinois/idoft/4903dc9233eead4e4191c66f9ed0b14eea091052/pr-data.csv",
+      "sha256": "4d9a8b9a0cbb597792efe328f4bf29300de585681b77d97fdaa98c90d96f93fb",
+      "bytes": 1993724
+    },
+    {
+      "path": "py-data.csv",
+      "url": "https://raw.githubusercontent.com/TestingResearchIllinois/idoft/4903dc9233eead4e4191c66f9ed0b14eea091052/py-data.csv",
+      "sha256": "a1cf7425cd23096ae653af275fbba6c82d7d72ce5e17bb3db754e46e0e4c3c32",
+      "bytes": 288095
+    },
+    {
+      "path": "tic-fic-data.csv",
+      "url": "https://raw.githubusercontent.com/TestingResearchIllinois/idoft/4903dc9233eead4e4191c66f9ed0b14eea091052/tic-fic-data.csv",
+      "sha256": "e17f7e0fc06b525bb7755a2cd9a802c65aa0d62316b5b604817ec0412d007c40",
+      "bytes": 92898
+    },
+    {
+      "path": "tso-iso-rates.csv",
+      "url": "https://raw.githubusercontent.com/TestingResearchIllinois/idoft/4903dc9233eead4e4191c66f9ed0b14eea091052/tso-iso-rates.csv",
+      "sha256": "add28489c18086859c03b4da95700613eec1bda1b32a86d7c9dd648a9516935e",
+      "bytes": 33761
+    }
+  ],
+  "training_approved": false,
+  "license_scope": "Repository notice does not automatically cover all upstream artifacts"
+}

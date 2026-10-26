@@ -1,0 +1,144 @@
+{
+  "totals": {
+    "runs": 5,
+    "llm_accepted": 1,
+    "fallbacks": 4,
+    "transport_errors": 6,
+    "scope": "five local smoke attempts, not task accuracy or deployment reliability",
+    "coverage_demo_blocked": "coverage.py_not_installed",
+    "test_101_opened": false,
+    "full_api_to_browser_executed": false,
+    "existing_app_files_modified": false
+  },
+  "attempts": [
+    {
+      "analyzer": "4.09",
+      "model": "llama3.1:8b",
+      "duration_s": 87.61542099999497,
+      "transport_errors": 1,
+      "status": "ok",
+      "source": "llm",
+      "response_validations": [
+        {
+          "generation": {
+            "done_reason": "stop",
+            "eval_count": 339,
+            "model": "llama3.1:8b",
+            "prompt_eval_count": 1034
+          },
+          "errors": []
+        }
+      ]
+    },
+    {
+      "analyzer": "4.09",
+      "model": "idp-qwen3-code-localization-base:q4_k_m",
+      "duration_s": 122.45991979999235,
+      "transport_errors": 1,
+      "status": "ok",
+      "source": "template_fallback",
+      "response_validations": [
+        {
+          "generation": {
+            "done_reason": "length",
+            "eval_count": 512,
+            "model": "idp-qwen3-code-localization-base:q4_k_m",
+            "prompt_eval_count": 1314
+          },
+          "errors": [
+            {
+              "reason": "invalid_json",
+              "type": "invalid_json"
+            },
+            {
+              "reason": "generation_limit_reached",
+              "type": "truncation"
+            }
+          ]
+        },
+        {
+          "generation": {
+            "done_reason": "length",
+            "eval_count": 512,
+            "model": "idp-qwen3-code-localization-base:q4_k_m",
+            "prompt_eval_count": 1314
+          },
+          "errors": [
+            {
+              "reason": "invalid_json",
+              "type": "invalid_json"
+            },
+            {
+              "reason": "generation_limit_reached",
+              "type": "truncation"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "analyzer": "1.01",
+      "model": "llama3.1:8b",
+      "duration_s": 90.0735977999866,
+      "transport_errors": 2,
+      "status": "ok",
+      "source": "rules",
+      "response_validations": []
+    },
+    {
+      "analyzer": "1.01",
+      "model": "idp-qwen3-code-localization-base:q4_k_m",
+      "duration_s": 90.06624989997363,
+      "transport_errors": 2,
+      "status": "ok",
+      "source": "rules",
+      "response_validations": []
+    },
+    {
+      "analyzer": "1.04",
+      "model": "llama3.1:8b",
+      "duration_s": 28.57286389998626,
+      "transport_errors": 0,
+      "status": "ok",
+      "source": "template_fallback",
+      "response_validations": [
+        {
+          "generation": {
+            "done_reason": "stop",
+            "eval_count": 70,
+            "model": "llama3.1:8b",
+            "prompt_eval_count": 365
+          },
+          "errors": [
+            {
+              "reason": "unconfirmed_warning_required",
+              "type": "reference"
+            }
+          ]
+        },
+        {
+          "generation": {
+            "done_reason": "stop",
+            "eval_count": 70,
+            "model": "llama3.1:8b",
+            "prompt_eval_count": 365
+          },
+          "errors": [
+            {
+              "reason": "unconfirmed_warning_required",
+              "type": "reference"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "versions": {
+    "jsonschema": "4.23.0",
+    "PyYAML": "6.0.1",
+    "numpy": "1.26.4",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.5.2",
+    "requests": "2.32.3"
+  }
+}

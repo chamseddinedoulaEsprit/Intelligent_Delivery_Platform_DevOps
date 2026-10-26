@@ -1,0 +1,15 @@
+{
+  "command": [
+    "/kaggle/working/new-holdout-reproduction/defects4j/framework/bin/defects4j",
+    "checkout",
+    "-p",
+    "Compress",
+    "-v",
+    "25b",
+    "-w",
+    "/kaggle/working/new-holdout-reproduction/reproduction-v1/artifacts/Compress-25/worktree"
+  ],
+  "exit_code": 0,
+  "timeout": false,
+  "elapsed_seconds": 4.72
+}

@@ -1,0 +1,833 @@
+{
+  "executed_at": "2026-10-12T10:09:02.429628+00:00",
+  "scope": "16 selected profiles only",
+  "source": "fictional_presentation_fixture",
+  "model_generation_executed": false,
+  "qlora_training_executed": false,
+  "expert_validated": false,
+  "business_accuracy": "not_evaluated",
+  "passed": 16,
+  "total": 16,
+  "results": [
+    {
+      "profile_id": "1.01",
+      "name": "Automatic Failure Classification",
+      "checks": {
+        "expected_fixture_decision": true,
+        "execution_forbidden": true,
+        "input_unchanged": true,
+        "missing_input_refused": true
+      },
+      "passed": true,
+      "specialist_result": {
+        "status": "computed",
+        "decision": "configuration",
+        "data": {
+          "matches": {
+            "configuration": [
+              "log-1"
+            ]
+          },
+          "excluded": [],
+          "phase": "application"
+        },
+        "limitations": [
+          "Rule-supported mechanism, not a trained classifier or confirmed root cause.",
+          "A generic traceback or connection refusal alone does not distinguish code, configuration and infrastructure."
+        ],
+        "required": [],
+        "authorizes_execution": false
+      },
+      "missing_input_result": {
+        "status": "needs_data",
+        "decision": "needs_data",
+        "data": {},
+        "limitations": [
+          "No result inferred from absent data."
+        ],
+        "required": [
+          "decision_at",
+          "logs"
+        ],
+        "authorizes_execution": false
+      }
+    },
+    {
+      "profile_id": "1.02",
+      "name": "Pipeline Failure Prediction",
+      "checks": {
+        "expected_fixture_decision": true,
+        "execution_forbidden": true,
+        "input_unchanged": true,
+        "missing_input_refused": true
+      },
+      "passed": true,
+      "specialist_result": {
+        "status": "computed",
+        "decision": "scored",
+        "data": {
+          "class_score": 0.973080176738654,
+          "score_type": "uncalibrated_logistic_output",
+          "features": [
+            "changed_files",
+            "prior_module_failure_rate",
+            "runner_load",
+            "workflow_changed",
+            "dependency_changes"
+          ],
+          "training_rows": 48,
+          "holdout_rows": 16,
+          "training_groups": [
+            "group-0",
+            "group-1",
+            "group-10",
+            "group-11",
+            "group-12",
+            "group-13",
+            "group-14",
+            "group-15",
+            "group-16",
+            "group-17",
+            "group-18",
+            "group-19",
+            "group-2",
+            "group-20",
+            "group-21",
+            "group-22",
+            "group-23",
+            "group-24",
+            "group-25",
+            "group-26",
+            "group-27",
+            "group-28",
+            "group-29",
+            "group-3",
+            "group-30",
+            "group-31",
+            "group-32",
+            "group-33",
+            "group-34",
+            "group-35",
+            "group-36",
+            "group-37",
+            "group-38",
+            "group-39",
+            "group-4",
+            "group-40",
+            "group-41",
+            "group-42",
+            "group-43",
+            "group-44",
+            "group-45",
+            "group-46",
+            "group-47",
+            "group-5",
+            "group-6",
+            "group-7",
+            "group-8",
+            "group-9"
+          ],
+          "holdout_groups": [
+            "group-48",
+            "group-49",
+            "group-50",
+            "group-51",
+            "group-52",
+            "group-53",
+            "group-54",
+            "group-55",
+            "group-56",
+            "group-57",
+            "group-58",
+            "group-59",
+            "group-60",
+            "group-61",
+            "group-62",
+            "group-63"
+          ],
+          "holdout_balanced_accuracy": 1.0,
+          "holdout_brier": 0.00039441927975058096,
+          "training_digest": "c53191551ed7b15ad7b4d2ecb02b3115d2551c3f968685c65ef418aa78869494",
+          "excluded": [],
+          "data_provenance": "fictional_presentation_fixture"
+        },
+        "limitations": [
+          "Local fixed-hyperparameter baseline; no calibration or production effectiveness demonstrated.",
+          "Semantic correctness of labels and provenance requires human review. Synthetic holdout scores do not measure business performance."
+        ],
+        "required": [],
+        "authorizes_execution": false
+      },
+      "missing_input_result": {
+        "status": "needs_data",
+        "decision": "needs_data",
+        "data": {},
+        "limitations": [
+          "No result inferred from absent data."
+        ],
+        "required": [
+          "decision_at",
+          "history",
+          "features"
+        ],
+        "authorizes_execution": false
+      }
+    },
+    {
+      "profile_id": "1.04",
+      "name": "Flaky Test Detection",
+      "checks": {
+        "expected_fixture_decision": true,
+        "execution_forbidden": true,
+        "input_unchanged": true,
+        "missing_input_refused": true
+      },
+      "passed": true,
+      "specialist_result": {
+        "status": "computed",
+        "decision": "suspected_flaky",
+        "data": {
+          "suspects": [
+            {
+              "test_id": "test_vote",
+              "commit_id": "c1",
+              "environment_id": "lab",
+              "artifact_id": "digest1",
+              "seed": "42",
+              "order_id": "o1"
+            }
+          ],
+          "incomplete_attempts": 0,
+          "excluded": []
+        },
+        "limitations": [
+          "Mixed outcomes require reproduction before confirming flaky behavior."
+        ],
+        "required": [],
+        "authorizes_execution": false
+      },
+      "missing_input_result": {
+        "status": "needs_data",
+        "decision": "needs_data",
+        "data": {},
+        "limitations": [
+          "No result inferred from absent data."
+        ],
+        "required": [
+          "decision_at",
+          "test_attempts"
+        ],
+        "authorizes_execution": false
+      }
+    },
+    {
+      "profile_id": "1.07",
+      "name": "Similar Incident Retrieval",
+      "checks": {
+        "expected_fixture_decision": true,
+        "execution_forbidden": true,
+        "input_unchanged": true,
+        "missing_input_refused": true
+      },
+      "passed": true,
+      "specialist_result": {
+        "status": "computed",
+        "decision": "retrieved",
+        "data": {
+          "matches": [
+            {
+              "id": "historical-fixture",
+              "similarity": 0.5941,
+              "text": "Redis DB index is out of range configuration mismatch",
+              "historical_resolution": null
+            }
+          ]
+        },
+        "limitations": [
+          "Lexical relevance is not causal confirmation; engineer must validate applicability",
+          "Human must check applicability; no generated patch is executed."
+        ],
+        "required": [],
+        "authorizes_execution": false
+      },
+      "missing_input_result": {
+        "status": "needs_data",
+        "decision": "needs_data",
+        "data": {},
+        "limitations": [
+          "No result inferred from absent data."
+        ],
+        "required": [
+          "decision_at",
+          "documents",
+          "query_text"
+        ],
+        "authorizes_execution": false
+      }
+    },
+    {
+      "profile_id": "2.01",
+      "name": "Action Risk / Confidence Scoring",
+      "checks": {
+        "expected_fixture_decision": true,
+        "execution_forbidden": true,
+        "input_unchanged": true,
+        "missing_input_refused": true
+      },
+      "passed": true,
+      "specialist_result": {
+        "status": "computed",
+        "decision": "bounded",
+        "data": {
+          "risk_tier": "bounded",
+          "checks": {
+            "preconditions": true,
+            "backup": true,
+            "restoration_test": true,
+            "scope_verified": true
+          },
+          "evidence_completeness": 1.0,
+          "success_probability": null
+        },
+        "limitations": [
+          "Policy heuristic; evidence completeness is not confidence in successful repair."
+        ],
+        "required": [],
+        "authorizes_execution": false
+      },
+      "missing_input_result": {
+        "status": "needs_data",
+        "decision": "needs_data",
+        "data": {},
+        "limitations": [
+          "No result inferred from absent data."
+        ],
+        "required": [
+          "decision_at",
+          "action",
+          "checks"
+        ],
+        "authorizes_execution": false
+      }
+    },
+    {
+      "profile_id": "2.02",
+      "name": "AI Root-Cause Explanation",
+      "checks": {
+        "expected_fixture_decision": true,
+        "execution_forbidden": true,
+        "input_unchanged": true,
+        "missing_input_refused": true
+      },
+      "passed": true,
+      "specialist_result": {
+        "status": "computed",
+        "decision": "evidence_dossier",
+        "data": {
+          "facts": [
+            {
+              "id": "log-1",
+              "statement": "Redis rejected index 99",
+              "observed_at": "2026-10-03T11:00:00Z",
+              "available_at": "2026-10-03T11:00:00Z"
+            }
+          ],
+          "excluded": [],
+          "confirmed_cause": null,
+          "hypotheses": [
+            "Incorrect Redis database index"
+          ]
+        },
+        "limitations": [
+          "Supplied hypotheses remain unverified; causal confirmation requires a controlled intervention."
+        ],
+        "required": [],
+        "authorizes_execution": false
+      },
+      "missing_input_result": {
+        "status": "needs_data",
+        "decision": "needs_data",
+        "data": {},
+        "limitations": [
+          "No result inferred from absent data."
+        ],
+        "required": [
+          "decision_at",
+          "observations"
+        ],
+        "authorizes_execution": false
+      }
+    },
+    {
+      "profile_id": "2.03",
+      "name": "Automated Fault Localization",
+      "checks": {
+        "expected_fixture_decision": true,
+        "execution_forbidden": true,
+        "input_unchanged": true,
+        "missing_input_refused": true
+      },
+      "passed": true,
+      "specialist_result": {
+        "status": "computed",
+        "decision": "localized",
+        "data": {
+          "ranked_locations": [
+            {
+              "location": "/services/vote/redis/db",
+              "matched_signatures": [
+                "DB index is out of range",
+                "redis db=99"
+              ],
+              "evidence_ids": [
+                "log-1"
+              ]
+            }
+          ],
+          "excluded": []
+        },
+        "limitations": [
+          "Evidence matching ranks investigation targets; it does not prove causality."
+        ],
+        "required": [],
+        "authorizes_execution": false
+      },
+      "missing_input_result": {
+        "status": "needs_data",
+        "decision": "needs_data",
+        "data": {},
+        "limitations": [
+          "No result inferred from absent data."
+        ],
+        "required": [
+          "decision_at",
+          "logs",
+          "components"
+        ],
+        "authorizes_execution": false
+      }
+    },
+    {
+      "profile_id": "2.08",
+      "name": "AI Remediation Ranking",
+      "checks": {
+        "expected_fixture_decision": true,
+        "execution_forbidden": true,
+        "input_unchanged": true,
+        "missing_input_refused": true
+      },
+      "passed": true,
+      "specialist_result": {
+        "status": "computed",
+        "decision": "ranked",
+        "data": {
+          "ranked": [
+            {
+              "id": "restart-worker",
+              "reversible": true,
+              "support_count": 1,
+              "estimated_cost": 0.0
+            }
+          ],
+          "rejected": [
+            {
+              "id": "unsafe",
+              "decision": "denied",
+              "reasons": [
+                "environment_not_allowed"
+              ]
+            }
+          ]
+        },
+        "limitations": [
+          "Ranking heuristic; evidence IDs and cost estimates require operator review."
+        ],
+        "required": [],
+        "authorizes_execution": false
+      },
+      "missing_input_result": {
+        "status": "needs_data",
+        "decision": "needs_data",
+        "data": {},
+        "limitations": [
+          "No result inferred from absent data."
+        ],
+        "required": [
+          "decision_at",
+          "candidates",
+          "policy"
+        ],
+        "authorizes_execution": false
+      }
+    },
+    {
+      "profile_id": "3.03",
+      "name": "Dependency Vulnerability Gating",
+      "checks": {
+        "expected_fixture_decision": true,
+        "execution_forbidden": true,
+        "input_unchanged": true,
+        "missing_input_refused": true
+      },
+      "passed": true,
+      "specialist_result": {
+        "status": "computed",
+        "decision": "blocked",
+        "data": {
+          "blocked": [
+            {
+              "id": "FIXTURE-001",
+              "severity": "HIGH",
+              "package": "fictional-package"
+            }
+          ],
+          "unknown": [],
+          "artifact": "fictional-artifact",
+          "scanner": "fictional-scanner"
+        },
+        "limitations": [
+          "Evaluates supplied scanner output; does not claim to have scanned an artifact."
+        ],
+        "required": [],
+        "authorizes_execution": false
+      },
+      "missing_input_result": {
+        "status": "needs_data",
+        "decision": "needs_data",
+        "data": {},
+        "limitations": [
+          "No result inferred from absent data."
+        ],
+        "required": [
+          "decision_at",
+          "scan",
+          "policy"
+        ],
+        "authorizes_execution": false
+      }
+    },
+    {
+      "profile_id": "3.04",
+      "name": "Configuration Drift Detection",
+      "checks": {
+        "expected_fixture_decision": true,
+        "execution_forbidden": true,
+        "input_unchanged": true,
+        "missing_input_refused": true
+      },
+      "passed": true,
+      "specialist_result": {
+        "status": "computed",
+        "decision": "differences",
+        "data": {
+          "diff": [
+            {
+              "path": "/port",
+              "expected": 5432,
+              "observed": 5433,
+              "expected_present": true,
+              "observed_present": true,
+              "approved": false
+            }
+          ],
+          "reference_version": "fixture-ref",
+          "path_convention": "JSON Pointer; empty objects preserved; arrays compared atomically"
+        },
+        "limitations": [
+          "Differences need owner adjudication; approved/ignored paths are exact JSON Pointers supplied by the operator"
+        ],
+        "required": [],
+        "authorizes_execution": false
+      },
+      "missing_input_result": {
+        "status": "needs_data",
+        "decision": "needs_data",
+        "data": {},
+        "limitations": [
+          "No result inferred from absent data."
+        ],
+        "required": [
+          "decision_at",
+          "expected_config",
+          "observed_config",
+          "reference_version"
+        ],
+        "authorizes_execution": false
+      }
+    },
+    {
+      "profile_id": "3.05",
+      "name": "IaC Misconfiguration Detection",
+      "checks": {
+        "expected_fixture_decision": true,
+        "execution_forbidden": true,
+        "input_unchanged": true,
+        "missing_input_refused": true
+      },
+      "passed": true,
+      "specialist_result": {
+        "status": "computed",
+        "decision": "misconfiguration",
+        "data": {
+          "findings": [
+            {
+              "resource": "ssh",
+              "rule": "public_ssh"
+            }
+          ],
+          "unsupported_or_missing": []
+        },
+        "limitations": [
+          "Bounded analyzer for normalized security-group and storage resources only; not a complete IaC scanner."
+        ],
+        "required": [],
+        "authorizes_execution": false
+      },
+      "missing_input_result": {
+        "status": "needs_data",
+        "decision": "needs_data",
+        "data": {},
+        "limitations": [
+          "No result inferred from absent data."
+        ],
+        "required": [
+          "decision_at",
+          "iac_resources"
+        ],
+        "authorizes_execution": false
+      }
+    },
+    {
+      "profile_id": "3.06",
+      "name": "Test Coverage Gap Detection",
+      "checks": {
+        "expected_fixture_decision": true,
+        "execution_forbidden": true,
+        "input_unchanged": true,
+        "missing_input_refused": true
+      },
+      "passed": true,
+      "specialist_result": {
+        "status": "computed",
+        "decision": "coverage_gaps",
+        "data": {
+          "uncovered_changed_lines": {
+            "app.py": [
+              2
+            ]
+          },
+          "missing_coverage_files": []
+        },
+        "limitations": [
+          "Executable-line coverage does not prove assertion quality."
+        ],
+        "required": [],
+        "authorizes_execution": false
+      },
+      "missing_input_result": {
+        "status": "needs_data",
+        "decision": "needs_data",
+        "data": {},
+        "limitations": [
+          "No result inferred from absent data."
+        ],
+        "required": [
+          "decision_at",
+          "commit_id",
+          "coverage_commit_id",
+          "changed_lines",
+          "covered_lines"
+        ],
+        "authorizes_execution": false
+      }
+    },
+    {
+      "profile_id": "4.02",
+      "name": "Cross-Pipeline Dependency Risk Propagation",
+      "checks": {
+        "expected_fixture_decision": true,
+        "execution_forbidden": true,
+        "input_unchanged": true,
+        "missing_input_refused": true
+      },
+      "passed": true,
+      "specialist_result": {
+        "status": "computed",
+        "decision": "propagated",
+        "data": {
+          "potentially_affected": [
+            "release",
+            "test"
+          ],
+          "blocked_by_hard_dependencies": [
+            "release",
+            "test"
+          ],
+          "unknown_edges": [],
+          "owners": {
+            "release": "ops",
+            "test": "qa"
+          },
+          "observed_unhealthy": []
+        },
+        "limitations": [
+          "Potential reachability is not confirmed impact; blocking depends on supplied edge semantics and cache validity."
+        ],
+        "required": [],
+        "authorizes_execution": false
+      },
+      "missing_input_result": {
+        "status": "needs_data",
+        "decision": "needs_data",
+        "data": {},
+        "limitations": [
+          "No result inferred from absent data."
+        ],
+        "required": [
+          "decision_at",
+          "pipeline_graph"
+        ],
+        "authorizes_execution": false
+      }
+    },
+    {
+      "profile_id": "4.03",
+      "name": "Early-Warning Anomaly Detection",
+      "checks": {
+        "expected_fixture_decision": true,
+        "execution_forbidden": true,
+        "input_unchanged": true,
+        "missing_input_refused": true
+      },
+      "passed": true,
+      "specialist_result": {
+        "status": "computed",
+        "decision": "anomaly_signal",
+        "data": {
+          "median": 10.0,
+          "MAD": 1.0,
+          "threshold": 4.4478,
+          "value": 30.0,
+          "eligible_count": 6,
+          "excluded": []
+        },
+        "limitations": [
+          "Deviation signal, not a failure probability; persistence and seasonal validation remain required."
+        ],
+        "required": [],
+        "authorizes_execution": false
+      },
+      "missing_input_result": {
+        "status": "needs_data",
+        "decision": "needs_data",
+        "data": {},
+        "limitations": [
+          "No result inferred from absent data."
+        ],
+        "required": [
+          "decision_at",
+          "history",
+          "observed_value",
+          "context"
+        ],
+        "authorizes_execution": false
+      }
+    },
+    {
+      "profile_id": "4.04",
+      "name": "Large-Scale CI/CD Behavior Analysis",
+      "checks": {
+        "expected_fixture_decision": true,
+        "execution_forbidden": true,
+        "input_unchanged": true,
+        "missing_input_refused": true
+      },
+      "passed": true,
+      "specialist_result": {
+        "status": "computed",
+        "decision": "descriptive",
+        "data": {
+          "cohorts": {
+            "build": {
+              "count": 2,
+              "statuses": {
+                "success": 1,
+                "cancelled": 1
+              },
+              "failure_rate_excluding_cancelled": 0.0,
+              "median_duration_min": 6.0
+            }
+          },
+          "excluded": [],
+          "other_counts": {}
+        },
+        "limitations": [
+          "Descriptive analysis; no large-scale throughput or causal trend claim."
+        ],
+        "required": [],
+        "authorizes_execution": false
+      },
+      "missing_input_result": {
+        "status": "needs_data",
+        "decision": "needs_data",
+        "data": {},
+        "limitations": [
+          "No result inferred from absent data."
+        ],
+        "required": [
+          "decision_at",
+          "runs",
+          "period_start",
+          "period_end"
+        ],
+        "authorizes_execution": false
+      }
+    },
+    {
+      "profile_id": "4.09",
+      "name": "Critical Path Detection",
+      "checks": {
+        "expected_fixture_decision": true,
+        "execution_forbidden": true,
+        "input_unchanged": true,
+        "missing_input_refused": true
+      },
+      "passed": true,
+      "specialist_result": {
+        "status": "computed",
+        "decision": "critical_path",
+        "data": {
+          "duration_min": 21.0,
+          "path": [
+            "build",
+            "test",
+            "release"
+          ],
+          "slack_min": {
+            "build": 0.0,
+            "test": 0.0,
+            "release": 0.0
+          }
+        },
+        "limitations": [
+          "DAG model assumes no resource contention."
+        ],
+        "required": [],
+        "authorizes_execution": false
+      },
+      "missing_input_result": {
+        "status": "needs_data",
+        "decision": "needs_data",
+        "data": {},
+        "limitations": [
+          "No result inferred from absent data."
+        ],
+        "required": [
+          "decision_at",
+          "pipeline_graph"
+        ],
+        "authorizes_execution": false
+      }
+    }
+  ]
+}

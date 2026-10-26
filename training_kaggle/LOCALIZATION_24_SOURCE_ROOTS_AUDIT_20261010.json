@@ -1,0 +1,298 @@
+{
+  "basis": "24 successful export logs from builder attempt2; every output starts with the root values recorded below",
+  "date": "2026-10-10",
+  "defects4j_revision": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+  "export_log_hashes": {
+    "Compress-10": {
+      "dir.src.classes_log_sha256": "a0e085b55337205fbf09c25b4a4232f5805e23d979136125bf896ea059749d4c",
+      "dir.src.tests_log_sha256": "5c8aad54dcdf671884a23aa261f43db287d9a55e6a6d3dbbfaf101b59412fe52"
+    },
+    "Compress-13": {
+      "dir.src.classes_log_sha256": "a0e085b55337205fbf09c25b4a4232f5805e23d979136125bf896ea059749d4c",
+      "dir.src.tests_log_sha256": "5c8aad54dcdf671884a23aa261f43db287d9a55e6a6d3dbbfaf101b59412fe52"
+    },
+    "Compress-15": {
+      "dir.src.classes_log_sha256": "a0e085b55337205fbf09c25b4a4232f5805e23d979136125bf896ea059749d4c",
+      "dir.src.tests_log_sha256": "5c8aad54dcdf671884a23aa261f43db287d9a55e6a6d3dbbfaf101b59412fe52"
+    },
+    "Compress-16": {
+      "dir.src.classes_log_sha256": "a0e085b55337205fbf09c25b4a4232f5805e23d979136125bf896ea059749d4c",
+      "dir.src.tests_log_sha256": "5c8aad54dcdf671884a23aa261f43db287d9a55e6a6d3dbbfaf101b59412fe52"
+    },
+    "Compress-19": {
+      "dir.src.classes_log_sha256": "a0e085b55337205fbf09c25b4a4232f5805e23d979136125bf896ea059749d4c",
+      "dir.src.tests_log_sha256": "5c8aad54dcdf671884a23aa261f43db287d9a55e6a6d3dbbfaf101b59412fe52"
+    },
+    "Compress-22": {
+      "dir.src.classes_log_sha256": "a0e085b55337205fbf09c25b4a4232f5805e23d979136125bf896ea059749d4c",
+      "dir.src.tests_log_sha256": "5c8aad54dcdf671884a23aa261f43db287d9a55e6a6d3dbbfaf101b59412fe52"
+    },
+    "Compress-25": {
+      "dir.src.classes_log_sha256": "a0e085b55337205fbf09c25b4a4232f5805e23d979136125bf896ea059749d4c",
+      "dir.src.tests_log_sha256": "5c8aad54dcdf671884a23aa261f43db287d9a55e6a6d3dbbfaf101b59412fe52"
+    },
+    "Compress-37": {
+      "dir.src.classes_log_sha256": "a0e085b55337205fbf09c25b4a4232f5805e23d979136125bf896ea059749d4c",
+      "dir.src.tests_log_sha256": "5c8aad54dcdf671884a23aa261f43db287d9a55e6a6d3dbbfaf101b59412fe52"
+    },
+    "Jsoup-17": {
+      "dir.src.classes_log_sha256": "a0e085b55337205fbf09c25b4a4232f5805e23d979136125bf896ea059749d4c",
+      "dir.src.tests_log_sha256": "5c8aad54dcdf671884a23aa261f43db287d9a55e6a6d3dbbfaf101b59412fe52"
+    },
+    "Jsoup-43": {
+      "dir.src.classes_log_sha256": "a0e085b55337205fbf09c25b4a4232f5805e23d979136125bf896ea059749d4c",
+      "dir.src.tests_log_sha256": "5c8aad54dcdf671884a23aa261f43db287d9a55e6a6d3dbbfaf101b59412fe52"
+    },
+    "Jsoup-46": {
+      "dir.src.classes_log_sha256": "a0e085b55337205fbf09c25b4a4232f5805e23d979136125bf896ea059749d4c",
+      "dir.src.tests_log_sha256": "5c8aad54dcdf671884a23aa261f43db287d9a55e6a6d3dbbfaf101b59412fe52"
+    },
+    "Jsoup-53": {
+      "dir.src.classes_log_sha256": "a0e085b55337205fbf09c25b4a4232f5805e23d979136125bf896ea059749d4c",
+      "dir.src.tests_log_sha256": "5c8aad54dcdf671884a23aa261f43db287d9a55e6a6d3dbbfaf101b59412fe52"
+    },
+    "Jsoup-67": {
+      "dir.src.classes_log_sha256": "a0e085b55337205fbf09c25b4a4232f5805e23d979136125bf896ea059749d4c",
+      "dir.src.tests_log_sha256": "5c8aad54dcdf671884a23aa261f43db287d9a55e6a6d3dbbfaf101b59412fe52"
+    },
+    "Jsoup-84": {
+      "dir.src.classes_log_sha256": "a0e085b55337205fbf09c25b4a4232f5805e23d979136125bf896ea059749d4c",
+      "dir.src.tests_log_sha256": "5c8aad54dcdf671884a23aa261f43db287d9a55e6a6d3dbbfaf101b59412fe52"
+    },
+    "Jsoup-85": {
+      "dir.src.classes_log_sha256": "a0e085b55337205fbf09c25b4a4232f5805e23d979136125bf896ea059749d4c",
+      "dir.src.tests_log_sha256": "5c8aad54dcdf671884a23aa261f43db287d9a55e6a6d3dbbfaf101b59412fe52"
+    },
+    "Jsoup-91": {
+      "dir.src.classes_log_sha256": "a0e085b55337205fbf09c25b4a4232f5805e23d979136125bf896ea059749d4c",
+      "dir.src.tests_log_sha256": "5c8aad54dcdf671884a23aa261f43db287d9a55e6a6d3dbbfaf101b59412fe52"
+    },
+    "Time-15": {
+      "dir.src.classes_log_sha256": "a0e085b55337205fbf09c25b4a4232f5805e23d979136125bf896ea059749d4c",
+      "dir.src.tests_log_sha256": "5c8aad54dcdf671884a23aa261f43db287d9a55e6a6d3dbbfaf101b59412fe52"
+    },
+    "Time-16": {
+      "dir.src.classes_log_sha256": "a0e085b55337205fbf09c25b4a4232f5805e23d979136125bf896ea059749d4c",
+      "dir.src.tests_log_sha256": "5c8aad54dcdf671884a23aa261f43db287d9a55e6a6d3dbbfaf101b59412fe52"
+    },
+    "Time-19": {
+      "dir.src.classes_log_sha256": "a0e085b55337205fbf09c25b4a4232f5805e23d979136125bf896ea059749d4c",
+      "dir.src.tests_log_sha256": "5c8aad54dcdf671884a23aa261f43db287d9a55e6a6d3dbbfaf101b59412fe52"
+    },
+    "Time-22": {
+      "dir.src.classes_log_sha256": "a0e085b55337205fbf09c25b4a4232f5805e23d979136125bf896ea059749d4c",
+      "dir.src.tests_log_sha256": "5c8aad54dcdf671884a23aa261f43db287d9a55e6a6d3dbbfaf101b59412fe52"
+    },
+    "Time-23": {
+      "dir.src.classes_log_sha256": "a0e085b55337205fbf09c25b4a4232f5805e23d979136125bf896ea059749d4c",
+      "dir.src.tests_log_sha256": "5c8aad54dcdf671884a23aa261f43db287d9a55e6a6d3dbbfaf101b59412fe52"
+    },
+    "Time-24": {
+      "dir.src.classes_log_sha256": "a0e085b55337205fbf09c25b4a4232f5805e23d979136125bf896ea059749d4c",
+      "dir.src.tests_log_sha256": "5c8aad54dcdf671884a23aa261f43db287d9a55e6a6d3dbbfaf101b59412fe52"
+    },
+    "Time-25": {
+      "dir.src.classes_log_sha256": "a0e085b55337205fbf09c25b4a4232f5805e23d979136125bf896ea059749d4c",
+      "dir.src.tests_log_sha256": "5c8aad54dcdf671884a23aa261f43db287d9a55e6a6d3dbbfaf101b59412fe52"
+    },
+    "Time-27": {
+      "dir.src.classes_log_sha256": "a0e085b55337205fbf09c25b4a4232f5805e23d979136125bf896ea059749d4c",
+      "dir.src.tests_log_sha256": "5c8aad54dcdf671884a23aa261f43db287d9a55e6a6d3dbbfaf101b59412fe52"
+    }
+  },
+  "schema": "defects4j-source-roots-audit-v1",
+  "source_roots": {
+    "Compress-10": {
+      "production": [
+        "src/main/java"
+      ],
+      "tests": [
+        "src/test/java"
+      ]
+    },
+    "Compress-13": {
+      "production": [
+        "src/main/java"
+      ],
+      "tests": [
+        "src/test/java"
+      ]
+    },
+    "Compress-15": {
+      "production": [
+        "src/main/java"
+      ],
+      "tests": [
+        "src/test/java"
+      ]
+    },
+    "Compress-16": {
+      "production": [
+        "src/main/java"
+      ],
+      "tests": [
+        "src/test/java"
+      ]
+    },
+    "Compress-19": {
+      "production": [
+        "src/main/java"
+      ],
+      "tests": [
+        "src/test/java"
+      ]
+    },
+    "Compress-22": {
+      "production": [
+        "src/main/java"
+      ],
+      "tests": [
+        "src/test/java"
+      ]
+    },
+    "Compress-25": {
+      "production": [
+        "src/main/java"
+      ],
+      "tests": [
+        "src/test/java"
+      ]
+    },
+    "Compress-37": {
+      "production": [
+        "src/main/java"
+      ],
+      "tests": [
+        "src/test/java"
+      ]
+    },
+    "Jsoup-17": {
+      "production": [
+        "src/main/java"
+      ],
+      "tests": [
+        "src/test/java"
+      ]
+    },
+    "Jsoup-43": {
+      "production": [
+        "src/main/java"
+      ],
+      "tests": [
+        "src/test/java"
+      ]
+    },
+    "Jsoup-46": {
+      "production": [
+        "src/main/java"
+      ],
+      "tests": [
+        "src/test/java"
+      ]
+    },
+    "Jsoup-53": {
+      "production": [
+        "src/main/java"
+      ],
+      "tests": [
+        "src/test/java"
+      ]
+    },
+    "Jsoup-67": {
+      "production": [
+        "src/main/java"
+      ],
+      "tests": [
+        "src/test/java"
+      ]
+    },
+    "Jsoup-84": {
+      "production": [
+        "src/main/java"
+      ],
+      "tests": [
+        "src/test/java"
+      ]
+    },
+    "Jsoup-85": {
+      "production": [
+        "src/main/java"
+      ],
+      "tests": [
+        "src/test/java"
+      ]
+    },
+    "Jsoup-91": {
+      "production": [
+        "src/main/java"
+      ],
+      "tests": [
+        "src/test/java"
+      ]
+    },
+    "Time-15": {
+      "production": [
+        "src/main/java"
+      ],
+      "tests": [
+        "src/test/java"
+      ]
+    },
+    "Time-16": {
+      "production": [
+        "src/main/java"
+      ],
+      "tests": [
+        "src/test/java"
+      ]
+    },
+    "Time-19": {
+      "production": [
+        "src/main/java"
+      ],
+      "tests": [
+        "src/test/java"
+      ]
+    },
+    "Time-22": {
+      "production": [
+        "src/main/java"
+      ],
+      "tests": [
+        "src/test/java"
+      ]
+    },
+    "Time-23": {
+      "production": [
+        "src/main/java"
+      ],
+      "tests": [
+        "src/test/java"
+      ]
+    },
+    "Time-24": {
+      "production": [
+        "src/main/java"
+      ],
+      "tests": [
+        "src/test/java"
+      ]
+    },
+    "Time-25": {
+      "production": [
+        "src/main/java"
+      ],
+      "tests": [
+        "src/test/java"
+      ]
+    },
+    "Time-27": {
+      "production": [
+        "src/main/java"
+      ],
+      "tests": [
+        "src/test/java"
+      ]
+    }
+  }
+}

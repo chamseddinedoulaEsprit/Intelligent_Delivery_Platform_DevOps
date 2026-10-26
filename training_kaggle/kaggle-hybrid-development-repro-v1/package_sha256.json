@@ -1,0 +1,10 @@
+{
+  "reproduce_hybrid_development.py": "d33255d467a38c719552cfe515464c11e9b07beecd9840cede84bfcf81084146",
+  "construct_localization_24_inputs.py": "387b72143da044b96d3bf48c3762f70a9904e194127e7de93f1be53ac127f02f",
+  "construct_localization_24_inputs_v2.py": "47a5415161f8c17d85ed49724508d79c3a03ed6c00d823fdb97a0d1aa8743b19",
+  "LOCALIZATION_HYBRID_PHASE1_ADDENDUM_2_20261011.md": "90bce4da5ddc00c6d496d2af73676b56be30944d747cdd72e9b4582a7e585a6d",
+  "localization_prompt_c_v1.txt": "4bb2706a41372505a1226997777043190cfb1f522e57e06dbb6cafb9cb89598f",
+  "LOCALIZATION_ABSTENTION_BENCHMARK_PROTOCOL_ADDENDUM_2_20261011.md": "cf2274c419204d9f5f280f2f42bc66512a9ca3b99f1cfc31479be3f98d8d7916",
+  "prompt_b.txt": "119d19b6daa1b909c75fe8a49bc589d0384f3c303f105e5626663991e867b4e8",
+  "reservation_manifest.json": "8422e76dc4a041ec5808e62d5f11d47eddd011840be3160e2936c858f5838ce3"
+}

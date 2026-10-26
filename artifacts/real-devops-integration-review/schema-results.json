@@ -1,0 +1,23 @@
+[
+  {
+    "log": "migration-generation.log",
+    "args": [
+      "makemigrations",
+      "ci_integration",
+      "delivery",
+      "workflow",
+      "--settings=workflow.test_settings"
+    ],
+    "exit_code": 0
+  },
+  {
+    "log": "migration-check.log",
+    "args": [
+      "makemigrations",
+      "--check",
+      "--dry-run",
+      "--settings=workflow.test_settings"
+    ],
+    "exit_code": 0
+  }
+]

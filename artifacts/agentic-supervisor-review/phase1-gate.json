@@ -1,0 +1,15 @@
+{
+  "phase1_hashes_match": true,
+  "sqlite_integrity": "ok",
+  "artifacts": 86,
+  "historical_desynchronizations": [
+    [
+      "467336c8b57348d78ed5d5849506415d",
+      "4.03",
+      "QUEUED",
+      "65e4f85a313c413194de6c00a03c08c5",
+      "completed"
+    ]
+  ],
+  "historical_writes": 0
+}

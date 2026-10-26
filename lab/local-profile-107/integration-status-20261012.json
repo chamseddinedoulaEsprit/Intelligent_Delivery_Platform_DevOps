@@ -1,0 +1,15 @@
+{
+  "checked_at": "2026-10-12T13:28:25.520417+00:00",
+  "application_branch": "implemented_tested_not_activated",
+  "local_installation": "blocked_wsl_access_denied_and_ollama_unreachable",
+  "conversion_kernel": "chamsdl/idp-profile107-gitbugs-gguf",
+  "tests": {
+    "passed": 31,
+    "real_ollama_inference": false
+  },
+  "activation_receipt_exists": false,
+  "authorizes_execution": false,
+  "status": "prototype",
+  "conversion_status_output": "Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.1), please consider upgrading to the latest version (2.2.2)\nchamsdl/idp-profile107-gitbugs-gguf has status \"KernelWorkerStatus.RUNNING\"\n",
+  "conversion_status_returncode": 0
+}

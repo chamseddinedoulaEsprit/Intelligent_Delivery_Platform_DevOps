@@ -49,6 +49,11 @@ ROWS = [
  ('4.09','Critical Path Detection','backup','dag_longest_path',('pipeline_graph',), 'Compute the longest path across the full DAG, timings and slack; reject cycles.'),
  ('4.10','Incident Impact Mapping','backup','graph_impact_ownership',('pipeline_graph',), 'Map reachable resources and owners, separating potential impact from observed unhealthy nodes.'),
 ]
+# User-approved portfolio change, 2026-10-12. Preserve all original IDs/tools.
+REPLACEMENTS = {'1.03': '1.07', '3.01': '3.05', '3.02': '3.06', '4.01': '4.09'}
+ROWS = [(row[0], row[1],
+         'backup' if row[0] in REPLACEMENTS else 'selected' if row[0] in REPLACEMENTS.values() else row[2],
+         *row[3:]) for row in ROWS]
 SPECS = {row[0]: Spec(*row) for row in ROWS}
 
 

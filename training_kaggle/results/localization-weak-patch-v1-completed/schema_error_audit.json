@@ -1,0 +1,74 @@
+{
+  "base": {
+    "cases": 8,
+    "schema_valid": 4,
+    "invalid_by_error": {
+      "unsupported_candidate": 4
+    },
+    "invalid_cases": [
+      {
+        "incident_id": "Chart-1",
+        "errors": [
+          "unsupported_candidate"
+        ]
+      },
+      {
+        "incident_id": "Chart-3",
+        "errors": [
+          "unsupported_candidate"
+        ]
+      },
+      {
+        "incident_id": "Chart-5",
+        "errors": [
+          "unsupported_candidate"
+        ]
+      },
+      {
+        "incident_id": "Chart-8",
+        "errors": [
+          "unsupported_candidate"
+        ]
+      }
+    ]
+  },
+  "weak_adapter": {
+    "cases": 8,
+    "schema_valid": 3,
+    "invalid_by_error": {
+      "unsupported_candidate": 5
+    },
+    "invalid_cases": [
+      {
+        "incident_id": "Chart-1",
+        "errors": [
+          "unsupported_candidate"
+        ]
+      },
+      {
+        "incident_id": "Chart-3",
+        "errors": [
+          "unsupported_candidate"
+        ]
+      },
+      {
+        "incident_id": "Chart-4",
+        "errors": [
+          "unsupported_candidate"
+        ]
+      },
+      {
+        "incident_id": "Chart-5",
+        "errors": [
+          "unsupported_candidate"
+        ]
+      },
+      {
+        "incident_id": "Chart-8",
+        "errors": [
+          "unsupported_candidate"
+        ]
+      }
+    ]
+  }
+}

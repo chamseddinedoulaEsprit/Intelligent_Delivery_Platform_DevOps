@@ -1,0 +1,17 @@
+{
+  "date": "2026-10-13",
+  "profile": "1.01",
+  "decision": "Conserver le seuil de 100 et arrêter le fine-tuning 1.01",
+  "minimum_train_retained": 100,
+  "usable_train_count": 63,
+  "fine_tuning_status": "stopped_by_user",
+  "rule_case_from_validation": 2,
+  "rule_case_not_rewritten_as_case3": true,
+  "notebook_status": "prepared_but_abandoned_do_not_run",
+  "test_opened": false,
+  "adapter_evaluation_executed": false,
+  "application_changed": false,
+  "proposed_solution_pending_integration_approval": "tfidf_logistic_lines",
+  "status": "prototype exploratoire",
+  "never_demonstrated": true
+}

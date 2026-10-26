@@ -1,0 +1,20 @@
+{% extends 'delivery/base.html' %}{% block workspace %}
+<h1>Pipelines CI observés</h1>
+<p>Import en lecture seule depuis GitHub Actions public. Aucun lancement, déploiement ou analyse automatique.</p>
+<section><h2>Lier un dépôt existant</h2>
+<p>Le dépôt REAL doit être enregistré localement, dans une racine autorisée, avec le commit du pipeline. La liaison distante est déclarative ; le contenu du commit sera vérifié par Git.</p>
+<form method="post" action="{% url 'ci:connect' %}">{% csrf_token %}{{ bind_form.as_p }}<button>Vérifier et lier</button></form></section>
+<section><h2>Importer une tentative terminée</h2>
+<p>Jusqu’à 20 jobs ; 90 secondes de budget de collecte. Les logs et rapports absents seront signalés. Un nouvel import de la même tentative retrouve le même résultat.</p>
+<form method="post" action="{% url 'ci:import' %}">{% csrf_token %}{{ import_form.as_p }}<button>Importer les observations</button></form></section>
+{% for link in links %}<form method="post" action="{% url 'ci:catalog' link.pk %}">{% csrf_token %}<button>Consulter le catalogue public : {{ link.remote_name }}</button></form>{% endfor %}
+<section><h2>Imports conservés</h2>
+{% for row in rows %}<article class="card"><h3>{{ row.connection.remote_name }} · {{ row.remote_run_id }} · tentative {{ row.remote_attempt }}</h3>
+<p>{{ row.pipeline.status }} · OBSERVED_IMPORT · SHA {{ row.pipeline.commit.sha }}</p>
+<a href="{% url 'delivery:pipeline' row.pipeline_id %}">Faits et preuves</a> · <a href="{% url 'supervisor:prepare' row.pipeline_id %}">Préparer une investigation</a>
+<p>Reçu SHA256 : {{ row.sha256 }}</p>
+{% for issue in row.receipt.issues %}<p>Collecte partielle : {{ issue.resource }} · {{ issue.job_id }} · {{ issue.code }}</p>{% endfor %}
+<details><summary>Jobs et limites de collecte</summary>{% for job in row.receipt.jobs %}<p>{{ job.name }} · {{ job.job_key }} · {{ job.conclusion }} · dépendances inconnues · code de sortie non fourni.</p>{% endfor %}
+{% for limit in row.receipt.limitations %}<p>{{ limit }}</p>{% endfor %}</details></article>
+{% empty %}<p>Aucun pipeline importé pour votre compte.</p>{% endfor %}</section>
+{% endblock %}

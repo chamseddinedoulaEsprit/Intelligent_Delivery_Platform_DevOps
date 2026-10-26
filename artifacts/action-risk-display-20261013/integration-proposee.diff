@@ -1,0 +1,24 @@
+--- a/model_workflow\selected_dashboard.js
++++ b/model_workflow\selected_dashboard.js
+@@ -29,6 +29,21 @@
+     if (data.validation) {
+       target.append(node('strong', data.validation.source === 'llm' ? 'Explication IA' : 'Règles / calcul / modèle classique'));
+       target.append(node('p', 'Statut : ' + data.status));
++      if (data.analyzer === '2.01') {
++        const policy = data.facts?.policy, checks = policy?.data?.checks || {};
++        const tiers = {bounded: 'Risque encadré selon les règles', high: 'Risque élevé selon les règles', unknown: 'Risque indéterminé : contrôles incomplets'};
++        const tier = policy?.data?.risk_tier;
++        if (policy?.status === 'computed' && tiers[tier]) {
++          target.append(node('h3', tiers[tier]), node('p', 'Évaluation par règles disponible ; probabilité d’échec indisponible.'));
++          for (const [key, label] of Object.entries({preconditions: 'Préconditions', backup: 'Sauvegarde', restoration_test: 'Test de restauration', scope_verified: 'Périmètre vérifié'})) {
++            target.append(node('p', label + ' : ' + (checks[key] === true ? 'déclaré satisfait' : checks[key] === false ? 'déclaré non satisfait' : 'non renseigné')));
++          }
++          target.append(node('p', 'Contrôles déclarés dans l’entrée, non vérifiés indépendamment. Ce niveau de politique ne prédit pas le succès de l’action.'));
++        } else {
++          target.append(node('p', 'Évaluation par règles indisponible : fournir une action avec destructive et reversible booléens, ainsi que les contrôles.'));
++        }
++        target.append(node('p', 'Prédiction indisponible : historique de résultats d’actions comparables et modèle calibré évalué indépendamment manquants. Aucun score ni impact n’est inventé.'));
++      }
+       if (data.analyzer === '1.01') target.append(node('p', 'Suggestion de passage uniquement · F1 val 0,507 / CV par projet 0,250.'));
+       if (data.analyzer === '1.02') target.append(node('p', 'Modèle exploratoire : AP test 0,524 contre 0,730 pour l’historique ; score non validé sur votre projet.'));
+       if (data.analyzer === '1.04' || data.analyzer === '2.02') target.append(node('p', 'Causes possibles non confirmées.'));

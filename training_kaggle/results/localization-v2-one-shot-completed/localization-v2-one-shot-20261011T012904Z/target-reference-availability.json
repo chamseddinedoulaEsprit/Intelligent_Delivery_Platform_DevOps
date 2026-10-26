@@ -1,0 +1,180 @@
+{
+  "schema": "localization-reference-availability-v1",
+  "reservation_sha256": "e34e6490f85f3c6c8bde80b4fd89993e6a8bf40ac5a8050428c8d23253f56563",
+  "local_snapshot": "training_kaggle\\datasets\\public-sources-20261009\\Defects4J",
+  "cases": [
+    {
+      "incident_id": "Compress-22",
+      "project": "Compress",
+      "expected_patch_relative_path": "framework/projects/Compress/patches/22.src.patch",
+      "local_patch_present": false,
+      "labels_inspected_in_reservation": false
+    },
+    {
+      "incident_id": "Compress-25",
+      "project": "Compress",
+      "expected_patch_relative_path": "framework/projects/Compress/patches/25.src.patch",
+      "local_patch_present": false,
+      "labels_inspected_in_reservation": false
+    },
+    {
+      "incident_id": "Compress-16",
+      "project": "Compress",
+      "expected_patch_relative_path": "framework/projects/Compress/patches/16.src.patch",
+      "local_patch_present": false,
+      "labels_inspected_in_reservation": false
+    },
+    {
+      "incident_id": "Compress-15",
+      "project": "Compress",
+      "expected_patch_relative_path": "framework/projects/Compress/patches/15.src.patch",
+      "local_patch_present": false,
+      "labels_inspected_in_reservation": false
+    },
+    {
+      "incident_id": "Compress-19",
+      "project": "Compress",
+      "expected_patch_relative_path": "framework/projects/Compress/patches/19.src.patch",
+      "local_patch_present": false,
+      "labels_inspected_in_reservation": false
+    },
+    {
+      "incident_id": "Compress-13",
+      "project": "Compress",
+      "expected_patch_relative_path": "framework/projects/Compress/patches/13.src.patch",
+      "local_patch_present": false,
+      "labels_inspected_in_reservation": false
+    },
+    {
+      "incident_id": "Compress-10",
+      "project": "Compress",
+      "expected_patch_relative_path": "framework/projects/Compress/patches/10.src.patch",
+      "local_patch_present": false,
+      "labels_inspected_in_reservation": false
+    },
+    {
+      "incident_id": "Compress-37",
+      "project": "Compress",
+      "expected_patch_relative_path": "framework/projects/Compress/patches/37.src.patch",
+      "local_patch_present": false,
+      "labels_inspected_in_reservation": false
+    },
+    {
+      "incident_id": "Jsoup-91",
+      "project": "Jsoup",
+      "expected_patch_relative_path": "framework/projects/Jsoup/patches/91.src.patch",
+      "local_patch_present": false,
+      "labels_inspected_in_reservation": false
+    },
+    {
+      "incident_id": "Jsoup-85",
+      "project": "Jsoup",
+      "expected_patch_relative_path": "framework/projects/Jsoup/patches/85.src.patch",
+      "local_patch_present": false,
+      "labels_inspected_in_reservation": false
+    },
+    {
+      "incident_id": "Jsoup-84",
+      "project": "Jsoup",
+      "expected_patch_relative_path": "framework/projects/Jsoup/patches/84.src.patch",
+      "local_patch_present": false,
+      "labels_inspected_in_reservation": false
+    },
+    {
+      "incident_id": "Jsoup-53",
+      "project": "Jsoup",
+      "expected_patch_relative_path": "framework/projects/Jsoup/patches/53.src.patch",
+      "local_patch_present": false,
+      "labels_inspected_in_reservation": false
+    },
+    {
+      "incident_id": "Jsoup-43",
+      "project": "Jsoup",
+      "expected_patch_relative_path": "framework/projects/Jsoup/patches/43.src.patch",
+      "local_patch_present": false,
+      "labels_inspected_in_reservation": false
+    },
+    {
+      "incident_id": "Jsoup-46",
+      "project": "Jsoup",
+      "expected_patch_relative_path": "framework/projects/Jsoup/patches/46.src.patch",
+      "local_patch_present": false,
+      "labels_inspected_in_reservation": false
+    },
+    {
+      "incident_id": "Jsoup-67",
+      "project": "Jsoup",
+      "expected_patch_relative_path": "framework/projects/Jsoup/patches/67.src.patch",
+      "local_patch_present": false,
+      "labels_inspected_in_reservation": false
+    },
+    {
+      "incident_id": "Jsoup-17",
+      "project": "Jsoup",
+      "expected_patch_relative_path": "framework/projects/Jsoup/patches/17.src.patch",
+      "local_patch_present": false,
+      "labels_inspected_in_reservation": false
+    },
+    {
+      "incident_id": "Time-22",
+      "project": "Time",
+      "expected_patch_relative_path": "framework/projects/Time/patches/22.src.patch",
+      "local_patch_present": false,
+      "labels_inspected_in_reservation": false
+    },
+    {
+      "incident_id": "Time-23",
+      "project": "Time",
+      "expected_patch_relative_path": "framework/projects/Time/patches/23.src.patch",
+      "local_patch_present": false,
+      "labels_inspected_in_reservation": false
+    },
+    {
+      "incident_id": "Time-27",
+      "project": "Time",
+      "expected_patch_relative_path": "framework/projects/Time/patches/27.src.patch",
+      "local_patch_present": false,
+      "labels_inspected_in_reservation": false
+    },
+    {
+      "incident_id": "Time-15",
+      "project": "Time",
+      "expected_patch_relative_path": "framework/projects/Time/patches/15.src.patch",
+      "local_patch_present": false,
+      "labels_inspected_in_reservation": false
+    },
+    {
+      "incident_id": "Time-16",
+      "project": "Time",
+      "expected_patch_relative_path": "framework/projects/Time/patches/16.src.patch",
+      "local_patch_present": false,
+      "labels_inspected_in_reservation": false
+    },
+    {
+      "incident_id": "Time-25",
+      "project": "Time",
+      "expected_patch_relative_path": "framework/projects/Time/patches/25.src.patch",
+      "local_patch_present": false,
+      "labels_inspected_in_reservation": false
+    },
+    {
+      "incident_id": "Time-19",
+      "project": "Time",
+      "expected_patch_relative_path": "framework/projects/Time/patches/19.src.patch",
+      "local_patch_present": false,
+      "labels_inspected_in_reservation": false
+    },
+    {
+      "incident_id": "Time-24",
+      "project": "Time",
+      "expected_patch_relative_path": "framework/projects/Time/patches/24.src.patch",
+      "local_patch_present": false,
+      "labels_inspected_in_reservation": false
+    }
+  ],
+  "total": 24,
+  "patches_present": 0,
+  "patches_missing": 24,
+  "patch_contents_opened": false,
+  "ranking_metrics_computed": false
+}

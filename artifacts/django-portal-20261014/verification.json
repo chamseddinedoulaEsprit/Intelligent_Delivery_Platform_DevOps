@@ -1,0 +1,13 @@
+{
+  "tests_passed": 11,
+  "routing_source": "llm",
+  "orchestrator_model": "idp-qwen3-iac-305:contract-v2-q4_k_m",
+  "routing_latency_s": 22.093,
+  "selected_analyzers": [
+    "1.01"
+  ],
+  "run_state": "completed",
+  "deployment_check_returncode": 0,
+  "real_project_production_evaluation": false,
+  "browser_visual_verification": false
+}

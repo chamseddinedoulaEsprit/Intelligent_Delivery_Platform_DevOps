@@ -1,0 +1,6 @@
+{
+  "target": "devops_portal/portal/settings.py",
+  "before_sha256": "b82bec8231bbc1a2d9a4bbd6859caefdcf75d2ecd601dbdb81e087bad6e0a896",
+  "proposed_sha256": "d4ea14918607ddf249ea427b514a9be6713799a9b867f61a98d56d4110439e80",
+  "applied": false
+}

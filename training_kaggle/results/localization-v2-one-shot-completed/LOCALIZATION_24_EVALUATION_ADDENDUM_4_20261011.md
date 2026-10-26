@@ -1,0 +1,50 @@
+# Addendum no. 4 - protocole d'evaluation des entrees v2
+
+Date: 2026-10-11 (Africa/Tunis). Cet addendum s'applique exclusivement aux 24 entrees v2 deja gelees. Il ne modifie aucun texte anterieur, aucune entree, la consigne B, le modele, la quantification, la graine ni les parametres de generation. Il ne lance pas l'evaluation. Un lancement Kaggle attend l'accord explicite de l'utilisateur.
+
+## Empreintes et configuration gelee
+
+[FAIT] Corpus: `training_kaggle/results/localization-24-input-builder-v2-completed/localization-24-inputs-v2/output/inputs.jsonl`, SHA256 `3dafe581e113476d971bb554236417ce4a9cf6dad0a62cefe1bebb370538235d`. Manifeste SHA256 `45beb9dea0de6f25f11e104b63dc5484d617da1d707ebcecdbeabea9e6c6a74c`.
+
+[FAIT] Conditions inchangees: Hugging Face, base `Qwen/Qwen3-4B-Instruct-2507`, revision `cdbee75f17c01a7cc42f958dc650907174af0554`, NF4, consigne systeme B SHA256 `119d19b6daa1b909c75fe8a49bc589d0384f3c303f105e5626663991e867b4e8`, `temperature=0`, graine 42, `max_new_tokens=512`, maximum prompt 4096 tokens. Aucun adaptateur n'est evalue.
+
+## Regles exactes de reduction deja appliquees a v2
+
+[FAIT] Le constructeur v2 (`construct_localization_24_inputs_v2.py`) realise ces operations avant serialisation des prompts. Elles utilisent uniquement les requetes v1 gelees, leur manifeste, le code buggy conserve et le tokenizer epingle; aucune reference de patch, cible, etiquette ni sortie de modele n'est lue.
+
+- **Extraits source, plafond de composant 128 tokens par candidat.** L'extrait v1 est d'abord construit sans oracle autour d'une ancre visible: si le fichier est nomme dans une frame de trace, la ligne de la methode de cette frame; sinon la premiere methode source trouvee (cas nom de test ou meme paquet). Le constructeur v1 prend la ligne d'ancrage, puis etend le segment par lignes voisines, une ligne avant et une apres a chaque tour, tant que le segment ne depasse pas 320 tokens. Si la ligne centrale seule depasse 320, il en prend les 320 premiers tokens. V2, lorsqu'un extrait depasse son plafond, tokenise cet extrait v1, selectionne la plus grande fenetre contigue centree sur cet extrait (debut `floor((N-k)/2)`, longueur `k`), la decode et ajoute `// [SOURCE EXCERPT TRUNCATED AROUND CENTER]`. Le plafond v2 est verifie sur les offsets du prompt rendu complet; marqueur et echappement JSON inclus, le segment compte au plus 128 tokens. La coupe v2 conserve donc le centre de l'extrait v1, pas necessairement le centre du fichier entier. Aucun patch, cible ou sortie de modele ne determine l'ancre, la fenetre ou la coupe.
+- **Trace, plafond de composant 640 tokens.** Si le segment de trace dans le prompt complet depasse 640, la trace v1 est tokenisee sans tokens speciaux; le constructeur retient la tete et la fin de la sequence originale, en parts equilibrees (tete recevant le token impair), avec `[TRACE MIDDLE OMITTED BY 640-TOKEN CAP]` entre les deux. Il conserve donc le debut et la fin du stack trace, et omet la partie centrale. La fenetre est ajustee pour que le segment complet, marqueur et serialisation compris, compte au plus 640 tokens. La coupe est calculee uniquement depuis la trace et le tokenizer, sans patch, cible ni sortie de modele; elle est explicitement signalee dans le contexte utilisateur.
+- Les identifiants de tests sont conserves comme prefixe d'identifiants entiers, sous le plafond deja fixe de 64 tokens; le nombre omis est indique. Les candidats restent au nombre maximal de quatre selon la selection deja gelee. Aucun changement de ces regles n'est autorise durant l'evaluation.
+
+[FAIT] L'inspection du constructeur confirme qu'il ne lit que les requetes v1, leur manifeste, la consigne B et le tokenizer. Il n'ouvre ni patch/reference ni label, ne charge pas de poids, ne calcule pas BM25 et n'utilise aucune sortie de modele. Cette verification concerne les entrees v2 et leur provenance de construction; elle ne constitue pas encore l'audit post-sorties des signaux structurels cible/chemin/nom/longueur.
+
+## Baselines de classement
+
+[FAIT] Rapporter comme comparateur la **selection avant melange**: classer les candidats selon `candidate_paths_before_shuffle` du manifeste, c'est-a-dire leur rang deterministe de recuperation/selection, puis calculer les metriques sur ce classement. L'ordre de construction privilegie les sources reperees par les frames de trace dans l'ordre de la trace, puis les correspondances de nom de test/source (egalite exacte puis Jaccard decroissant des noms normalises, distance de paquet croissante et chemin lexicographique), puis les candidats du meme paquet (distance de paquet croissante, similarite de nom decroissante et chemin lexicographique). Les ex aequo sont departages par le chemin normalise. La regle complete est celle du constructeur `construct_localization_24_inputs.py`; le prefixe des quatre candidats retenus est conserve dans v2 avant le melange.
+
+[FAIT] Cette baseline utilise les memes signaux de nom et de paquet que la construction et le choix du pool; elle n'est **pas independante**, au meme titre que BM25 sur ce pool. Elle est calculable sans ouvrir les references. BM25 n'a pas servi a construire les entrees v2; s'il est calcule ensuite, il reste non independant car il classe le pool partage. Rapporter aussi le premier candidat apres melange. Pour la baseline aleatoire, utiliser 10 000 permutations independantes par cas, graine `20261011`; conserver la distribution Monte-Carlo. L'incertitude se calcule par bootstrap apparie sur les cas, 10 000 repetitions, graine `20261012`, IC percentile a 95 %. Ces regles proviennent du protocole one-shot gele; elles ne sont pas ajustees aux sorties.
+
+## Evaluabilite et regle de decision gelee
+
+[FAIT] Apres gel et empreinte de toutes les sorties brutes, ouvrir les references. Un cas est evaluable pour le classement seulement si (a) au moins un fichier cible faible figure dans les candidats source, (b) il y a au moins trois candidats source distincts et (c) le prompt complet est au plus 4096 tokens. Tous les cas restent au denominateur de cohorte; cible absente ou autre non-evaluabilite est rapportee separement et n'est pas imputee comme erreur de classement du modele.
+
+[FAIT] Si moins de 12 des 24 cas satisfont ces trois conditions, la conclusion est ? non concluant ?. A partir de 12 cas evaluables, appliquer sans adaptation la regle de decision gelee: un gain de classement n'est retenu que si la base depasse le premier candidat apres melange **et** la baseline aleatoire en Top-1 et MRR, et si chacun des quatre IC bootstrap apparies a 95 % sur les differences (Top-1/MRR contre chacune des deux baselines) exclut zero du cote positif. Sinon, conclure exactement ? aucune valeur de classement demontree ?. La baseline d'ordre de selection avant melange est rapportee separement et ne remplace pas les deux comparateurs de la regle. Rapporter aussi Top-3, resultats descriptifs par projet, cas discordants avec chaque baseline et nombre d'echecs. Le bootstrap a l'interieur des cas ignore la correlation intra-projet et peut etre optimiste; aucune conclusion propre a Time n'est tiree.
+
+[FAIT] Les sorties rejetees par le garde-fou comptent comme echec de classement (rang nul) parmi les cas evaluables et sont egalement ventilees comme rejets. Une abstention valide du modele est distinguee d'un rejet du garde-fou; elle demeure un echec de classement pour la regle ci-dessus. Les cas non evaluables parce que leur cible est absente ne deviennent pas des echecs du modele.
+
+## Journalisation et sequence irreversible
+
+[FAIT] Avant tout score, journaliser et geler pour chaque cas: IDs exacts de tokens generes et leur nombre, sortie brute sans reparation, motif d'arret (`eos`/fin naturelle, limite `max_new_tokens=512`, ou autre), decision du garde-fou et chaque motif de rejet; enregistrer distinctement `rejected_by_guard` et `model_abstained`. Tout rejet compte comme echec de classement selon la regle ci-dessus. Les motifs de sortie doivent distinguer limite de 512 tokens atteinte, texte parasite et JSON casse; ne jamais tenter de reparation, de second tirage ou de relance cachee.
+
+[FAIT] Sequence obligatoire: un seul run Kaggle T4 avec les parametres geles; archiver et verifier les SHA256 des sorties brutes et manifestes; ensuite seulement faire l'audit des signaux structurels lies aux cibles avant calcul de tout score; ouvrir ensuite les references, compter les cas ou la cible faible est absente des candidats, appliquer le seuil et la regle de decision. Le gabarit de revue humaine des citations et des negatifs est prepare vierge et n'est pas rempli au nom de l'utilisateur. En cas d'echec technique seulement (dataset non attache, dtype ou appareil), documenter la correction limitee a ce point; si une relance est necessaire, conserver la meme configuration de generation et toutes les sorties partielles. Aucun autre changement ni essai n'est autorise.
+
+## Limites a rapporter
+
+- [INTERPRETATION] Contamination possible des contenus Defects4J dans le pre-entrainement de Qwen; non mesuree.
+- [FAIT] Les cas sont groupes par projet; la correlation intra-projet rend l'intervalle bootstrap par cas potentiellement optimiste.
+- [FAIT] Le pool est majoritairement construit dans le meme paquet, ce qui peut faciliter la tache et la rendre moins representative d'un incident CI reel.
+- [FAIT] Extraits candidats et traces ont ete tronques selon les plafonds explicites ci-dessus; des indices utiles peuvent manquer.
+- [FAIT] Les prompts v2 mesurent 2 188-2 542 tokens (moyenne 2 457,9; 24 cas), plus longs que les prompts B de la validation anterieure (1 297-1 925; moyenne 1 731,8 sur 8 cas; toutes les longueurs B etaient inferieures a 2 048). La difference de longueur et de cohorte limite la comparaison directe avec la validation.
+- [FAIT] Le chevauchement avec les fichiers du patch est une cible de supervision faible; il n'etablit pas la causalite.
+
+[FAIT] Le present addendum fixe le protocole et n'autorise pas a lui seul le lancement Kaggle. Aucune evaluation, generation ou ouverture des references n'a ete effectuee en l'ecrivant.

@@ -1,0 +1,187 @@
+{
+  "case": 2,
+  "selected": "qwen",
+  "validation_results": {
+    "llama": {
+      "counts": {
+        "model_abstained": 11,
+        "candidate_accepted": 3,
+        "non_evaluable": 2,
+        "rejected_by_guard": 4
+      },
+      "json_first": 18,
+      "json_final": 18,
+      "refs_final": 14,
+      "attempted": 18,
+      "json_fraction_all20": 0.9,
+      "refs_fraction_all20": 0.7,
+      "coverage_all20": 0.15,
+      "abstention_all20": 0.55,
+      "json_fraction_attempted": 1.0,
+      "nonempty_quotes_final": 4,
+      "quotes_present_in_log_final": 3,
+      "latency_median_s": 23.760250599996652,
+      "latency_p90_s": 133.8901411999774,
+      "metrics": {
+        "n": 20,
+        "projects": 6,
+        "bootstrap_draws": 10000,
+        "bootstrap_unit": "project",
+        "status": "exploratory_never_demonstrated",
+        "exact_span": {
+          "mean": 0.0,
+          "project_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "char_f1": {
+          "mean": 0.03363636363636364,
+          "project_bootstrap_95": [
+            0.0,
+            0.07207792207792207
+          ]
+        },
+        "gold_contained": {
+          "mean": 0.0,
+          "project_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "by_project": {
+          "FreeCodeCamp/freecodecamp": {
+            "n": 2,
+            "exact_span": 0.0,
+            "char_f1": 0.0,
+            "gold_contained": 0.0
+          },
+          "SwiftyJSON/SwiftyJSON": {
+            "n": 1,
+            "exact_span": 0.0,
+            "char_f1": 0.0,
+            "gold_contained": 0.0
+          },
+          "php/php-src": {
+            "n": 3,
+            "exact_span": 0.0,
+            "char_f1": 0.0,
+            "gold_contained": 0.0
+          },
+          "redox-os/redox": {
+            "n": 4,
+            "exact_span": 0.0,
+            "char_f1": 0.0,
+            "gold_contained": 0.0
+          },
+          "sjdy521/Mojo-Webqq": {
+            "n": 7,
+            "exact_span": 0.0,
+            "char_f1": 0.09610389610389611,
+            "gold_contained": 0.0
+          },
+          "vim/vim": {
+            "n": 3,
+            "exact_span": 0.0,
+            "char_f1": 0.0,
+            "gold_contained": 0.0
+          }
+        }
+      }
+    },
+    "qwen": {
+      "counts": {
+        "rejected_by_guard": 17,
+        "non_evaluable": 2,
+        "transport_error": 1
+      },
+      "json_first": 17,
+      "json_final": 17,
+      "refs_final": 0,
+      "attempted": 18,
+      "json_fraction_all20": 0.85,
+      "refs_fraction_all20": 0.0,
+      "coverage_all20": 0.0,
+      "abstention_all20": 0.0,
+      "json_fraction_attempted": 0.9444444444444444,
+      "nonempty_quotes_final": 17,
+      "quotes_present_in_log_final": 8,
+      "latency_median_s": 58.67925690000993,
+      "latency_p90_s": 89.99393695995096,
+      "metrics": {
+        "n": 20,
+        "projects": 6,
+        "bootstrap_draws": 10000,
+        "bootstrap_unit": "project",
+        "status": "exploratory_never_demonstrated",
+        "exact_span": {
+          "mean": 0.0,
+          "project_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "char_f1": {
+          "mean": 0.0,
+          "project_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "gold_contained": {
+          "mean": 0.0,
+          "project_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "by_project": {
+          "FreeCodeCamp/freecodecamp": {
+            "n": 2,
+            "exact_span": 0.0,
+            "char_f1": 0.0,
+            "gold_contained": 0.0
+          },
+          "SwiftyJSON/SwiftyJSON": {
+            "n": 1,
+            "exact_span": 0.0,
+            "char_f1": 0.0,
+            "gold_contained": 0.0
+          },
+          "php/php-src": {
+            "n": 3,
+            "exact_span": 0.0,
+            "char_f1": 0.0,
+            "gold_contained": 0.0
+          },
+          "redox-os/redox": {
+            "n": 4,
+            "exact_span": 0.0,
+            "char_f1": 0.0,
+            "gold_contained": 0.0
+          },
+          "sjdy521/Mojo-Webqq": {
+            "n": 7,
+            "exact_span": 0.0,
+            "char_f1": 0.0,
+            "gold_contained": 0.0
+          },
+          "vim/vim": {
+            "n": 3,
+            "exact_span": 0.0,
+            "char_f1": 0.0,
+            "gold_contained": 0.0
+          }
+        }
+      }
+    }
+  },
+  "tfidf_f1_val": 0.5070093238181649,
+  "tfidf_f1_project_cv": 0.2502561164614848,
+  "llama_runtime_reliability": "one correction completed; exploratory only",
+  "test_opened": false,
+  "status": "prototype exploratoire",
+  "result_never_demonstrated": true,
+  "adapter_found": false,
+  "final_test_evaluation": "blocked: no identified 1.01 adapter or training logs"
+}

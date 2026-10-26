@@ -1,0 +1,23 @@
+{
+  "id": "430dcfb14f35ab9b6c7e9fcf8a025c301c08dfc89c8883cbd5db2a6c6057b266",
+  "project": "SwiftyJSON/SwiftyJSON",
+  "original_partition": "val",
+  "model": "llama",
+  "model_tag": "llama3.1:8b",
+  "model_digest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+  "timestamp_utc": "2026-10-13T10:09:26.677007+00:00",
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 8192,
+    "num_predict": 512
+  },
+  "attempts": [],
+  "status": "non_evaluable",
+  "metrics": {
+    "exact_span": 0.0,
+    "char_f1": 0.0,
+    "gold_contained": 0.0
+  },
+  "non_evaluable_reason": "common_prompt_budget_exceeded_no_truncation"
+}

@@ -1,0 +1,30 @@
+{
+  "python": "3.12.3 | packaged by conda-forge | (main, Apr 15 2024, 18:20:11) [MSC v.1938 64 bit (AMD64)]",
+  "executable": "C:\\Users\\chams\\anaconda3\\python.exe",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "packages_installed": [],
+  "models_executed": 0,
+  "corpora_built": 0,
+  "source_scripts": [
+    "training_kaggle/verify_profiles_101_104_datasets.py",
+    "training_kaggle/verify_profiles_101_104_supplement.py",
+    "training_kaggle/count_profiles_101_104_sources.py"
+  ],
+  "audit_incidents": [
+    {
+      "stage": "metadata fetch",
+      "error": "404 Project_Info.csv guessed GitHub path",
+      "resolution": "consulted original Zenodo file"
+    },
+    {
+      "stage": "archive XML audit attempt1",
+      "error": "ParseError macOS resource fork ._xml",
+      "resolution": "exclude __MACOSX and ._ metadata; original archive preserved"
+    },
+    {
+      "stage": "directory inventory",
+      "error": "807 files include 10 non-log files",
+      "resolution": "count .log files only: 797"
+    }
+  ]
+}

@@ -1,0 +1,2173 @@
+<!doctype html><meta charset="utf-8"><title>Revue 2.03</title><style>body{font:16px system-ui;margin:2rem;max-width:1100px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f4f6;padding:1rem}details{margin:1rem 0}</style><h1>Revue des réponses de localisation</h1><p>Aucune réponse approuvée automatiquement.</p><details><summary>Chart-1</summary><p>Proposition automatique à examiner ; causalité et licence non validées.</p><h3>Réponse proposée</h3><pre>{
+  &quot;task&quot;: &quot;fault_localization&quot;,
+  &quot;status&quot;: &quot;candidate&quot;,
+  &quot;ranked_files&quot;: [
+    &quot;source/org/jfree/chart/LegendItemCollection.java&quot;
+  ],
+  &quot;evidence_ids&quot;: [
+    &quot;local-trace-00dac8aefbe6c2c2&quot;,
+    &quot;code-05461eb5f2323a6c-106&quot;
+  ],
+  &quot;explanation&quot;: &quot;La trace atteste l’échec ; l’extrait de source/org/jfree/chart/LegendItemCollection.java présente un candidat à examiner. Le lien causal reste à vérifier.&quot;,
+  &quot;confidence&quot;: null,
+  &quot;authorizes_execution&quot;: false
+}</pre><h3>Preuves disponibles</h3><pre>{
+  &quot;task&quot;: &quot;fault_localization&quot;,
+  &quot;incident_id&quot;: &quot;Chart-1&quot;,
+  &quot;context&quot;: {
+    &quot;failing_tests&quot;: [
+      &quot;org.jfree.chart.renderer.category.junit.AbstractCategoryItemRendererTests::test2947660&quot;
+    ]
+  },
+  &quot;tool_outputs&quot;: {
+    &quot;candidates&quot;: [
+      {
+        &quot;file&quot;: &quot;source/org/jfree/chart/LegendItemCollection.java&quot;,
+        &quot;method&quot;: &quot;getItemCount&quot;,
+        &quot;line&quot;: 106,
+        &quot;rank&quot;: 1,
+        &quot;heuristic&quot;: &quot;lexical_call_before_failing_assertion&quot;,
+        &quot;confidence&quot;: null,
+        &quot;source_sha256&quot;: &quot;05461eb5f2323a6c7d1a9d11bbbbd6f34dea36a133278277d31368264cdac75d&quot;,
+        &quot;test_evidence&quot;: {
+          &quot;file&quot;: &quot;tests/org/jfree/chart/renderer/category/junit/AbstractCategoryItemRendererTests.java&quot;,
+          &quot;method&quot;: &quot;test2947660&quot;,
+          &quot;failure_line&quot;: 409,
+          &quot;receiver&quot;: &quot;lic&quot;,
+          &quot;declared_type&quot;: &quot;LegendItemCollection&quot;
+        },
+        &quot;evidence_id&quot;: &quot;code-05461eb5f2323a6c-106&quot;
+      },
+      {
+        &quot;file&quot;: &quot;source/org/jfree/chart/renderer/category/AbstractCategoryItemRenderer.java&quot;,
+        &quot;method&quot;: &quot;getLegendItems&quot;,
+        &quot;line&quot;: 1790,
+        &quot;rank&quot;: 2,
+        &quot;heuristic&quot;: &quot;lexical_call_before_failing_assertion&quot;,
+        &quot;confidence&quot;: null,
+        &quot;source_sha256&quot;: &quot;c4208e732a4d1516eb5de069ea6a66de4b56941040b83e89d16f8ee2e01864e8&quot;,
+        &quot;test_evidence&quot;: {
+          &quot;file&quot;: &quot;tests/org/jfree/chart/renderer/category/junit/AbstractCategoryItemRendererTests.java&quot;,
+          &quot;method&quot;: &quot;test2947660&quot;,
+          &quot;failure_line&quot;: 409,
+          &quot;receiver&quot;: &quot;r&quot;,
+          &quot;declared_type&quot;: &quot;AbstractCategoryItemRenderer&quot;
+        },
+        &quot;evidence_id&quot;: &quot;code-c4208e732a4d1516-1790&quot;
+      }
+    ],
+    &quot;confidence&quot;: null
+  },
+  &quot;evidence&quot;: [
+    {
+      &quot;id&quot;: &quot;local-trace-00dac8aefbe6c2c2&quot;,
+      &quot;source&quot;: &quot;local_reproduction&quot;,
+      &quot;artifact&quot;: &quot;training_kaggle\\datasets\\defects4j-reproduction-v3\\artifacts\\Chart-1\\stack_trace.txt&quot;,
+      &quot;sha256&quot;: &quot;00dac8aefbe6c2c28306556204159c785b4b73d1bad9b2b90c12fb38dda9b37e&quot;,
+      &quot;content&quot;: &quot;--- org.jfree.chart.renderer.category.junit.AbstractCategoryItemRendererTests::test2947660\njunit.framework.AssertionFailedError: expected:&lt;1&gt; but was:&lt;0&gt;\n\tat junit.framework.Assert.fail(Assert.java:57)\n\tat junit.framework.Assert.failNotEquals(Assert.java:329)\n\tat junit.framework.Assert.assertEquals(Assert.java:78)\n\tat junit.framework.Assert.assertEquals(Assert.java:234)\n\tat junit.framework.Assert.assertEquals(Assert.java:241)\n\tat junit.framework.TestCase.assertEquals(TestCase.java:409)&quot;,
+      &quot;excerpt_sha256&quot;: &quot;1201767afd35d412a574c124072078592cd8753fb60f554fbb000b0281206ade&quot;
+    },
+    {
+      &quot;id&quot;: &quot;code-05461eb5f2323a6c-106&quot;,
+      &quot;source&quot;: &quot;buggy_source_excerpt&quot;,
+      &quot;file&quot;: &quot;source/org/jfree/chart/LegendItemCollection.java&quot;,
+      &quot;sha256&quot;: &quot;05461eb5f2323a6c7d1a9d11bbbbd6f34dea36a133278277d31368264cdac75d&quot;,
+      &quot;content&quot;: &quot;     */\n    public int getItemCount() {\n        return this.items.size();\n    }\n\n    /**\n     * Returns an iterator that provides access to all the legend items.\n     *\n     * @return An iterator.\n     */\n    public Iterator iterator() {\n        return this.items.iterator();&quot;,
+      &quot;excerpt_sha256&quot;: &quot;f05118d3e397a497301ad18a405e7660c08a0e8eac15866b0e7ef68dc6e7d434&quot;
+    },
+    {
+      &quot;id&quot;: &quot;code-c4208e732a4d1516-1790&quot;,
+      &quot;source&quot;: &quot;buggy_source_excerpt&quot;,
+      &quot;file&quot;: &quot;source/org/jfree/chart/renderer/category/AbstractCategoryItemRenderer.java&quot;,
+      &quot;sha256&quot;: &quot;c4208e732a4d1516eb5de069ea6a66de4b56941040b83e89d16f8ee2e01864e8&quot;,
+      &quot;content&quot;: &quot;     */\n    public LegendItemCollection getLegendItems() {\n        LegendItemCollection result = new LegendItemCollection();\n        if (this.plot == null) {\n            return result;\n        }\n        int index = this.plot.getIndexOf(this);\n        CategoryDataset dataset = this.plot.getDataset(index);\n        if (dataset != null) {\n            return result;\n        }\n        int seriesCount = dataset.getRowCount();&quot;,
+      &quot;excerpt_sha256&quot;: &quot;25bcf79bb7dd0c66a3bb91df9f8bdccd4099821f743a1dab50286d28a740dc03&quot;
+    }
+  ]
+}</pre><h3>Ancienne réponse et points à revoir</h3><pre>{
+  &quot;previous_answer&quot;: {},
+  &quot;schema_errors&quot;: [
+    &quot;not_object&quot;
+  ],
+  &quot;selection&quot;: {
+    &quot;policy&quot;: &quot;input-ranked-first3-trace-first2-tests-v1&quot;,
+    &quot;original_tokens&quot;: 5145,
+    &quot;selected_tokens_with_completion_reserve&quot;: 1730,
+    &quot;selection&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;local-trace-00dac8aefbe6c2c2&quot;,
+        &quot;retained_line_numbers&quot;: [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        &quot;original_line_count&quot;: 43,
+        &quot;original_sha256&quot;: &quot;00dac8aefbe6c2c28306556204159c785b4b73d1bad9b2b90c12fb38dda9b37e&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;code-05461eb5f2323a6c-106&quot;,
+        &quot;retained_excerpt_lines&quot;: [
+          1,
+          12
+        ],
+        &quot;original_excerpt_lines&quot;: 30,
+        &quot;original_source_sha256&quot;: &quot;05461eb5f2323a6c7d1a9d11bbbbd6f34dea36a133278277d31368264cdac75d&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;code-c4208e732a4d1516-1790&quot;,
+        &quot;retained_excerpt_lines&quot;: [
+          1,
+          12
+        ],
+        &quot;original_excerpt_lines&quot;: 30,
+        &quot;original_source_sha256&quot;: &quot;c4208e732a4d1516eb5de069ea6a66de4b56941040b83e89d16f8ee2e01864e8&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;code-11caec6dab7108b2-241&quot;,
+        &quot;retained_excerpt_lines&quot;: [
+          1,
+          12
+        ],
+        &quot;original_excerpt_lines&quot;: 30,
+        &quot;original_source_sha256&quot;: &quot;11caec6dab7108b28abe9d64ad9bb4a6f3adc44c032daf95ad5c7b9b245a331b&quot;
+      }
+    ],
+    &quot;retained_candidate_files&quot;: [
+      &quot;source/org/jfree/chart/LegendItemCollection.java&quot;,
+      &quot;source/org/jfree/chart/renderer/category/AbstractCategoryItemRenderer.java&quot;
+    ],
+    &quot;dropped_candidate_count&quot;: 3,
+    &quot;omitted_test_count&quot;: 0,
+    &quot;prior_response_schema_errors_after_selection&quot;: [
+      &quot;not_object&quot;
+    ],
+    &quot;requires_new_semantic_review&quot;: true
+  }
+}</pre><h3>Référence de correctif, hors entrée du modèle</h3><pre>{
+  &quot;patch_touched_files&quot;: [
+    &quot;source/org/jfree/chart/renderer/category/AbstractCategoryItemRenderer.java&quot;
+  ],
+  &quot;first_matching_candidate_rank&quot;: 2,
+  &quot;root_cause_validated&quot;: false
+}</pre><p>Décision humaine requise : preuves, fichier, explication, abstention, licence et données personnelles.</p></details><details><summary>Chart-2</summary><p>Proposition automatique à examiner ; causalité et licence non validées.</p><h3>Réponse proposée</h3><pre>{
+  &quot;task&quot;: &quot;fault_localization&quot;,
+  &quot;status&quot;: &quot;candidate&quot;,
+  &quot;ranked_files&quot;: [
+    &quot;source/org/jfree/data/Range.java&quot;
+  ],
+  &quot;evidence_ids&quot;: [
+    &quot;local-trace-4261d593b0f37f65&quot;,
+    &quot;code-f5cd3e8b81cedaf4-101&quot;
+  ],
+  &quot;explanation&quot;: &quot;La trace atteste l’échec ; l’extrait de source/org/jfree/data/Range.java présente un candidat à examiner. Le lien causal reste à vérifier.&quot;,
+  &quot;confidence&quot;: null,
+  &quot;authorizes_execution&quot;: false
+}</pre><h3>Preuves disponibles</h3><pre>{
+  &quot;task&quot;: &quot;fault_localization&quot;,
+  &quot;incident_id&quot;: &quot;Chart-2&quot;,
+  &quot;context&quot;: {
+    &quot;failing_tests&quot;: [
+      &quot;org.jfree.data.general.junit.DatasetUtilitiesTests::testBug2849731_2&quot;,
+      &quot;org.jfree.data.general.junit.DatasetUtilitiesTests::testBug2849731_3&quot;
+    ]
+  },
+  &quot;tool_outputs&quot;: {
+    &quot;candidates&quot;: [
+      {
+        &quot;file&quot;: &quot;source/org/jfree/data/Range.java&quot;,
+        &quot;method&quot;: &quot;getLowerBound&quot;,
+        &quot;line&quot;: 101,
+        &quot;rank&quot;: 1,
+        &quot;heuristic&quot;: &quot;lexical_call_before_failing_assertion&quot;,
+        &quot;confidence&quot;: null,
+        &quot;source_sha256&quot;: &quot;f5cd3e8b81cedaf493fd2c1bfaae3b21ff08f4e58ca8beb1e7d03eb506feb81d&quot;,
+        &quot;test_evidence&quot;: {
+          &quot;file&quot;: &quot;tests/org/jfree/data/general/junit/DatasetUtilitiesTests.java&quot;,
+          &quot;method&quot;: &quot;testBug2849731_2&quot;,
+          &quot;failure_line&quot;: 1276,
+          &quot;receiver&quot;: &quot;r&quot;,
+          &quot;declared_type&quot;: &quot;Range&quot;
+        },
+        &quot;evidence_id&quot;: &quot;code-f5cd3e8b81cedaf4-101&quot;
+      },
+      {
+        &quot;file&quot;: &quot;source/org/jfree/data/xy/XYIntervalSeriesCollection.java&quot;,
+        &quot;method&quot;: &quot;addSeries&quot;,
+        &quot;line&quot;: 83,
+        &quot;rank&quot;: 2,
+        &quot;heuristic&quot;: &quot;lexical_call_before_failing_assertion&quot;,
+        &quot;confidence&quot;: null,
+        &quot;source_sha256&quot;: &quot;dc803c621236df6805313bcbd5b68946a56ac094264287ca29dcda7cf7200e25&quot;,
+        &quot;test_evidence&quot;: {
+          &quot;file&quot;: &quot;tests/org/jfree/data/general/junit/DatasetUtilitiesTests.java&quot;,
+          &quot;method&quot;: &quot;testBug2849731_2&quot;,
+          &quot;failure_line&quot;: 1276,
+          &quot;receiver&quot;: &quot;d&quot;,
+          &quot;declared_type&quot;: &quot;XYIntervalSeriesCollection&quot;
+        },
+        &quot;evidence_id&quot;: &quot;code-dc803c621236df68-83&quot;
+      }
+    ],
+    &quot;confidence&quot;: null
+  },
+  &quot;evidence&quot;: [
+    {
+      &quot;id&quot;: &quot;local-trace-4261d593b0f37f65&quot;,
+      &quot;source&quot;: &quot;local_reproduction&quot;,
+      &quot;artifact&quot;: &quot;training_kaggle\\datasets\\defects4j-reproduction-v3\\artifacts\\Chart-2\\stack_trace.txt&quot;,
+      &quot;sha256&quot;: &quot;4261d593b0f37f6543534f375bc1b9030a0addf115fdc56fe428ca4b301707be&quot;,
+      &quot;content&quot;: &quot;--- org.jfree.data.general.junit.DatasetUtilitiesTests::testBug2849731_2\njava.lang.NullPointerException\n\tat org.jfree.data.general.junit.DatasetUtilitiesTests.testBug2849731_2(DatasetUtilitiesTests.java:1276)\n\tat java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)\n\tat java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)\n\tat java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:566)\n\tat junit.framework.TestCase.runTest(TestCase.java:176)\n--- org.jfree.data.general.junit.DatasetUtilitiesTests::testBug2849731_3\njava.lang.NullPointerException\n\tat org.jfree.data.general.junit.DatasetUtilitiesTests.testBug2849731_3(DatasetUtilitiesTests.java:1299)\n\tat java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)\n\tat java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)\n\tat java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:566)\n\tat junit.framework.TestCase.runTest(TestCase.java:176)&quot;,
+      &quot;excerpt_sha256&quot;: &quot;112c9888d27e7456d3b94bfb9cbd3e16e882c96a3346d925b6aa37c522dea4f7&quot;
+    },
+    {
+      &quot;id&quot;: &quot;code-f5cd3e8b81cedaf4-101&quot;,
+      &quot;source&quot;: &quot;buggy_source_excerpt&quot;,
+      &quot;file&quot;: &quot;source/org/jfree/data/Range.java&quot;,
+      &quot;sha256&quot;: &quot;f5cd3e8b81cedaf493fd2c1bfaae3b21ff08f4e58ca8beb1e7d03eb506feb81d&quot;,
+      &quot;content&quot;: &quot;     */\n    public double getLowerBound() {\n        return this.lower;\n    }\n\n    /**\n     * Returns the upper bound for the range.\n     *\n     * @return The upper bound.\n     */\n    public double getUpperBound() {\n        return this.upper;&quot;,
+      &quot;excerpt_sha256&quot;: &quot;7efba717a0a4c6cb434d8b69b409bf245d242266e9e28f268b8a8b0beec5ccf1&quot;
+    },
+    {
+      &quot;id&quot;: &quot;code-dc803c621236df68-83&quot;,
+      &quot;source&quot;: &quot;buggy_source_excerpt&quot;,
+      &quot;file&quot;: &quot;source/org/jfree/data/xy/XYIntervalSeriesCollection.java&quot;,
+      &quot;sha256&quot;: &quot;dc803c621236df6805313bcbd5b68946a56ac094264287ca29dcda7cf7200e25&quot;,
+      &quot;content&quot;: &quot;     */\n    public void addSeries(XYIntervalSeries series) {\n        if (series == null) {\n            throw new IllegalArgumentException(\&quot;Null &#x27;series&#x27; argument.\&quot;);\n        }\n        this.data.add(series);\n        series.addChangeListener(this);\n        fireDatasetChanged(new DatasetChangeInfo());\n        //TODO: fill in real change info\n    }\n\n    /**&quot;,
+      &quot;excerpt_sha256&quot;: &quot;f03f93913b0ff6770e2c1af6c8547373b0fbe3a0b7e73b866ab3f5b0de4e4f0b&quot;
+    }
+  ]
+}</pre><h3>Ancienne réponse et points à revoir</h3><pre>{
+  &quot;previous_answer&quot;: {},
+  &quot;schema_errors&quot;: [
+    &quot;not_object&quot;
+  ],
+  &quot;selection&quot;: {
+    &quot;policy&quot;: &quot;input-ranked-first3-trace-first2-tests-v1&quot;,
+    &quot;original_tokens&quot;: 4091,
+    &quot;selected_tokens_with_completion_reserve&quot;: 1896,
+    &quot;selection&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;local-trace-4261d593b0f37f65&quot;,
+        &quot;retained_line_numbers&quot;: [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45
+        ],
+        &quot;original_line_count&quot;: 74,
+        &quot;original_sha256&quot;: &quot;4261d593b0f37f6543534f375bc1b9030a0addf115fdc56fe428ca4b301707be&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;code-f5cd3e8b81cedaf4-101&quot;,
+        &quot;retained_excerpt_lines&quot;: [
+          1,
+          12
+        ],
+        &quot;original_excerpt_lines&quot;: 30,
+        &quot;original_source_sha256&quot;: &quot;f5cd3e8b81cedaf493fd2c1bfaae3b21ff08f4e58ca8beb1e7d03eb506feb81d&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;code-dc803c621236df68-83&quot;,
+        &quot;retained_excerpt_lines&quot;: [
+          1,
+          12
+        ],
+        &quot;original_excerpt_lines&quot;: 30,
+        &quot;original_source_sha256&quot;: &quot;dc803c621236df6805313bcbd5b68946a56ac094264287ca29dcda7cf7200e25&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;code-c0acec0d3fd40874-92&quot;,
+        &quot;retained_excerpt_lines&quot;: [
+          1,
+          12
+        ],
+        &quot;original_excerpt_lines&quot;: 30,
+        &quot;original_source_sha256&quot;: &quot;c0acec0d3fd40874cf37bffbd8ed965f29dc3ad381906f62b071cc67e38f5091&quot;
+      }
+    ],
+    &quot;retained_candidate_files&quot;: [
+      &quot;source/org/jfree/data/Range.java&quot;,
+      &quot;source/org/jfree/data/xy/XYIntervalSeriesCollection.java&quot;
+    ],
+    &quot;dropped_candidate_count&quot;: 1,
+    &quot;omitted_test_count&quot;: 0,
+    &quot;prior_response_schema_errors_after_selection&quot;: [
+      &quot;not_object&quot;
+    ],
+    &quot;requires_new_semantic_review&quot;: true
+  }
+}</pre><h3>Référence de correctif, hors entrée du modèle</h3><pre>{
+  &quot;patch_touched_files&quot;: [
+    &quot;source/org/jfree/data/general/DatasetUtilities.java&quot;
+  ],
+  &quot;first_matching_candidate_rank&quot;: null,
+  &quot;root_cause_validated&quot;: false
+}</pre><p>Décision humaine requise : preuves, fichier, explication, abstention, licence et données personnelles.</p></details><details><summary>Chart-3</summary><p>Proposition automatique à examiner ; causalité et licence non validées.</p><h3>Réponse proposée</h3><pre>{
+  &quot;task&quot;: &quot;fault_localization&quot;,
+  &quot;status&quot;: &quot;candidate&quot;,
+  &quot;ranked_files&quot;: [
+    &quot;source/org/jfree/data/time/TimeSeries.java&quot;
+  ],
+  &quot;evidence_ids&quot;: [
+    &quot;local-trace-0cc412fe96a661c4&quot;,
+    &quot;code-9bc91b1aa9e76137-359&quot;
+  ],
+  &quot;explanation&quot;: &quot;La trace atteste l’échec ; l’extrait de source/org/jfree/data/time/TimeSeries.java présente un candidat à examiner. Le lien causal reste à vérifier.&quot;,
+  &quot;confidence&quot;: null,
+  &quot;authorizes_execution&quot;: false
+}</pre><h3>Preuves disponibles</h3><pre>{
+  &quot;task&quot;: &quot;fault_localization&quot;,
+  &quot;incident_id&quot;: &quot;Chart-3&quot;,
+  &quot;context&quot;: {
+    &quot;failing_tests&quot;: [
+      &quot;org.jfree.data.time.junit.TimeSeriesTests::testCreateCopy3&quot;
+    ]
+  },
+  &quot;tool_outputs&quot;: {
+    &quot;candidates&quot;: [
+      {
+        &quot;file&quot;: &quot;source/org/jfree/data/time/TimeSeries.java&quot;,
+        &quot;method&quot;: &quot;getMaxY&quot;,
+        &quot;line&quot;: 359,
+        &quot;rank&quot;: 1,
+        &quot;heuristic&quot;: &quot;lexical_call_before_failing_assertion&quot;,
+        &quot;confidence&quot;: null,
+        &quot;source_sha256&quot;: &quot;9bc91b1aa9e761373b8ba8272b4654d613a8c4960373dc18214e86a9c175a0eb&quot;,
+        &quot;test_evidence&quot;: {
+          &quot;file&quot;: &quot;tests/org/jfree/data/time/junit/TimeSeriesTests.java&quot;,
+          &quot;method&quot;: &quot;testCreateCopy3&quot;,
+          &quot;failure_line&quot;: 607,
+          &quot;receiver&quot;: &quot;s2&quot;,
+          &quot;declared_type&quot;: &quot;TimeSeries&quot;
+        },
+        &quot;evidence_id&quot;: &quot;code-9bc91b1aa9e76137-359&quot;
+      },
+      {
+        &quot;file&quot;: &quot;source/org/jfree/data/time/TimeSeries.java&quot;,
+        &quot;method&quot;: &quot;getMinY&quot;,
+        &quot;line&quot;: 344,
+        &quot;rank&quot;: 2,
+        &quot;heuristic&quot;: &quot;lexical_call_before_failing_assertion&quot;,
+        &quot;confidence&quot;: null,
+        &quot;source_sha256&quot;: &quot;9bc91b1aa9e761373b8ba8272b4654d613a8c4960373dc18214e86a9c175a0eb&quot;,
+        &quot;test_evidence&quot;: {
+          &quot;file&quot;: &quot;tests/org/jfree/data/time/junit/TimeSeriesTests.java&quot;,
+          &quot;method&quot;: &quot;testCreateCopy3&quot;,
+          &quot;failure_line&quot;: 607,
+          &quot;receiver&quot;: &quot;s2&quot;,
+          &quot;declared_type&quot;: &quot;TimeSeries&quot;
+        },
+        &quot;evidence_id&quot;: &quot;code-9bc91b1aa9e76137-344&quot;
+      }
+    ],
+    &quot;confidence&quot;: null
+  },
+  &quot;evidence&quot;: [
+    {
+      &quot;id&quot;: &quot;local-trace-0cc412fe96a661c4&quot;,
+      &quot;source&quot;: &quot;local_reproduction&quot;,
+      &quot;artifact&quot;: &quot;training_kaggle\\datasets\\defects4j-reproduction-v3\\artifacts\\Chart-3\\stack_trace.txt&quot;,
+      &quot;sha256&quot;: &quot;0cc412fe96a661c4451f887afd6b6bf5be0ed4eeefefae7688b65ac44647a023&quot;,
+      &quot;content&quot;: &quot;--- org.jfree.data.time.junit.TimeSeriesTests::testCreateCopy3\njunit.framework.AssertionFailedError: expected:&lt;101.0&gt; but was:&lt;102.0&gt;\n\tat junit.framework.Assert.fail(Assert.java:57)\n\tat junit.framework.Assert.failNotEquals(Assert.java:329)\n\tat junit.framework.Assert.assertEquals(Assert.java:120)\n\tat junit.framework.Assert.assertEquals(Assert.java:129)\n\tat junit.framework.TestCase.assertEquals(TestCase.java:288)\n\tat org.jfree.data.time.junit.TimeSeriesTests.testCreateCopy3(TimeSeriesTests.java:607)&quot;,
+      &quot;excerpt_sha256&quot;: &quot;6475a25d3df60d3bec62280f2587be219b8e4a2a2ece16f546dfdbaa78959cea&quot;
+    },
+    {
+      &quot;id&quot;: &quot;code-9bc91b1aa9e76137-359&quot;,
+      &quot;source&quot;: &quot;buggy_source_excerpt&quot;,
+      &quot;file&quot;: &quot;source/org/jfree/data/time/TimeSeries.java&quot;,
+      &quot;sha256&quot;: &quot;9bc91b1aa9e761373b8ba8272b4654d613a8c4960373dc18214e86a9c175a0eb&quot;,
+      &quot;content&quot;: &quot;     */\n    public double getMaxY() {\n        return this.maxY;\n    }\n\n    /**\n     * Returns the time period class for this series.\n     * &lt;p&gt;\n     * Only one time period class can be used within a single series (enforced).\n     * If you add a data item with a {@link Year} for the time period, then all\n     * subsequent data items must also have a {@link Year} for the time period.\n     *&quot;,
+      &quot;excerpt_sha256&quot;: &quot;976397a83d37c885fce2b1ab80cda71cdf9329349eacb6a3d2bfb7bb1e6933b5&quot;
+    },
+    {
+      &quot;id&quot;: &quot;code-9bc91b1aa9e76137-344&quot;,
+      &quot;source&quot;: &quot;buggy_source_excerpt&quot;,
+      &quot;file&quot;: &quot;source/org/jfree/data/time/TimeSeries.java&quot;,
+      &quot;sha256&quot;: &quot;9bc91b1aa9e761373b8ba8272b4654d613a8c4960373dc18214e86a9c175a0eb&quot;,
+      &quot;content&quot;: &quot;     */\n    public double getMinY() {\n        return this.minY;\n    }\n\n    /**\n     * Returns the largest y-value in the series, ignoring any Double.NaN\n     * values.  This method returns Double.NaN if there is no largest y-value\n     * (for example, when the series is empty).\n     *\n     * @return The largest y-value.\n     *&quot;,
+      &quot;excerpt_sha256&quot;: &quot;08b007bbc624c5524df5aa28c357e2162d29c56c8a7214de812c41f621340166&quot;
+    }
+  ]
+}</pre><h3>Ancienne réponse et points à revoir</h3><pre>{
+  &quot;previous_answer&quot;: {},
+  &quot;schema_errors&quot;: [
+    &quot;not_object&quot;
+  ],
+  &quot;selection&quot;: {
+    &quot;policy&quot;: &quot;input-ranked-first3-trace-first2-tests-v1&quot;,
+    &quot;original_tokens&quot;: 4480,
+    &quot;selected_tokens_with_completion_reserve&quot;: 1734,
+    &quot;selection&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;local-trace-0cc412fe96a661c4&quot;,
+        &quot;retained_line_numbers&quot;: [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        &quot;original_line_count&quot;: 42,
+        &quot;original_sha256&quot;: &quot;0cc412fe96a661c4451f887afd6b6bf5be0ed4eeefefae7688b65ac44647a023&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;code-9bc91b1aa9e76137-359&quot;,
+        &quot;retained_excerpt_lines&quot;: [
+          1,
+          12
+        ],
+        &quot;original_excerpt_lines&quot;: 30,
+        &quot;original_source_sha256&quot;: &quot;9bc91b1aa9e761373b8ba8272b4654d613a8c4960373dc18214e86a9c175a0eb&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;code-9bc91b1aa9e76137-344&quot;,
+        &quot;retained_excerpt_lines&quot;: [
+          1,
+          12
+        ],
+        &quot;original_excerpt_lines&quot;: 30,
+        &quot;original_source_sha256&quot;: &quot;9bc91b1aa9e761373b8ba8272b4654d613a8c4960373dc18214e86a9c175a0eb&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;code-9bc91b1aa9e76137-1048&quot;,
+        &quot;retained_excerpt_lines&quot;: [
+          1,
+          12
+        ],
+        &quot;original_excerpt_lines&quot;: 30,
+        &quot;original_source_sha256&quot;: &quot;9bc91b1aa9e761373b8ba8272b4654d613a8c4960373dc18214e86a9c175a0eb&quot;
+      }
+    ],
+    &quot;retained_candidate_files&quot;: [
+      &quot;source/org/jfree/data/time/TimeSeries.java&quot;,
+      &quot;source/org/jfree/data/time/TimeSeries.java&quot;
+    ],
+    &quot;dropped_candidate_count&quot;: 2,
+    &quot;omitted_test_count&quot;: 0,
+    &quot;prior_response_schema_errors_after_selection&quot;: [
+      &quot;not_object&quot;
+    ],
+    &quot;requires_new_semantic_review&quot;: true
+  }
+}</pre><h3>Référence de correctif, hors entrée du modèle</h3><pre>{
+  &quot;patch_touched_files&quot;: [
+    &quot;source/org/jfree/data/time/TimeSeries.java&quot;
+  ],
+  &quot;first_matching_candidate_rank&quot;: 1,
+  &quot;root_cause_validated&quot;: false
+}</pre><p>Décision humaine requise : preuves, fichier, explication, abstention, licence et données personnelles.</p></details><details><summary>Chart-4</summary><p>Proposition automatique à examiner ; causalité et licence non validées.</p><h3>Réponse proposée</h3><pre>{
+  &quot;task&quot;: &quot;fault_localization&quot;,
+  &quot;status&quot;: &quot;candidate&quot;,
+  &quot;ranked_files&quot;: [
+    &quot;source/org/jfree/chart/plot/XYPlot.java&quot;
+  ],
+  &quot;evidence_ids&quot;: [
+    &quot;local-trace-d60032001c1d09cb&quot;,
+    &quot;code-269b73ba7e5e286f-4493&quot;
+  ],
+  &quot;explanation&quot;: &quot;La trace atteste l’échec ; l’extrait de source/org/jfree/chart/plot/XYPlot.java présente un candidat à examiner. Le lien causal reste à vérifier.&quot;,
+  &quot;confidence&quot;: null,
+  &quot;authorizes_execution&quot;: false
+}</pre><h3>Preuves disponibles</h3><pre>{
+  &quot;task&quot;: &quot;fault_localization&quot;,
+  &quot;incident_id&quot;: &quot;Chart-4&quot;,
+  &quot;context&quot;: {
+    &quot;failing_tests&quot;: [
+      &quot;org.jfree.chart.axis.junit.LogAxisTests::testXYAutoRange1&quot;,
+      &quot;org.jfree.chart.axis.junit.LogAxisTests::testXYAutoRange2&quot;
+    ]
+  },
+  &quot;tool_outputs&quot;: {
+    &quot;candidates&quot;: [
+      {
+        &quot;file&quot;: &quot;source/org/jfree/chart/plot/XYPlot.java&quot;,
+        &quot;method&quot;: &quot;getDataRange&quot;,
+        &quot;line&quot;: 4493,
+        &quot;rank&quot;: 1,
+        &quot;heuristic&quot;: &quot;stack_frame_order&quot;,
+        &quot;confidence&quot;: null,
+        &quot;source_sha256&quot;: &quot;269b73ba7e5e286fbb0fc1b48704b51d626cc7410fac1f2cecaeecca1eef0e3a&quot;,
+        &quot;evidence_id&quot;: &quot;code-269b73ba7e5e286f-4493&quot;
+      },
+      {
+        &quot;file&quot;: &quot;source/org/jfree/chart/axis/NumberAxis.java&quot;,
+        &quot;method&quot;: &quot;autoAdjustRange&quot;,
+        &quot;line&quot;: 434,
+        &quot;rank&quot;: 2,
+        &quot;heuristic&quot;: &quot;stack_frame_order&quot;,
+        &quot;confidence&quot;: null,
+        &quot;source_sha256&quot;: &quot;29e32387e6e12633de86ce8790134738d93177743e71b6bf66103b42fe933499&quot;,
+        &quot;evidence_id&quot;: &quot;code-29e32387e6e12633-434&quot;
+      }
+    ],
+    &quot;confidence&quot;: null
+  },
+  &quot;evidence&quot;: [
+    {
+      &quot;id&quot;: &quot;local-trace-d60032001c1d09cb&quot;,
+      &quot;source&quot;: &quot;local_reproduction&quot;,
+      &quot;artifact&quot;: &quot;training_kaggle\\datasets\\defects4j-reproduction-v3\\artifacts\\Chart-4\\stack_trace.txt&quot;,
+      &quot;sha256&quot;: &quot;d60032001c1d09cb3faf739571081cbc754ca689af3b389a7d42e178cec84eaf&quot;,
+      &quot;content&quot;: &quot;--- org.jfree.chart.axis.junit.LogAxisTests::testXYAutoRange1\njava.lang.NullPointerException\n\tat org.jfree.chart.plot.XYPlot.getDataRange(XYPlot.java:4493)\n\tat org.jfree.chart.axis.NumberAxis.autoAdjustRange(NumberAxis.java:434)\n\tat org.jfree.chart.axis.NumberAxis.configure(NumberAxis.java:417)\n\tat org.jfree.chart.axis.Axis.setPlot(Axis.java:1044)\n\tat org.jfree.chart.plot.XYPlot.&lt;init&gt;(XYPlot.java:660)\n\tat org.jfree.chart.ChartFactory.createScatterPlot(ChartFactory.java:1490)\n--- org.jfree.chart.axis.junit.LogAxisTests::testXYAutoRange2\njava.lang.NullPointerException\n\tat org.jfree.chart.plot.XYPlot.getDataRange(XYPlot.java:4493)\n\tat org.jfree.chart.axis.NumberAxis.autoAdjustRange(NumberAxis.java:434)\n\tat org.jfree.chart.axis.NumberAxis.configure(NumberAxis.java:417)\n\tat org.jfree.chart.axis.Axis.setPlot(Axis.java:1044)\n\tat org.jfree.chart.plot.XYPlot.&lt;init&gt;(XYPlot.java:660)\n\tat org.jfree.chart.ChartFactory.createScatterPlot(ChartFactory.java:1490)&quot;,
+      &quot;excerpt_sha256&quot;: &quot;3dcdb6aeebdbe34245b65d133d89c4efd7a1fc527b3e42d0a85a1f58e68baff3&quot;
+    },
+    {
+      &quot;id&quot;: &quot;code-269b73ba7e5e286f-4493&quot;,
+      &quot;source&quot;: &quot;buggy_source_excerpt&quot;,
+      &quot;file&quot;: &quot;source/org/jfree/chart/plot/XYPlot.java&quot;,
+      &quot;sha256&quot;: &quot;269b73ba7e5e286fbb0fc1b48704b51d626cc7410fac1f2cecaeecca1eef0e3a&quot;,
+      &quot;content&quot;: &quot;                        result = Range.combine(result,\n                                DatasetUtilities.findRangeBounds(d));\n                    }\n                }\n                \n                    Collection c = r.getAnnotations();\n                    Iterator i = c.iterator();\n                    while (i.hasNext()) {\n                        XYAnnotation a = (XYAnnotation) i.next();\n                        if (a instanceof XYAnnotationBoundsInfo) {\n                            includedAnnotations.add(a);\n                        }&quot;,
+      &quot;excerpt_sha256&quot;: &quot;54a1992b92db1d99c7c18f1fdf7824b6b46719a8b5ca70e806ec837e0abbd970&quot;
+    },
+    {
+      &quot;id&quot;: &quot;code-29e32387e6e12633-434&quot;,
+      &quot;source&quot;: &quot;buggy_source_excerpt&quot;,
+      &quot;file&quot;: &quot;source/org/jfree/chart/axis/NumberAxis.java&quot;,
+      &quot;sha256&quot;: &quot;29e32387e6e12633de86ce8790134738d93177743e71b6bf66103b42fe933499&quot;,
+      &quot;content&quot;: &quot;        }\n\n        if (plot instanceof ValueAxisPlot) {\n            ValueAxisPlot vap = (ValueAxisPlot) plot;\n\n            Range r = vap.getDataRange(this);\n            if (r == null) {\n                r = getDefaultAutoRange();\n            }\n\n            double upper = r.getUpperBound();\n            double lower = r.getLowerBound();&quot;,
+      &quot;excerpt_sha256&quot;: &quot;fbc98f2eba1ad88bab4f275c094da665926a7a7e34be2fcaeeb4ae4586bd6815&quot;
+    }
+  ]
+}</pre><h3>Ancienne réponse et points à revoir</h3><pre>{
+  &quot;previous_answer&quot;: {},
+  &quot;schema_errors&quot;: [
+    &quot;not_object&quot;
+  ],
+  &quot;selection&quot;: {
+    &quot;policy&quot;: &quot;input-ranked-first3-trace-first2-tests-v1&quot;,
+    &quot;original_tokens&quot;: 31564,
+    &quot;selected_tokens_with_completion_reserve&quot;: 1764,
+    &quot;selection&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;local-trace-d60032001c1d09cb&quot;,
+        &quot;retained_line_numbers&quot;: [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51
+        ],
+        &quot;original_line_count&quot;: 887,
+        &quot;original_sha256&quot;: &quot;d60032001c1d09cb3faf739571081cbc754ca689af3b389a7d42e178cec84eaf&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;code-269b73ba7e5e286f-4493&quot;,
+        &quot;retained_excerpt_lines&quot;: [
+          11,
+          22
+        ],
+        &quot;original_excerpt_lines&quot;: 31,
+        &quot;original_source_sha256&quot;: &quot;269b73ba7e5e286fbb0fc1b48704b51d626cc7410fac1f2cecaeecca1eef0e3a&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;code-29e32387e6e12633-434&quot;,
+        &quot;retained_excerpt_lines&quot;: [
+          11,
+          22
+        ],
+        &quot;original_excerpt_lines&quot;: 30,
+        &quot;original_source_sha256&quot;: &quot;29e32387e6e12633de86ce8790134738d93177743e71b6bf66103b42fe933499&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;code-29e32387e6e12633-417&quot;,
+        &quot;retained_excerpt_lines&quot;: [
+          11,
+          22
+        ],
+        &quot;original_excerpt_lines&quot;: 31,
+        &quot;original_source_sha256&quot;: &quot;29e32387e6e12633de86ce8790134738d93177743e71b6bf66103b42fe933499&quot;
+      }
+    ],
+    &quot;retained_candidate_files&quot;: [
+      &quot;source/org/jfree/chart/plot/XYPlot.java&quot;,
+      &quot;source/org/jfree/chart/axis/NumberAxis.java&quot;
+    ],
+    &quot;dropped_candidate_count&quot;: 16,
+    &quot;omitted_test_count&quot;: 20,
+    &quot;prior_response_schema_errors_after_selection&quot;: [
+      &quot;not_object&quot;
+    ],
+    &quot;requires_new_semantic_review&quot;: true
+  }
+}</pre><h3>Référence de correctif, hors entrée du modèle</h3><pre>{
+  &quot;patch_touched_files&quot;: [
+    &quot;source/org/jfree/chart/plot/XYPlot.java&quot;
+  ],
+  &quot;first_matching_candidate_rank&quot;: 1,
+  &quot;root_cause_validated&quot;: false
+}</pre><p>Décision humaine requise : preuves, fichier, explication, abstention, licence et données personnelles.</p></details><details><summary>Chart-5</summary><p>Proposition automatique à examiner ; causalité et licence non validées.</p><h3>Réponse proposée</h3><pre>{
+  &quot;task&quot;: &quot;fault_localization&quot;,
+  &quot;status&quot;: &quot;candidate&quot;,
+  &quot;ranked_files&quot;: [
+    &quot;source/org/jfree/data/xy/XYSeries.java&quot;
+  ],
+  &quot;evidence_ids&quot;: [
+    &quot;local-trace-4703cfb0856c853f&quot;,
+    &quot;code-a35d0cb3f36c207f-564&quot;
+  ],
+  &quot;explanation&quot;: &quot;La trace atteste l’échec ; l’extrait de source/org/jfree/data/xy/XYSeries.java présente un candidat à examiner. Le lien causal reste à vérifier.&quot;,
+  &quot;confidence&quot;: null,
+  &quot;authorizes_execution&quot;: false
+}</pre><h3>Preuves disponibles</h3><pre>{
+  &quot;task&quot;: &quot;fault_localization&quot;,
+  &quot;incident_id&quot;: &quot;Chart-5&quot;,
+  &quot;context&quot;: {
+    &quot;failing_tests&quot;: [
+      &quot;org.jfree.data.xy.junit.XYSeriesTests::testBug1955483&quot;
+    ]
+  },
+  &quot;tool_outputs&quot;: {
+    &quot;candidates&quot;: [
+      {
+        &quot;file&quot;: &quot;source/org/jfree/data/xy/XYSeries.java&quot;,
+        &quot;method&quot;: &quot;addOrUpdate&quot;,
+        &quot;line&quot;: 564,
+        &quot;rank&quot;: 1,
+        &quot;heuristic&quot;: &quot;stack_frame_order&quot;,
+        &quot;confidence&quot;: null,
+        &quot;source_sha256&quot;: &quot;a35d0cb3f36c207f1a96b9893ef4578d1239b5dd42289137a2b8c8e41f7305aa&quot;,
+        &quot;evidence_id&quot;: &quot;code-a35d0cb3f36c207f-564&quot;
+      }
+    ],
+    &quot;confidence&quot;: null
+  },
+  &quot;evidence&quot;: [
+    {
+      &quot;id&quot;: &quot;local-trace-4703cfb0856c853f&quot;,
+      &quot;source&quot;: &quot;local_reproduction&quot;,
+      &quot;artifact&quot;: &quot;training_kaggle\\datasets\\defects4j-reproduction-v3\\artifacts\\Chart-5\\stack_trace.txt&quot;,
+      &quot;sha256&quot;: &quot;4703cfb0856c853fb9613eb54346ae2b63a18373ea52fbb90d9fcf4e961a19af&quot;,
+      &quot;content&quot;: &quot;--- org.jfree.data.xy.junit.XYSeriesTests::testBug1955483\njava.lang.IndexOutOfBoundsException: Index: -1, Size: 1\n\tat java.base/java.util.ArrayList.rangeCheckForAdd(ArrayList.java:788)\n\tat java.base/java.util.ArrayList.add(ArrayList.java:513)\n\tat org.jfree.data.xy.XYSeries.addOrUpdate(XYSeries.java:564)\n\tat org.jfree.data.xy.XYSeries.addOrUpdate(XYSeries.java:527)\n\tat org.jfree.data.xy.junit.XYSeriesTests.testBug1955483(XYSeriesTests.java:479)\n\tat java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)&quot;,
+      &quot;excerpt_sha256&quot;: &quot;c718b53e635989ddbc2bf471dd9783557cc5d93320335e0cf49c43afa8b357cd&quot;
+    },
+    {
+      &quot;id&quot;: &quot;code-a35d0cb3f36c207f-564&quot;,
+      &quot;source&quot;: &quot;buggy_source_excerpt&quot;,
+      &quot;file&quot;: &quot;source/org/jfree/data/xy/XYSeries.java&quot;,
+      &quot;sha256&quot;: &quot;a35d0cb3f36c207f1a96b9893ef4578d1239b5dd42289137a2b8c8e41f7305aa&quot;,
+      &quot;content&quot;: &quot;            // if the series is sorted, the negative index is a result from\n            // Collections.binarySearch() and tells us where to insert the\n            // new item...otherwise it will be just -1 and we should just\n            // append the value to the list...\n            if (this.autoSort) {\n                this.data.add(-index - 1, new XYDataItem(x, y));\n            }\n            else {\n                this.data.add(new XYDataItem(x, y));\n            }\n            // check if this addition will exceed the maximum item count...\n            if (getItemCount() &gt; this.maximumItemCount) {&quot;,
+      &quot;excerpt_sha256&quot;: &quot;f13bbec6e1f90c5f587ff08a39bac8f92225c00d47279fa5e41240830240ce9b&quot;
+    }
+  ]
+}</pre><h3>Ancienne réponse et points à revoir</h3><pre>{
+  &quot;previous_answer&quot;: {},
+  &quot;schema_errors&quot;: [
+    &quot;not_object&quot;
+  ],
+  &quot;selection&quot;: {
+    &quot;policy&quot;: &quot;input-ranked-first3-trace-first2-tests-v1&quot;,
+    &quot;original_tokens&quot;: 1964,
+    &quot;selected_tokens_with_completion_reserve&quot;: 1225,
+    &quot;selection&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;local-trace-4703cfb0856c853f&quot;,
+        &quot;retained_line_numbers&quot;: [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        &quot;original_line_count&quot;: 41,
+        &quot;original_sha256&quot;: &quot;4703cfb0856c853fb9613eb54346ae2b63a18373ea52fbb90d9fcf4e961a19af&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;code-a35d0cb3f36c207f-564&quot;,
+        &quot;retained_excerpt_lines&quot;: [
+          11,
+          22
+        ],
+        &quot;original_excerpt_lines&quot;: 31,
+        &quot;original_source_sha256&quot;: &quot;a35d0cb3f36c207f1a96b9893ef4578d1239b5dd42289137a2b8c8e41f7305aa&quot;
+      }
+    ],
+    &quot;retained_candidate_files&quot;: [
+      &quot;source/org/jfree/data/xy/XYSeries.java&quot;
+    ],
+    &quot;dropped_candidate_count&quot;: 0,
+    &quot;omitted_test_count&quot;: 0,
+    &quot;prior_response_schema_errors_after_selection&quot;: [
+      &quot;not_object&quot;
+    ],
+    &quot;requires_new_semantic_review&quot;: true
+  }
+}</pre><h3>Référence de correctif, hors entrée du modèle</h3><pre>{
+  &quot;patch_touched_files&quot;: [
+    &quot;source/org/jfree/data/xy/XYSeries.java&quot;
+  ],
+  &quot;first_matching_candidate_rank&quot;: 1,
+  &quot;root_cause_validated&quot;: false
+}</pre><p>Décision humaine requise : preuves, fichier, explication, abstention, licence et données personnelles.</p></details><details><summary>Chart-6</summary><p>Proposition automatique à examiner ; causalité et licence non validées.</p><h3>Réponse proposée</h3><pre>{
+  &quot;task&quot;: &quot;fault_localization&quot;,
+  &quot;status&quot;: &quot;candidate&quot;,
+  &quot;ranked_files&quot;: [
+    &quot;source/org/jfree/chart/util/ShapeList.java&quot;
+  ],
+  &quot;evidence_ids&quot;: [
+    &quot;local-trace-111b6a1e6cb7f2d7&quot;,
+    &quot;code-a3c0385f03c353db-80&quot;
+  ],
+  &quot;explanation&quot;: &quot;La trace atteste l’échec ; l’extrait de source/org/jfree/chart/util/ShapeList.java présente un candidat à examiner. Le lien causal reste à vérifier.&quot;,
+  &quot;confidence&quot;: null,
+  &quot;authorizes_execution&quot;: false
+}</pre><h3>Preuves disponibles</h3><pre>{
+  &quot;task&quot;: &quot;fault_localization&quot;,
+  &quot;incident_id&quot;: &quot;Chart-6&quot;,
+  &quot;context&quot;: {
+    &quot;failing_tests&quot;: [
+      &quot;org.jfree.chart.util.junit.ShapeListTests::testSerialization&quot;,
+      &quot;org.jfree.chart.util.junit.ShapeListTests::testEquals&quot;
+    ]
+  },
+  &quot;tool_outputs&quot;: {
+    &quot;candidates&quot;: [
+      {
+        &quot;file&quot;: &quot;source/org/jfree/chart/util/ShapeList.java&quot;,
+        &quot;method&quot;: &quot;setShape&quot;,
+        &quot;line&quot;: 80,
+        &quot;rank&quot;: 1,
+        &quot;heuristic&quot;: &quot;lexical_call_before_failing_assertion&quot;,
+        &quot;confidence&quot;: null,
+        &quot;source_sha256&quot;: &quot;a3c0385f03c353db608bebdc3941c28e5644bfa013cf3f965b09c051abb79ea5&quot;,
+        &quot;test_evidence&quot;: {
+          &quot;file&quot;: &quot;tests/org/jfree/chart/util/junit/ShapeListTests.java&quot;,
+          &quot;method&quot;: &quot;testSerialization&quot;,
+          &quot;failure_line&quot;: 151,
+          &quot;receiver&quot;: &quot;l1&quot;,
+          &quot;declared_type&quot;: &quot;ShapeList&quot;
+        },
+        &quot;evidence_id&quot;: &quot;code-a3c0385f03c353db-80&quot;
+      },
+      {
+        &quot;file&quot;: &quot;source/org/jfree/chart/util/ShapeList.java&quot;,
+        &quot;method&quot;: &quot;equals&quot;,
+        &quot;line&quot;: 103,
+        &quot;rank&quot;: 2,
+        &quot;heuristic&quot;: &quot;lexical_call_before_failing_assertion&quot;,
+        &quot;confidence&quot;: null,
+        &quot;source_sha256&quot;: &quot;a3c0385f03c353db608bebdc3941c28e5644bfa013cf3f965b09c051abb79ea5&quot;,
+        &quot;test_evidence&quot;: {
+          &quot;file&quot;: &quot;tests/org/jfree/chart/util/junit/ShapeListTests.java&quot;,
+          &quot;method&quot;: &quot;testEquals&quot;,
+          &quot;failure_line&quot;: 95,
+          &quot;receiver&quot;: &quot;l1&quot;,
+          &quot;declared_type&quot;: &quot;ShapeList&quot;
+        },
+        &quot;evidence_id&quot;: &quot;code-a3c0385f03c353db-103&quot;
+      }
+    ],
+    &quot;confidence&quot;: null
+  },
+  &quot;evidence&quot;: [
+    {
+      &quot;id&quot;: &quot;local-trace-111b6a1e6cb7f2d7&quot;,
+      &quot;source&quot;: &quot;local_reproduction&quot;,
+      &quot;artifact&quot;: &quot;training_kaggle\\datasets\\defects4j-reproduction-v3\\artifacts\\Chart-6\\stack_trace.txt&quot;,
+      &quot;sha256&quot;: &quot;111b6a1e6cb7f2d7965d9cc6f5f5041240784dc0d0a2c20a03a3d6fa8d7fbbba&quot;,
+      &quot;content&quot;: &quot;--- org.jfree.chart.util.junit.ShapeListTests::testSerialization\njunit.framework.AssertionFailedError: expected:&lt;org.jfree.chart.util.ShapeList@d8dde674&gt; but was:&lt;org.jfree.chart.util.ShapeList@101046fd&gt;\n\tat junit.framework.Assert.fail(Assert.java:57)\n\tat junit.framework.Assert.failNotEquals(Assert.java:329)\n\tat junit.framework.Assert.assertEquals(Assert.java:78)\n\tat junit.framework.Assert.assertEquals(Assert.java:86)\n\tat junit.framework.TestCase.assertEquals(TestCase.java:253)\n\tat org.jfree.chart.util.junit.ShapeListTests.testSerialization(ShapeListTests.java:151)\n--- org.jfree.chart.util.junit.ShapeListTests::testEquals\njunit.framework.AssertionFailedError\n\tat junit.framework.Assert.fail(Assert.java:55)\n\tat junit.framework.Assert.assertTrue(Assert.java:22)\n\tat junit.framework.Assert.assertTrue(Assert.java:31)\n\tat junit.framework.TestCase.assertTrue(TestCase.java:201)\n\tat org.jfree.chart.util.junit.ShapeListTests.testEquals(ShapeListTests.java:95)\n\tat java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)&quot;,
+      &quot;excerpt_sha256&quot;: &quot;c5de607166523e1dc7c0e7e01fe08a01bd0493b2f84356c2dcb6ae2eb793174f&quot;
+    },
+    {
+      &quot;id&quot;: &quot;code-a3c0385f03c353db-80&quot;,
+      &quot;source&quot;: &quot;buggy_source_excerpt&quot;,
+      &quot;file&quot;: &quot;source/org/jfree/chart/util/ShapeList.java&quot;,
+      &quot;sha256&quot;: &quot;a3c0385f03c353db608bebdc3941c28e5644bfa013cf3f965b09c051abb79ea5&quot;,
+      &quot;content&quot;: &quot;     */\n    public void setShape(int index, Shape shape) {\n        set(index, shape);\n    }\n\n    /**\n     * Returns an independent copy of the list.\n     *\n     * @return A clone.\n     *\n     * @throws CloneNotSupportedException if an item in the list does not\n     *         support cloning.&quot;,
+      &quot;excerpt_sha256&quot;: &quot;a19771b05374b2d86332ebaf5283397d065db87addd8e5e286146de1a840b1a0&quot;
+    },
+    {
+      &quot;id&quot;: &quot;code-a3c0385f03c353db-103&quot;,
+      &quot;source&quot;: &quot;buggy_source_excerpt&quot;,
+      &quot;file&quot;: &quot;source/org/jfree/chart/util/ShapeList.java&quot;,
+      &quot;sha256&quot;: &quot;a3c0385f03c353db608bebdc3941c28e5644bfa013cf3f965b09c051abb79ea5&quot;,
+      &quot;content&quot;: &quot;     */\n    public boolean equals(Object obj) {\n\n        if (obj == this) {\n            return true;\n        }\n        if (!(obj instanceof ShapeList)) {\n            return false;\n        }\n        return super.equals(obj);\n\n    }&quot;,
+      &quot;excerpt_sha256&quot;: &quot;885d32a4be0cbfc275ee067063c015781fcc0234abafd4d6fbbcda84505cacbd&quot;
+    }
+  ]
+}</pre><h3>Ancienne réponse et points à revoir</h3><pre>{
+  &quot;previous_answer&quot;: {},
+  &quot;schema_errors&quot;: [
+    &quot;not_object&quot;
+  ],
+  &quot;selection&quot;: {
+    &quot;policy&quot;: &quot;input-ranked-first3-trace-first2-tests-v1&quot;,
+    &quot;original_tokens&quot;: 3295,
+    &quot;selected_tokens_with_completion_reserve&quot;: 1800,
+    &quot;selection&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;local-trace-111b6a1e6cb7f2d7&quot;,
+        &quot;retained_line_numbers&quot;: [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50
+        ],
+        &quot;original_line_count&quot;: 83,
+        &quot;original_sha256&quot;: &quot;111b6a1e6cb7f2d7965d9cc6f5f5041240784dc0d0a2c20a03a3d6fa8d7fbbba&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;code-a3c0385f03c353db-80&quot;,
+        &quot;retained_excerpt_lines&quot;: [
+          1,
+          12
+        ],
+        &quot;original_excerpt_lines&quot;: 30,
+        &quot;original_source_sha256&quot;: &quot;a3c0385f03c353db608bebdc3941c28e5644bfa013cf3f965b09c051abb79ea5&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;code-a3c0385f03c353db-103&quot;,
+        &quot;retained_excerpt_lines&quot;: [
+          1,
+          12
+        ],
+        &quot;original_excerpt_lines&quot;: 30,
+        &quot;original_source_sha256&quot;: &quot;a3c0385f03c353db608bebdc3941c28e5644bfa013cf3f965b09c051abb79ea5&quot;
+      }
+    ],
+    &quot;retained_candidate_files&quot;: [
+      &quot;source/org/jfree/chart/util/ShapeList.java&quot;,
+      &quot;source/org/jfree/chart/util/ShapeList.java&quot;
+    ],
+    &quot;dropped_candidate_count&quot;: 0,
+    &quot;omitted_test_count&quot;: 0,
+    &quot;prior_response_schema_errors_after_selection&quot;: [
+      &quot;not_object&quot;
+    ],
+    &quot;requires_new_semantic_review&quot;: true
+  }
+}</pre><h3>Référence de correctif, hors entrée du modèle</h3><pre>{
+  &quot;patch_touched_files&quot;: [
+    &quot;source/org/jfree/chart/util/ShapeList.java&quot;
+  ],
+  &quot;first_matching_candidate_rank&quot;: 1,
+  &quot;root_cause_validated&quot;: false
+}</pre><p>Décision humaine requise : preuves, fichier, explication, abstention, licence et données personnelles.</p></details><details><summary>Chart-7</summary><p>Proposition automatique à examiner ; causalité et licence non validées.</p><h3>Réponse proposée</h3><pre>{
+  &quot;task&quot;: &quot;fault_localization&quot;,
+  &quot;status&quot;: &quot;candidate&quot;,
+  &quot;ranked_files&quot;: [
+    &quot;source/org/jfree/data/time/TimePeriodValues.java&quot;
+  ],
+  &quot;evidence_ids&quot;: [
+    &quot;local-trace-83b89017b818f796&quot;,
+    &quot;code-7d1e4c9d4aa281c1-551&quot;
+  ],
+  &quot;explanation&quot;: &quot;La trace atteste l’échec ; l’extrait de source/org/jfree/data/time/TimePeriodValues.java présente un candidat à examiner. Le lien causal reste à vérifier.&quot;,
+  &quot;confidence&quot;: null,
+  &quot;authorizes_execution&quot;: false
+}</pre><h3>Preuves disponibles</h3><pre>{
+  &quot;task&quot;: &quot;fault_localization&quot;,
+  &quot;incident_id&quot;: &quot;Chart-7&quot;,
+  &quot;context&quot;: {
+    &quot;failing_tests&quot;: [
+      &quot;org.jfree.data.time.junit.TimePeriodValuesTests::testGetMaxMiddleIndex&quot;
+    ]
+  },
+  &quot;tool_outputs&quot;: {
+    &quot;candidates&quot;: [
+      {
+        &quot;file&quot;: &quot;source/org/jfree/data/time/TimePeriodValues.java&quot;,
+        &quot;method&quot;: &quot;getMaxMiddleIndex&quot;,
+        &quot;line&quot;: 551,
+        &quot;rank&quot;: 1,
+        &quot;heuristic&quot;: &quot;lexical_call_before_failing_assertion&quot;,
+        &quot;confidence&quot;: null,
+        &quot;source_sha256&quot;: &quot;7d1e4c9d4aa281c1313edd6f1d8bc85e8e6b3c5bb2139346e998b77f002c6102&quot;,
+        &quot;test_evidence&quot;: {
+          &quot;file&quot;: &quot;tests/org/jfree/data/time/junit/TimePeriodValuesTests.java&quot;,
+          &quot;method&quot;: &quot;testGetMaxMiddleIndex&quot;,
+          &quot;failure_line&quot;: 377,
+          &quot;receiver&quot;: &quot;s&quot;,
+          &quot;declared_type&quot;: &quot;TimePeriodValues&quot;
+        },
+        &quot;evidence_id&quot;: &quot;code-7d1e4c9d4aa281c1-551&quot;
+      },
+      {
+        &quot;file&quot;: &quot;source/org/jfree/data/time/TimePeriodValues.java&quot;,
+        &quot;method&quot;: &quot;add&quot;,
+        &quot;line&quot;: 242,
+        &quot;rank&quot;: 2,
+        &quot;heuristic&quot;: &quot;lexical_call_before_failing_assertion&quot;,
+        &quot;confidence&quot;: null,
+        &quot;source_sha256&quot;: &quot;7d1e4c9d4aa281c1313edd6f1d8bc85e8e6b3c5bb2139346e998b77f002c6102&quot;,
+        &quot;test_evidence&quot;: {
+          &quot;file&quot;: &quot;tests/org/jfree/data/time/junit/TimePeriodValuesTests.java&quot;,
+          &quot;method&quot;: &quot;testGetMaxMiddleIndex&quot;,
+          &quot;failure_line&quot;: 377,
+          &quot;receiver&quot;: &quot;s&quot;,
+          &quot;declared_type&quot;: &quot;TimePeriodValues&quot;
+        },
+        &quot;evidence_id&quot;: &quot;code-7d1e4c9d4aa281c1-242&quot;
+      }
+    ],
+    &quot;confidence&quot;: null
+  },
+  &quot;evidence&quot;: [
+    {
+      &quot;id&quot;: &quot;local-trace-83b89017b818f796&quot;,
+      &quot;source&quot;: &quot;local_reproduction&quot;,
+      &quot;artifact&quot;: &quot;training_kaggle\\datasets\\defects4j-reproduction-v3\\artifacts\\Chart-7\\stack_trace.txt&quot;,
+      &quot;sha256&quot;: &quot;83b89017b818f79607e0dccefaba4cbe1c5d93061b845df140c3d56f63b74c31&quot;,
+      &quot;content&quot;: &quot;--- org.jfree.data.time.junit.TimePeriodValuesTests::testGetMaxMiddleIndex\njunit.framework.AssertionFailedError: expected:&lt;1&gt; but was:&lt;3&gt;\n\tat junit.framework.Assert.fail(Assert.java:57)\n\tat junit.framework.Assert.failNotEquals(Assert.java:329)\n\tat junit.framework.Assert.assertEquals(Assert.java:78)\n\tat junit.framework.Assert.assertEquals(Assert.java:234)\n\tat junit.framework.Assert.assertEquals(Assert.java:241)\n\tat junit.framework.TestCase.assertEquals(TestCase.java:409)&quot;,
+      &quot;excerpt_sha256&quot;: &quot;7d7c16822b31c02e04203ff8d01ca9a9bfa6379b68308e16a69e823af5b826c3&quot;
+    },
+    {
+      &quot;id&quot;: &quot;code-7d1e4c9d4aa281c1-551&quot;,
+      &quot;source&quot;: &quot;buggy_source_excerpt&quot;,
+      &quot;file&quot;: &quot;source/org/jfree/data/time/TimePeriodValues.java&quot;,
+      &quot;sha256&quot;: &quot;7d1e4c9d4aa281c1313edd6f1d8bc85e8e6b3c5bb2139346e998b77f002c6102&quot;,
+      &quot;content&quot;: &quot;     */\n    public int getMaxMiddleIndex() {\n        return this.maxMiddleIndex;\n    }\n\n    /**\n     * Returns the index of the time period with the minimum end milliseconds.\n     * \n     * @return The index.\n     */\n    public int getMinEndIndex() {\n        return this.minEndIndex;&quot;,
+      &quot;excerpt_sha256&quot;: &quot;3a9b3217f14fd5a4636d9779bb670dfcd9cf96beda645f18322051c7c223b185&quot;
+    },
+    {
+      &quot;id&quot;: &quot;code-7d1e4c9d4aa281c1-242&quot;,
+      &quot;source&quot;: &quot;buggy_source_excerpt&quot;,
+      &quot;file&quot;: &quot;source/org/jfree/data/time/TimePeriodValues.java&quot;,
+      &quot;sha256&quot;: &quot;7d1e4c9d4aa281c1313edd6f1d8bc85e8e6b3c5bb2139346e998b77f002c6102&quot;,
+      &quot;content&quot;: &quot;     */\n    public void add(TimePeriodValue item) {\n        if (item == null) {\n            throw new IllegalArgumentException(\&quot;Null item not allowed.\&quot;);\n        }\n        this.data.add(item);\n        updateBounds(item.getPeriod(), this.data.size() - 1);\n        fireSeriesChanged();\n    }\n    \n    /**\n     * Update the index values for the maximum and minimum bounds.&quot;,
+      &quot;excerpt_sha256&quot;: &quot;f243c4fc5398cc464893b0736939d393c8622f90aa9e796ecc581e23bd8024fd&quot;
+    }
+  ]
+}</pre><h3>Ancienne réponse et points à revoir</h3><pre>{
+  &quot;previous_answer&quot;: {},
+  &quot;schema_errors&quot;: [
+    &quot;not_object&quot;
+  ],
+  &quot;selection&quot;: {
+    &quot;policy&quot;: &quot;input-ranked-first3-trace-first2-tests-v1&quot;,
+    &quot;original_tokens&quot;: 2602,
+    &quot;selected_tokens_with_completion_reserve&quot;: 1725,
+    &quot;selection&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;local-trace-83b89017b818f796&quot;,
+        &quot;retained_line_numbers&quot;: [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        &quot;original_line_count&quot;: 43,
+        &quot;original_sha256&quot;: &quot;83b89017b818f79607e0dccefaba4cbe1c5d93061b845df140c3d56f63b74c31&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;code-7d1e4c9d4aa281c1-551&quot;,
+        &quot;retained_excerpt_lines&quot;: [
+          1,
+          12
+        ],
+        &quot;original_excerpt_lines&quot;: 24,
+        &quot;original_source_sha256&quot;: &quot;7d1e4c9d4aa281c1313edd6f1d8bc85e8e6b3c5bb2139346e998b77f002c6102&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;code-7d1e4c9d4aa281c1-242&quot;,
+        &quot;retained_excerpt_lines&quot;: [
+          1,
+          12
+        ],
+        &quot;original_excerpt_lines&quot;: 30,
+        &quot;original_source_sha256&quot;: &quot;7d1e4c9d4aa281c1313edd6f1d8bc85e8e6b3c5bb2139346e998b77f002c6102&quot;
+      }
+    ],
+    &quot;retained_candidate_files&quot;: [
+      &quot;source/org/jfree/data/time/TimePeriodValues.java&quot;,
+      &quot;source/org/jfree/data/time/TimePeriodValues.java&quot;
+    ],
+    &quot;dropped_candidate_count&quot;: 0,
+    &quot;omitted_test_count&quot;: 0,
+    &quot;prior_response_schema_errors_after_selection&quot;: [
+      &quot;not_object&quot;
+    ],
+    &quot;requires_new_semantic_review&quot;: true
+  }
+}</pre><h3>Référence de correctif, hors entrée du modèle</h3><pre>{
+  &quot;patch_touched_files&quot;: [],
+  &quot;first_matching_candidate_rank&quot;: null,
+  &quot;root_cause_validated&quot;: false
+}</pre><p>Décision humaine requise : preuves, fichier, explication, abstention, licence et données personnelles.</p></details><details><summary>Chart-8</summary><p>Proposition automatique à examiner ; causalité et licence non validées.</p><h3>Réponse proposée</h3><pre>{
+  &quot;task&quot;: &quot;fault_localization&quot;,
+  &quot;status&quot;: &quot;candidate&quot;,
+  &quot;ranked_files&quot;: [
+    &quot;source/org/jfree/data/time/Week.java&quot;
+  ],
+  &quot;evidence_ids&quot;: [
+    &quot;local-trace-ddec69df3ec20abb&quot;,
+    &quot;code-4162df98dec4fe37-247&quot;
+  ],
+  &quot;explanation&quot;: &quot;La trace atteste l’échec ; l’extrait de source/org/jfree/data/time/Week.java présente un candidat à examiner. Le lien causal reste à vérifier.&quot;,
+  &quot;confidence&quot;: null,
+  &quot;authorizes_execution&quot;: false
+}</pre><h3>Preuves disponibles</h3><pre>{
+  &quot;task&quot;: &quot;fault_localization&quot;,
+  &quot;incident_id&quot;: &quot;Chart-8&quot;,
+  &quot;context&quot;: {
+    &quot;failing_tests&quot;: [
+      &quot;org.jfree.data.time.junit.WeekTests::testConstructor&quot;
+    ]
+  },
+  &quot;tool_outputs&quot;: {
+    &quot;candidates&quot;: [
+      {
+        &quot;file&quot;: &quot;source/org/jfree/data/time/Week.java&quot;,
+        &quot;method&quot;: &quot;getWeek&quot;,
+        &quot;line&quot;: 247,
+        &quot;rank&quot;: 1,
+        &quot;heuristic&quot;: &quot;lexical_call_before_failing_assertion&quot;,
+        &quot;confidence&quot;: null,
+        &quot;source_sha256&quot;: &quot;4162df98dec4fe37581413e74516e2e71cbc6be0be3198ca34e77a5c9ef8f61b&quot;,
+        &quot;test_evidence&quot;: {
+          &quot;file&quot;: &quot;tests/org/jfree/data/time/junit/WeekTests.java&quot;,
+          &quot;method&quot;: &quot;testConstructor&quot;,
+          &quot;failure_line&quot;: 530,
+          &quot;receiver&quot;: &quot;w&quot;,
+          &quot;declared_type&quot;: &quot;Week&quot;
+        },
+        &quot;evidence_id&quot;: &quot;code-4162df98dec4fe37-247&quot;
+      }
+    ],
+    &quot;confidence&quot;: null
+  },
+  &quot;evidence&quot;: [
+    {
+      &quot;id&quot;: &quot;local-trace-ddec69df3ec20abb&quot;,
+      &quot;source&quot;: &quot;local_reproduction&quot;,
+      &quot;artifact&quot;: &quot;training_kaggle\\datasets\\defects4j-reproduction-v3\\artifacts\\Chart-8\\stack_trace.txt&quot;,
+      &quot;sha256&quot;: &quot;ddec69df3ec20abbc19ddcac624df8f8a381f00039ea1d580a2d4d8c7abbd428&quot;,
+      &quot;content&quot;: &quot;--- org.jfree.data.time.junit.WeekTests::testConstructor\njunit.framework.AssertionFailedError: expected:&lt;35&gt; but was:&lt;34&gt;\n\tat junit.framework.Assert.fail(Assert.java:57)\n\tat junit.framework.Assert.failNotEquals(Assert.java:329)\n\tat junit.framework.Assert.assertEquals(Assert.java:78)\n\tat junit.framework.Assert.assertEquals(Assert.java:234)\n\tat junit.framework.Assert.assertEquals(Assert.java:241)\n\tat junit.framework.TestCase.assertEquals(TestCase.java:409)&quot;,
+      &quot;excerpt_sha256&quot;: &quot;4813e3a856e2ddcc8f2ed47986a39ea891b1aeedc94628b288a1a57653f2011e&quot;
+    },
+    {
+      &quot;id&quot;: &quot;code-4162df98dec4fe37-247&quot;,
+      &quot;source&quot;: &quot;buggy_source_excerpt&quot;,
+      &quot;file&quot;: &quot;source/org/jfree/data/time/Week.java&quot;,
+      &quot;sha256&quot;: &quot;4162df98dec4fe37581413e74516e2e71cbc6be0be3198ca34e77a5c9ef8f61b&quot;,
+      &quot;content&quot;: &quot;     */\n    public int getWeek() {\n        return this.week;\n    }\n\n    /**\n     * Returns the first millisecond of the week.  This will be determined\n     * relative to the time zone specified in the constructor, or in the\n     * calendar instance passed in the most recent call to the\n     * {@link #peg(Calendar)} method.\n     *\n     * @return The first millisecond of the week.&quot;,
+      &quot;excerpt_sha256&quot;: &quot;1d612e48d3e95092ec4a45b97580b6791756361a85a183c8c833e9e25acb4f15&quot;
+    }
+  ]
+}</pre><h3>Ancienne réponse et points à revoir</h3><pre>{
+  &quot;previous_answer&quot;: {},
+  &quot;schema_errors&quot;: [
+    &quot;not_object&quot;
+  ],
+  &quot;selection&quot;: {
+    &quot;policy&quot;: &quot;input-ranked-first3-trace-first2-tests-v1&quot;,
+    &quot;original_tokens&quot;: 1936,
+    &quot;selected_tokens_with_completion_reserve&quot;: 1161,
+    &quot;selection&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;local-trace-ddec69df3ec20abb&quot;,
+        &quot;retained_line_numbers&quot;: [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        &quot;original_line_count&quot;: 43,
+        &quot;original_sha256&quot;: &quot;ddec69df3ec20abbc19ddcac624df8f8a381f00039ea1d580a2d4d8c7abbd428&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;code-4162df98dec4fe37-247&quot;,
+        &quot;retained_excerpt_lines&quot;: [
+          1,
+          12
+        ],
+        &quot;original_excerpt_lines&quot;: 30,
+        &quot;original_source_sha256&quot;: &quot;4162df98dec4fe37581413e74516e2e71cbc6be0be3198ca34e77a5c9ef8f61b&quot;
+      }
+    ],
+    &quot;retained_candidate_files&quot;: [
+      &quot;source/org/jfree/data/time/Week.java&quot;
+    ],
+    &quot;dropped_candidate_count&quot;: 0,
+    &quot;omitted_test_count&quot;: 0,
+    &quot;prior_response_schema_errors_after_selection&quot;: [
+      &quot;not_object&quot;
+    ],
+    &quot;requires_new_semantic_review&quot;: true
+  }
+}</pre><h3>Référence de correctif, hors entrée du modèle</h3><pre>{
+  &quot;patch_touched_files&quot;: [
+    &quot;source/org/jfree/data/time/Week.java&quot;
+  ],
+  &quot;first_matching_candidate_rank&quot;: 1,
+  &quot;root_cause_validated&quot;: false
+}</pre><p>Décision humaine requise : preuves, fichier, explication, abstention, licence et données personnelles.</p></details><details><summary>JxPath-1</summary><p>Proposition automatique à examiner ; causalité et licence non validées.</p><h3>Réponse proposée</h3><pre>{
+  &quot;task&quot;: &quot;fault_localization&quot;,
+  &quot;status&quot;: &quot;insufficient_evidence&quot;,
+  &quot;ranked_files&quot;: [],
+  &quot;evidence_ids&quot;: [],
+  &quot;explanation&quot;: &quot;Aucun extrait de code candidat avec une preuve de provenance exploitable ne permet de proposer un fichier ; une recherche complémentaire est nécessaire.&quot;,
+  &quot;confidence&quot;: null,
+  &quot;authorizes_execution&quot;: false
+}</pre><h3>Preuves disponibles</h3><pre>{
+  &quot;task&quot;: &quot;fault_localization&quot;,
+  &quot;incident_id&quot;: &quot;JxPath-1&quot;,
+  &quot;context&quot;: {
+    &quot;failing_tests&quot;: [
+      &quot;org.apache.commons.jxpath.ri.model.dom.DOMModelTest::testGetNode&quot;,
+      &quot;org.apache.commons.jxpath.ri.model.jdom.JDOMModelTest::testGetNode&quot;
+    ]
+  },
+  &quot;tool_outputs&quot;: {
+    &quot;candidates&quot;: [],
+    &quot;confidence&quot;: null
+  },
+  &quot;evidence&quot;: [
+    {
+      &quot;id&quot;: &quot;local-trace-00f6045c42d96dfa&quot;,
+      &quot;source&quot;: &quot;local_reproduction&quot;,
+      &quot;artifact&quot;: &quot;training_kaggle\\datasets\\defects4j-reproduction-v3\\artifacts\\JxPath-1\\stack_trace.txt&quot;,
+      &quot;sha256&quot;: &quot;00f6045c42d96dfa9b8b42db48a7d97e9cddc4ec667e8a92e6049e0ffcf20275&quot;,
+      &quot;content&quot;: &quot;--- org.apache.commons.jxpath.ri.model.dom.DOMModelTest::testGetNode\njava.lang.NullPointerException\n\tat org.apache.commons.jxpath.JXPathTestCase.assertXPathNodeType(JXPathTestCase.java:224)\n\tat org.apache.commons.jxpath.ri.model.dom.DOMModelTest.testGetNode(DOMModelTest.java:68)\n\tat java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)\n\tat java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)\n\tat java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:566)\n--- org.apache.commons.jxpath.ri.model.jdom.JDOMModelTest::testGetNode\njava.lang.NullPointerException\n\tat org.apache.commons.jxpath.JXPathTestCase.assertXPathNodeType(JXPathTestCase.java:224)\n\tat org.apache.commons.jxpath.ri.model.jdom.JDOMModelTest.testGetNode(JDOMModelTest.java:65)\n\tat java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)\n\tat java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)\n\tat java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:566)&quot;,
+      &quot;excerpt_sha256&quot;: &quot;e0445fe6575855c00a6ca04a16f6dad46eeb37f4aba52de911100e04b8b1db7a&quot;
+    }
+  ]
+}</pre><h3>Ancienne réponse et points à revoir</h3><pre>{
+  &quot;previous_answer&quot;: {},
+  &quot;schema_errors&quot;: [
+    &quot;not_object&quot;
+  ],
+  &quot;selection&quot;: {
+    &quot;policy&quot;: &quot;input-ranked-first3-trace-first2-tests-v1&quot;,
+    &quot;original_tokens&quot;: 1873,
+    &quot;selected_tokens_with_completion_reserve&quot;: 897,
+    &quot;selection&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;local-trace-00f6045c42d96dfa&quot;,
+        &quot;retained_line_numbers&quot;: [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46
+        ],
+        &quot;original_line_count&quot;: 76,
+        &quot;original_sha256&quot;: &quot;00f6045c42d96dfa9b8b42db48a7d97e9cddc4ec667e8a92e6049e0ffcf20275&quot;
+      }
+    ],
+    &quot;retained_candidate_files&quot;: [],
+    &quot;dropped_candidate_count&quot;: 0,
+    &quot;omitted_test_count&quot;: 0,
+    &quot;prior_response_schema_errors_after_selection&quot;: [
+      &quot;not_object&quot;
+    ],
+    &quot;requires_new_semantic_review&quot;: true
+  }
+}</pre><h3>Référence de correctif, hors entrée du modèle</h3><pre>{
+  &quot;patch_touched_files&quot;: [
+    &quot;src/java/org/apache/commons/jxpath/ri/model/dom/DOMNodePointer.java&quot;,
+    &quot;src/java/org/apache/commons/jxpath/ri/model/jdom/JDOMNodePointer.java&quot;
+  ],
+  &quot;first_matching_candidate_rank&quot;: null,
+  &quot;root_cause_validated&quot;: false
+}</pre><p>Décision humaine requise : preuves, fichier, explication, abstention, licence et données personnelles.</p></details><details><summary>JxPath-2</summary><p>Proposition automatique à examiner ; causalité et licence non validées.</p><h3>Réponse proposée</h3><pre>{
+  &quot;task&quot;: &quot;fault_localization&quot;,
+  &quot;status&quot;: &quot;insufficient_evidence&quot;,
+  &quot;ranked_files&quot;: [],
+  &quot;evidence_ids&quot;: [],
+  &quot;explanation&quot;: &quot;Aucun extrait de code candidat avec une preuve de provenance exploitable ne permet de proposer un fichier ; une recherche complémentaire est nécessaire.&quot;,
+  &quot;confidence&quot;: null,
+  &quot;authorizes_execution&quot;: false
+}</pre><h3>Preuves disponibles</h3><pre>{
+  &quot;task&quot;: &quot;fault_localization&quot;,
+  &quot;incident_id&quot;: &quot;JxPath-2&quot;,
+  &quot;context&quot;: {
+    &quot;failing_tests&quot;: [
+      &quot;org.apache.commons.jxpath.ri.compiler.ExtensionFunctionTest::testNodeSetReturn&quot;
+    ]
+  },
+  &quot;tool_outputs&quot;: {
+    &quot;candidates&quot;: [],
+    &quot;confidence&quot;: null
+  },
+  &quot;evidence&quot;: [
+    {
+      &quot;id&quot;: &quot;local-trace-c011f2eff73c1d2e&quot;,
+      &quot;source&quot;: &quot;local_reproduction&quot;,
+      &quot;artifact&quot;: &quot;training_kaggle\\datasets\\defects4j-reproduction-v3\\artifacts\\JxPath-2\\stack_trace.txt&quot;,
+      &quot;sha256&quot;: &quot;c011f2eff73c1d2e55702e9385e0d493583ab7703a3604fd2551f6985bf9630c&quot;,
+      &quot;content&quot;: &quot;--- org.apache.commons.jxpath.ri.compiler.ExtensionFunctionTest::testNodeSetReturn\njunit.framework.AssertionFailedError: Evaluating value iterator &lt;test:nodeSet()&gt; expected:&lt;[Nested: Name 1, Nested: Name 2]&gt; but was:&lt;[[/beans[1], /beans[2]]]&gt;\n\tat junit.framework.Assert.fail(Assert.java:57)\n\tat junit.framework.Assert.failNotEquals(Assert.java:329)\n\tat junit.framework.Assert.assertEquals(Assert.java:78)\n\tat junit.framework.TestCase.assertEquals(TestCase.java:244)\n\tat org.apache.commons.jxpath.JXPathTestCase.assertXPathValueIterator(JXPathTestCase.java:158)\n\tat org.apache.commons.jxpath.ri.compiler.ExtensionFunctionTest.testNodeSetReturn(ExtensionFunctionTest.java:342)&quot;,
+      &quot;excerpt_sha256&quot;: &quot;6356517193327c5ef179d61d8e91840db6286dec04bb2649680c2f855af8e3c1&quot;
+    }
+  ]
+}</pre><h3>Ancienne réponse et points à revoir</h3><pre>{
+  &quot;previous_answer&quot;: {},
+  &quot;schema_errors&quot;: [
+    &quot;not_object&quot;
+  ],
+  &quot;selection&quot;: {
+    &quot;policy&quot;: &quot;input-ranked-first3-trace-first2-tests-v1&quot;,
+    &quot;original_tokens&quot;: 1218,
+    &quot;selected_tokens_with_completion_reserve&quot;: 736,
+    &quot;selection&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;local-trace-c011f2eff73c1d2e&quot;,
+        &quot;retained_line_numbers&quot;: [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        &quot;original_line_count&quot;: 42,
+        &quot;original_sha256&quot;: &quot;c011f2eff73c1d2e55702e9385e0d493583ab7703a3604fd2551f6985bf9630c&quot;
+      }
+    ],
+    &quot;retained_candidate_files&quot;: [],
+    &quot;dropped_candidate_count&quot;: 0,
+    &quot;omitted_test_count&quot;: 0,
+    &quot;prior_response_schema_errors_after_selection&quot;: [
+      &quot;not_object&quot;
+    ],
+    &quot;requires_new_semantic_review&quot;: true
+  }
+}</pre><h3>Référence de correctif, hors entrée du modèle</h3><pre>{
+  &quot;patch_touched_files&quot;: [
+    &quot;src/java/org/apache/commons/jxpath/ri/compiler/Expression.java&quot;
+  ],
+  &quot;first_matching_candidate_rank&quot;: null,
+  &quot;root_cause_validated&quot;: false
+}</pre><p>Décision humaine requise : preuves, fichier, explication, abstention, licence et données personnelles.</p></details><details><summary>JxPath-3</summary><p>Proposition automatique à examiner ; causalité et licence non validées.</p><h3>Réponse proposée</h3><pre>{
+  &quot;task&quot;: &quot;fault_localization&quot;,
+  &quot;status&quot;: &quot;insufficient_evidence&quot;,
+  &quot;ranked_files&quot;: [],
+  &quot;evidence_ids&quot;: [],
+  &quot;explanation&quot;: &quot;Aucun extrait de code candidat avec une preuve de provenance exploitable ne permet de proposer un fichier ; une recherche complémentaire est nécessaire.&quot;,
+  &quot;confidence&quot;: null,
+  &quot;authorizes_execution&quot;: false
+}</pre><h3>Preuves disponibles</h3><pre>{
+  &quot;task&quot;: &quot;fault_localization&quot;,
+  &quot;incident_id&quot;: &quot;JxPath-3&quot;,
+  &quot;context&quot;: {
+    &quot;failing_tests&quot;: [
+      &quot;org.apache.commons.jxpath.ri.model.beans.BadlyImplementedFactoryTest::testBadFactoryImplementation&quot;
+    ]
+  },
+  &quot;tool_outputs&quot;: {
+    &quot;candidates&quot;: [],
+    &quot;confidence&quot;: null
+  },
+  &quot;evidence&quot;: [
+    {
+      &quot;id&quot;: &quot;local-trace-8c50cdfabcdfb199&quot;,
+      &quot;source&quot;: &quot;local_reproduction&quot;,
+      &quot;artifact&quot;: &quot;training_kaggle\\datasets\\defects4j-reproduction-v3\\artifacts\\JxPath-3\\stack_trace.txt&quot;,
+      &quot;sha256&quot;: &quot;8c50cdfabcdfb199cbb1de8f37494f41b47c81053fa9d9906f663fb7df7fe2a7&quot;,
+      &quot;content&quot;: &quot;--- org.apache.commons.jxpath.ri.model.beans.BadlyImplementedFactoryTest::testBadFactoryImplementation\njunit.framework.AssertionFailedError\n\tat junit.framework.Assert.fail(Assert.java:55)\n\tat junit.framework.Assert.assertTrue(Assert.java:22)\n\tat junit.framework.Assert.assertTrue(Assert.java:31)\n\tat junit.framework.TestCase.assertTrue(TestCase.java:201)\n\tat org.apache.commons.jxpath.ri.model.beans.BadlyImplementedFactoryTest.testBadFactoryImplementation(BadlyImplementedFactoryTest.java:64)\n\tat java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)&quot;,
+      &quot;excerpt_sha256&quot;: &quot;74837d2572cc0c94af7f83f39941a65a6479925562ff4a4f25bc591bc745505d&quot;
+    }
+  ]
+}</pre><h3>Ancienne réponse et points à revoir</h3><pre>{
+  &quot;previous_answer&quot;: {},
+  &quot;schema_errors&quot;: [
+    &quot;not_object&quot;
+  ],
+  &quot;selection&quot;: {
+    &quot;policy&quot;: &quot;input-ranked-first3-trace-first2-tests-v1&quot;,
+    &quot;original_tokens&quot;: 1151,
+    &quot;selected_tokens_with_completion_reserve&quot;: 687,
+    &quot;selection&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;local-trace-8c50cdfabcdfb199&quot;,
+        &quot;retained_line_numbers&quot;: [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        &quot;original_line_count&quot;: 41,
+        &quot;original_sha256&quot;: &quot;8c50cdfabcdfb199cbb1de8f37494f41b47c81053fa9d9906f663fb7df7fe2a7&quot;
+      }
+    ],
+    &quot;retained_candidate_files&quot;: [],
+    &quot;dropped_candidate_count&quot;: 0,
+    &quot;omitted_test_count&quot;: 0,
+    &quot;prior_response_schema_errors_after_selection&quot;: [
+      &quot;not_object&quot;
+    ],
+    &quot;requires_new_semantic_review&quot;: true
+  }
+}</pre><h3>Référence de correctif, hors entrée du modèle</h3><pre>{
+  &quot;patch_touched_files&quot;: [
+    &quot;src/java/org/apache/commons/jxpath/ri/model/beans/NullPropertyPointer.java&quot;
+  ],
+  &quot;first_matching_candidate_rank&quot;: null,
+  &quot;root_cause_validated&quot;: false
+}</pre><p>Décision humaine requise : preuves, fichier, explication, abstention, licence et données personnelles.</p></details><details><summary>JxPath-4</summary><p>Proposition automatique à examiner ; causalité et licence non validées.</p><h3>Réponse proposée</h3><pre>{
+  &quot;task&quot;: &quot;fault_localization&quot;,
+  &quot;status&quot;: &quot;candidate&quot;,
+  &quot;ranked_files&quot;: [
+    &quot;src/java/org/apache/commons/jxpath/JXPathContext.java&quot;
+  ],
+  &quot;evidence_ids&quot;: [
+    &quot;local-trace-3420fc912c8230b0&quot;,
+    &quot;code-db28101714d2fe4f-659&quot;
+  ],
+  &quot;explanation&quot;: &quot;La trace atteste l’échec ; l’extrait de src/java/org/apache/commons/jxpath/JXPathContext.java présente un candidat à examiner. Le lien causal reste à vérifier.&quot;,
+  &quot;confidence&quot;: null,
+  &quot;authorizes_execution&quot;: false
+}</pre><h3>Preuves disponibles</h3><pre>{
+  &quot;task&quot;: &quot;fault_localization&quot;,
+  &quot;incident_id&quot;: &quot;JxPath-4&quot;,
+  &quot;context&quot;: {
+    &quot;failing_tests&quot;: [
+      &quot;org.apache.commons.jxpath.ri.model.XMLSpaceTest::testPreserveDOM&quot;,
+      &quot;org.apache.commons.jxpath.ri.model.XMLSpaceTest::testNestedJDOM&quot;
+    ]
+  },
+  &quot;tool_outputs&quot;: {
+    &quot;candidates&quot;: [
+      {
+        &quot;file&quot;: &quot;src/java/org/apache/commons/jxpath/JXPathContext.java&quot;,
+        &quot;method&quot;: &quot;getValue&quot;,
+        &quot;line&quot;: 659,
+        &quot;rank&quot;: 1,
+        &quot;heuristic&quot;: &quot;lexical_call_before_failing_assertion&quot;,
+        &quot;confidence&quot;: null,
+        &quot;source_sha256&quot;: &quot;db28101714d2fe4fc93a3a9a97cc39ef53c8f9b1d691864a173fef49ee0fcad8&quot;,
+        &quot;test_evidence&quot;: {
+          &quot;file&quot;: &quot;src/test/org/apache/commons/jxpath/ri/model/XMLSpaceTest.java&quot;,
+          &quot;method&quot;: &quot;doTest&quot;,
+          &quot;failure_line&quot;: 55,
+          &quot;receiver&quot;: &quot;context&quot;,
+          &quot;declared_type&quot;: &quot;JXPathContext&quot;
+        },
+        &quot;evidence_id&quot;: &quot;code-db28101714d2fe4f-659&quot;
+      },
+      {
+        &quot;file&quot;: &quot;src/java/org/apache/commons/jxpath/JXPathContext.java&quot;,
+        &quot;method&quot;: &quot;newContext&quot;,
+        &quot;line&quot;: 402,
+        &quot;rank&quot;: 2,
+        &quot;heuristic&quot;: &quot;lexical_call_before_failing_assertion&quot;,
+        &quot;confidence&quot;: null,
+        &quot;source_sha256&quot;: &quot;db28101714d2fe4fc93a3a9a97cc39ef53c8f9b1d691864a173fef49ee0fcad8&quot;,
+        &quot;test_evidence&quot;: {
+          &quot;file&quot;: &quot;src/test/org/apache/commons/jxpath/ri/model/XMLSpaceTest.java&quot;,
+          &quot;method&quot;: &quot;doTest&quot;,
+          &quot;failure_line&quot;: 55,
+          &quot;receiver&quot;: &quot;JXPathContext&quot;,
+          &quot;declared_type&quot;: &quot;JXPathContext&quot;
+        },
+        &quot;evidence_id&quot;: &quot;code-db28101714d2fe4f-402&quot;
+      }
+    ],
+    &quot;confidence&quot;: null
+  },
+  &quot;evidence&quot;: [
+    {
+      &quot;id&quot;: &quot;local-trace-3420fc912c8230b0&quot;,
+      &quot;source&quot;: &quot;local_reproduction&quot;,
+      &quot;artifact&quot;: &quot;training_kaggle\\datasets\\defects4j-reproduction-v3\\artifacts\\JxPath-4\\stack_trace.txt&quot;,
+      &quot;sha256&quot;: &quot;3420fc912c8230b06e05b92e9e3e3b161663496d627cbac2006894a0d9b14247&quot;,
+      &quot;content&quot;: &quot;--- org.apache.commons.jxpath.ri.model.XMLSpaceTest::testPreserveDOM\njunit.framework.AssertionFailedError: expected:&lt;foo&gt; but was:&lt; foo &gt;\n\tat junit.framework.Assert.fail(Assert.java:57)\n\tat junit.framework.Assert.failNotEquals(Assert.java:329)\n\tat junit.framework.Assert.assertEquals(Assert.java:78)\n\tat junit.framework.Assert.assertEquals(Assert.java:86)\n\tat junit.framework.TestCase.assertEquals(TestCase.java:253)\n\tat org.apache.commons.jxpath.ri.model.XMLSpaceTest.doTest(XMLSpaceTest.java:55)\n--- org.apache.commons.jxpath.ri.model.XMLSpaceTest::testNestedJDOM\njunit.framework.AssertionFailedError: expected:&lt;&gt; but was:&lt;foo;bar; baz &gt;\n\tat junit.framework.Assert.fail(Assert.java:57)\n\tat junit.framework.Assert.failNotEquals(Assert.java:329)\n\tat junit.framework.Assert.assertEquals(Assert.java:78)\n\tat junit.framework.Assert.assertEquals(Assert.java:86)\n\tat junit.framework.TestCase.assertEquals(TestCase.java:253)\n\tat org.apache.commons.jxpath.ri.model.XMLSpaceTest.doTest(XMLSpaceTest.java:55)&quot;,
+      &quot;excerpt_sha256&quot;: &quot;dc095e78c226546099c2828c7ddc7d4ab1be3b09ec1c97cbc4a9bcff97074530&quot;
+    },
+    {
+      &quot;id&quot;: &quot;code-db28101714d2fe4f-659&quot;,
+      &quot;source&quot;: &quot;buggy_source_excerpt&quot;,
+      &quot;file&quot;: &quot;src/java/org/apache/commons/jxpath/JXPathContext.java&quot;,
+      &quot;sha256&quot;: &quot;db28101714d2fe4fc93a3a9a97cc39ef53c8f9b1d691864a173fef49ee0fcad8&quot;,
+      &quot;content&quot;: &quot;     */\n    public abstract Object getValue(String xpath);\n\n    /**\n     * Evaluates the xpath, converts the result to the specified class and\n     * returns the resulting object.\n     */\n    public abstract Object getValue(String xpath, Class requiredType);\n\n    /**\n     * Modifies the value of the property described by the supplied xpath.\n     * Will throw an exception if one of the following conditions occurs:&quot;,
+      &quot;excerpt_sha256&quot;: &quot;5017e449a963502995c4f5215f274ac15440f8c6e49fbcdd208248cd474845fd&quot;
+    },
+    {
+      &quot;id&quot;: &quot;code-db28101714d2fe4f-402&quot;,
+      &quot;source&quot;: &quot;buggy_source_excerpt&quot;,
+      &quot;file&quot;: &quot;src/java/org/apache/commons/jxpath/JXPathContext.java&quot;,
+      &quot;sha256&quot;: &quot;db28101714d2fe4fc93a3a9a97cc39ef53c8f9b1d691864a173fef49ee0fcad8&quot;,
+      &quot;content&quot;: &quot;     */\n    public static JXPathContext newContext(Object contextBean) {\n        return getContextFactory().newContext(null, contextBean);\n    }\n\n    /**\n     * Creates a new JXPathContext with the specified bean as the root node and\n     * the specified parent context. Variables defined in a parent context can\n     * be referenced in XPaths passed to the child context.\n     */\n    public static JXPathContext newContext(\n        JXPathContext parentContext,&quot;,
+      &quot;excerpt_sha256&quot;: &quot;e546f601d6a7c0b197d296c4cb8a6f97fe574584658b9911b220f5ed7cba12fb&quot;
+    }
+  ]
+}</pre><h3>Ancienne réponse et points à revoir</h3><pre>{
+  &quot;previous_answer&quot;: {},
+  &quot;schema_errors&quot;: [
+    &quot;not_object&quot;
+  ],
+  &quot;selection&quot;: {
+    &quot;policy&quot;: &quot;input-ranked-first3-trace-first2-tests-v1&quot;,
+    &quot;original_tokens&quot;: 7114,
+    &quot;selected_tokens_with_completion_reserve&quot;: 1886,
+    &quot;selection&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;local-trace-3420fc912c8230b0&quot;,
+        &quot;retained_line_numbers&quot;: [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51
+        ],
+        &quot;original_line_count&quot;: 270,
+        &quot;original_sha256&quot;: &quot;3420fc912c8230b06e05b92e9e3e3b161663496d627cbac2006894a0d9b14247&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;code-db28101714d2fe4f-659&quot;,
+        &quot;retained_excerpt_lines&quot;: [
+          1,
+          12
+        ],
+        &quot;original_excerpt_lines&quot;: 30,
+        &quot;original_source_sha256&quot;: &quot;db28101714d2fe4fc93a3a9a97cc39ef53c8f9b1d691864a173fef49ee0fcad8&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;code-db28101714d2fe4f-402&quot;,
+        &quot;retained_excerpt_lines&quot;: [
+          1,
+          12
+        ],
+        &quot;original_excerpt_lines&quot;: 30,
+        &quot;original_source_sha256&quot;: &quot;db28101714d2fe4fc93a3a9a97cc39ef53c8f9b1d691864a173fef49ee0fcad8&quot;
+      }
+    ],
+    &quot;retained_candidate_files&quot;: [
+      &quot;src/java/org/apache/commons/jxpath/JXPathContext.java&quot;,
+      &quot;src/java/org/apache/commons/jxpath/JXPathContext.java&quot;
+    ],
+    &quot;dropped_candidate_count&quot;: 0,
+    &quot;omitted_test_count&quot;: 4,
+    &quot;prior_response_schema_errors_after_selection&quot;: [
+      &quot;not_object&quot;
+    ],
+    &quot;requires_new_semantic_review&quot;: true
+  }
+}</pre><h3>Référence de correctif, hors entrée du modèle</h3><pre>{
+  &quot;patch_touched_files&quot;: [
+    &quot;src/java/org/apache/commons/jxpath/ri/model/dom/DOMNodePointer.java&quot;,
+    &quot;src/java/org/apache/commons/jxpath/ri/model/jdom/JDOMNodePointer.java&quot;
+  ],
+  &quot;first_matching_candidate_rank&quot;: null,
+  &quot;root_cause_validated&quot;: false
+}</pre><p>Décision humaine requise : preuves, fichier, explication, abstention, licence et données personnelles.</p></details><details><summary>JxPath-5</summary><p>Proposition automatique à examiner ; causalité et licence non validées.</p><h3>Réponse proposée</h3><pre>{
+  &quot;task&quot;: &quot;fault_localization&quot;,
+  &quot;status&quot;: &quot;candidate&quot;,
+  &quot;ranked_files&quot;: [
+    &quot;src/java/org/apache/commons/jxpath/ri/model/NodePointer.java&quot;
+  ],
+  &quot;evidence_ids&quot;: [
+    &quot;local-trace-f8fc62532791fcff&quot;,
+    &quot;code-4f5ff716bbd43059-665&quot;
+  ],
+  &quot;explanation&quot;: &quot;La trace atteste l’échec ; l’extrait de src/java/org/apache/commons/jxpath/ri/model/NodePointer.java présente un candidat à examiner. Le lien causal reste à vérifier.&quot;,
+  &quot;confidence&quot;: null,
+  &quot;authorizes_execution&quot;: false
+}</pre><h3>Preuves disponibles</h3><pre>{
+  &quot;task&quot;: &quot;fault_localization&quot;,
+  &quot;incident_id&quot;: &quot;JxPath-5&quot;,
+  &quot;context&quot;: {
+    &quot;failing_tests&quot;: [
+      &quot;org.apache.commons.jxpath.ri.compiler.VariableTest::testUnionOfVariableAndNode&quot;
+    ]
+  },
+  &quot;tool_outputs&quot;: {
+    &quot;candidates&quot;: [
+      {
+        &quot;file&quot;: &quot;src/java/org/apache/commons/jxpath/ri/model/NodePointer.java&quot;,
+        &quot;method&quot;: &quot;compareNodePointers&quot;,
+        &quot;line&quot;: 665,
+        &quot;rank&quot;: 1,
+        &quot;heuristic&quot;: &quot;stack_frame_order&quot;,
+        &quot;confidence&quot;: null,
+        &quot;source_sha256&quot;: &quot;4f5ff716bbd430596fd98ef408d741ccbeb5c4f728dedc6472aeb66566de9992&quot;,
+        &quot;evidence_id&quot;: &quot;code-4f5ff716bbd43059-665&quot;
+      },
+      {
+        &quot;file&quot;: &quot;src/java/org/apache/commons/jxpath/ri/model/NodePointer.java&quot;,
+        &quot;method&quot;: &quot;compareTo&quot;,
+        &quot;line&quot;: 639,
+        &quot;rank&quot;: 2,
+        &quot;heuristic&quot;: &quot;stack_frame_order&quot;,
+        &quot;confidence&quot;: null,
+        &quot;source_sha256&quot;: &quot;4f5ff716bbd430596fd98ef408d741ccbeb5c4f728dedc6472aeb66566de9992&quot;,
+        &quot;evidence_id&quot;: &quot;code-4f5ff716bbd43059-639&quot;
+      }
+    ],
+    &quot;confidence&quot;: null
+  },
+  &quot;evidence&quot;: [
+    {
+      &quot;id&quot;: &quot;local-trace-f8fc62532791fcff&quot;,
+      &quot;source&quot;: &quot;local_reproduction&quot;,
+      &quot;artifact&quot;: &quot;training_kaggle\\datasets\\defects4j-reproduction-v3\\artifacts\\JxPath-5\\stack_trace.txt&quot;,
+      &quot;sha256&quot;: &quot;f8fc62532791fcff0cd90f0e716c945c498f311d2240bb68e68afff3dcf50f55&quot;,
+      &quot;content&quot;: &quot;--- org.apache.commons.jxpath.ri.compiler.VariableTest::testUnionOfVariableAndNode\norg.apache.commons.jxpath.JXPathException: Cannot compare pointers that do not belong to the same tree: &#x27;&#x27; and &#x27;$var&#x27;\n\tat org.apache.commons.jxpath.ri.model.NodePointer.compareNodePointers(NodePointer.java:665)\n\tat org.apache.commons.jxpath.ri.model.NodePointer.compareNodePointers(NodePointer.java:653)\n\tat org.apache.commons.jxpath.ri.model.NodePointer.compareNodePointers(NodePointer.java:653)\n\tat org.apache.commons.jxpath.ri.model.NodePointer.compareTo(NodePointer.java:639)\n\tat java.base/java.util.ComparableTimSort.countRunAndMakeAscending(ComparableTimSort.java:320)\n\tat java.base/java.util.ComparableTimSort.sort(ComparableTimSort.java:188)&quot;,
+      &quot;excerpt_sha256&quot;: &quot;9151aa632126a8cc6f70335e0276a5e8b1735b4ea61586e5fd292c6940aab0a2&quot;
+    },
+    {
+      &quot;id&quot;: &quot;code-4f5ff716bbd43059-665&quot;,
+      &quot;source&quot;: &quot;buggy_source_excerpt&quot;,
+      &quot;file&quot;: &quot;src/java/org/apache/commons/jxpath/ri/model/NodePointer.java&quot;,
+      &quot;sha256&quot;: &quot;4f5ff716bbd430596fd98ef408d741ccbeb5c4f728dedc6472aeb66566de9992&quot;,
+      &quot;content&quot;: &quot;        if (p1 != null &amp;&amp; p1.equals(p2)) {\n            return 0;\n        }\n\n        if (depth1 == 1) {\n            throw new JXPathException(\n                    \&quot;Cannot compare pointers that do not belong to the same tree: &#x27;\&quot;\n                            + p1 + \&quot;&#x27; and &#x27;\&quot; + p2 + \&quot;&#x27;\&quot;);\n        }\n        int r = compareNodePointers(p1.parent, depth1 - 1, p2.parent, depth2 - 1);\n        if (r != 0) {\n            return r;&quot;,
+      &quot;excerpt_sha256&quot;: &quot;b989193a0a995180e809637d87f0da4ad4fc530d260c9c2ea586b890b9ce2f09&quot;
+    },
+    {
+      &quot;id&quot;: &quot;code-4f5ff716bbd43059-639&quot;,
+      &quot;source&quot;: &quot;buggy_source_excerpt&quot;,
+      &quot;file&quot;: &quot;src/java/org/apache/commons/jxpath/ri/model/NodePointer.java&quot;,
+      &quot;sha256&quot;: &quot;4f5ff716bbd430596fd98ef408d741ccbeb5c4f728dedc6472aeb66566de9992&quot;,
+      &quot;content&quot;: &quot;        NodePointer p2 = pointer;\n        while (p2 != null) {\n            depth2++;\n            p2 = p2.parent;\n        }\n        return compareNodePointers(this, depth1, pointer, depth2);\n    }\n\n    private int compareNodePointers(\n        NodePointer p1,\n        int depth1,\n        NodePointer p2,&quot;,
+      &quot;excerpt_sha256&quot;: &quot;8af9af770b3b37e2b234428e5d33ea6a9fe679bb479561ef1dccd7759c233763&quot;
+    }
+  ]
+}</pre><h3>Ancienne réponse et points à revoir</h3><pre>{
+  &quot;previous_answer&quot;: {},
+  &quot;schema_errors&quot;: [
+    &quot;not_object&quot;
+  ],
+  &quot;selection&quot;: {
+    &quot;policy&quot;: &quot;input-ranked-first3-trace-first2-tests-v1&quot;,
+    &quot;original_tokens&quot;: 6378,
+    &quot;selected_tokens_with_completion_reserve&quot;: 1684,
+    &quot;selection&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;local-trace-f8fc62532791fcff&quot;,
+        &quot;retained_line_numbers&quot;: [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        &quot;original_line_count&quot;: 49,
+        &quot;original_sha256&quot;: &quot;f8fc62532791fcff0cd90f0e716c945c498f311d2240bb68e68afff3dcf50f55&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;code-4f5ff716bbd43059-665&quot;,
+        &quot;retained_excerpt_lines&quot;: [
+          11,
+          22
+        ],
+        &quot;original_excerpt_lines&quot;: 31,
+        &quot;original_source_sha256&quot;: &quot;4f5ff716bbd430596fd98ef408d741ccbeb5c4f728dedc6472aeb66566de9992&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;code-4f5ff716bbd43059-639&quot;,
+        &quot;retained_excerpt_lines&quot;: [
+          11,
+          22
+        ],
+        &quot;original_excerpt_lines&quot;: 31,
+        &quot;original_source_sha256&quot;: &quot;4f5ff716bbd430596fd98ef408d741ccbeb5c4f728dedc6472aeb66566de9992&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;code-7ba5cffc2acaf90c-176&quot;,
+        &quot;retained_excerpt_lines&quot;: [
+          11,
+          22
+        ],
+        &quot;original_excerpt_lines&quot;: 31,
+        &quot;original_source_sha256&quot;: &quot;7ba5cffc2acaf90c9e78eac36dd1e8f87fa19b30489efa39db1bd1d0ed2e7f0f&quot;
+      }
+    ],
+    &quot;retained_candidate_files&quot;: [
+      &quot;src/java/org/apache/commons/jxpath/ri/model/NodePointer.java&quot;,
+      &quot;src/java/org/apache/commons/jxpath/ri/model/NodePointer.java&quot;
+    ],
+    &quot;dropped_candidate_count&quot;: 5,
+    &quot;omitted_test_count&quot;: 0,
+    &quot;prior_response_schema_errors_after_selection&quot;: [
+      &quot;not_object&quot;
+    ],
+    &quot;requires_new_semantic_review&quot;: true
+  }
+}</pre><h3>Référence de correctif, hors entrée du modèle</h3><pre>{
+  &quot;patch_touched_files&quot;: [
+    &quot;src/java/org/apache/commons/jxpath/ri/model/NodePointer.java&quot;
+  ],
+  &quot;first_matching_candidate_rank&quot;: 1,
+  &quot;root_cause_validated&quot;: false
+}</pre><p>Décision humaine requise : preuves, fichier, explication, abstention, licence et données personnelles.</p></details><details><summary>JxPath-6</summary><p>Proposition automatique à examiner ; causalité et licence non validées.</p><h3>Réponse proposée</h3><pre>{
+  &quot;task&quot;: &quot;fault_localization&quot;,
+  &quot;status&quot;: &quot;insufficient_evidence&quot;,
+  &quot;ranked_files&quot;: [],
+  &quot;evidence_ids&quot;: [],
+  &quot;explanation&quot;: &quot;Aucun extrait de code candidat avec une preuve de provenance exploitable ne permet de proposer un fichier ; une recherche complémentaire est nécessaire.&quot;,
+  &quot;confidence&quot;: null,
+  &quot;authorizes_execution&quot;: false
+}</pre><h3>Preuves disponibles</h3><pre>{
+  &quot;task&quot;: &quot;fault_localization&quot;,
+  &quot;incident_id&quot;: &quot;JxPath-6&quot;,
+  &quot;context&quot;: {
+    &quot;failing_tests&quot;: [
+      &quot;org.apache.commons.jxpath.ri.compiler.VariableTest::testIterateVariable&quot;
+    ]
+  },
+  &quot;tool_outputs&quot;: {
+    &quot;candidates&quot;: [],
+    &quot;confidence&quot;: null
+  },
+  &quot;evidence&quot;: [
+    {
+      &quot;id&quot;: &quot;local-trace-b0c175524fc84b76&quot;,
+      &quot;source&quot;: &quot;local_reproduction&quot;,
+      &quot;artifact&quot;: &quot;training_kaggle\\datasets\\defects4j-reproduction-v3\\artifacts\\JxPath-6\\stack_trace.txt&quot;,
+      &quot;sha256&quot;: &quot;b0c175524fc84b76b91bd92f8544858ee7933cebe83a1d8dfaa001761b66e697&quot;,
+      &quot;content&quot;: &quot;--- org.apache.commons.jxpath.ri.compiler.VariableTest::testIterateVariable\njunit.framework.AssertionFailedError: Evaluating &lt;$d = &#x27;a&#x27;&gt; expected:&lt;true&gt; but was:&lt;false&gt;\n\tat junit.framework.Assert.fail(Assert.java:57)\n\tat junit.framework.Assert.failNotEquals(Assert.java:329)\n\tat junit.framework.Assert.assertEquals(Assert.java:78)\n\tat junit.framework.TestCase.assertEquals(TestCase.java:244)\n\tat org.apache.commons.jxpath.JXPathTestCase.assertXPathValue(JXPathTestCase.java:55)\n\tat org.apache.commons.jxpath.ri.compiler.VariableTest.testIterateVariable(VariableTest.java:278)&quot;,
+      &quot;excerpt_sha256&quot;: &quot;31a1396cbfc625cd00d70f6b55e51281b271a562970e834a42e7fc4dd18c702c&quot;
+    }
+  ]
+}</pre><h3>Ancienne réponse et points à revoir</h3><pre>{
+  &quot;previous_answer&quot;: {},
+  &quot;schema_errors&quot;: [
+    &quot;not_object&quot;
+  ],
+  &quot;selection&quot;: {
+    &quot;policy&quot;: &quot;input-ranked-first3-trace-first2-tests-v1&quot;,
+    &quot;original_tokens&quot;: 1187,
+    &quot;selected_tokens_with_completion_reserve&quot;: 707,
+    &quot;selection&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;local-trace-b0c175524fc84b76&quot;,
+        &quot;retained_line_numbers&quot;: [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        &quot;original_line_count&quot;: 42,
+        &quot;original_sha256&quot;: &quot;b0c175524fc84b76b91bd92f8544858ee7933cebe83a1d8dfaa001761b66e697&quot;
+      }
+    ],
+    &quot;retained_candidate_files&quot;: [],
+    &quot;dropped_candidate_count&quot;: 0,
+    &quot;omitted_test_count&quot;: 0,
+    &quot;prior_response_schema_errors_after_selection&quot;: [
+      &quot;not_object&quot;
+    ],
+    &quot;requires_new_semantic_review&quot;: true
+  }
+}</pre><h3>Référence de correctif, hors entrée du modèle</h3><pre>{
+  &quot;patch_touched_files&quot;: [
+    &quot;src/java/org/apache/commons/jxpath/ri/compiler/CoreOperationCompare.java&quot;
+  ],
+  &quot;first_matching_candidate_rank&quot;: null,
+  &quot;root_cause_validated&quot;: false
+}</pre><p>Décision humaine requise : preuves, fichier, explication, abstention, licence et données personnelles.</p></details><details><summary>JxPath-7</summary><p>Proposition automatique à examiner ; causalité et licence non validées.</p><h3>Réponse proposée</h3><pre>{
+  &quot;task&quot;: &quot;fault_localization&quot;,
+  &quot;status&quot;: &quot;insufficient_evidence&quot;,
+  &quot;ranked_files&quot;: [],
+  &quot;evidence_ids&quot;: [],
+  &quot;explanation&quot;: &quot;Aucun extrait de code candidat avec une preuve de provenance exploitable ne permet de proposer un fichier ; une recherche complémentaire est nécessaire.&quot;,
+  &quot;confidence&quot;: null,
+  &quot;authorizes_execution&quot;: false
+}</pre><h3>Preuves disponibles</h3><pre>{
+  &quot;task&quot;: &quot;fault_localization&quot;,
+  &quot;incident_id&quot;: &quot;JxPath-7&quot;,
+  &quot;context&quot;: {
+    &quot;failing_tests&quot;: [
+      &quot;org.apache.commons.jxpath.ri.compiler.CoreOperationTest::testNodeSetOperations&quot;
+    ]
+  },
+  &quot;tool_outputs&quot;: {
+    &quot;candidates&quot;: [],
+    &quot;confidence&quot;: null
+  },
+  &quot;evidence&quot;: [
+    {
+      &quot;id&quot;: &quot;local-trace-1fd810662e6833a5&quot;,
+      &quot;source&quot;: &quot;local_reproduction&quot;,
+      &quot;artifact&quot;: &quot;training_kaggle\\datasets\\defects4j-reproduction-v3\\artifacts\\JxPath-7\\stack_trace.txt&quot;,
+      &quot;sha256&quot;: &quot;1fd810662e6833a5c3aee921e1ef4e21aca409cf9eba73b00f19471c5cd5d35a&quot;,
+      &quot;content&quot;: &quot;--- org.apache.commons.jxpath.ri.compiler.CoreOperationTest::testNodeSetOperations\njunit.framework.AssertionFailedError: Evaluating &lt;$array &gt; 0&gt; expected:&lt;true&gt; but was:&lt;false&gt;\n\tat junit.framework.Assert.fail(Assert.java:57)\n\tat junit.framework.Assert.failNotEquals(Assert.java:329)\n\tat junit.framework.Assert.assertEquals(Assert.java:78)\n\tat junit.framework.TestCase.assertEquals(TestCase.java:244)\n\tat org.apache.commons.jxpath.JXPathTestCase.assertXPathValue(JXPathTestCase.java:63)\n\tat org.apache.commons.jxpath.ri.compiler.CoreOperationTest.testNodeSetOperations(CoreOperationTest.java:100)&quot;,
+      &quot;excerpt_sha256&quot;: &quot;fd08a0865181e4a02d79641f9ec0ce5e2b9e5aad9ad1aaf63295f490213f52fe&quot;
+    }
+  ]
+}</pre><h3>Ancienne réponse et points à revoir</h3><pre>{
+  &quot;previous_answer&quot;: {},
+  &quot;schema_errors&quot;: [
+    &quot;not_object&quot;
+  ],
+  &quot;selection&quot;: {
+    &quot;policy&quot;: &quot;input-ranked-first3-trace-first2-tests-v1&quot;,
+    &quot;original_tokens&quot;: 1189,
+    &quot;selected_tokens_with_completion_reserve&quot;: 707,
+    &quot;selection&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;local-trace-1fd810662e6833a5&quot;,
+        &quot;retained_line_numbers&quot;: [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        &quot;original_line_count&quot;: 42,
+        &quot;original_sha256&quot;: &quot;1fd810662e6833a5c3aee921e1ef4e21aca409cf9eba73b00f19471c5cd5d35a&quot;
+      }
+    ],
+    &quot;retained_candidate_files&quot;: [],
+    &quot;dropped_candidate_count&quot;: 0,
+    &quot;omitted_test_count&quot;: 0,
+    &quot;prior_response_schema_errors_after_selection&quot;: [
+      &quot;not_object&quot;
+    ],
+    &quot;requires_new_semantic_review&quot;: true
+  }
+}</pre><h3>Référence de correctif, hors entrée du modèle</h3><pre>{
+  &quot;patch_touched_files&quot;: [
+    &quot;src/java/org/apache/commons/jxpath/ri/compiler/CoreOperationGreaterThan.java&quot;,
+    &quot;src/java/org/apache/commons/jxpath/ri/compiler/CoreOperationGreaterThanOrEqual.java&quot;,
+    &quot;src/java/org/apache/commons/jxpath/ri/compiler/CoreOperationLessThan.java&quot;,
+    &quot;src/java/org/apache/commons/jxpath/ri/compiler/CoreOperationLessThanOrEqual.java&quot;,
+    &quot;src/java/org/apache/commons/jxpath/ri/compiler/CoreOperationRelationalExpression.java&quot;
+  ],
+  &quot;first_matching_candidate_rank&quot;: null,
+  &quot;root_cause_validated&quot;: false
+}</pre><p>Décision humaine requise : preuves, fichier, explication, abstention, licence et données personnelles.</p></details><details><summary>JxPath-8</summary><p>Proposition automatique à examiner ; causalité et licence non validées.</p><h3>Réponse proposée</h3><pre>{
+  &quot;task&quot;: &quot;fault_localization&quot;,
+  &quot;status&quot;: &quot;insufficient_evidence&quot;,
+  &quot;ranked_files&quot;: [],
+  &quot;evidence_ids&quot;: [],
+  &quot;explanation&quot;: &quot;Aucun extrait de code candidat avec une preuve de provenance exploitable ne permet de proposer un fichier ; une recherche complémentaire est nécessaire.&quot;,
+  &quot;confidence&quot;: null,
+  &quot;authorizes_execution&quot;: false
+}</pre><h3>Preuves disponibles</h3><pre>{
+  &quot;task&quot;: &quot;fault_localization&quot;,
+  &quot;incident_id&quot;: &quot;JxPath-8&quot;,
+  &quot;context&quot;: {
+    &quot;failing_tests&quot;: [
+      &quot;org.apache.commons.jxpath.ri.compiler.CoreOperationTest::testNan&quot;
+    ]
+  },
+  &quot;tool_outputs&quot;: {
+    &quot;candidates&quot;: [],
+    &quot;confidence&quot;: null
+  },
+  &quot;evidence&quot;: [
+    {
+      &quot;id&quot;: &quot;local-trace-67b3c375dfe3d331&quot;,
+      &quot;source&quot;: &quot;local_reproduction&quot;,
+      &quot;artifact&quot;: &quot;training_kaggle\\datasets\\defects4j-reproduction-v3\\artifacts\\JxPath-8\\stack_trace.txt&quot;,
+      &quot;sha256&quot;: &quot;67b3c375dfe3d3316c9d6fa0eb93fe59c64d01d9b28fef3d2730cc0c6ae84372&quot;,
+      &quot;content&quot;: &quot;--- org.apache.commons.jxpath.ri.compiler.CoreOperationTest::testNan\njunit.framework.AssertionFailedError: Evaluating &lt;$nan &gt; $nan&gt; expected:&lt;false&gt; but was:&lt;true&gt;\n\tat junit.framework.Assert.fail(Assert.java:57)\n\tat junit.framework.Assert.failNotEquals(Assert.java:329)\n\tat junit.framework.Assert.assertEquals(Assert.java:78)\n\tat junit.framework.TestCase.assertEquals(TestCase.java:244)\n\tat org.apache.commons.jxpath.JXPathTestCase.assertXPathValue(JXPathTestCase.java:63)\n\tat org.apache.commons.jxpath.ri.compiler.CoreOperationTest.testNan(CoreOperationTest.java:116)&quot;,
+      &quot;excerpt_sha256&quot;: &quot;1828cd70a52c870c44e70e1ec77571a796655288b2703e88f3f445e474a65027&quot;
+    }
+  ]
+}</pre><h3>Ancienne réponse et points à revoir</h3><pre>{
+  &quot;previous_answer&quot;: {},
+  &quot;schema_errors&quot;: [
+    &quot;not_object&quot;
+  ],
+  &quot;selection&quot;: {
+    &quot;policy&quot;: &quot;input-ranked-first3-trace-first2-tests-v1&quot;,
+    &quot;original_tokens&quot;: 1187,
+    &quot;selected_tokens_with_completion_reserve&quot;: 711,
+    &quot;selection&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;local-trace-67b3c375dfe3d331&quot;,
+        &quot;retained_line_numbers&quot;: [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        &quot;original_line_count&quot;: 42,
+        &quot;original_sha256&quot;: &quot;67b3c375dfe3d3316c9d6fa0eb93fe59c64d01d9b28fef3d2730cc0c6ae84372&quot;
+      }
+    ],
+    &quot;retained_candidate_files&quot;: [],
+    &quot;dropped_candidate_count&quot;: 0,
+    &quot;omitted_test_count&quot;: 0,
+    &quot;prior_response_schema_errors_after_selection&quot;: [
+      &quot;not_object&quot;
+    ],
+    &quot;requires_new_semantic_review&quot;: true
+  }
+}</pre><h3>Référence de correctif, hors entrée du modèle</h3><pre>{
+  &quot;patch_touched_files&quot;: [
+    &quot;src/java/org/apache/commons/jxpath/ri/compiler/CoreOperationRelationalExpression.java&quot;
+  ],
+  &quot;first_matching_candidate_rank&quot;: null,
+  &quot;root_cause_validated&quot;: false
+}</pre><p>Décision humaine requise : preuves, fichier, explication, abstention, licence et données personnelles.</p></details><details><summary>Mockito-2</summary><p>Proposition automatique à examiner ; causalité et licence non validées.</p><h3>Réponse proposée</h3><pre>{
+  &quot;task&quot;: &quot;fault_localization&quot;,
+  &quot;status&quot;: &quot;candidate&quot;,
+  &quot;ranked_files&quot;: [
+    &quot;src/org/mockito/exceptions/Reporter.java&quot;
+  ],
+  &quot;evidence_ids&quot;: [
+    &quot;local-trace-bbd41c84b4a16493&quot;,
+    &quot;code-2d4c6544780926cf-377&quot;
+  ],
+  &quot;explanation&quot;: &quot;La trace atteste l’échec ; l’extrait de src/org/mockito/exceptions/Reporter.java présente un candidat à examiner. Le lien causal reste à vérifier.&quot;,
+  &quot;confidence&quot;: null,
+  &quot;authorizes_execution&quot;: false
+}</pre><h3>Preuves disponibles</h3><pre>{
+  &quot;task&quot;: &quot;fault_localization&quot;,
+  &quot;incident_id&quot;: &quot;Mockito-2&quot;,
+  &quot;context&quot;: {
+    &quot;failing_tests&quot;: [
+      &quot;org.mockito.internal.util.TimerTest::should_throw_friendly_reminder_exception_when_duration_is_negative&quot;,
+      &quot;org.mockito.verification.NegativeDurationTest::should_throw_exception_when_duration_is_negative_for_timeout_method&quot;
+    ]
+  },
+  &quot;tool_outputs&quot;: {
+    &quot;candidates&quot;: [
+      {
+        &quot;file&quot;: &quot;src/org/mockito/exceptions/Reporter.java&quot;,
+        &quot;method&quot;: &quot;neverWantedButInvoked&quot;,
+        &quot;line&quot;: 377,
+        &quot;rank&quot;: 1,
+        &quot;heuristic&quot;: &quot;stack_frame_order&quot;,
+        &quot;confidence&quot;: null,
+        &quot;source_sha256&quot;: &quot;2d4c6544780926cf82b3ced746a42d75dfa33077304656f266f57aee4b267e16&quot;,
+        &quot;evidence_id&quot;: &quot;code-2d4c6544780926cf-377&quot;
+      },
+      {
+        &quot;file&quot;: &quot;src/org/mockito/internal/verification/checkers/NumberOfInvocationsChecker.java&quot;,
+        &quot;method&quot;: &quot;check&quot;,
+        &quot;line&quot;: 42,
+        &quot;rank&quot;: 2,
+        &quot;heuristic&quot;: &quot;stack_frame_order&quot;,
+        &quot;confidence&quot;: null,
+        &quot;source_sha256&quot;: &quot;3dfd02d6006607a8a7bbe89c641e10fe6f54991182923e9ce3ff012dfd2beb1b&quot;,
+        &quot;evidence_id&quot;: &quot;code-3dfd02d6006607a8-42&quot;
+      }
+    ],
+    &quot;confidence&quot;: null
+  },
+  &quot;evidence&quot;: [
+    {
+      &quot;id&quot;: &quot;local-trace-bbd41c84b4a16493&quot;,
+      &quot;source&quot;: &quot;local_reproduction&quot;,
+      &quot;artifact&quot;: &quot;training_kaggle\\datasets\\defects4j-reproduction-v3\\artifacts\\Mockito-2\\stack_trace.txt&quot;,
+      &quot;sha256&quot;: &quot;bbd41c84b4a16493b8f93b5e3411238c4b399e04548bb8a23a2b9fd4a40297b4&quot;,
+      &quot;content&quot;: &quot;--- org.mockito.internal.util.TimerTest::should_throw_friendly_reminder_exception_when_duration_is_negative\njunit.framework.AssertionFailedError: It is forbidden to create timer with negative value of timer&#x27;s duration.\n\tat org.junit.Assert.fail(Assert.java:88)\n\tat org.mockito.internal.util.TimerTest.should_throw_friendly_reminder_exception_when_duration_is_negative(TimerTest.java:42)\n\tat java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)\n\tat java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)\n\tat java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:566)\n--- org.mockito.verification.NegativeDurationTest::should_throw_exception_when_duration_is_negative_for_timeout_method\njunit.framework.AssertionFailedError: It is forbidden to invoke Mockito.timeout() with negative value.\n\tat org.junit.Assert.fail(Assert.java:88)\n\tat org.mockito.verification.NegativeDurationTest.should_throw_exception_when_duration_is_negative_for_timeout_method(NegativeDurationTest.java:14)\n\tat java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)\n\tat java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)\n\tat java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:566)&quot;,
+      &quot;excerpt_sha256&quot;: &quot;603675b2be9c2e1e7315436f8ee882a0b9fd835fde33f3b6577dc44c0830132a&quot;
+    },
+    {
+      &quot;id&quot;: &quot;code-2d4c6544780926cf-377&quot;,
+      &quot;source&quot;: &quot;buggy_source_excerpt&quot;,
+      &quot;file&quot;: &quot;src/org/mockito/exceptions/Reporter.java&quot;,
+      &quot;sha256&quot;: &quot;2d4c6544780926cf82b3ced746a42d75dfa33077304656f266f57aee4b267e16&quot;,
+      &quot;content&quot;: &quot;                \&quot;\&quot;\n        );\n    }\n\n    public void neverWantedButInvoked(DescribedInvocation wanted, Location firstUndesired) {\n        throw new NeverWantedButInvoked(join(\n                wanted.toString(),\n                \&quot;Never wanted here:\&quot;,\n                new LocationImpl(),\n                \&quot;But invoked here:\&quot;,\n                firstUndesired,\n                \&quot;\&quot;&quot;,
+      &quot;excerpt_sha256&quot;: &quot;80b2e69ef0542617ec1b8cf644ec3fd39299ef0323ba206ffc7496cf64677867&quot;
+    },
+    {
+      &quot;id&quot;: &quot;code-3dfd02d6006607a8-42&quot;,
+      &quot;source&quot;: &quot;buggy_source_excerpt&quot;,
+      &quot;file&quot;: &quot;src/org/mockito/internal/verification/checkers/NumberOfInvocationsChecker.java&quot;,
+      &quot;sha256&quot;: &quot;3dfd02d6006607a8a7bbe89c641e10fe6f54991182923e9ce3ff012dfd2beb1b&quot;,
+      &quot;content&quot;: &quot;        List&lt;Invocation&gt; actualInvocations = finder.findInvocations(invocations, wanted);\n        \n        int actualCount = actualInvocations.size();\n        if (wantedCount &gt; actualCount) {\n            Location lastInvocation = finder.getLastLocation(actualInvocations);\n            reporter.tooLittleActualInvocations(new Discrepancy(wantedCount, actualCount), wanted, lastInvocation);\n        } else if (wantedCount == 0 &amp;&amp; actualCount &gt; 0) {\n            Location firstUndesired = actualInvocations.get(wantedCount).getLocation();\n            reporter.neverWantedButInvoked(wanted, firstUndesired); \n        } else if (wantedCount &lt; actualCount) {\n            Location firstUndesired = actualInvocations.get(wantedCount).getLocation();\n            reporter.tooManyActualInvocations(wantedCount, actualCount, wanted, firstUndesired);&quot;,
+      &quot;excerpt_sha256&quot;: &quot;e4f3802182ee6646e11923a09cdc7bb8a2e6448690f6d4dafff32571c91c1cee&quot;
+    }
+  ]
+}</pre><h3>Ancienne réponse et points à revoir</h3><pre>{
+  &quot;previous_answer&quot;: {},
+  &quot;schema_errors&quot;: [
+    &quot;not_object&quot;
+  ],
+  &quot;selection&quot;: {
+    &quot;policy&quot;: &quot;input-ranked-first3-trace-first2-tests-v1&quot;,
+    &quot;original_tokens&quot;: 14292,
+    &quot;selected_tokens_with_completion_reserve&quot;: 1938,
+    &quot;selection&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;local-trace-bbd41c84b4a16493&quot;,
+        &quot;retained_line_numbers&quot;: [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54
+        ],
+        &quot;original_line_count&quot;: 264,
+        &quot;original_sha256&quot;: &quot;bbd41c84b4a16493b8f93b5e3411238c4b399e04548bb8a23a2b9fd4a40297b4&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;code-2d4c6544780926cf-377&quot;,
+        &quot;retained_excerpt_lines&quot;: [
+          11,
+          22
+        ],
+        &quot;original_excerpt_lines&quot;: 31,
+        &quot;original_source_sha256&quot;: &quot;2d4c6544780926cf82b3ced746a42d75dfa33077304656f266f57aee4b267e16&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;code-3dfd02d6006607a8-42&quot;,
+        &quot;retained_excerpt_lines&quot;: [
+          8,
+          19
+        ],
+        &quot;original_excerpt_lines&quot;: 24,
+        &quot;original_source_sha256&quot;: &quot;3dfd02d6006607a8a7bbe89c641e10fe6f54991182923e9ce3ff012dfd2beb1b&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;code-0cfa52eeefee5579-39&quot;,
+        &quot;retained_excerpt_lines&quot;: [
+          11,
+          22
+        ],
+        &quot;original_excerpt_lines&quot;: 31,
+        &quot;original_source_sha256&quot;: &quot;0cfa52eeefee5579bbb2fc53d68b9cba26fd9386a8503de14a3fe9f0c0feff4c&quot;
+      }
+    ],
+    &quot;retained_candidate_files&quot;: [
+      &quot;src/org/mockito/exceptions/Reporter.java&quot;,
+      &quot;src/org/mockito/internal/verification/checkers/NumberOfInvocationsChecker.java&quot;
+    ],
+    &quot;dropped_candidate_count&quot;: 8,
+    &quot;omitted_test_count&quot;: 1,
+    &quot;prior_response_schema_errors_after_selection&quot;: [
+      &quot;not_object&quot;
+    ],
+    &quot;requires_new_semantic_review&quot;: true
+  }
+}</pre><h3>Référence de correctif, hors entrée du modèle</h3><pre>{
+  &quot;patch_touched_files&quot;: [
+    &quot;src/org/mockito/internal/util/Timer.java&quot;
+  ],
+  &quot;first_matching_candidate_rank&quot;: null,
+  &quot;root_cause_validated&quot;: false
+}</pre><p>Décision humaine requise : preuves, fichier, explication, abstention, licence et données personnelles.</p></details><details><summary>Mockito-7</summary><p>Proposition automatique à examiner ; causalité et licence non validées.</p><h3>Réponse proposée</h3><pre>{
+  &quot;task&quot;: &quot;fault_localization&quot;,
+  &quot;status&quot;: &quot;candidate&quot;,
+  &quot;ranked_files&quot;: [
+    &quot;src/org/mockito/internal/util/reflection/GenericMetadataSupport.java&quot;
+  ],
+  &quot;evidence_ids&quot;: [
+    &quot;local-trace-c61fa6cbc7cd429f&quot;,
+    &quot;code-6c72b1c499bd52c9-407&quot;
+  ],
+  &quot;explanation&quot;: &quot;La trace atteste l’échec ; l’extrait de src/org/mockito/internal/util/reflection/GenericMetadataSupport.java présente un candidat à examiner. Le lien causal reste à vérifier.&quot;,
+  &quot;confidence&quot;: null,
+  &quot;authorizes_execution&quot;: false
+}</pre><h3>Preuves disponibles</h3><pre>{
+  &quot;task&quot;: &quot;fault_localization&quot;,
+  &quot;incident_id&quot;: &quot;Mockito-7&quot;,
+  &quot;context&quot;: {
+    &quot;failing_tests&quot;: [
+      &quot;org.mockitousage.bugs.deepstubs.DeepStubFailingWhenGenricNestedAsRawTypeTest::discoverDeepMockingOfGenerics&quot;
+    ]
+  },
+  &quot;tool_outputs&quot;: {
+    &quot;candidates&quot;: [
+      {
+        &quot;file&quot;: &quot;src/org/mockito/internal/util/reflection/GenericMetadataSupport.java&quot;,
+        &quot;method&quot;: &quot;extractRawTypeOf&quot;,
+        &quot;line&quot;: 407,
+        &quot;rank&quot;: 1,
+        &quot;heuristic&quot;: &quot;stack_frame_order&quot;,
+        &quot;confidence&quot;: null,
+        &quot;source_sha256&quot;: &quot;6c72b1c499bd52c992b07772d5c36fad569808947c797b539e62735ad0650327&quot;,
+        &quot;evidence_id&quot;: &quot;code-6c72b1c499bd52c9-407&quot;
+      },
+      {
+        &quot;file&quot;: &quot;src/org/mockito/internal/util/reflection/GenericMetadataSupport.java&quot;,
+        &quot;method&quot;: &quot;rawType&quot;,
+        &quot;line&quot;: 385,
+        &quot;rank&quot;: 2,
+        &quot;heuristic&quot;: &quot;stack_frame_order&quot;,
+        &quot;confidence&quot;: null,
+        &quot;source_sha256&quot;: &quot;6c72b1c499bd52c992b07772d5c36fad569808947c797b539e62735ad0650327&quot;,
+        &quot;evidence_id&quot;: &quot;code-6c72b1c499bd52c9-385&quot;
+      }
+    ],
+    &quot;confidence&quot;: null
+  },
+  &quot;evidence&quot;: [
+    {
+      &quot;id&quot;: &quot;local-trace-c61fa6cbc7cd429f&quot;,
+      &quot;source&quot;: &quot;local_reproduction&quot;,
+      &quot;artifact&quot;: &quot;training_kaggle\\datasets\\defects4j-reproduction-v3\\artifacts\\Mockito-7\\stack_trace.txt&quot;,
+      &quot;sha256&quot;: &quot;c61fa6cbc7cd429f2a2100f68bfa17948183dc4cae1a469f72c9afb2802f1f9c&quot;,
+      &quot;content&quot;: &quot;--- org.mockitousage.bugs.deepstubs.DeepStubFailingWhenGenricNestedAsRawTypeTest::discoverDeepMockingOfGenerics\norg.mockito.exceptions.base.MockitoException: Raw extraction not supported for : &#x27;null&#x27;\n\tat org.mockito.internal.util.reflection.GenericMetadataSupport$TypeVariableReturnType.extractRawTypeOf(GenericMetadataSupport.java:407)\n\tat org.mockito.internal.util.reflection.GenericMetadataSupport$TypeVariableReturnType.extractRawTypeOf(GenericMetadataSupport.java:405)\n\tat org.mockito.internal.util.reflection.GenericMetadataSupport$TypeVariableReturnType.rawType(GenericMetadataSupport.java:385)\n\tat org.mockito.internal.stubbing.defaultanswers.ReturnsDeepStubs.answer(ReturnsDeepStubs.java:51)\n\tat org.mockito.internal.handler.MockHandlerImpl.handle(MockHandlerImpl.java:93)\n\tat org.mockito.internal.handler.NullResultGuardian.handle(NullResultGuardian.java:29)&quot;,
+      &quot;excerpt_sha256&quot;: &quot;a03bf2c0b25819117bbbeca76c22d04a4bc80583ca0cbc814ce831e60dfa491a&quot;
+    },
+    {
+      &quot;id&quot;: &quot;code-6c72b1c499bd52c9-407&quot;,
+      &quot;source&quot;: &quot;buggy_source_excerpt&quot;,
+      &quot;file&quot;: &quot;src/org/mockito/internal/util/reflection/GenericMetadataSupport.java&quot;,
+      &quot;sha256&quot;: &quot;6c72b1c499bd52c992b07772d5c36fad569808947c797b539e62735ad0650327&quot;,
+      &quot;content&quot;: &quot;                 * If type is a TypeVariable, then it is needed to gather data elsewhere. Usually TypeVariables are declared\n                 * on the class definition, such as such as List&lt;E&gt;.\n                 */\n                return extractRawTypeOf(contextualActualTypeParameters.get(type));\n            }\n            throw new MockitoException(\&quot;Raw extraction not supported for : &#x27;\&quot; + type + \&quot;&#x27;\&quot;);\n        }\n\n        @Override\n        public List&lt;Type&gt; extraInterfaces() {\n            Type type = extractActualBoundedTypeOf(typeVariable);\n            if (type instanceof BoundedType) {&quot;,
+      &quot;excerpt_sha256&quot;: &quot;2e1f29356ac1854799f41b6b4983b0be72d155386795490ba8817d33fa5d7cb8&quot;
+    },
+    {
+      &quot;id&quot;: &quot;code-6c72b1c499bd52c9-385&quot;,
+      &quot;source&quot;: &quot;buggy_source_excerpt&quot;,
+      &quot;file&quot;: &quot;src/org/mockito/internal/util/reflection/GenericMetadataSupport.java&quot;,
+      &quot;sha256&quot;: &quot;6c72b1c499bd52c992b07772d5c36fad569808947c797b539e62735ad0650327&quot;,
+      &quot;content&quot;: &quot;        }\n\n        @Override\n        public Class&lt;?&gt; rawType() {\n            if (rawType == null) {\n                rawType = extractRawTypeOf(typeVariable);\n            }\n            return rawType;\n        }\n\n        private Class&lt;?&gt; extractRawTypeOf(Type type) {\n            if (type instanceof Class) {&quot;,
+      &quot;excerpt_sha256&quot;: &quot;b1313416a2b4f9d8011c1e8656f493aae5c17bef16617a95d3799d27d1e29b33&quot;
+    }
+  ]
+}</pre><h3>Ancienne réponse et points à revoir</h3><pre>{
+  &quot;previous_answer&quot;: {},
+  &quot;schema_errors&quot;: [
+    &quot;not_object&quot;
+  ],
+  &quot;selection&quot;: {
+    &quot;policy&quot;: &quot;input-ranked-first3-trace-first2-tests-v1&quot;,
+    &quot;original_tokens&quot;: 7159,
+    &quot;selected_tokens_with_completion_reserve&quot;: 1720,
+    &quot;selection&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;local-trace-c61fa6cbc7cd429f&quot;,
+        &quot;retained_line_numbers&quot;: [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        &quot;original_line_count&quot;: 52,
+        &quot;original_sha256&quot;: &quot;c61fa6cbc7cd429f2a2100f68bfa17948183dc4cae1a469f72c9afb2802f1f9c&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;code-6c72b1c499bd52c9-407&quot;,
+        &quot;retained_excerpt_lines&quot;: [
+          11,
+          22
+        ],
+        &quot;original_excerpt_lines&quot;: 31,
+        &quot;original_source_sha256&quot;: &quot;6c72b1c499bd52c992b07772d5c36fad569808947c797b539e62735ad0650327&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;code-6c72b1c499bd52c9-385&quot;,
+        &quot;retained_excerpt_lines&quot;: [
+          11,
+          22
+        ],
+        &quot;original_excerpt_lines&quot;: 31,
+        &quot;original_source_sha256&quot;: &quot;6c72b1c499bd52c992b07772d5c36fad569808947c797b539e62735ad0650327&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;code-f59b60b8b6111cd7-51&quot;,
+        &quot;retained_excerpt_lines&quot;: [
+          11,
+          22
+        ],
+        &quot;original_excerpt_lines&quot;: 31,
+        &quot;original_source_sha256&quot;: &quot;f59b60b8b6111cd7fc2b7436b3e4c7bd8f7a7a7d732aa3c3e1944736589dc7a2&quot;
+      }
+    ],
+    &quot;retained_candidate_files&quot;: [
+      &quot;src/org/mockito/internal/util/reflection/GenericMetadataSupport.java&quot;,
+      &quot;src/org/mockito/internal/util/reflection/GenericMetadataSupport.java&quot;
+    ],
+    &quot;dropped_candidate_count&quot;: 5,
+    &quot;omitted_test_count&quot;: 0,
+    &quot;prior_response_schema_errors_after_selection&quot;: [
+      &quot;not_object&quot;
+    ],
+    &quot;requires_new_semantic_review&quot;: true
+  }
+}</pre><h3>Référence de correctif, hors entrée du modèle</h3><pre>{
+  &quot;patch_touched_files&quot;: [
+    &quot;src/org/mockito/internal/util/reflection/GenericMetadataSupport.java&quot;
+  ],
+  &quot;first_matching_candidate_rank&quot;: 1,
+  &quot;root_cause_validated&quot;: false
+}</pre><p>Décision humaine requise : preuves, fichier, explication, abstention, licence et données personnelles.</p></details>

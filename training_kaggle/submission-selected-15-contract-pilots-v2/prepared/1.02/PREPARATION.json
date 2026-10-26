@@ -1,0 +1,46 @@
+{
+  "profile_id": "1.02",
+  "name": "Pipeline Failure Prediction",
+  "specialist_method": "supervised_logistic",
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "seed": 42,
+  "max_length": 2048,
+  "max_new_tokens": 512,
+  "rank": 8,
+  "alpha": 16,
+  "epochs": 2,
+  "learning_rate": 0.0001,
+  "smoke_steps": 2,
+  "quantization": "NF4 double quantization",
+  "compute_dtype": "float16",
+  "source_candidates": [
+    "LRTS",
+    "CI-Datasets"
+  ],
+  "status": "prepared_not_submitted",
+  "expert_validated": false,
+  "training_role": "French evidence-grounded advisory response; specialist calculation remains external",
+  "allowed_decisions": [
+    "needs_data",
+    "scored"
+  ],
+  "replacement_for": null,
+  "replacement_reason": null,
+  "tool_distillation": true,
+  "supervision": "synthetic_contract_curriculum_not_domain_training",
+  "independent_real_test": false,
+  "related_templates_across_splits": true,
+  "data_sha256": {
+    "train": "10aea8ee260106b1ae2913715bfc58c5063d43b04d422f5f5a9ad141fbafe3e3",
+    "validation": "874b2c94f270c3b1b09d981013cedee5b2ebfa0460608ae251fe2749870860b7",
+    "test": "a9dedffef4b36b55734c72c948680ddab6e4c459dbc0ee46ef2d3b1a157580bb"
+  },
+  "rows": {
+    "train": 32,
+    "validation": 8,
+    "test": 8
+  },
+  "training_executed": false,
+  "notebook_sha256": "ee069b14931319cf0c35054437f5a0f51c7f2263517200e4be9c9b237bd61f65"
+}

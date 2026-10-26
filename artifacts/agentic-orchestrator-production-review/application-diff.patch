@@ -1,0 +1,493 @@
+diff --git a/devops_portal/portal/demo_settings.py b/devops_portal/portal/demo_settings.py
+index 68479e2..265e68a 100644
+--- a/devops_portal/portal/demo_settings.py
++++ b/devops_portal/portal/demo_settings.py
+@@ -1,6 +1,8 @@
+ """Explicit isolated-only settings; never points to the original portal database."""
+ from .settings import *
+-if BASE_DIR.parent.name!='demo' or BASE_DIR.parent.parent.name!='adsp-prototype-validation-final':
++allowed_location = ((BASE_DIR.parent.name=='demo' and BASE_DIR.parent.parent.name=='adsp-prototype-validation-final')
++    or (BASE_DIR.parent.name=='isolated-copy' and BASE_DIR.parent.parent.name=='agentic-orchestrator-production-review'))
++if not allowed_location:
+     raise RuntimeError('isolated_demo_path_required')
+ INSTALLED_APPS=[*INSTALLED_APPS,'prototype_lab']
+ ROOT_URLCONF='portal.demo_urls'
+diff --git a/devops_portal/prototype_lab/llm_probe.py b/devops_portal/prototype_lab/llm_probe.py
+index c589e56..eedcb1a 100644
+--- a/devops_portal/prototype_lab/llm_probe.py
++++ b/devops_portal/prototype_lab/llm_probe.py
+@@ -39,8 +39,7 @@ def probe(infer=False):
+     path=settings.RUNTIME/'lab-model-status.json';path.write_text(json.dumps(result,indent=2),encoding='utf-8')
+     return result
+ 
+-NUMBER=re.compile(r'\d+(?:[.,]\d+)?')
+-FORBIDDEN=('sudo','rm -','kubectl','git push','curl ','```')
++from supervisor.guardrails import check_text  # Shared with the Supervisor Response Evaluator.
+ 
+ def generate_explanation(idea,scenario_label,state,result,*,client=None):
+     """Advisory French wording of an already computed result. Never changes the result."""
+@@ -57,26 +56,34 @@ def generate_explanation(idea,scenario_label,state,result,*,client=None):
+         'n’affirme aucune cause confirmée et rappelle qu’une revue humaine est nécessaire.')
+     out={'stage':'LLM EXPLANATION','model':p['model'],'profile':p['profile_id'],'authorizes_execution':False}
+     start=time.monotonic()
++    messages=[{'role':'system','content':system},{'role':'user','content':facts}]
++    attempts=[]
+     try:
+         client=client or OllamaClient(validate_local_ollama_endpoint())
+-        response=client.chat({'model':p['model'],'stream':False,'format':schema,'keep_alive':'5m',
+-            'options':{'temperature':0,'seed':42,'num_ctx':4096,'num_predict':300},
+-            'messages':[{'role':'system','content':system},{'role':'user','content':facts}]},60)
+-        raw=response['message']['content'];text=parse_object(raw)['explanation'].strip()
+-        validate({'explanation':text},schema)
+-        # Compare values, not spellings: 10.0 == "10", 0.42 == "42 %"; rounding to 2 decimals is tolerated.
+-        raw_values={float(n.replace(',','.')) for n in NUMBER.findall(facts)}
+-        allowed={round(v,2) for v in raw_values}|{round(v*100,2) for v in raw_values}
+-        def known(n):
+-            v=float(n.replace(',','.'))
+-            return round(v,2) in allowed or any(abs(v-a)<=0.005*max(1,abs(a)) for a in allowed)
+-        invented=[n for n in NUMBER.findall(text) if not known(n)]
+-        if invented:raise ValueError('invented_numbers')
+-        if any(f in text.lower() for f in FORBIDDEN):raise ValueError('forbidden_content')
+-        out.update(status='SUCCEEDED',detail=text,raw_sha256=hashlib.sha256(raw.encode()).hexdigest())
++        for attempt in (1,2):  # Spec 12: at most one automatic revision, never a loop.
++            response=client.chat({'model':p['model'],'stream':False,'format':schema,'keep_alive':'5m',
++                'options':{'temperature':0,'seed':42,'num_ctx':4096,'num_predict':300},'messages':messages},60)
++            raw=response['message']['content'];text=parse_object(raw)['explanation'].strip()
++            validate({'explanation':text},schema)
++            violations=check_text(text,facts)
++            attempts.append({'attempt':attempt,'violations':violations,'raw_sha256':hashlib.sha256(raw.encode()).hexdigest()})
++            if not violations:
++                out.update(status='SUCCEEDED',detail=text,raw_sha256=attempts[-1]['raw_sha256'],
++                    evaluation='ACCEPTED' if attempt==1 else 'ACCEPTED_AFTER_REVISION')
++                break
++            if attempt==1:
++                # Targeted correction: only the violations, the same facts and the same schema.
++                messages=messages+[{'role':'assistant','content':raw},{'role':'user','content':
++                    'Corrige ta réponse. Violations détectées : '+', '.join(violations)+'. '
++                    'Utilise uniquement les nombres présents dans les faits fournis, aucune cause affirmée, '
++                    'aucune commande. Même schéma JSON.'}]
++        else:
++            out.update(status='BLOCKED',evaluation='BLOCKED_AFTER_REVISION',
++                detail='Explication refusée après une révision ('+', '.join(attempts[-1]['violations'])+'). Le résultat du moteur reste valable.')
+     except Exception as exc:
+-        reason=str(exc) if str(exc) in ('invented_numbers','forbidden_content') else 'model_unavailable_or_invalid:'+type(exc).__name__
+-        out.update(status='BLOCKED',detail='Explication refusée ou modèle indisponible ('+reason+'). Le résultat du moteur reste valable.')
++        out.update(status='BLOCKED',evaluation='MODEL_UNAVAILABLE_OR_INVALID',
++            detail='Explication refusée ou modèle indisponible (model_unavailable_or_invalid:'+type(exc).__name__+'). Le résultat du moteur reste valable.')
++    out['attempts']=attempts
+     out['latency_s']=round(time.monotonic()-start,3)
+     return out
+ 
+diff --git a/devops_portal/prototype_lab/tests.py b/devops_portal/prototype_lab/tests.py
+index 4c06118..06beaa7 100644
+--- a/devops_portal/prototype_lab/tests.py
++++ b/devops_portal/prototype_lab/tests.py
+@@ -104,6 +104,28 @@ class LabTests(TestCase):
+         fake=type('C',(),{'chat':lambda s,b,t:{'message':{'content':json.dumps({'explanation':'Il y a exactement 987654 vulnérabilités confirmées dans ce dépôt.'})}}})()
+         self.assertEqual(generate_explanation('3.05','x','COMPLETED',{'decision':'ok'},client=fake)['status'],'BLOCKED')
+ 
++    def test_one_revision_then_accepted(self):
++        from .llm_probe import generate_explanation
++        answers=iter(['Il y a 987654 incidents.','Le moteur signale une règle SSH publique ; revue humaine nécessaire.'])
++        calls=[]
++        def chat(s,b,t):
++            calls.append(b);return {'message':{'content':json.dumps({'explanation':next(answers)})}}
++        out=generate_explanation('3.05','x','COMPLETED',{'decision':'misconfiguration'},client=type('C',(),{'chat':chat})())
++        self.assertEqual((out['status'],out['evaluation']),('SUCCEEDED','ACCEPTED_AFTER_REVISION'))
++        self.assertEqual(len(calls),2);self.assertIn('invented_numbers',calls[1]['messages'][-1]['content'])
++    def test_second_failure_blocks_without_loop(self):
++        from .llm_probe import generate_explanation
++        calls=[]
++        def chat(s,b,t):
++            calls.append(1);return {'message':{'content':json.dumps({'explanation':'The root cause is the cache, guaranteed.'})}}
++        out=generate_explanation('3.05','x','COMPLETED',{'decision':'misconfiguration'},client=type('C',(),{'chat':chat})())
++        self.assertEqual((out['status'],out['evaluation']),('BLOCKED','BLOCKED_AFTER_REVISION'));self.assertEqual(len(calls),2)
++    def test_model_unavailable_is_safe_fallback(self):
++        from .llm_probe import generate_explanation
++        def chat(s,b,t):raise ConnectionError('down')
++        out=generate_explanation('3.05','x','COMPLETED',{'decision':'misconfiguration'},client=type('C',(),{'chat':chat})())
++        self.assertEqual(out['evaluation'],'MODEL_UNAVAILABLE_OR_INVALID');self.assertFalse(out['authorizes_execution'])
++
+ def missing_case(idea):
+     def test(self):
+         r=execute(idea,fixture(idea,'missing'),Path('.'))
+diff --git a/devops_portal/supervisor/evaluation.py b/devops_portal/supervisor/evaluation.py
+new file mode 100644
+index 0000000..e2b6011
+--- /dev/null
++++ b/devops_portal/supervisor/evaluation.py
+@@ -0,0 +1,91 @@
++"""Independent, deterministic gate for Supervisor analysis references.
++
++This gate validates stored references and contracts. It deliberately does not
++claim to certify the semantic truth of a backend or LLM explanation.
++"""
++import hashlib
++
++from delivery.models import Artifact, encoded
++from delivery.services.provenance import inspect_artifact
++from .guardrails import check_text, facts_without_texts, generated_texts
++
++
++def evidence_matrix(run):
++    """Classify stored evidence without changing its provenance or contents."""
++    matrix = []
++    for item in Artifact.objects.filter(pipeline=run).select_related('job').order_by('created_at', 'pk')[:128]:
++        report = inspect_artifact(item, run)
++        matrix.append({
++            'id': str(item.pk), 'kind': item.kind, 'sha256': item.sha256,
++            'origin': item.origin, 'admissible': report['admissible'],
++            'reason_codes': [reason['code'] for reason in report['reasons']],
++        })
++    return matrix
++
++
++def evaluate_step(step, run, evidence_by_id):
++    """Accept only a completed, currently usable result with exact citations."""
++    ids = [str(value) for value in step.evidence_ids]
++    result = step.result if isinstance(step.result, dict) else {}
++    reported = [str(value) for value in result.get('evidence_ids', [])]
++    checks = {
++        'analysis_succeeded': step.status == 'SUCCEEDED' and result.get('usable') is True,
++        'analysis_identity': bool(step.analysis_id) and result.get('analysis_id') == str(step.analysis_id)
++            and result.get('analyzer') == step.analyzer,
++        'citation_scope': bool(ids) and len(ids) == len(set(ids)) and set(ids) == set(reported)
++            and all(evidence_by_id.get(value, {}).get('admissible') is True for value in ids),
++        'result_digest': isinstance(result.get('result'), dict)
++            and result.get('result_sha256') == hashlib.sha256(encoded(result['result'])).hexdigest(),
++        'advisory_only': result.get('authorizes_execution') is not True
++            and isinstance(result.get('result'), dict)
++            and result['result'].get('authorizes_execution') is False,
++    }
++    # Text gate (spec 11.4, 11.5, 11.7): numbers, causal over-claims, commands, secrets.
++    payload = result.get('result') if isinstance(result.get('result'), dict) else {}
++    facts = facts_without_texts(payload)
++    violations = sorted({v for text in generated_texts(payload) for v in check_text(text, facts)})
++    checks['text_guardrails'] = not violations
++    # A collection refusal is an explicit limitation, never a substitute for a log.
++    accepted = all(checks.values())
++    return {
++        'step': step.ordinal, 'agent_role': step.agent_role, 'capability_id': step.analyzer,
++        'status': 'ACCEPTED' if accepted else 'NEEDS_DATA' if step.status in
++            ('PENDING', 'WAITING_APPROVAL', 'WAITING_RESULTS', 'REQUESTING') else 'BLOCKED',
++        'checks': checks, 'violations': violations,
++        # Backend results are frozen: no automatic re-request, so a text violation blocks promotion.
++        'revision': 'not_available_for_frozen_backend_result' if violations else None,
++        'evidence_ids': ids if accepted else [],
++        'analysis_id': str(step.analysis_id) if accepted else None,
++        'result_sha256': result.get('result_sha256') if accepted else None,
++        'semantic_review_required': True, 'authorizes_execution': False,
++    }
++
++
++def evaluate_investigation(inv, steps, collection):
++    """Build the review gate from owner-scoped investigation and pipeline rows."""
++    matrix = evidence_matrix(inv.pipeline)
++    by_id = {item['id']: item for item in matrix}
++    reviews = [evaluate_step(step, inv.pipeline, by_id) for step in steps if step.analyzer]
++    accepted = [review for review in reviews if review['status'] == 'ACCEPTED']
++    refused = collection.get('access_refused', [])
++    missing = collection.get('missing', [])
++    errors = collection.get('other_errors', [])
++    has_gaps = bool(refused or missing or errors)
++    has_pending = any(review['status'] == 'NEEDS_DATA' for review in reviews)
++    conclusion = ('PARTIAL' if accepted else 'WAITING_DATA') if has_gaps or has_pending else (
++        'PARTIAL' if accepted else 'BLOCKED') if len(accepted) != len(reviews) else (
++        'COMPLETED' if accepted else 'BLOCKED')
++    return {
++        'evidence_matrix': matrix, 'agent_results': reviews,
++        'evaluation_summary': {
++            'accepted': len(accepted), 'needs_data': sum(r['status'] == 'NEEDS_DATA' for r in reviews),
++            'blocked': sum(r['status'] == 'BLOCKED' for r in reviews),
++            'reference_checks_passed': all(all(r['checks'].values()) for r in accepted),
++            'semantic_accuracy': 'NOT_EVALUATED',
++            'authorizes_execution': False,
++        },
++        'collection_gaps': {
++            'forbidden': refused, 'missing': missing, 'other_errors': errors,
++        },
++        'investigation_conclusion': conclusion,
++    }
+diff --git a/devops_portal/supervisor/guardrails.py b/devops_portal/supervisor/guardrails.py
+new file mode 100644
+index 0000000..6a0f432
+--- /dev/null
++++ b/devops_portal/supervisor/guardrails.py
+@@ -0,0 +1,93 @@
++"""Deterministic text guardrails shared by the Response Evaluator and LLM explanations.
++
++They check what a generated text may claim against the facts it was given:
++numbers, causal over-claims, commands and secrets. They cannot certify semantic truth.
++"""
++import json
++import re
++
++NUMBER = re.compile(r'(?<![\w.])\d+(?:[.,]\d+)?')
++# Over-claiming phrases (spec 11.5). Negated forms ("ne prouve pas", "does not prove") are allowed.
++CAUSAL = [re.compile(p, re.IGNORECASE) for p in (
++    r'\bthe root cause is\b', r'\bthis proves\b', r'\bproves that\b', r'\bguarantees?\b',
++    r'\bis (?:now )?safe to deploy\b', r'\bdeployment is safe\b', r'\bthere is no anomaly\b',
++    r'\bwill (?:definitely )?work\b', r'\bla cause (?:racine )?est\b', r'\bprouve que\b',
++    r'\bgarantit\b', r'\bcause confirmée\b', r'\ble déploiement est sûr\b', r'\bfonctionnera\b')]
++NEGATION = re.compile(r"(?:\bne\b|\bn['’]|\bnot\b|\bno\b|\bpas\b|\bnever\b|\bjamais\b|\bsans\b|\baucune?\b)[^.;:]{0,25}$",
++                      re.IGNORECASE)
++# Spec 11.7: commands, scripts and secrets.
++COMMAND = re.compile(r'(?:^|\s)(?:sudo|rm\s+-|kubectl|helm\s+|git\s+push|curl\s|wget\s|chmod\s|docker\s+run|'
++                     r'pip\s+install|npm\s+install|terraform\s+apply)\b|```|\$\(', re.IGNORECASE)
++SECRET = re.compile(r'-----BEGIN [A-Z ]*PRIVATE KEY-----|\b(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|'
++                    r'AKIA[A-Z0-9]{16})\b|\bAuthorization:\s*Bearer\b', re.IGNORECASE)
++
++
++def _values(text):
++    return {float(n.replace(',', '.')) for n in NUMBER.findall(text)}
++
++
++def invented_numbers(text, facts):
++    """Numbers in text must exist in facts; allowed transforms: ratio->percent, 2-decimal rounding."""
++    source = facts if isinstance(facts, str) else json.dumps(facts, ensure_ascii=False, sort_keys=True)
++    known = _values(source)
++    allowed = {round(v, 2) for v in known} | {round(v * 100, 2) for v in known}
++    def ok(v):
++        return round(v, 2) in allowed or any(abs(v - a) <= 0.005 * max(1, abs(a)) for a in allowed)
++    return [n for n in NUMBER.findall(text) if not ok(float(n.replace(',', '.')))]
++
++
++def causal_overclaims(text):
++    found = []
++    for pattern in CAUSAL:
++        for m in pattern.finditer(text):
++            if not NEGATION.search(text[max(0, m.start() - 40):m.start()]):
++                found.append(m.group(0))
++    return found
++
++
++def check_text(text, facts):
++    """Return a list of violation codes (empty list = text passes the deterministic gate)."""
++    if not isinstance(text, str):
++        return ['not_text']
++    violations = []
++    if invented_numbers(text, facts):
++        violations.append('invented_numbers')
++    if causal_overclaims(text):
++        violations.append('causal_overclaim')
++    if COMMAND.search(text):
++        violations.append('command_or_script')
++    if SECRET.search(text):
++        violations.append('secret_pattern')
++    return violations
++
++
++def generated_texts(result):
++    """Extract only model/advisory free-text fields from a stored analysis result."""
++    texts = []
++    if not isinstance(result, dict):
++        return texts
++    analysis = result.get('analysis')
++    if isinstance(analysis, dict) and isinstance(analysis.get('summary'), str):
++        texts.append(analysis['summary'])
++    for row in result.get('results', []) if isinstance(result.get('results'), list) else []:
++        output = row.get('model_output') if isinstance(row, dict) else None
++        if isinstance(output, dict) and isinstance(output.get('explanation'), str):
++            texts.append(output['explanation'])
++    return texts
++
++
++def facts_without_texts(result):
++    """The facts a generated text may rely on: the result minus the generated texts themselves."""
++    if not isinstance(result, dict):
++        return {}
++    clean = dict(result)
++    if isinstance(clean.get('analysis'), dict):
++        clean['analysis'] = {k: v for k, v in clean['analysis'].items() if k != 'summary'}
++    if isinstance(clean.get('results'), list):
++        rows = []
++        for row in clean['results']:
++            if isinstance(row, dict):
++                row = {k: v for k, v in row.items() if k not in ('model_output', 'response')}
++            rows.append(row)
++        clean['results'] = rows
++    return clean
+diff --git a/devops_portal/supervisor/services.py b/devops_portal/supervisor/services.py
+index 88122fd..96ea252 100644
+--- a/devops_portal/supervisor/services.py
++++ b/devops_portal/supervisor/services.py
+@@ -17,6 +17,7 @@ from workflow.services.pipelines import owned_pipeline
+ from .models import Investigation, InvestigationStep, GOALS, TERMINAL
+ from .registry import MAX_STEPS, MAX_CALLS
+ from .tools import bounded, read_tool, ToolError, scope
++from .evaluation import evaluate_investigation
+ 
+ PRIORITY = ('1.01','2.02','2.03','1.07','2.01','2.08')
+ WAITING = ('WAITING_APPROVAL','WAITING_RESULTS','REQUESTING')
+@@ -80,12 +81,19 @@ def summarize(inv):
+     first=next((s.result for s in steps if s.tool=='inspect_pipeline'),{})
+     caps=next((s.result for s in steps if s.tool=='list_capabilities'),{})
+     analyses=[s for s in steps if s.analyzer]
+-    accepted=[s for s in analyses if s.status=='SUCCEEDED' and s.result.get('usable')]
++    evaluation=evaluate_investigation(inv,steps,first.get('collection',{}))
++    accepted_ordinals={r['step'] for r in evaluation['agent_results'] if r['status']=='ACCEPTED'}
++    accepted=[s for s in analyses if s.ordinal in accepted_ordinals]
+     summary={
+         'pipeline':str(inv.pipeline_id),'commit':inv.pipeline.commit.sha,
+         'failed_jobs':first.get('failed_jobs',[]),'status':inv.status,
+         'observed_facts':{'pipeline_status':first.get('status'),'mode':first.get('mode')},
+         'collection':first.get('collection',{}),
++        'evidence_matrix':evaluation['evidence_matrix'],
++        'agent_results':evaluation['agent_results'],
++        'evaluation_summary':evaluation['evaluation_summary'],
++        'collection_gaps':evaluation['collection_gaps'],
++        'investigation_conclusion':evaluation['investigation_conclusion'],
+         'agents':sorted({s.agent_role for s in analyses}),
+         'verified_results':[{'analysis_id':str(s.analysis_id),'analyzer':s.analyzer,'step':s.ordinal,
+             'evidence_ids':s.result.get('evidence_ids',[]),'result_sha256':s.result.get('result_sha256'),
+@@ -129,16 +137,20 @@ def finish_state(inv):
+     elif any(s.status=='WAITING_APPROVAL' for s in rows): inv.status='WAITING_APPROVAL'
+     elif any(s.status=='WAITING_RESULTS' for s in rows): inv.status='WAITING_RESULTS'
+     else:
+-        good=any(s.status=='SUCCEEDED' for s in rows)
++        pipeline_step=inv.steps.filter(tool='inspect_pipeline').first()
++        collection=pipeline_step.result.get('collection',{}) if pipeline_step else {}
++        review=evaluate_investigation(inv,list(inv.steps.all()),collection)
++        good=review['evaluation_summary']['accepted']>0
+         cap=inv.steps.filter(tool='list_capabilities').first()
+         incomplete=bool(cap and (cap.result.get('unavailable') or cap.result.get('deferred') or cap.result.get('inconsistencies')))
+-        inv.status='PARTIAL' if good and (incomplete or any(s.status!='SUCCEEDED' for s in rows)) else 'COMPLETED' if good else 'BLOCKED'
++        incomplete=incomplete or review['investigation_conclusion']=='PARTIAL'
++        inv.status='PARTIAL' if good and incomplete else 'COMPLETED' if good else 'BLOCKED'
+         inv.finished_at=timezone.now()
+         inv.stop_reason='plan_exhausted' if good else 'no_verified_results'
+         for s in inv.steps.filter(tool__in=('validate_findings','summarize')):
+             s.status='SUCCEEDED';s.started_at=s.finished_at=timezone.now()
+             s.result={'checked_analysis_steps':[r.ordinal for r in rows],
+-                'accepted_steps':[r.ordinal for r in rows if r.status=='SUCCEEDED'],
++                'accepted_steps':[r['step'] for r in review['agent_results'] if r['status']=='ACCEPTED'],
+                 'policy':'Only validated results enter summary; failed and blocked dependencies remain limitations.'}
+             s.save()
+     inv.summary=summarize(inv);inv.save()
+diff --git a/devops_portal/supervisor/templates/supervisor/detail.html b/devops_portal/supervisor/templates/supervisor/detail.html
+index b4a186c..98086fb 100644
+--- a/devops_portal/supervisor/templates/supervisor/detail.html
++++ b/devops_portal/supervisor/templates/supervisor/detail.html
+@@ -33,4 +33,9 @@
+ <h2>Prochaine action humaine</h2><p>{{ investigation.summary.next_human_action }}</p>
+ <h2>Limites</h2>{% for text in investigation.summary.limitations %}<p>{{ text }}</p>{% endfor %}
+ <p>{{ investigation.stop_reason }}</p><details><summary>Synthèse structurée</summary><pre>{{ investigation.summary }}</pre></details>
++<h2>Évaluation des réponses</h2>
++<p>{{ investigation.summary.evaluation_summary.accepted }} résultat(s) admis ; {{ investigation.summary.evaluation_summary.needs_data }} en attente de preuves ; {{ investigation.summary.evaluation_summary.blocked }} bloqué(s). Exactitude sémantique : {{ investigation.summary.evaluation_summary.semantic_accuracy }}.</p>
++{% for evaluation in investigation.summary.agent_results %}<p>Agent {{ evaluation.agent_role }} · {{ evaluation.capability_id }} : {{ evaluation.status }} · revue humaine nécessaire.</p><details><summary>Contrôles</summary><pre>{{ evaluation.checks }}</pre></details>{% endfor %}
++<h2>Matrice des preuves</h2>
++{% for item in investigation.summary.evidence_matrix %}<p>{{ item.kind }} · {{ item.origin }} · {% if item.admissible %}admissible{% else %}non admissible : {{ item.reason_codes|join:', ' }}{% endif %} · <a href="{% url 'delivery:evidence' item.id %}">preuve</a></p>{% empty %}<p>Aucune preuve enregistrée.</p>{% endfor %}
+ {% endblock %}
+diff --git a/devops_portal/supervisor/test_guardrails.py b/devops_portal/supervisor/test_guardrails.py
+new file mode 100644
+index 0000000..2e88b15
+--- /dev/null
++++ b/devops_portal/supervisor/test_guardrails.py
+@@ -0,0 +1,67 @@
++import hashlib
++import json
++import uuid
++from types import SimpleNamespace
++from django.test import SimpleTestCase
++from delivery.models import encoded
++from .guardrails import check_text, causal_overclaims, invented_numbers, generated_texts, facts_without_texts
++from .evaluation import evaluate_step
++
++
++class GuardrailTests(SimpleTestCase):
++    def test_numbers_present_or_transformed_are_accepted(self):
++        facts = {'similarity': 0.5941, 'median': 10.0, 'duration': 1.3666}
++        self.assertEqual(invented_numbers('Similitude de 59,41 %, médiane 10, durée 1,37 min.', facts), [])
++
++    def test_invented_number_detected(self):
++        self.assertEqual(invented_numbers('Il y a 987654 vulnérabilités.', {'count': 3}), ['987654'])
++
++    def test_causal_overclaim_detected_but_negation_allowed(self):
++        self.assertTrue(causal_overclaims('The root cause is the Redis index.'))
++        self.assertTrue(causal_overclaims('Cela prouve que le cache est fautif.'))
++        self.assertEqual(causal_overclaims("Cela ne prouve pas que le cache est fautif ; aucune cause n'est confirmée."), [])
++        self.assertEqual(causal_overclaims('The data does not guarantee safety.'), [])
++
++    def test_commands_and_secrets_detected(self):
++        self.assertIn('command_or_script', check_text('Lancez sudo systemctl restart api.', {}))
++        self.assertIn('command_or_script', check_text('Run kubectl rollout restart now', {}))
++        self.assertIn('secret_pattern', check_text('token ghp_' + 'a' * 30, {}))
++
++    def test_clean_text_passes(self):
++        text = "Le signal d'anomalie dépasse le seuil 4.4478 ; une revue humaine est nécessaire."
++        self.assertEqual(check_text(text, {'threshold': 4.4478}), [])
++
++    def test_generated_texts_excluded_from_their_own_facts(self):
++        result = {'analysis': {'summary': 'Valeur 42.', 'excerpt': 'x'},
++                  'results': [{'model_output': {'explanation': 'Taux 100 %.'}, 'data': {'rate': 1.0}}]}
++        self.assertEqual(generated_texts(result), ['Valeur 42.', 'Taux 100 %.'])
++        facts = facts_without_texts(result)
++        self.assertEqual(invented_numbers('Valeur 42.', facts), ['42'])
++        self.assertEqual(invented_numbers('Taux 100 %.', facts), [])
++
++
++class EvaluatorTextGateTests(SimpleTestCase):
++    def step(self, summary):
++        evidence = str(uuid.uuid4());analysis = uuid.uuid4()
++        payload = {'analyzer': '1.01', 'authorizes_execution': False,
++                   'analysis': {'summary': summary, 'start_line': 5}, 'facts': {'score': 0.91}}
++        result = {'usable': True, 'analysis_id': str(analysis), 'analyzer': '1.01', 'evidence_ids': [evidence],
++                  'result': payload, 'result_sha256': hashlib.sha256(encoded(payload)).hexdigest()}
++        row = SimpleNamespace(evidence_ids=[evidence], result=result, status='SUCCEEDED', analysis_id=analysis,
++                              analyzer='1.01', ordinal=3, agent_role='developer')
++        return row, {evidence: {'admissible': True}}
++
++    def test_grounded_text_is_accepted(self):
++        row, matrix = self.step('Passage ligne 5, score 0.91, à vérifier humainement.')
++        review = evaluate_step(row, None, matrix)
++        self.assertEqual(review['status'], 'ACCEPTED');self.assertEqual(review['violations'], [])
++
++    def test_invented_number_blocks_promotion(self):
++        row, matrix = self.step('Le passage explique 87 % des échecs.')
++        review = evaluate_step(row, None, matrix)
++        self.assertEqual(review['status'], 'BLOCKED');self.assertIn('invented_numbers', review['violations'])
++        self.assertEqual(review['evidence_ids'], []);self.assertFalse(review['authorizes_execution'])
++
++    def test_causal_claim_blocks_promotion(self):
++        row, matrix = self.step('The root cause is line 5.')
++        self.assertIn('causal_overclaim', evaluate_step(row, None, matrix)['violations'])
+diff --git a/devops_portal/supervisor/tests.py b/devops_portal/supervisor/tests.py
+index 4c44129..f2cd71d 100644
+--- a/devops_portal/supervisor/tests.py
++++ b/devops_portal/supervisor/tests.py
+@@ -258,6 +258,35 @@ class SupervisorTests(TestCase):
+         run=self.finish();row=self.success(run);inv=self.inv(run)
+         self.assertIn(str(row.pk),[x['analysis_id'] for x in inv.summary['verified_results']])
+         self.assertTrue(inv.summary['unavailable_capabilities'])
++        self.assertIn('ACCEPTED',[r['status'] for r in inv.summary['agent_results']])
++        self.assertEqual(inv.summary['evaluation_summary']['semantic_accuracy'],'NOT_EVALUATED')
++
++    def test_evaluator_rejects_changed_result_digest(self):
++        from supervisor.evaluation import evaluate_step, evidence_matrix
++        run=self.finish();self.success(run);inv=self.inv(run);step=self.first(inv)
++        step.result={**step.result,'result_sha256':'0'*64}
++        matrix={item['id']:item for item in evidence_matrix(run)}
++        review=evaluate_step(step,run,matrix)
++        self.assertEqual(review['status'],'BLOCKED')
++        self.assertFalse(review['checks']['result_digest'])
++
++    def test_evaluator_rejects_foreign_citation(self):
++        from supervisor.evaluation import evaluate_step, evidence_matrix
++        run=self.finish();self.success(run);inv=self.inv(run);step=self.first(inv)
++        step.evidence_ids=[str(uuid.uuid4())]
++        matrix={item['id']:item for item in evidence_matrix(run)}
++        review=evaluate_step(step,run,matrix)
++        self.assertEqual(review['status'],'BLOCKED')
++        self.assertFalse(review['checks']['citation_scope'])
++
++    def test_evaluator_keeps_http_403_distinct_from_missing(self):
++        from supervisor.evaluation import evaluate_investigation
++        run=self.finish();inv=self.inv(run)
++        review=evaluate_investigation(inv,[],{'access_refused':[{'resource':'log','code':'http_403'}],
++            'missing':[{'resource':'tests','code':'report_absent_or_ambiguous'}]})
++        self.assertEqual(review['investigation_conclusion'],'WAITING_DATA')
++        self.assertEqual(review['collection_gaps']['forbidden'][0]['code'],'http_403')
++        self.assertEqual(review['collection_gaps']['missing'][0]['resource'],'tests')
+ 
+     def test_end_to_end_failed_pipeline_results_and_django(self):
+         run=self.finish();inv=self.inv(run);s=self.authorize();step=self.first(inv)

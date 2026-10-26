@@ -1,0 +1,94 @@
+{
+  "applied": true,
+  "applied_at_utc": "20261019T092534338012Z",
+  "files": [
+    {
+      "path": "devops_portal/console/presentation.py",
+      "before": "52f80d81fe121dc19afee477cda2dba459d4510c8885fb4f9886b74f3ca6e2fd",
+      "after": "de1f8328be1aefdd3623042b07f48bd8bfc7c67547307e7e6cdd7cf4cc6e51ac"
+    },
+    {
+      "path": "devops_portal/console/result_contract.py",
+      "before": null,
+      "after": "b90bd7e70297e8055371f6147684ea750366b3d6e57b2f1baf11194eda9a13e3"
+    },
+    {
+      "path": "devops_portal/console/worker_lock.py",
+      "before": "9c4e629f571d8ac5acb13bc834523f68ca2247db9f8c09b0f83a5f102dea6822",
+      "after": "2faca2dac6f21d76af7bdd284f640242821569ec30a86bfbbe0bb349a3b5dd35"
+    },
+    {
+      "path": "devops_portal/delivery/management/commands/check_local_readiness.py",
+      "before": null,
+      "after": "917bf38b8eefb97786152faebcac0d26ec8df017be4aeb9a7581c792d8e86167"
+    },
+    {
+      "path": "devops_portal/delivery/management/commands/delivery_worker.py",
+      "before": "b0a4263db79f2eddbf2a23f308afe0416d95f68bd3110ae4ea9cb4aa65778e29",
+      "after": "ef29247d0e07ed68fd0fc0f943cdd46ed3fc3270cf0fc944cac58ea281ff098b"
+    },
+    {
+      "path": "devops_portal/delivery/services/dispatch.py",
+      "before": "e1a6768d814ac23edf2bf144e47a2993b3eb2b28f39ba2916a4589218b937064",
+      "after": "4b7c6ee38cf389410dd95e3a15117e85c7b567f3ffc0c441b9709be691cfc365"
+    },
+    {
+      "path": "devops_portal/delivery/services/evidence.py",
+      "before": "73613ed21cbc250cd0e53a0a66ce5fa83c06b59f5b171e6d456382e411c74167",
+      "after": "09dc1ea7bfa7791a57eba80bd7c2ad56351544bebf0f97ea300a5de11219cd95"
+    },
+    {
+      "path": "devops_portal/delivery/templates/delivery/notice.html",
+      "before": "d5ca76cb9e205c57ebd6639648a048628de1f3b7cce90924858d1287e98cc72b",
+      "after": "b4f3206bf65a7bf54cd7d0a61c59628f69acb2a02ba59406ab30b79ec4de07e3"
+    },
+    {
+      "path": "devops_portal/delivery/templates/delivery/pipeline.html",
+      "before": "c4bfa7bd1f9b599de204e494db0d5c1bbaad1b6cb7ebbab7da0dcd79e3af0ddb",
+      "after": "9fe70251dbdfa55cd3456394c6b7a3d59f20751c067960e0f3fb1616a6719747"
+    },
+    {
+      "path": "devops_portal/delivery/test_readiness.py",
+      "before": null,
+      "after": "4415a6c2f879b97e0c3fa4aa62e6cbd793e8cedfe4703dd00394e016780bd55b"
+    },
+    {
+      "path": "devops_portal/delivery/views.py",
+      "before": "072021e48ac8a643ec6c02ace2e0ef633ca4158ade4162c4c07cf01e6f952ec2",
+      "after": "9ec3a01a9f23febe189b3544c77dc954ea9cd1ddd3e6a321f33134a6660aa57b"
+    },
+    {
+      "path": "devops_portal/README-local-demo.md",
+      "before": null,
+      "after": "a5e9a8279654d570a44b2e783b4dcdf07c8945b044d46b37bb816430e1204767"
+    },
+    {
+      "path": "devops_portal/start_local.ps1",
+      "before": "52d91e30e47e5ef97077f7f3b308aeb5a860372a8538ebada57b84a9b694eccf",
+      "after": "f4e14f8003c1f102ddc376b109dce3604e5cb2091b3a0e6c80994f5130b2f055"
+    }
+  ],
+  "sqlite_backup": "devops_portal\\runtime\\backups\\before-local-readiness-20261019T092534338012Z.sqlite3",
+  "backup_integrity": "ok",
+  "backup_sha256": "b5571dd1b196da1910f0464e434af72c3bf18c1ba0b06b61961cc4a2a3ccd953",
+  "migration_applied": false,
+  "checks": [
+    {
+      "log": "tests-applied.log",
+      "exit_code": 0
+    },
+    {
+      "log": "migration-check-applied.log",
+      "exit_code": 0
+    },
+    {
+      "log": "django-check-applied.log",
+      "exit_code": 0
+    },
+    {
+      "log": "migration-state-applied.log",
+      "exit_code": 0
+    }
+  ],
+  "unexpected_source_changes": []
+}

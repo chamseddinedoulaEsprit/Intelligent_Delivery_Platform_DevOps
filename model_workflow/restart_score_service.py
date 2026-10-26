@@ -7,7 +7,7 @@ import time
 from pathlib import Path
 
 root=Path(__file__).resolve().parents[1]
-expected=['.venv-wsl/bin/python','-m','model_workflow.server','--port','8005','--data','lab/results/review-v2-service','--campaign','lab/results/personalized-workflow-20261004/run01']
+expected=[str(root/'.venv-wsl/bin/python'),'-m','model_workflow.server','--port','8005','--data','lab/results/review-v2-service','--campaign','lab/results/personalized-workflow-20261004/run01']
 matching=[]
 for entry in Path('/proc').iterdir():
     if not entry.name.isdigit():continue

@@ -1,0 +1,34 @@
+[
+  {
+    "log": "all-tests.log",
+    "args": [
+      "test",
+      "workflow",
+      "console",
+      "delivery",
+      "supervisor",
+      "--settings=supervisor.test_settings",
+      "-v",
+      "2"
+    ],
+    "exit_code": 0
+  },
+  {
+    "log": "django-check.log",
+    "args": [
+      "check",
+      "--settings=supervisor.test_settings"
+    ],
+    "exit_code": 0
+  },
+  {
+    "log": "migration-check.log",
+    "args": [
+      "makemigrations",
+      "--check",
+      "--dry-run",
+      "--settings=supervisor.schema_settings"
+    ],
+    "exit_code": 0
+  }
+]

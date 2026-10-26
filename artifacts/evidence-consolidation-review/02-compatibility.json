@@ -1,0 +1,2218 @@
+{
+  "read_only": true,
+  "artifact_count": 86,
+  "admissible_count": 62,
+  "reason_counts": {
+    "LEGACY_UNDOCUMENTED": 24
+  },
+  "missing_types": [
+    "ACTION_POLICY",
+    "ACTION_PROPOSAL",
+    "COMPONENT_MAP",
+    "COVERAGE_REPORT",
+    "DEPENDENCY_MANIFEST",
+    "EXPECTED_CONFIG",
+    "IAC_RESOURCES",
+    "INCIDENT_HISTORY",
+    "OBSERVED_CONFIG",
+    "PIPELINE_STATES",
+    "TEST_EXECUTIONS"
+  ],
+  "artifacts": [
+    {
+      "artifact_id": "8f069dd8-c2a1-4f82-8034-d4a5ebafca64",
+      "artifact_type": "GIT_DIFF",
+      "admissible": false,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "user_assertion",
+      "reasons": [
+        {
+          "code": "LEGACY_UNDOCUMENTED",
+          "artifact_type": "GIT_DIFF",
+          "artifact_id": "8f069dd8-c2a1-4f82-8034-d4a5ebafca64",
+          "field": "",
+          "message": "Preuve legacy sans provenance suffisante pour cette analyse ; fournir un rapport versionné. Type : GIT_DIFF"
+        }
+      ],
+      "warnings": [],
+      "schema_version": null
+    },
+    {
+      "artifact_id": "c5c8126d-9e46-4bc9-a70e-eca981d291d4",
+      "artifact_type": "GIT_DIFF",
+      "admissible": false,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "user_assertion",
+      "reasons": [
+        {
+          "code": "LEGACY_UNDOCUMENTED",
+          "artifact_type": "GIT_DIFF",
+          "artifact_id": "c5c8126d-9e46-4bc9-a70e-eca981d291d4",
+          "field": "",
+          "message": "Preuve legacy sans provenance suffisante pour cette analyse ; fournir un rapport versionné. Type : GIT_DIFF"
+        }
+      ],
+      "warnings": [],
+      "schema_version": null
+    },
+    {
+      "artifact_id": "c6e3228d-bae2-4b0b-b56e-6afb206a48b2",
+      "artifact_type": "GIT_DIFF",
+      "admissible": false,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "user_assertion",
+      "reasons": [
+        {
+          "code": "LEGACY_UNDOCUMENTED",
+          "artifact_type": "GIT_DIFF",
+          "artifact_id": "c6e3228d-bae2-4b0b-b56e-6afb206a48b2",
+          "field": "",
+          "message": "Preuve legacy sans provenance suffisante pour cette analyse ; fournir un rapport versionné. Type : GIT_DIFF"
+        }
+      ],
+      "warnings": [],
+      "schema_version": null
+    },
+    {
+      "artifact_id": "e82f9247-1cf2-4d64-997a-7b5b52733aa9",
+      "artifact_type": "GIT_DIFF",
+      "admissible": false,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "user_assertion",
+      "reasons": [
+        {
+          "code": "LEGACY_UNDOCUMENTED",
+          "artifact_type": "GIT_DIFF",
+          "artifact_id": "e82f9247-1cf2-4d64-997a-7b5b52733aa9",
+          "field": "",
+          "message": "Preuve legacy sans provenance suffisante pour cette analyse ; fournir un rapport versionné. Type : GIT_DIFF"
+        }
+      ],
+      "warnings": [],
+      "schema_version": null
+    },
+    {
+      "artifact_id": "5d326add-77f3-4dcd-9dd3-d339baa728ce",
+      "artifact_type": "GIT_DIFF_STATS",
+      "admissible": false,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "user_assertion",
+      "reasons": [
+        {
+          "code": "LEGACY_UNDOCUMENTED",
+          "artifact_type": "GIT_DIFF_STATS",
+          "artifact_id": "5d326add-77f3-4dcd-9dd3-d339baa728ce",
+          "field": "",
+          "message": "Preuve legacy sans provenance suffisante pour cette analyse ; fournir un rapport versionné. Type : GIT_DIFF_STATS"
+        }
+      ],
+      "warnings": [],
+      "schema_version": null
+    },
+    {
+      "artifact_id": "5ede93ef-3346-4d8f-8d06-9a9a25b0f78b",
+      "artifact_type": "GIT_DIFF_STATS",
+      "admissible": false,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "user_assertion",
+      "reasons": [
+        {
+          "code": "LEGACY_UNDOCUMENTED",
+          "artifact_type": "GIT_DIFF_STATS",
+          "artifact_id": "5ede93ef-3346-4d8f-8d06-9a9a25b0f78b",
+          "field": "",
+          "message": "Preuve legacy sans provenance suffisante pour cette analyse ; fournir un rapport versionné. Type : GIT_DIFF_STATS"
+        }
+      ],
+      "warnings": [],
+      "schema_version": null
+    },
+    {
+      "artifact_id": "61372c00-bed0-44f6-9f75-a4279317eac1",
+      "artifact_type": "GIT_DIFF_STATS",
+      "admissible": false,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "user_assertion",
+      "reasons": [
+        {
+          "code": "LEGACY_UNDOCUMENTED",
+          "artifact_type": "GIT_DIFF_STATS",
+          "artifact_id": "61372c00-bed0-44f6-9f75-a4279317eac1",
+          "field": "",
+          "message": "Preuve legacy sans provenance suffisante pour cette analyse ; fournir un rapport versionné. Type : GIT_DIFF_STATS"
+        }
+      ],
+      "warnings": [],
+      "schema_version": null
+    },
+    {
+      "artifact_id": "b0580745-4bea-41bc-973d-f9faeb3b7e35",
+      "artifact_type": "GIT_DIFF_STATS",
+      "admissible": false,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "user_assertion",
+      "reasons": [
+        {
+          "code": "LEGACY_UNDOCUMENTED",
+          "artifact_type": "GIT_DIFF_STATS",
+          "artifact_id": "b0580745-4bea-41bc-973d-f9faeb3b7e35",
+          "field": "",
+          "message": "Preuve legacy sans provenance suffisante pour cette analyse ; fournir un rapport versionné. Type : GIT_DIFF_STATS"
+        }
+      ],
+      "warnings": [],
+      "schema_version": null
+    },
+    {
+      "artifact_id": "0a8e923c-7ef0-45af-a009-8a36b3f98687",
+      "artifact_type": "JOB_LOG",
+      "admissible": true,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "local_record_not_independent_attestation",
+      "reasons": [],
+      "warnings": [
+        "LEGACY_CORROBORATED_LOCAL_RECORD_NOT_EXTERNAL_TRUTH",
+        "SIMULATION_NOT_PRODUCTION"
+      ],
+      "schema_version": 0
+    },
+    {
+      "artifact_id": "0a9aa658-f7ea-487c-80dc-06e2d20125e1",
+      "artifact_type": "JOB_LOG",
+      "admissible": true,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "local_record_not_independent_attestation",
+      "reasons": [],
+      "warnings": [
+        "LEGACY_CORROBORATED_LOCAL_RECORD_NOT_EXTERNAL_TRUTH",
+        "SIMULATION_NOT_PRODUCTION"
+      ],
+      "schema_version": 0
+    },
+    {
+      "artifact_id": "0f42dd2b-62dd-4e07-b155-bafac463d2af",
+      "artifact_type": "JOB_LOG",
+      "admissible": true,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "local_record_not_independent_attestation",
+      "reasons": [],
+      "warnings": [
+        "LEGACY_CORROBORATED_LOCAL_RECORD_NOT_EXTERNAL_TRUTH",
+        "SIMULATION_NOT_PRODUCTION"
+      ],
+      "schema_version": 0
+    },
+    {
+      "artifact_id": "18d89296-8669-4b46-a6d7-984f5a02fb89",
+      "artifact_type": "JOB_LOG",
+      "admissible": true,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "local_record_not_independent_attestation",
+      "reasons": [],
+      "warnings": [
+        "LEGACY_CORROBORATED_LOCAL_RECORD_NOT_EXTERNAL_TRUTH",
+        "SIMULATION_NOT_PRODUCTION"
+      ],
+      "schema_version": 0
+    },
+    {
+      "artifact_id": "24e55c3c-22d8-4e7a-a574-1cc4bce50945",
+      "artifact_type": "JOB_LOG",
+      "admissible": true,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "local_record_not_independent_attestation",
+      "reasons": [],
+      "warnings": [
+        "LEGACY_CORROBORATED_LOCAL_RECORD_NOT_EXTERNAL_TRUTH",
+        "SIMULATION_NOT_PRODUCTION"
+      ],
+      "schema_version": 0
+    },
+    {
+      "artifact_id": "26a92a0d-6b8e-4e38-919a-7401c6d405a9",
+      "artifact_type": "JOB_LOG",
+      "admissible": true,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "local_record_not_independent_attestation",
+      "reasons": [],
+      "warnings": [
+        "LEGACY_CORROBORATED_LOCAL_RECORD_NOT_EXTERNAL_TRUTH",
+        "SIMULATION_NOT_PRODUCTION"
+      ],
+      "schema_version": 0
+    },
+    {
+      "artifact_id": "3b98ca13-fe9a-4e9f-a0e1-f7a32417138b",
+      "artifact_type": "JOB_LOG",
+      "admissible": true,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "local_record_not_independent_attestation",
+      "reasons": [],
+      "warnings": [
+        "LEGACY_CORROBORATED_LOCAL_RECORD_NOT_EXTERNAL_TRUTH",
+        "SIMULATION_NOT_PRODUCTION"
+      ],
+      "schema_version": 0
+    },
+    {
+      "artifact_id": "3de792f1-babc-4ee9-b8d8-b4ab6f042b37",
+      "artifact_type": "JOB_LOG",
+      "admissible": true,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "local_record_not_independent_attestation",
+      "reasons": [],
+      "warnings": [
+        "LEGACY_CORROBORATED_LOCAL_RECORD_NOT_EXTERNAL_TRUTH",
+        "SIMULATION_NOT_PRODUCTION"
+      ],
+      "schema_version": 0
+    },
+    {
+      "artifact_id": "4d3c78c7-23c1-44ab-b734-d325d8f31807",
+      "artifact_type": "JOB_LOG",
+      "admissible": true,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "local_record_not_independent_attestation",
+      "reasons": [],
+      "warnings": [
+        "LEGACY_CORROBORATED_LOCAL_RECORD_NOT_EXTERNAL_TRUTH",
+        "SIMULATION_NOT_PRODUCTION"
+      ],
+      "schema_version": 0
+    },
+    {
+      "artifact_id": "547a18a5-c967-489a-ada5-ed58bf1ad18c",
+      "artifact_type": "JOB_LOG",
+      "admissible": true,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "local_record_not_independent_attestation",
+      "reasons": [],
+      "warnings": [
+        "LEGACY_CORROBORATED_LOCAL_RECORD_NOT_EXTERNAL_TRUTH",
+        "SIMULATION_NOT_PRODUCTION"
+      ],
+      "schema_version": 0
+    },
+    {
+      "artifact_id": "5831ec9a-7232-4afb-9157-419119a48600",
+      "artifact_type": "JOB_LOG",
+      "admissible": true,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "local_record_not_independent_attestation",
+      "reasons": [],
+      "warnings": [
+        "LEGACY_CORROBORATED_LOCAL_RECORD_NOT_EXTERNAL_TRUTH",
+        "SIMULATION_NOT_PRODUCTION"
+      ],
+      "schema_version": 0
+    },
+    {
+      "artifact_id": "627ba313-2423-4e2e-ab40-89c619f0493d",
+      "artifact_type": "JOB_LOG",
+      "admissible": true,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "local_record_not_independent_attestation",
+      "reasons": [],
+      "warnings": [
+        "LEGACY_CORROBORATED_LOCAL_RECORD_NOT_EXTERNAL_TRUTH",
+        "SIMULATION_NOT_PRODUCTION"
+      ],
+      "schema_version": 0
+    },
+    {
+      "artifact_id": "6e822816-e3e6-40ca-b838-11a5d990ca7f",
+      "artifact_type": "JOB_LOG",
+      "admissible": true,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "local_record_not_independent_attestation",
+      "reasons": [],
+      "warnings": [
+        "LEGACY_CORROBORATED_LOCAL_RECORD_NOT_EXTERNAL_TRUTH",
+        "SIMULATION_NOT_PRODUCTION"
+      ],
+      "schema_version": 0
+    },
+    {
+      "artifact_id": "773605fe-080a-4bf5-8639-7278a6ddca1f",
+      "artifact_type": "JOB_LOG",
+      "admissible": true,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "local_record_not_independent_attestation",
+      "reasons": [],
+      "warnings": [
+        "LEGACY_CORROBORATED_LOCAL_RECORD_NOT_EXTERNAL_TRUTH",
+        "SIMULATION_NOT_PRODUCTION"
+      ],
+      "schema_version": 0
+    },
+    {
+      "artifact_id": "8293cc94-716f-4a95-80e7-202a4fb09b84",
+      "artifact_type": "JOB_LOG",
+      "admissible": true,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "local_record_not_independent_attestation",
+      "reasons": [],
+      "warnings": [
+        "LEGACY_CORROBORATED_LOCAL_RECORD_NOT_EXTERNAL_TRUTH",
+        "SIMULATION_NOT_PRODUCTION"
+      ],
+      "schema_version": 0
+    },
+    {
+      "artifact_id": "87ea1e83-7ca0-42f0-a4cf-033f7c6364d0",
+      "artifact_type": "JOB_LOG",
+      "admissible": true,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "local_record_not_independent_attestation",
+      "reasons": [],
+      "warnings": [
+        "LEGACY_CORROBORATED_LOCAL_RECORD_NOT_EXTERNAL_TRUTH",
+        "SIMULATION_NOT_PRODUCTION"
+      ],
+      "schema_version": 0
+    },
+    {
+      "artifact_id": "88126947-1db2-43eb-a636-65bb752558a8",
+      "artifact_type": "JOB_LOG",
+      "admissible": true,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "local_record_not_independent_attestation",
+      "reasons": [],
+      "warnings": [
+        "LEGACY_CORROBORATED_LOCAL_RECORD_NOT_EXTERNAL_TRUTH",
+        "SIMULATION_NOT_PRODUCTION"
+      ],
+      "schema_version": 0
+    },
+    {
+      "artifact_id": "8a5f489b-c633-4a10-b7b6-2815ace2e0e1",
+      "artifact_type": "JOB_LOG",
+      "admissible": true,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "local_record_not_independent_attestation",
+      "reasons": [],
+      "warnings": [
+        "LEGACY_CORROBORATED_LOCAL_RECORD_NOT_EXTERNAL_TRUTH",
+        "SIMULATION_NOT_PRODUCTION"
+      ],
+      "schema_version": 0
+    },
+    {
+      "artifact_id": "8c41526c-3f5b-40d5-bb9f-007d21468da8",
+      "artifact_type": "JOB_LOG",
+      "admissible": true,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "local_record_not_independent_attestation",
+      "reasons": [],
+      "warnings": [
+        "LEGACY_CORROBORATED_LOCAL_RECORD_NOT_EXTERNAL_TRUTH",
+        "SIMULATION_NOT_PRODUCTION"
+      ],
+      "schema_version": 0
+    },
+    {
+      "artifact_id": "8c5a1d48-8729-48f0-9d18-0766a797721b",
+      "artifact_type": "JOB_LOG",
+      "admissible": true,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "local_record_not_independent_attestation",
+      "reasons": [],
+      "warnings": [
+        "LEGACY_CORROBORATED_LOCAL_RECORD_NOT_EXTERNAL_TRUTH",
+        "SIMULATION_NOT_PRODUCTION"
+      ],
+      "schema_version": 0
+    },
+    {
+      "artifact_id": "8dbb4ed4-a944-4bef-ab01-2232041a3477",
+      "artifact_type": "JOB_LOG",
+      "admissible": true,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "local_record_not_independent_attestation",
+      "reasons": [],
+      "warnings": [
+        "LEGACY_CORROBORATED_LOCAL_RECORD_NOT_EXTERNAL_TRUTH",
+        "SIMULATION_NOT_PRODUCTION"
+      ],
+      "schema_version": 0
+    },
+    {
+      "artifact_id": "8f11912b-5ae5-433c-af45-8d5bd7b54a64",
+      "artifact_type": "JOB_LOG",
+      "admissible": true,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "local_record_not_independent_attestation",
+      "reasons": [],
+      "warnings": [
+        "LEGACY_CORROBORATED_LOCAL_RECORD_NOT_EXTERNAL_TRUTH",
+        "SIMULATION_NOT_PRODUCTION"
+      ],
+      "schema_version": 0
+    },
+    {
+      "artifact_id": "91556545-2aa5-412e-9528-affab4ddf8ee",
+      "artifact_type": "JOB_LOG",
+      "admissible": true,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "local_record_not_independent_attestation",
+      "reasons": [],
+      "warnings": [
+        "LEGACY_CORROBORATED_LOCAL_RECORD_NOT_EXTERNAL_TRUTH",
+        "SIMULATION_NOT_PRODUCTION"
+      ],
+      "schema_version": 0
+    },
+    {
+      "artifact_id": "9453b2a1-3611-4ea3-bed1-394ec5ba3cc8",
+      "artifact_type": "JOB_LOG",
+      "admissible": true,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "local_record_not_independent_attestation",
+      "reasons": [],
+      "warnings": [
+        "LEGACY_CORROBORATED_LOCAL_RECORD_NOT_EXTERNAL_TRUTH",
+        "SIMULATION_NOT_PRODUCTION"
+      ],
+      "schema_version": 0
+    },
+    {
+      "artifact_id": "9ff1eec0-6475-4d39-887c-73f05ece4a9d",
+      "artifact_type": "JOB_LOG",
+      "admissible": true,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "local_record_not_independent_attestation",
+      "reasons": [],
+      "warnings": [
+        "LEGACY_CORROBORATED_LOCAL_RECORD_NOT_EXTERNAL_TRUTH",
+        "SIMULATION_NOT_PRODUCTION"
+      ],
+      "schema_version": 0
+    },
+    {
+      "artifact_id": "a6c142e5-ed0c-4cec-bc3e-ef8b0c278a32",
+      "artifact_type": "JOB_LOG",
+      "admissible": true,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "local_record_not_independent_attestation",
+      "reasons": [],
+      "warnings": [
+        "LEGACY_CORROBORATED_LOCAL_RECORD_NOT_EXTERNAL_TRUTH",
+        "SIMULATION_NOT_PRODUCTION"
+      ],
+      "schema_version": 0
+    },
+    {
+      "artifact_id": "aee94747-5efc-43c5-9246-b90b280771e3",
+      "artifact_type": "JOB_LOG",
+      "admissible": true,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "local_record_not_independent_attestation",
+      "reasons": [],
+      "warnings": [
+        "LEGACY_CORROBORATED_LOCAL_RECORD_NOT_EXTERNAL_TRUTH",
+        "SIMULATION_NOT_PRODUCTION"
+      ],
+      "schema_version": 0
+    },
+    {
+      "artifact_id": "b316177a-c95c-46b0-b70b-bd1a9e495593",
+      "artifact_type": "JOB_LOG",
+      "admissible": true,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "local_record_not_independent_attestation",
+      "reasons": [],
+      "warnings": [
+        "LEGACY_CORROBORATED_LOCAL_RECORD_NOT_EXTERNAL_TRUTH",
+        "SIMULATION_NOT_PRODUCTION"
+      ],
+      "schema_version": 0
+    },
+    {
+      "artifact_id": "b32590ea-63db-4a37-9f64-37d80e3d7718",
+      "artifact_type": "JOB_LOG",
+      "admissible": true,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "local_record_not_independent_attestation",
+      "reasons": [],
+      "warnings": [
+        "LEGACY_CORROBORATED_LOCAL_RECORD_NOT_EXTERNAL_TRUTH",
+        "SIMULATION_NOT_PRODUCTION"
+      ],
+      "schema_version": 0
+    },
+    {
+      "artifact_id": "c7ae788e-5da1-4f48-b1d6-af9a8b3f095a",
+      "artifact_type": "JOB_LOG",
+      "admissible": true,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "local_record_not_independent_attestation",
+      "reasons": [],
+      "warnings": [
+        "LEGACY_CORROBORATED_LOCAL_RECORD_NOT_EXTERNAL_TRUTH",
+        "SIMULATION_NOT_PRODUCTION"
+      ],
+      "schema_version": 0
+    },
+    {
+      "artifact_id": "c9df4c75-bb9b-4c39-af54-9a9f0f55848b",
+      "artifact_type": "JOB_LOG",
+      "admissible": true,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "local_record_not_independent_attestation",
+      "reasons": [],
+      "warnings": [
+        "LEGACY_CORROBORATED_LOCAL_RECORD_NOT_EXTERNAL_TRUTH",
+        "SIMULATION_NOT_PRODUCTION"
+      ],
+      "schema_version": 0
+    },
+    {
+      "artifact_id": "d54445c2-c9f1-48fe-9834-4b0b65777570",
+      "artifact_type": "JOB_LOG",
+      "admissible": true,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "local_record_not_independent_attestation",
+      "reasons": [],
+      "warnings": [
+        "LEGACY_CORROBORATED_LOCAL_RECORD_NOT_EXTERNAL_TRUTH",
+        "SIMULATION_NOT_PRODUCTION"
+      ],
+      "schema_version": 0
+    },
+    {
+      "artifact_id": "dd7af3e7-65db-4880-84c3-5f8ebe0be09d",
+      "artifact_type": "JOB_LOG",
+      "admissible": true,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "local_record_not_independent_attestation",
+      "reasons": [],
+      "warnings": [
+        "LEGACY_CORROBORATED_LOCAL_RECORD_NOT_EXTERNAL_TRUTH",
+        "SIMULATION_NOT_PRODUCTION"
+      ],
+      "schema_version": 0
+    },
+    {
+      "artifact_id": "e2129e53-21ee-48a6-a4ce-5b7c05f8f1cd",
+      "artifact_type": "JOB_LOG",
+      "admissible": true,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "local_record_not_independent_attestation",
+      "reasons": [],
+      "warnings": [
+        "LEGACY_CORROBORATED_LOCAL_RECORD_NOT_EXTERNAL_TRUTH",
+        "SIMULATION_NOT_PRODUCTION"
+      ],
+      "schema_version": 0
+    },
+    {
+      "artifact_id": "e4765b88-eb73-4b53-8227-b010d92c47d6",
+      "artifact_type": "JOB_LOG",
+      "admissible": true,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "local_record_not_independent_attestation",
+      "reasons": [],
+      "warnings": [
+        "LEGACY_CORROBORATED_LOCAL_RECORD_NOT_EXTERNAL_TRUTH",
+        "SIMULATION_NOT_PRODUCTION"
+      ],
+      "schema_version": 0
+    },
+    {
+      "artifact_id": "e49ba44b-49ab-4f8c-9a27-ac36907837c7",
+      "artifact_type": "JOB_LOG",
+      "admissible": true,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "local_record_not_independent_attestation",
+      "reasons": [],
+      "warnings": [
+        "LEGACY_CORROBORATED_LOCAL_RECORD_NOT_EXTERNAL_TRUTH",
+        "SIMULATION_NOT_PRODUCTION"
+      ],
+      "schema_version": 0
+    },
+    {
+      "artifact_id": "ea421e13-9299-4476-97bb-6ad65ce65c4d",
+      "artifact_type": "JOB_LOG",
+      "admissible": true,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "local_record_not_independent_attestation",
+      "reasons": [],
+      "warnings": [
+        "LEGACY_CORROBORATED_LOCAL_RECORD_NOT_EXTERNAL_TRUTH",
+        "SIMULATION_NOT_PRODUCTION"
+      ],
+      "schema_version": 0
+    },
+    {
+      "artifact_id": "fc375643-8641-4b82-9507-a51075d9438f",
+      "artifact_type": "JOB_LOG",
+      "admissible": true,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "local_record_not_independent_attestation",
+      "reasons": [],
+      "warnings": [
+        "LEGACY_CORROBORATED_LOCAL_RECORD_NOT_EXTERNAL_TRUTH",
+        "SIMULATION_NOT_PRODUCTION"
+      ],
+      "schema_version": 0
+    },
+    {
+      "artifact_id": "fe9b1a9f-285b-4b5a-a98a-2ec4324c742a",
+      "artifact_type": "JOB_LOG",
+      "admissible": true,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "local_record_not_independent_attestation",
+      "reasons": [],
+      "warnings": [
+        "LEGACY_CORROBORATED_LOCAL_RECORD_NOT_EXTERNAL_TRUTH",
+        "SIMULATION_NOT_PRODUCTION"
+      ],
+      "schema_version": 0
+    },
+    {
+      "artifact_id": "137f8f6f-d471-4fb0-b2fa-110b9b387089",
+      "artifact_type": "JOB_TIMINGS",
+      "admissible": true,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "local_record_not_independent_attestation",
+      "reasons": [],
+      "warnings": [
+        "LEGACY_CORROBORATED_LOCAL_RECORD_NOT_EXTERNAL_TRUTH",
+        "SIMULATION_NOT_PRODUCTION"
+      ],
+      "schema_version": 0
+    },
+    {
+      "artifact_id": "1eefe277-58b2-4c4b-b1d2-01e59ff55157",
+      "artifact_type": "JOB_TIMINGS",
+      "admissible": true,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "local_record_not_independent_attestation",
+      "reasons": [],
+      "warnings": [
+        "LEGACY_CORROBORATED_LOCAL_RECORD_NOT_EXTERNAL_TRUTH",
+        "SIMULATION_NOT_PRODUCTION"
+      ],
+      "schema_version": 0
+    },
+    {
+      "artifact_id": "2dbd941e-efef-4720-8e9b-94e9f5a2e7d0",
+      "artifact_type": "JOB_TIMINGS",
+      "admissible": true,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "local_record_not_independent_attestation",
+      "reasons": [],
+      "warnings": [
+        "LEGACY_CORROBORATED_LOCAL_RECORD_NOT_EXTERNAL_TRUTH",
+        "SIMULATION_NOT_PRODUCTION"
+      ],
+      "schema_version": 0
+    },
+    {
+      "artifact_id": "2e5c43fd-cbf5-4b6c-baa7-89ea7dc4b55c",
+      "artifact_type": "JOB_TIMINGS",
+      "admissible": true,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "local_record_not_independent_attestation",
+      "reasons": [],
+      "warnings": [
+        "LEGACY_CORROBORATED_LOCAL_RECORD_NOT_EXTERNAL_TRUTH",
+        "SIMULATION_NOT_PRODUCTION"
+      ],
+      "schema_version": 0
+    },
+    {
+      "artifact_id": "d7c201f2-1a1e-42a3-b8ff-ac019490a398",
+      "artifact_type": "JOB_TIMINGS",
+      "admissible": true,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "local_record_not_independent_attestation",
+      "reasons": [],
+      "warnings": [
+        "LEGACY_CORROBORATED_LOCAL_RECORD_NOT_EXTERNAL_TRUTH",
+        "SIMULATION_NOT_PRODUCTION"
+      ],
+      "schema_version": 0
+    },
+    {
+      "artifact_id": "34b15e90-b170-4da1-a76e-68cd03a436f8",
+      "artifact_type": "METRIC_SERIES",
+      "admissible": false,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "user_assertion",
+      "reasons": [
+        {
+          "code": "LEGACY_UNDOCUMENTED",
+          "artifact_type": "METRIC_SERIES",
+          "artifact_id": "34b15e90-b170-4da1-a76e-68cd03a436f8",
+          "field": "",
+          "message": "Preuve legacy sans provenance suffisante pour cette analyse ; fournir un rapport versionné. Type : METRIC_SERIES"
+        }
+      ],
+      "warnings": [],
+      "schema_version": null
+    },
+    {
+      "artifact_id": "5a813d4c-787d-4609-a3a2-bcd667f5d3dd",
+      "artifact_type": "METRIC_SERIES",
+      "admissible": false,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "user_assertion",
+      "reasons": [
+        {
+          "code": "LEGACY_UNDOCUMENTED",
+          "artifact_type": "METRIC_SERIES",
+          "artifact_id": "5a813d4c-787d-4609-a3a2-bcd667f5d3dd",
+          "field": "",
+          "message": "Preuve legacy sans provenance suffisante pour cette analyse ; fournir un rapport versionné. Type : METRIC_SERIES"
+        }
+      ],
+      "warnings": [],
+      "schema_version": null
+    },
+    {
+      "artifact_id": "b93e032c-c939-481a-879c-11208028f7f0",
+      "artifact_type": "METRIC_SERIES",
+      "admissible": false,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "user_assertion",
+      "reasons": [
+        {
+          "code": "LEGACY_UNDOCUMENTED",
+          "artifact_type": "METRIC_SERIES",
+          "artifact_id": "b93e032c-c939-481a-879c-11208028f7f0",
+          "field": "",
+          "message": "Preuve legacy sans provenance suffisante pour cette analyse ; fournir un rapport versionné. Type : METRIC_SERIES"
+        }
+      ],
+      "warnings": [],
+      "schema_version": null
+    },
+    {
+      "artifact_id": "d6ea86ae-7223-4bff-9890-1b696bec78c6",
+      "artifact_type": "METRIC_SERIES",
+      "admissible": false,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "user_assertion",
+      "reasons": [
+        {
+          "code": "LEGACY_UNDOCUMENTED",
+          "artifact_type": "METRIC_SERIES",
+          "artifact_id": "d6ea86ae-7223-4bff-9890-1b696bec78c6",
+          "field": "",
+          "message": "Preuve legacy sans provenance suffisante pour cette analyse ; fournir un rapport versionné. Type : METRIC_SERIES"
+        }
+      ],
+      "warnings": [],
+      "schema_version": null
+    },
+    {
+      "artifact_id": "de961e00-5aa4-484c-846c-1a230f5e87f0",
+      "artifact_type": "METRIC_SERIES",
+      "admissible": false,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "user_assertion",
+      "reasons": [
+        {
+          "code": "LEGACY_UNDOCUMENTED",
+          "artifact_type": "METRIC_SERIES",
+          "artifact_id": "de961e00-5aa4-484c-846c-1a230f5e87f0",
+          "field": "",
+          "message": "Preuve legacy sans provenance suffisante pour cette analyse ; fournir un rapport versionné. Type : METRIC_SERIES"
+        }
+      ],
+      "warnings": [],
+      "schema_version": null
+    },
+    {
+      "artifact_id": "15cb0e78-2ea6-4a86-89eb-b2522c712704",
+      "artifact_type": "OBSERVATIONS",
+      "admissible": false,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "user_assertion",
+      "reasons": [
+        {
+          "code": "LEGACY_UNDOCUMENTED",
+          "artifact_type": "OBSERVATIONS",
+          "artifact_id": "15cb0e78-2ea6-4a86-89eb-b2522c712704",
+          "field": "",
+          "message": "Preuve legacy sans provenance suffisante pour cette analyse ; fournir un rapport versionné. Type : OBSERVATIONS"
+        }
+      ],
+      "warnings": [],
+      "schema_version": null
+    },
+    {
+      "artifact_id": "213cd9a3-c40e-48ca-807b-93c0a4d3045a",
+      "artifact_type": "OBSERVATIONS",
+      "admissible": false,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "user_assertion",
+      "reasons": [
+        {
+          "code": "LEGACY_UNDOCUMENTED",
+          "artifact_type": "OBSERVATIONS",
+          "artifact_id": "213cd9a3-c40e-48ca-807b-93c0a4d3045a",
+          "field": "",
+          "message": "Preuve legacy sans provenance suffisante pour cette analyse ; fournir un rapport versionné. Type : OBSERVATIONS"
+        }
+      ],
+      "warnings": [],
+      "schema_version": null
+    },
+    {
+      "artifact_id": "f78a8d16-1e30-45f5-9342-844979d20d74",
+      "artifact_type": "OBSERVATIONS",
+      "admissible": false,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "user_assertion",
+      "reasons": [
+        {
+          "code": "LEGACY_UNDOCUMENTED",
+          "artifact_type": "OBSERVATIONS",
+          "artifact_id": "f78a8d16-1e30-45f5-9342-844979d20d74",
+          "field": "",
+          "message": "Preuve legacy sans provenance suffisante pour cette analyse ; fournir un rapport versionné. Type : OBSERVATIONS"
+        }
+      ],
+      "warnings": [],
+      "schema_version": null
+    },
+    {
+      "artifact_id": "0bd623e5-491d-46ac-ab86-8449af96bf0c",
+      "artifact_type": "PIPELINE_HISTORY",
+      "admissible": false,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "user_assertion",
+      "reasons": [
+        {
+          "code": "LEGACY_UNDOCUMENTED",
+          "artifact_type": "PIPELINE_HISTORY",
+          "artifact_id": "0bd623e5-491d-46ac-ab86-8449af96bf0c",
+          "field": "",
+          "message": "Preuve legacy sans provenance suffisante pour cette analyse ; fournir un rapport versionné. Type : PIPELINE_HISTORY"
+        }
+      ],
+      "warnings": [],
+      "schema_version": null
+    },
+    {
+      "artifact_id": "1f37d42d-908d-4e6a-a607-bc405f9cf357",
+      "artifact_type": "PIPELINE_HISTORY",
+      "admissible": false,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "user_assertion",
+      "reasons": [
+        {
+          "code": "LEGACY_UNDOCUMENTED",
+          "artifact_type": "PIPELINE_HISTORY",
+          "artifact_id": "1f37d42d-908d-4e6a-a607-bc405f9cf357",
+          "field": "",
+          "message": "Preuve legacy sans provenance suffisante pour cette analyse ; fournir un rapport versionné. Type : PIPELINE_HISTORY"
+        }
+      ],
+      "warnings": [],
+      "schema_version": null
+    },
+    {
+      "artifact_id": "44695242-4976-40c8-97d0-28e8e92f21f1",
+      "artifact_type": "PIPELINE_HISTORY",
+      "admissible": false,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "user_assertion",
+      "reasons": [
+        {
+          "code": "LEGACY_UNDOCUMENTED",
+          "artifact_type": "PIPELINE_HISTORY",
+          "artifact_id": "44695242-4976-40c8-97d0-28e8e92f21f1",
+          "field": "",
+          "message": "Preuve legacy sans provenance suffisante pour cette analyse ; fournir un rapport versionné. Type : PIPELINE_HISTORY"
+        }
+      ],
+      "warnings": [],
+      "schema_version": null
+    },
+    {
+      "artifact_id": "5918fcb2-9ea5-48ba-85bf-92855c77aad6",
+      "artifact_type": "PIPELINE_HISTORY",
+      "admissible": false,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "user_assertion",
+      "reasons": [
+        {
+          "code": "LEGACY_UNDOCUMENTED",
+          "artifact_type": "PIPELINE_HISTORY",
+          "artifact_id": "5918fcb2-9ea5-48ba-85bf-92855c77aad6",
+          "field": "",
+          "message": "Preuve legacy sans provenance suffisante pour cette analyse ; fournir un rapport versionné. Type : PIPELINE_HISTORY"
+        }
+      ],
+      "warnings": [],
+      "schema_version": null
+    },
+    {
+      "artifact_id": "7554d253-2768-4070-b8f3-7b00391cf577",
+      "artifact_type": "PIPELINE_HISTORY",
+      "admissible": false,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "user_assertion",
+      "reasons": [
+        {
+          "code": "LEGACY_UNDOCUMENTED",
+          "artifact_type": "PIPELINE_HISTORY",
+          "artifact_id": "7554d253-2768-4070-b8f3-7b00391cf577",
+          "field": "",
+          "message": "Preuve legacy sans provenance suffisante pour cette analyse ; fournir un rapport versionné. Type : PIPELINE_HISTORY"
+        }
+      ],
+      "warnings": [],
+      "schema_version": null
+    },
+    {
+      "artifact_id": "8ce9fedd-c53e-4524-abe1-60210726bbcc",
+      "artifact_type": "PIPELINE_HISTORY",
+      "admissible": false,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "user_assertion",
+      "reasons": [
+        {
+          "code": "LEGACY_UNDOCUMENTED",
+          "artifact_type": "PIPELINE_HISTORY",
+          "artifact_id": "8ce9fedd-c53e-4524-abe1-60210726bbcc",
+          "field": "",
+          "message": "Preuve legacy sans provenance suffisante pour cette analyse ; fournir un rapport versionné. Type : PIPELINE_HISTORY"
+        }
+      ],
+      "warnings": [],
+      "schema_version": null
+    },
+    {
+      "artifact_id": "a72adbdb-d137-4c90-9c31-547c29a87688",
+      "artifact_type": "PIPELINE_HISTORY",
+      "admissible": false,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "user_assertion",
+      "reasons": [
+        {
+          "code": "LEGACY_UNDOCUMENTED",
+          "artifact_type": "PIPELINE_HISTORY",
+          "artifact_id": "a72adbdb-d137-4c90-9c31-547c29a87688",
+          "field": "",
+          "message": "Preuve legacy sans provenance suffisante pour cette analyse ; fournir un rapport versionné. Type : PIPELINE_HISTORY"
+        }
+      ],
+      "warnings": [],
+      "schema_version": null
+    },
+    {
+      "artifact_id": "f0fa5cb3-b964-468d-b7d1-ed95dd6ee661",
+      "artifact_type": "PIPELINE_HISTORY",
+      "admissible": false,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "user_assertion",
+      "reasons": [
+        {
+          "code": "LEGACY_UNDOCUMENTED",
+          "artifact_type": "PIPELINE_HISTORY",
+          "artifact_id": "f0fa5cb3-b964-468d-b7d1-ed95dd6ee661",
+          "field": "",
+          "message": "Preuve legacy sans provenance suffisante pour cette analyse ; fournir un rapport versionné. Type : PIPELINE_HISTORY"
+        }
+      ],
+      "warnings": [],
+      "schema_version": null
+    },
+    {
+      "artifact_id": "00d4da79-9d73-46a7-9db8-5c21583d4b2b",
+      "artifact_type": "PIPELINE_MANIFEST",
+      "admissible": true,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "local_record_not_independent_attestation",
+      "reasons": [],
+      "warnings": [
+        "LEGACY_CORROBORATED_LOCAL_RECORD_NOT_EXTERNAL_TRUTH",
+        "SIMULATION_NOT_PRODUCTION"
+      ],
+      "schema_version": 0
+    },
+    {
+      "artifact_id": "2d2df347-27aa-4c59-9faf-382707aa3b98",
+      "artifact_type": "PIPELINE_MANIFEST",
+      "admissible": true,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "local_record_not_independent_attestation",
+      "reasons": [],
+      "warnings": [
+        "LEGACY_CORROBORATED_LOCAL_RECORD_NOT_EXTERNAL_TRUTH",
+        "SIMULATION_NOT_PRODUCTION"
+      ],
+      "schema_version": 0
+    },
+    {
+      "artifact_id": "3e251239-a862-4575-bd71-0b9902011e64",
+      "artifact_type": "PIPELINE_MANIFEST",
+      "admissible": true,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "local_record_not_independent_attestation",
+      "reasons": [],
+      "warnings": [
+        "LEGACY_CORROBORATED_LOCAL_RECORD_NOT_EXTERNAL_TRUTH",
+        "SIMULATION_NOT_PRODUCTION"
+      ],
+      "schema_version": 0
+    },
+    {
+      "artifact_id": "66db0e64-87a2-4365-9a7b-8d28ec834321",
+      "artifact_type": "PIPELINE_MANIFEST",
+      "admissible": true,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "local_record_not_independent_attestation",
+      "reasons": [],
+      "warnings": [
+        "LEGACY_CORROBORATED_LOCAL_RECORD_NOT_EXTERNAL_TRUTH",
+        "SIMULATION_NOT_PRODUCTION"
+      ],
+      "schema_version": 0
+    },
+    {
+      "artifact_id": "84a0757a-b7c1-4b50-bbfc-2aa2c2bff029",
+      "artifact_type": "PIPELINE_MANIFEST",
+      "admissible": true,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "local_record_not_independent_attestation",
+      "reasons": [],
+      "warnings": [
+        "LEGACY_CORROBORATED_LOCAL_RECORD_NOT_EXTERNAL_TRUTH",
+        "SIMULATION_NOT_PRODUCTION"
+      ],
+      "schema_version": 0
+    },
+    {
+      "artifact_id": "a2a6e191-7ab3-4630-a50a-f170e966c753",
+      "artifact_type": "PIPELINE_MANIFEST",
+      "admissible": true,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "local_record_not_independent_attestation",
+      "reasons": [],
+      "warnings": [
+        "LEGACY_CORROBORATED_LOCAL_RECORD_NOT_EXTERNAL_TRUTH",
+        "SIMULATION_NOT_PRODUCTION"
+      ],
+      "schema_version": 0
+    },
+    {
+      "artifact_id": "c10d1e4d-fffd-4e06-bf3f-2e41942bdb05",
+      "artifact_type": "PIPELINE_MANIFEST",
+      "admissible": true,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "local_record_not_independent_attestation",
+      "reasons": [],
+      "warnings": [
+        "LEGACY_CORROBORATED_LOCAL_RECORD_NOT_EXTERNAL_TRUTH",
+        "SIMULATION_NOT_PRODUCTION"
+      ],
+      "schema_version": 0
+    },
+    {
+      "artifact_id": "c33c36dc-731a-4622-9135-4e25949435cb",
+      "artifact_type": "PIPELINE_MANIFEST",
+      "admissible": true,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "local_record_not_independent_attestation",
+      "reasons": [],
+      "warnings": [
+        "LEGACY_CORROBORATED_LOCAL_RECORD_NOT_EXTERNAL_TRUTH",
+        "SIMULATION_NOT_PRODUCTION"
+      ],
+      "schema_version": 0
+    },
+    {
+      "artifact_id": "fc3f4b8e-deff-4d79-85e0-c9f113ace496",
+      "artifact_type": "PIPELINE_MANIFEST",
+      "admissible": true,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "local_record_not_independent_attestation",
+      "reasons": [],
+      "warnings": [
+        "LEGACY_CORROBORATED_LOCAL_RECORD_NOT_EXTERNAL_TRUTH",
+        "SIMULATION_NOT_PRODUCTION"
+      ],
+      "schema_version": 0
+    },
+    {
+      "artifact_id": "1eb61728-989b-438d-82a4-23fea924f461",
+      "artifact_type": "WORKFLOW_DEFINITION",
+      "admissible": true,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "local_record_not_independent_attestation",
+      "reasons": [],
+      "warnings": [
+        "LEGACY_CORROBORATED_LOCAL_RECORD_NOT_EXTERNAL_TRUTH",
+        "SIMULATION_NOT_PRODUCTION"
+      ],
+      "schema_version": 0
+    },
+    {
+      "artifact_id": "287a6eae-42f6-4332-bf6c-073d65c4958a",
+      "artifact_type": "WORKFLOW_DEFINITION",
+      "admissible": true,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "local_record_not_independent_attestation",
+      "reasons": [],
+      "warnings": [
+        "LEGACY_CORROBORATED_LOCAL_RECORD_NOT_EXTERNAL_TRUTH",
+        "SIMULATION_NOT_PRODUCTION"
+      ],
+      "schema_version": 0
+    },
+    {
+      "artifact_id": "441b13df-c158-4d4d-92be-c740382d40a9",
+      "artifact_type": "WORKFLOW_DEFINITION",
+      "admissible": true,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "local_record_not_independent_attestation",
+      "reasons": [],
+      "warnings": [
+        "LEGACY_CORROBORATED_LOCAL_RECORD_NOT_EXTERNAL_TRUTH",
+        "SIMULATION_NOT_PRODUCTION"
+      ],
+      "schema_version": 0
+    },
+    {
+      "artifact_id": "5682e867-a56c-4e88-9bfd-ee841bff10cc",
+      "artifact_type": "WORKFLOW_DEFINITION",
+      "admissible": true,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "local_record_not_independent_attestation",
+      "reasons": [],
+      "warnings": [
+        "LEGACY_CORROBORATED_LOCAL_RECORD_NOT_EXTERNAL_TRUTH",
+        "SIMULATION_NOT_PRODUCTION"
+      ],
+      "schema_version": 0
+    },
+    {
+      "artifact_id": "61b3afb4-436e-4e0e-9853-9b37ad7807e7",
+      "artifact_type": "WORKFLOW_DEFINITION",
+      "admissible": true,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "local_record_not_independent_attestation",
+      "reasons": [],
+      "warnings": [
+        "LEGACY_CORROBORATED_LOCAL_RECORD_NOT_EXTERNAL_TRUTH",
+        "SIMULATION_NOT_PRODUCTION"
+      ],
+      "schema_version": 0
+    },
+    {
+      "artifact_id": "e35de7d2-e57e-4856-b0b0-80dcbfe8af27",
+      "artifact_type": "WORKFLOW_DEFINITION",
+      "admissible": true,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "local_record_not_independent_attestation",
+      "reasons": [],
+      "warnings": [
+        "LEGACY_CORROBORATED_LOCAL_RECORD_NOT_EXTERNAL_TRUTH",
+        "SIMULATION_NOT_PRODUCTION"
+      ],
+      "schema_version": 0
+    },
+    {
+      "artifact_id": "e6ca6446-06c6-4d32-8f94-a2bf5dc5b957",
+      "artifact_type": "WORKFLOW_DEFINITION",
+      "admissible": true,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "local_record_not_independent_attestation",
+      "reasons": [],
+      "warnings": [
+        "LEGACY_CORROBORATED_LOCAL_RECORD_NOT_EXTERNAL_TRUTH",
+        "SIMULATION_NOT_PRODUCTION"
+      ],
+      "schema_version": 0
+    },
+    {
+      "artifact_id": "f4b3798d-70a5-42ce-87ee-ec05d855b14e",
+      "artifact_type": "WORKFLOW_DEFINITION",
+      "admissible": true,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "local_record_not_independent_attestation",
+      "reasons": [],
+      "warnings": [
+        "LEGACY_CORROBORATED_LOCAL_RECORD_NOT_EXTERNAL_TRUTH",
+        "SIMULATION_NOT_PRODUCTION"
+      ],
+      "schema_version": 0
+    },
+    {
+      "artifact_id": "fed1c76e-9835-4754-b0c6-bedf553ad2c1",
+      "artifact_type": "WORKFLOW_DEFINITION",
+      "admissible": true,
+      "original_origin": "MEASURED_SIMULATION",
+      "trust": "local_record_not_independent_attestation",
+      "reasons": [],
+      "warnings": [
+        "LEGACY_CORROBORATED_LOCAL_RECORD_NOT_EXTERNAL_TRUTH",
+        "SIMULATION_NOT_PRODUCTION"
+      ],
+      "schema_version": 0
+    }
+  ],
+  "analyses": [
+    {
+      "id": "4c0882d8-24bf-4a8c-b3d6-de7a3246539d",
+      "analyzer": "1.01",
+      "stored_status": "READY",
+      "proposed_admissible": true,
+      "reason_codes": [],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "5dcf406a-a8ca-4760-a77b-16e268b4947e",
+      "analyzer": "1.01",
+      "stored_status": "SUCCEEDED",
+      "proposed_admissible": true,
+      "reason_codes": [],
+      "submitted_or_terminal_preserved": true
+    },
+    {
+      "id": "7e30777b-2f62-4ce0-b524-1018d43b4e70",
+      "analyzer": "1.01",
+      "stored_status": "READY",
+      "proposed_admissible": true,
+      "reason_codes": [],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "1949649c-c135-490f-aca2-984061e3031e",
+      "analyzer": "1.02",
+      "stored_status": "WAITING_DATA",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "MISSING"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "1c4c1d31-845a-43a4-808a-c665e620c046",
+      "analyzer": "1.02",
+      "stored_status": "WAITING_DATA",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "LEGACY_UNDOCUMENTED",
+        "PREDICTION_CLOSED"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "21fcd38b-4889-4407-8add-fbb22a3da4d8",
+      "analyzer": "1.02",
+      "stored_status": "WAITING_DATA",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "LEGACY_UNDOCUMENTED",
+        "PREDICTION_CLOSED"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "3f336b54-d580-429e-97ee-5ae2c96adf98",
+      "analyzer": "1.02",
+      "stored_status": "WAITING_DATA",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "MISSING",
+        "PREDICTION_CLOSED"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "516d9749-271d-4a3a-a913-51123edbc94d",
+      "analyzer": "1.02",
+      "stored_status": "WAITING_DATA",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "MISSING",
+        "PREDICTION_CLOSED"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "8fb61312-a837-44dd-8c6f-b44aec21df61",
+      "analyzer": "1.02",
+      "stored_status": "WAITING_DATA",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "LEGACY_UNDOCUMENTED",
+        "PREDICTION_CLOSED"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "9a329adf-8a55-455f-bb02-09faab5b6a8e",
+      "analyzer": "1.02",
+      "stored_status": "WAITING_DATA",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "LEGACY_UNDOCUMENTED",
+        "PREDICTION_CLOSED"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "a044ccfe-f871-4093-8858-18c8e8cfadaf",
+      "analyzer": "1.02",
+      "stored_status": "WAITING_DATA",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "MISSING",
+        "PREDICTION_CLOSED"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "a2abcaa0-838f-46c8-814c-0828d8eeca93",
+      "analyzer": "1.02",
+      "stored_status": "WAITING_DATA",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "MISSING",
+        "PREDICTION_CLOSED"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "08e52f44-bfb2-489c-ba46-6f2aa556419b",
+      "analyzer": "1.04",
+      "stored_status": "WAITING_DATA",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "MISSING"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "13dc04c6-6ae8-44dc-9754-60ada49621ea",
+      "analyzer": "1.04",
+      "stored_status": "WAITING_DATA",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "MISSING"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "2babc5c1-0b14-43f4-adf7-35c78e20ce51",
+      "analyzer": "1.04",
+      "stored_status": "WAITING_DATA",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "MISSING"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "475ac23e-c402-4eaf-ac10-4650973213ea",
+      "analyzer": "1.04",
+      "stored_status": "WAITING_DATA",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "MISSING"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "c05b1522-b743-4b83-bab0-220949211ccb",
+      "analyzer": "1.04",
+      "stored_status": "WAITING_DATA",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "MISSING"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "cf402380-0658-4d55-8589-aed2a0e19cd6",
+      "analyzer": "1.04",
+      "stored_status": "WAITING_DATA",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "MISSING"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "d9e35a78-a7ab-405c-acae-f5c120990ca2",
+      "analyzer": "1.04",
+      "stored_status": "WAITING_DATA",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "MISSING"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "ed8ac08b-a5c6-449e-9993-c2994633fa1a",
+      "analyzer": "1.04",
+      "stored_status": "WAITING_DATA",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "MISSING"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "2d71069c-4a68-4ac6-b93e-bd432937bb65",
+      "analyzer": "1.07",
+      "stored_status": "WAITING_DATA",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "MISSING"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "4ab1e6eb-85a1-4277-a5fe-72fced44dadd",
+      "analyzer": "1.07",
+      "stored_status": "WAITING_DATA",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "MISSING"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "c0b28076-4c58-487e-b44b-48fd98d451b0",
+      "analyzer": "1.07",
+      "stored_status": "WAITING_DATA",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "MISSING"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "4e99cad6-af46-421b-a59d-341c0c7fc479",
+      "analyzer": "2.02",
+      "stored_status": "READY",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "LEGACY_UNDOCUMENTED"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "7bf24e21-f4d8-4675-b77f-1c80f83a6572",
+      "analyzer": "2.02",
+      "stored_status": "SUCCEEDED",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "LEGACY_UNDOCUMENTED"
+      ],
+      "submitted_or_terminal_preserved": true
+    },
+    {
+      "id": "8123ad25-6a7f-4a61-8885-ccc3c7b326ef",
+      "analyzer": "2.02",
+      "stored_status": "READY",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "LEGACY_UNDOCUMENTED"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "8e7c9b74-fe34-4102-bbef-54eded57228e",
+      "analyzer": "2.03",
+      "stored_status": "WAITING_DATA",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "MISSING"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "eaa3c5ee-cd61-4b5b-8b74-76657534e5e4",
+      "analyzer": "2.03",
+      "stored_status": "WAITING_DATA",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "MISSING"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "fafea1b6-707c-4c86-ae99-b082a0d660bc",
+      "analyzer": "2.03",
+      "stored_status": "WAITING_DATA",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "MISSING"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "14294eac-30f8-466b-9b40-9928768eaff3",
+      "analyzer": "3.03",
+      "stored_status": "WAITING_DATA",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "MISSING"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "30324338-09ce-4057-89e8-6e425f692691",
+      "analyzer": "3.03",
+      "stored_status": "WAITING_DATA",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "MISSING"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "33aeee1e-4b4c-407f-9b16-d7083a4cdf31",
+      "analyzer": "3.03",
+      "stored_status": "WAITING_DATA",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "MISSING"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "50442e24-bc4f-48ed-9333-1e30b63bb44a",
+      "analyzer": "3.03",
+      "stored_status": "WAITING_DATA",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "MISSING"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "ac9dbab2-ed57-4fe0-801d-dff5b9451685",
+      "analyzer": "3.03",
+      "stored_status": "WAITING_DATA",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "MISSING"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "b9694d7b-0cf0-4fda-bd1f-14e63806fc47",
+      "analyzer": "3.03",
+      "stored_status": "WAITING_DATA",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "MISSING"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "c5ea906a-353d-4e10-8fb4-b9449004e6e7",
+      "analyzer": "3.03",
+      "stored_status": "WAITING_DATA",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "MISSING"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "f6ea97ea-5454-4c3d-a33e-ce4f6612696d",
+      "analyzer": "3.03",
+      "stored_status": "WAITING_DATA",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "MISSING"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "fd2a56cf-d1a8-4fad-838c-8a25709040bd",
+      "analyzer": "3.03",
+      "stored_status": "WAITING_DATA",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "MISSING"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "05729702-be79-4d71-b5e9-db23079b8bea",
+      "analyzer": "3.04",
+      "stored_status": "WAITING_DATA",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "MISSING"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "1afb0392-fd1c-41da-ac34-ea15ac84be70",
+      "analyzer": "3.04",
+      "stored_status": "WAITING_DATA",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "MISSING"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "25112da1-96f1-4431-a6e0-f477ca191e0b",
+      "analyzer": "3.04",
+      "stored_status": "WAITING_DATA",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "MISSING"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "723bd6a0-7f6c-4f71-9fb0-e159c02d4624",
+      "analyzer": "3.04",
+      "stored_status": "WAITING_DATA",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "MISSING"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "8b58bb61-c724-4769-b4eb-67915ac15ddb",
+      "analyzer": "3.04",
+      "stored_status": "WAITING_DATA",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "MISSING"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "ab3fbc01-b673-48d0-9694-589096a96299",
+      "analyzer": "3.04",
+      "stored_status": "WAITING_DATA",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "MISSING"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "d3e3a3e1-37a4-4185-a1bb-f5c287d42048",
+      "analyzer": "3.04",
+      "stored_status": "WAITING_DATA",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "MISSING"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "e934b143-ed52-4c49-a764-87f5f9b6fac9",
+      "analyzer": "3.04",
+      "stored_status": "WAITING_DATA",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "MISSING"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "1b101616-a4bf-4e8e-9d51-19ed75960ced",
+      "analyzer": "3.05",
+      "stored_status": "WAITING_DATA",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "MISSING"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "373e93a0-9f6d-409e-a4c1-949c73143d6d",
+      "analyzer": "3.05",
+      "stored_status": "WAITING_DATA",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "MISSING"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "5062ba52-f794-4b47-a9c1-c8dd9a5f4869",
+      "analyzer": "3.05",
+      "stored_status": "WAITING_DATA",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "MISSING"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "8b60daac-d609-4f7f-98ed-58a5c08f124d",
+      "analyzer": "3.05",
+      "stored_status": "WAITING_DATA",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "MISSING"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "b7f42dae-41fe-4297-9c3d-c9eab343fc1f",
+      "analyzer": "3.05",
+      "stored_status": "WAITING_DATA",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "MISSING"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "bb07fd9e-372a-4a8a-b93d-df414dc5b33c",
+      "analyzer": "3.05",
+      "stored_status": "WAITING_DATA",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "MISSING"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "c275174f-76cf-438f-8f54-5c509bbd650b",
+      "analyzer": "3.05",
+      "stored_status": "WAITING_DATA",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "MISSING"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "d667e965-0e01-41af-ac63-de504412e3af",
+      "analyzer": "3.05",
+      "stored_status": "WAITING_DATA",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "MISSING"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "e19c7d9a-6f2c-4633-92d0-cb455e94f137",
+      "analyzer": "3.05",
+      "stored_status": "WAITING_DATA",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "MISSING"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "0d7f1d44-1761-451c-84da-57c9f8ca8c92",
+      "analyzer": "3.06",
+      "stored_status": "WAITING_DATA",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "CAPABILITY_UNAVAILABLE",
+        "MISSING"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "10d166c6-efce-4a67-a296-5322512ce797",
+      "analyzer": "3.06",
+      "stored_status": "WAITING_DATA",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "CAPABILITY_UNAVAILABLE",
+        "LEGACY_UNDOCUMENTED",
+        "MISSING"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "4e5841dc-2783-4585-a579-6f2baf08cc53",
+      "analyzer": "3.06",
+      "stored_status": "WAITING_DATA",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "CAPABILITY_UNAVAILABLE",
+        "LEGACY_UNDOCUMENTED",
+        "MISSING"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "4f0f7dbb-6716-43d2-914b-6d90bf722fef",
+      "analyzer": "3.06",
+      "stored_status": "WAITING_DATA",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "CAPABILITY_UNAVAILABLE",
+        "MISSING"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "a4b72612-94e0-44d3-aef2-0197cc247e24",
+      "analyzer": "3.06",
+      "stored_status": "WAITING_DATA",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "CAPABILITY_UNAVAILABLE",
+        "MISSING"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "a8633500-c3e2-41e9-a79e-de42cd65bca9",
+      "analyzer": "3.06",
+      "stored_status": "WAITING_DATA",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "CAPABILITY_UNAVAILABLE",
+        "LEGACY_UNDOCUMENTED",
+        "MISSING"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "ca8ffa92-88fd-4a59-a890-3d29c6f4c327",
+      "analyzer": "3.06",
+      "stored_status": "WAITING_DATA",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "CAPABILITY_UNAVAILABLE",
+        "MISSING"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "e9a39579-7c3c-47b3-85d8-32530439b39d",
+      "analyzer": "3.06",
+      "stored_status": "WAITING_DATA",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "CAPABILITY_UNAVAILABLE",
+        "LEGACY_UNDOCUMENTED",
+        "MISSING"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "056a01f8-c1d9-4246-a6f9-01a2efd58e0b",
+      "analyzer": "4.02",
+      "stored_status": "WAITING_DATA",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "MISSING"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "4481f54d-0b9c-4562-afc7-7f50576147aa",
+      "analyzer": "4.02",
+      "stored_status": "WAITING_DATA",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "MISSING"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "47b99bef-e884-4894-9850-b980658407cb",
+      "analyzer": "4.02",
+      "stored_status": "WAITING_DATA",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "MISSING"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "61d7ba92-087b-4157-b6a4-d3f307dd4067",
+      "analyzer": "4.02",
+      "stored_status": "WAITING_DATA",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "MISSING"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "906c713a-8381-48ba-abb0-5f455a9b6ceb",
+      "analyzer": "4.02",
+      "stored_status": "WAITING_DATA",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "MISSING"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "973e73fb-d4bd-4aed-83a5-a53961655100",
+      "analyzer": "4.02",
+      "stored_status": "WAITING_DATA",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "MISSING"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "bb396c60-0840-4f0d-a372-46d1613241a3",
+      "analyzer": "4.02",
+      "stored_status": "WAITING_DATA",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "MISSING"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "f1bab680-6406-497e-bddd-76490c036398",
+      "analyzer": "4.02",
+      "stored_status": "WAITING_DATA",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "MISSING"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "11d74499-8f64-48fe-b9ea-4732537beb87",
+      "analyzer": "4.03",
+      "stored_status": "FAILED",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "LEGACY_UNDOCUMENTED"
+      ],
+      "submitted_or_terminal_preserved": true
+    },
+    {
+      "id": "467336c8-b573-48d7-8ed5-d5849506415d",
+      "analyzer": "4.03",
+      "stored_status": "QUEUED",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "LEGACY_UNDOCUMENTED"
+      ],
+      "submitted_or_terminal_preserved": true
+    },
+    {
+      "id": "58d7b14e-1581-4e1c-b54e-c8942d54b77e",
+      "analyzer": "4.03",
+      "stored_status": "SUCCEEDED",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "LEGACY_UNDOCUMENTED"
+      ],
+      "submitted_or_terminal_preserved": true
+    },
+    {
+      "id": "6431d633-fa79-436f-becf-3b9c0be650f6",
+      "analyzer": "4.03",
+      "stored_status": "WAITING_DATA",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "MISSING"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "768bc4b4-fcd9-4e1a-9b97-54383681e7f8",
+      "analyzer": "4.03",
+      "stored_status": "WAITING_DATA",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "MISSING"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "85596f50-26a6-4719-b395-144130db8117",
+      "analyzer": "4.03",
+      "stored_status": "READY",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "LEGACY_UNDOCUMENTED"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "b4eea7fc-384f-4570-9b82-b3ae8a36f787",
+      "analyzer": "4.03",
+      "stored_status": "READY",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "LEGACY_UNDOCUMENTED"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "df85b380-7178-48a5-a5d2-6a2c350aa594",
+      "analyzer": "4.03",
+      "stored_status": "WAITING_DATA",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "MISSING"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "1db7b767-ec60-4015-b030-71075905a790",
+      "analyzer": "4.04",
+      "stored_status": "READY",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "LEGACY_UNDOCUMENTED"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "5ec656a3-f486-45aa-aae2-4c421d86266e",
+      "analyzer": "4.04",
+      "stored_status": "READY",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "LEGACY_UNDOCUMENTED"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "60400a70-f255-431f-b891-8598d6f8e24b",
+      "analyzer": "4.04",
+      "stored_status": "SUCCEEDED",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "LEGACY_UNDOCUMENTED"
+      ],
+      "submitted_or_terminal_preserved": true
+    },
+    {
+      "id": "71009aa5-6d48-4cbf-9cad-9b9eaf2cfcd0",
+      "analyzer": "4.04",
+      "stored_status": "READY",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "LEGACY_UNDOCUMENTED"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "9611743d-21ef-4362-9565-4ab432379b13",
+      "analyzer": "4.04",
+      "stored_status": "FAILED",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "LEGACY_UNDOCUMENTED"
+      ],
+      "submitted_or_terminal_preserved": true
+    },
+    {
+      "id": "a2489613-f983-4fe4-a8bb-f2f6b12c2089",
+      "analyzer": "4.04",
+      "stored_status": "READY",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "LEGACY_UNDOCUMENTED"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "a40e1232-67f8-42ef-bf85-8e56532732cf",
+      "analyzer": "4.04",
+      "stored_status": "READY",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "LEGACY_UNDOCUMENTED"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "d61d3993-58ef-4bb9-9a9d-2f4051490cf1",
+      "analyzer": "4.04",
+      "stored_status": "READY",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "LEGACY_UNDOCUMENTED"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "1fea18aa-a177-4e1f-999c-5516e44e06a4",
+      "analyzer": "4.09",
+      "stored_status": "WAITING_DATA",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "MISSING"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "457aaf68-75fe-4ac2-bbdd-548794274120",
+      "analyzer": "4.09",
+      "stored_status": "READY",
+      "proposed_admissible": true,
+      "reason_codes": [],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "4c9bd293-b38c-4922-9ee1-e3833a6e6db9",
+      "analyzer": "4.09",
+      "stored_status": "READY",
+      "proposed_admissible": true,
+      "reason_codes": [],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "5f400269-8863-49eb-b761-583c9c6ff1c4",
+      "analyzer": "4.09",
+      "stored_status": "FAILED",
+      "proposed_admissible": true,
+      "reason_codes": [],
+      "submitted_or_terminal_preserved": true
+    },
+    {
+      "id": "89524cf7-c7cf-4f23-aa9e-f12c0c638ab6",
+      "analyzer": "4.09",
+      "stored_status": "WAITING_DATA",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "MISSING"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "93229480-30e4-4b9b-812c-aac66818c272",
+      "analyzer": "4.09",
+      "stored_status": "READY",
+      "proposed_admissible": true,
+      "reason_codes": [],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "a48f4252-6b81-4d4c-8753-3ade48807ff7",
+      "analyzer": "4.09",
+      "stored_status": "WAITING_DATA",
+      "proposed_admissible": false,
+      "reason_codes": [
+        "MISSING"
+      ],
+      "submitted_or_terminal_preserved": false
+    },
+    {
+      "id": "f9c4fa62-b3c4-413b-bf14-d77b3b086407",
+      "analyzer": "4.09",
+      "stored_status": "READY",
+      "proposed_admissible": true,
+      "reason_codes": [],
+      "submitted_or_terminal_preserved": false
+    }
+  ],
+  "ready_would_block": 10
+}

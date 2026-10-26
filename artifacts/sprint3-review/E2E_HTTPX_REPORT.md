@@ -1,0 +1,14 @@
+# E2E réel httpx — démo isolée
+- Statut : imported ; run 37009481166, tentative 1.
+- Preuves (type, producteur) : [["JOB_LOG", "decisive_log_windows_v1"], ["JOB_LOG", "github_actions_public_v1"], ["JOB_TIMINGS", "github_actions_public_v1"], ["OBSERVATIONS", "hybrid_decisive_lines_v1_0_1"], ["PIPELINE_HISTORY", "github_actions_public_v1"], ["WORKFLOW_DEFINITION", "git_reader_workflow_v1"]]
+- READY : 1.01, 2.02, 4.04, 4.09
+- WAITING_DATA : 1.07, 2.03, 4.02, 4.03
+- Attendus non READY : 
+- Raisons : {"1.07": ["MISSING:INCIDENT_HISTORY"], "2.03": ["MISSING:COMPONENT_MAP"], "4.02": ["MISSING:PIPELINE_STATES"], "4.03": ["MISSING:METRIC_SERIES"]}
+- Issues : ["tests:report_absent_or_ambiguous"]
+- OBSERVATION ligne 621 : "E           ResourceWarning: Async generator 'httpx._content.ByteStream.__aiter__' was garbage collected before it had been exhausted. Surround its use in 'async with aclosing(...):' to ensure that it gets cleaned up as soon as you're done using it."
+- OBSERVATION ligne 704 : "E                   pytest.PytestUnraisableExceptionWarning: Exception ignored in: <async_generator object ByteStream.__aiter__ at 0x7f53140ff640>"
+- OBSERVATION ligne 705 : "E                   Enable tracemalloc to get traceback where the object was allocated."
+- SHA-256 base démo avant : d708d6ba12f9ea72c869df057a0e0e58ef31622ba770fcc560c59653f66e7585
+- SHA-256 base démo après : d708d6ba12f9ea72c869df057a0e0e58ef31622ba770fcc560c59653f66e7585 ; identique=True.
+- Nettoyage : clone_removed ; base temporaire supprimée.

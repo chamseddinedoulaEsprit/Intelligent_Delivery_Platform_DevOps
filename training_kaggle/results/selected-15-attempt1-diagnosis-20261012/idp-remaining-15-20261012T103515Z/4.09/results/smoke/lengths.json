@@ -1,0 +1,290 @@
+[
+  {
+    "sample_id": "synthetic-4.09-0",
+    "split": "train",
+    "prompt_tokens": 272,
+    "conversation_tokens": 367
+  },
+  {
+    "sample_id": "synthetic-4.09-1",
+    "split": "train",
+    "prompt_tokens": 238,
+    "conversation_tokens": 333
+  },
+  {
+    "sample_id": "synthetic-4.09-2",
+    "split": "train",
+    "prompt_tokens": 273,
+    "conversation_tokens": 369
+  },
+  {
+    "sample_id": "synthetic-4.09-3",
+    "split": "train",
+    "prompt_tokens": 280,
+    "conversation_tokens": 376
+  },
+  {
+    "sample_id": "synthetic-4.09-4",
+    "split": "train",
+    "prompt_tokens": 270,
+    "conversation_tokens": 363
+  },
+  {
+    "sample_id": "synthetic-4.09-5",
+    "split": "train",
+    "prompt_tokens": 238,
+    "conversation_tokens": 333
+  },
+  {
+    "sample_id": "synthetic-4.09-6",
+    "split": "train",
+    "prompt_tokens": 274,
+    "conversation_tokens": 371
+  },
+  {
+    "sample_id": "synthetic-4.09-7",
+    "split": "train",
+    "prompt_tokens": 281,
+    "conversation_tokens": 378
+  },
+  {
+    "sample_id": "synthetic-4.09-8",
+    "split": "train",
+    "prompt_tokens": 274,
+    "conversation_tokens": 371
+  },
+  {
+    "sample_id": "synthetic-4.09-9",
+    "split": "train",
+    "prompt_tokens": 238,
+    "conversation_tokens": 333
+  },
+  {
+    "sample_id": "synthetic-4.09-10",
+    "split": "train",
+    "prompt_tokens": 274,
+    "conversation_tokens": 370
+  },
+  {
+    "sample_id": "synthetic-4.09-11",
+    "split": "train",
+    "prompt_tokens": 281,
+    "conversation_tokens": 376
+  },
+  {
+    "sample_id": "synthetic-4.09-12",
+    "split": "train",
+    "prompt_tokens": 275,
+    "conversation_tokens": 372
+  },
+  {
+    "sample_id": "synthetic-4.09-13",
+    "split": "train",
+    "prompt_tokens": 239,
+    "conversation_tokens": 334
+  },
+  {
+    "sample_id": "synthetic-4.09-14",
+    "split": "train",
+    "prompt_tokens": 272,
+    "conversation_tokens": 366
+  },
+  {
+    "sample_id": "synthetic-4.09-15",
+    "split": "train",
+    "prompt_tokens": 280,
+    "conversation_tokens": 375
+  },
+  {
+    "sample_id": "synthetic-4.09-16",
+    "split": "train",
+    "prompt_tokens": 271,
+    "conversation_tokens": 364
+  },
+  {
+    "sample_id": "synthetic-4.09-17",
+    "split": "train",
+    "prompt_tokens": 239,
+    "conversation_tokens": 334
+  },
+  {
+    "sample_id": "synthetic-4.09-18",
+    "split": "train",
+    "prompt_tokens": 275,
+    "conversation_tokens": 372
+  },
+  {
+    "sample_id": "synthetic-4.09-19",
+    "split": "train",
+    "prompt_tokens": 275,
+    "conversation_tokens": 366
+  },
+  {
+    "sample_id": "synthetic-4.09-20",
+    "split": "train",
+    "prompt_tokens": 273,
+    "conversation_tokens": 368
+  },
+  {
+    "sample_id": "synthetic-4.09-21",
+    "split": "train",
+    "prompt_tokens": 239,
+    "conversation_tokens": 334
+  },
+  {
+    "sample_id": "synthetic-4.09-22",
+    "split": "train",
+    "prompt_tokens": 272,
+    "conversation_tokens": 366
+  },
+  {
+    "sample_id": "synthetic-4.09-23",
+    "split": "train",
+    "prompt_tokens": 280,
+    "conversation_tokens": 375
+  },
+  {
+    "sample_id": "synthetic-4.09-24",
+    "split": "train",
+    "prompt_tokens": 275,
+    "conversation_tokens": 372
+  },
+  {
+    "sample_id": "synthetic-4.09-25",
+    "split": "train",
+    "prompt_tokens": 239,
+    "conversation_tokens": 334
+  },
+  {
+    "sample_id": "synthetic-4.09-26",
+    "split": "train",
+    "prompt_tokens": 276,
+    "conversation_tokens": 373
+  },
+  {
+    "sample_id": "synthetic-4.09-27",
+    "split": "train",
+    "prompt_tokens": 281,
+    "conversation_tokens": 378
+  },
+  {
+    "sample_id": "synthetic-4.09-28",
+    "split": "train",
+    "prompt_tokens": 272,
+    "conversation_tokens": 366
+  },
+  {
+    "sample_id": "synthetic-4.09-29",
+    "split": "train",
+    "prompt_tokens": 239,
+    "conversation_tokens": 334
+  },
+  {
+    "sample_id": "synthetic-4.09-30",
+    "split": "train",
+    "prompt_tokens": 273,
+    "conversation_tokens": 368
+  },
+  {
+    "sample_id": "synthetic-4.09-31",
+    "split": "train",
+    "prompt_tokens": 280,
+    "conversation_tokens": 375
+  },
+  {
+    "sample_id": "synthetic-4.09-32",
+    "split": "validation",
+    "prompt_tokens": 274,
+    "conversation_tokens": 370
+  },
+  {
+    "sample_id": "synthetic-4.09-33",
+    "split": "validation",
+    "prompt_tokens": 239,
+    "conversation_tokens": 334
+  },
+  {
+    "sample_id": "synthetic-4.09-34",
+    "split": "validation",
+    "prompt_tokens": 270,
+    "conversation_tokens": 362
+  },
+  {
+    "sample_id": "synthetic-4.09-35",
+    "split": "validation",
+    "prompt_tokens": 279,
+    "conversation_tokens": 374
+  },
+  {
+    "sample_id": "synthetic-4.09-36",
+    "split": "validation",
+    "prompt_tokens": 274,
+    "conversation_tokens": 370
+  },
+  {
+    "sample_id": "synthetic-4.09-37",
+    "split": "validation",
+    "prompt_tokens": 239,
+    "conversation_tokens": 334
+  },
+  {
+    "sample_id": "synthetic-4.09-38",
+    "split": "validation",
+    "prompt_tokens": 270,
+    "conversation_tokens": 362
+  },
+  {
+    "sample_id": "synthetic-4.09-39",
+    "split": "validation",
+    "prompt_tokens": 280,
+    "conversation_tokens": 376
+  },
+  {
+    "sample_id": "synthetic-4.09-40",
+    "split": "test",
+    "prompt_tokens": 273,
+    "conversation_tokens": 368
+  },
+  {
+    "sample_id": "synthetic-4.09-41",
+    "split": "test",
+    "prompt_tokens": 239,
+    "conversation_tokens": 334
+  },
+  {
+    "sample_id": "synthetic-4.09-42",
+    "split": "test",
+    "prompt_tokens": 272,
+    "conversation_tokens": 365
+  },
+  {
+    "sample_id": "synthetic-4.09-43",
+    "split": "test",
+    "prompt_tokens": 279,
+    "conversation_tokens": 373
+  },
+  {
+    "sample_id": "synthetic-4.09-44",
+    "split": "test",
+    "prompt_tokens": 274,
+    "conversation_tokens": 370
+  },
+  {
+    "sample_id": "synthetic-4.09-45",
+    "split": "test",
+    "prompt_tokens": 239,
+    "conversation_tokens": 334
+  },
+  {
+    "sample_id": "synthetic-4.09-46",
+    "split": "test",
+    "prompt_tokens": 272,
+    "conversation_tokens": 366
+  },
+  {
+    "sample_id": "synthetic-4.09-47",
+    "split": "test",
+    "prompt_tokens": 278,
+    "conversation_tokens": 372
+  }
+]

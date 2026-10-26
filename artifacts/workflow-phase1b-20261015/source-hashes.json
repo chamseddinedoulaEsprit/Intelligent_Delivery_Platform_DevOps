@@ -1,0 +1,49 @@
+{
+  "applied": false,
+  "files": {
+    "devops_portal/console/authorization.py": {
+      "before_sha256": null,
+      "proposed_sha256": "51c4d02f3efdc5127429fab611948e8d75c1c8744b677ca0b31877745a22acd0"
+    },
+    "devops_portal/console/identity.py": {
+      "before_sha256": null,
+      "proposed_sha256": "90037c6ace45a1016a986171c22fd75723cb8d7904a7e674e6c68f6f2a3315f1"
+    },
+    "devops_portal/console/management/commands/portal_worker.py": {
+      "before_sha256": "759779eb4acd11782fe999e606839197ba42f1c381c95e07115618d077fd2161",
+      "proposed_sha256": "04585ce8b6e566823b6da89d5ffe9e3b2c9970c875c7182b29d3bdc637936de2"
+    },
+    "devops_portal/console/services.py": {
+      "before_sha256": "2f5b40cba74da035a3aa3d02e4afda3f5209ea59bbeba1ec907573c4344b6098",
+      "proposed_sha256": "81d07700cf28de7cee7c7dbb28304ce62e7fd582c5b70ba34549ecfb91acb07b"
+    },
+    "devops_portal/console/test_identity.py": {
+      "before_sha256": null,
+      "proposed_sha256": "b92a07e8a7656c78c148bbe5c48c5329497952f456e9f0a10ca8a2fbc9803937"
+    },
+    "devops_portal/console/tests.py": {
+      "before_sha256": "91c198fcc32160d12111441f7a0a7257c178fb6f6a30cb275ce1dc89f382c524",
+      "proposed_sha256": "41a7bf93315ef5c00d7f27903972523d3a6b219c113f87dd6498eceba1b40a0b"
+    },
+    "devops_portal/console/views.py": {
+      "before_sha256": "752e9871620a978bdcd07738ffc6c7b075d648d6a7c01e07e2808545a4447395",
+      "proposed_sha256": "84616052bca6de0587727bf8b5a3458e16951b9cde46d1dac12f7d3fdf5cbbdc"
+    },
+    "devops_portal/README-phase1B.md": {
+      "before_sha256": null,
+      "proposed_sha256": "f1d778ddcf8eb0c4675e9a13f02a2470d23a3b21cdbf6e422e1d6df6ba2a7050"
+    },
+    "devops_portal/templates/base.html": {
+      "before_sha256": "6c3b62fa94c86387dfba1c9e80ae8b1e1a747786b9f4b61ec4e9bc06eefd4a1f",
+      "proposed_sha256": "1b1882cac321862e18c4c5e597b2f959eb85d1124749180f66bf85c18c530e62"
+    },
+    "devops_portal/templates/home.html": {
+      "before_sha256": "f62dade59771936ba81bf50fe73b039393925759eca24158eb3ae8a9551e21ec",
+      "proposed_sha256": "8e39e2094a0e0356c3a17734c3eee68f94a6a69e5492a1722ab8ce68b0e992b7"
+    },
+    "devops_portal/workflow/services/projects.py": {
+      "before_sha256": null,
+      "proposed_sha256": "027c1fabd271289feda55cdab485f065f427ce127a96cb54d1d490e44ffcd80d"
+    }
+  }
+}

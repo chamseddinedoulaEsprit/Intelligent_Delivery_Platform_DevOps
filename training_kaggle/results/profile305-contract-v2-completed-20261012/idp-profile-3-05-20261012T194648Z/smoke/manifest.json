@@ -1,0 +1,67 @@
+{
+  "profile_id": "3.05",
+  "name": "IaC Misconfiguration Detection",
+  "specialist_method": "iac_static_rules",
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "seed": 42,
+  "max_length": 2048,
+  "max_new_tokens": 512,
+  "rank": 8,
+  "alpha": 16,
+  "epochs": 2,
+  "learning_rate": 0.0001,
+  "smoke_steps": 2,
+  "quantization": "NF4 double quantization",
+  "compute_dtype": "float16",
+  "source_candidates": [
+    "IaCSecBench",
+    "verified IaC fixtures"
+  ],
+  "status": "prepared_not_submitted",
+  "expert_validated": false,
+  "training_role": "French evidence-grounded advisory response; specialist calculation remains external",
+  "allowed_decisions": [
+    "needs_data",
+    "misconfiguration",
+    "unknown",
+    "no_scoped_violation"
+  ],
+  "replacement_for": null,
+  "replacement_reason": null,
+  "tool_distillation": false,
+  "benchmark": "public_tool_source",
+  "trainer_amp_fp16": false,
+  "supervision": "published_authored_iac_fixtures_tool_interpretation",
+  "split_unit": "upstream_fixture_family",
+  "data_sha256": {
+    "train": "ce86ec5d7b6720bf46e43641eda39978d0f6f29aef7514fa0b7d66d8c83e579f",
+    "validation": "a5636dd47a2413dd28c435f719a91dbdbb6dda5ee0e4ee14f00d05c0b339cb11",
+    "test": "26dc3b5657dd0c275f752b4e0b53fab2c93987d88b239a6f7a68badde36fca76"
+  },
+  "stage": "smoke",
+  "gpu": "Tesla T4",
+  "peak_allocated_bytes": 4530637312,
+  "peak_reserved_bytes": 5760876544,
+  "gradient_checks": 2,
+  "adapter_weights_changed": true,
+  "training_metrics": {
+    "train_runtime": 4.0778,
+    "train_samples_per_second": 0.49,
+    "train_steps_per_second": 0.49,
+    "total_flos": 19740160794624.0,
+    "train_loss": 1.3014017939567566,
+    "epoch": 0.1111111111111111
+  },
+  "global_step": 2,
+  "semantic_review": "not_performed",
+  "packages": {
+    "torch": "2.11.0+cu128",
+    "transformers": "4.56.2",
+    "peft": "0.17.1",
+    "bitsandbytes": "0.47.0",
+    "datasets": "4.0.0",
+    "jsonschema": "4.26.0"
+  },
+  "adapter_reload_loss": 1.2711020708084106
+}

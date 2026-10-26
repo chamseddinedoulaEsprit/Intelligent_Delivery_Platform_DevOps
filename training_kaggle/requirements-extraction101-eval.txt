@@ -1,0 +1,9 @@
+# Environment used for exploratory stages 3-4. No installation performed.
+numpy==1.26.4
+scipy==1.16.3
+scikit-learn==1.5.2
+tokenizers==0.22.2
+jsonschema==4.23.0
+requests==2.32.3
+regex==2024.9.11
+psutil==5.9.0

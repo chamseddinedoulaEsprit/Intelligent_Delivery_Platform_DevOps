@@ -1,0 +1,13 @@
+{
+  "id": "chamsdl/idp-qwen3-qlora-machinery-test",
+  "title": "IDP Qwen3 QLoRA Machinery Test",
+  "code_file": "IDP_QLORA_KAGGLE.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": []
+}

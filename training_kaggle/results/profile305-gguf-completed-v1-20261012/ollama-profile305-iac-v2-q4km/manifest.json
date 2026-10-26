@@ -1,0 +1,23 @@
+{
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "architecture": "Qwen3ForCausalLM",
+  "llama_cpp_repo": "https://github.com/ggml-org/llama.cpp.git",
+  "llama_cpp_commit": "a9d27ac693ff0a1d3cba449c912c2b891904a4c7",
+  "conversion_dtype": "bf16",
+  "quantization": "Q4_K_M",
+  "adapter_included": true,
+  "profile_id": "3.05",
+  "adapter_sha256": {
+    "adapter_config.json": "f81168664769bcdbbaecd71f6d65bbd824e262d81dda488148ca868db8672c20",
+    "adapter_model.safetensors": "ec3d95b524772759bacede50ea91f337d8d25d3fe117cd9413bd050d84070e90"
+  },
+  "supervision": "Checkov_public_fixtures_tool_interpretation_contract_v2",
+  "status": "prototype",
+  "hf_nf4_equivalent": false,
+  "gguf_file": "idp-profile305-iac-v2-q4_k_m.gguf",
+  "gguf_bytes": 2497278816,
+  "gguf_sha256": "b185fd5dd74345417adf0b0c71de05849c08357abe67de79887b4b8d05198606",
+  "smoke_test_returncode": 0,
+  "created_utc": "2026-10-12T20:14:46Z"
+}

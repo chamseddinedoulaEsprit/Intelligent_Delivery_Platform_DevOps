@@ -1,0 +1,43 @@
+--- a/model_workflow/server.py
++++ b/model_workflow/server.py
+@@ -20,7 +20,9 @@
+ from .semantic import context,review
+ from .code_localization import OllamaCodeLocalizer, localize_code
+ 
+-class Runtime(BaseRuntime):
++from analysis_services.server_extension import AnalysisRuntimeMixin, AnalysisHandlerMixin, execute_analysis
++
++class Runtime(AnalysisRuntimeMixin, BaseRuntime):
+     def __init__(self,directory,campaign=None):
+         self.campaign=Path(campaign).resolve() if campaign else None
+         super().__init__(directory)
+@@ -62,6 +64,9 @@
+                 payload=self.store.job(key)['input'];dest=self.directory/'campaigns'/key
+                 self.store.update_job(key,state='running',progress='Starting personalized workflow')
+                 cancel=lambda:self.store.job(key)['cancel_requested']
++                if payload.get('_analysis'):
++                    execute_analysis(self,key,payload,cancel)
++                    continue
+                 def progress(stage,message,partial=None):
+                     nonlocal results
+                     if partial is not None:results=list(partial)
+@@ -112,7 +117,7 @@
+                 with self.lock:self.metrics['jobs_finished']+=1
+                 self.queue.task_done()
+ 
+-class Handler(BaseHandler):
++class Handler(AnalysisHandlerMixin, BaseHandler):
+     def do_POST(self):
+         if urlsplit(self.path).path!='/api/code-localization':
+             return super().do_POST()
+--- a/model_workflow/dashboard.html
++++ b/model_workflow/dashboard.html
+@@ -133,4 +133,8 @@
+  }catch(e){status.textContent='?chec de la requ?te : '+(e.message||String(e));}
+  finally{button.disabled=false;}
+ };
++</script>
++<script type="module">
++import {mountAnalyses} from "/analysis/assets/dashboard.js";
++mountAnalyses(document.body, api);
+ </script></html>

@@ -1,0 +1,47 @@
+{
+  "profile_id": "2.01",
+  "name": "Action Risk / Confidence Scoring",
+  "specialist_method": "action_risk_rules",
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "seed": 42,
+  "max_length": 2048,
+  "max_new_tokens": 512,
+  "rank": 8,
+  "alpha": 16,
+  "epochs": 2,
+  "learning_rate": 0.0001,
+  "smoke_steps": 2,
+  "quantization": "NF4 double quantization",
+  "compute_dtype": "float16",
+  "source_candidates": [
+    "internal action checks and policies"
+  ],
+  "status": "prepared_not_submitted",
+  "expert_validated": false,
+  "training_role": "French evidence-grounded advisory response; specialist calculation remains external",
+  "allowed_decisions": [
+    "needs_data",
+    "high",
+    "unknown",
+    "bounded"
+  ],
+  "replacement_for": null,
+  "replacement_reason": null,
+  "tool_distillation": true,
+  "supervision": "synthetic_contract_curriculum_not_domain_training",
+  "independent_real_test": false,
+  "related_templates_across_splits": true,
+  "data_sha256": {
+    "train": "ef1625c7bcab5d82a1d6f984e6a02d659c8b15bff0cae68b728bada9bf11eecd",
+    "validation": "6b7e2f0947c9cee622177392041ecd153dd82cad5d473526d80494b8d05c9e8a",
+    "test": "b1d50ec5b21b8c924fdb08d7e7541dcd0c7062ad4d5b7773e33edb1178523c99"
+  },
+  "rows": {
+    "train": 32,
+    "validation": 8,
+    "test": 8
+  },
+  "training_executed": false,
+  "notebook_sha256": "e3fedf3500d34f32c30f5b4532be127fa4019d40a2dd3cbabd3ea1866baff828"
+}

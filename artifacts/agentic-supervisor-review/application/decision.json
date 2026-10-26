@@ -1,0 +1,15 @@
+{
+  "decision": "VALIDABLE",
+  "scope": "local prototype, phase 2 only",
+  "tests": 261,
+  "passed": 260,
+  "skipped": 1,
+  "duration_seconds": 319.875,
+  "migration": "supervisor.0001_initial",
+  "integrity": "ok",
+  "historical_artifacts_unchanged": 86,
+  "historical_analyses_unchanged": 95,
+  "blocked_analyses_preserved": 10,
+  "phase3_started": false,
+  "final_user_validation_pending": true
+}

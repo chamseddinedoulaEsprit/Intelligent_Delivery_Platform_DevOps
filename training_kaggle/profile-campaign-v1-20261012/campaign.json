@@ -1,0 +1,973 @@
+{
+  "created_at": "2026-10-12T09:24:04.206059+00:00",
+  "profiles": [
+    {
+      "profile_id": "1.01",
+      "name": "Automatic Failure Classification",
+      "specialist_method": "evidence_rules",
+      "model": "Qwen/Qwen3-4B-Instruct-2507",
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "seed": 42,
+      "max_length": 2048,
+      "max_new_tokens": 512,
+      "rank": 8,
+      "alpha": 16,
+      "epochs": 2,
+      "learning_rate": 0.0001,
+      "smoke_steps": 2,
+      "quantization": "NF4 double quantization",
+      "compute_dtype": "float16",
+      "source_candidates": [
+        "LRTS",
+        "CI-Repair-Bench"
+      ],
+      "status": "awaiting_admitted_corpus",
+      "expert_validated": false,
+      "training_role": "French evidence-grounded advisory response; specialist calculation remains external",
+      "allowed_decisions": [
+        "needs_data",
+        "configuration",
+        "dependency",
+        "infrastructure",
+        "tests",
+        "code",
+        "unknown"
+      ]
+    },
+    {
+      "profile_id": "1.02",
+      "name": "Pipeline Failure Prediction",
+      "specialist_method": "supervised_logistic",
+      "model": "Qwen/Qwen3-4B-Instruct-2507",
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "seed": 42,
+      "max_length": 2048,
+      "max_new_tokens": 512,
+      "rank": 8,
+      "alpha": 16,
+      "epochs": 2,
+      "learning_rate": 0.0001,
+      "smoke_steps": 2,
+      "quantization": "NF4 double quantization",
+      "compute_dtype": "float16",
+      "source_candidates": [
+        "LRTS",
+        "CI-Datasets"
+      ],
+      "status": "awaiting_admitted_corpus",
+      "expert_validated": false,
+      "training_role": "French evidence-grounded advisory response; specialist calculation remains external",
+      "allowed_decisions": [
+        "needs_data",
+        "scored"
+      ]
+    },
+    {
+      "profile_id": "1.03",
+      "name": "MTTR Prediction",
+      "specialist_method": "kaplan_meier",
+      "model": "Qwen/Qwen3-4B-Instruct-2507",
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "seed": 42,
+      "max_length": 2048,
+      "max_new_tokens": 512,
+      "rank": 8,
+      "alpha": 16,
+      "epochs": 2,
+      "learning_rate": 0.0001,
+      "smoke_steps": 2,
+      "quantization": "NF4 double quantization",
+      "compute_dtype": "float16",
+      "source_candidates": [
+        "internal incident timestamps and censored outcomes"
+      ],
+      "status": "awaiting_admitted_corpus",
+      "expert_validated": false,
+      "training_role": "French evidence-grounded advisory response; specialist calculation remains external",
+      "allowed_decisions": [
+        "needs_data",
+        "estimated",
+        "unresolved_tail"
+      ]
+    },
+    {
+      "profile_id": "1.04",
+      "name": "Flaky Test Detection",
+      "specialist_method": "matched_attempts",
+      "model": "Qwen/Qwen3-4B-Instruct-2507",
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "seed": 42,
+      "max_length": 2048,
+      "max_new_tokens": 512,
+      "rank": 8,
+      "alpha": 16,
+      "epochs": 2,
+      "learning_rate": 0.0001,
+      "smoke_steps": 2,
+      "quantization": "NF4 double quantization",
+      "compute_dtype": "float16",
+      "source_candidates": [
+        "FlakeFlagger",
+        "IDoFT"
+      ],
+      "status": "awaiting_admitted_corpus",
+      "expert_validated": false,
+      "training_role": "French evidence-grounded advisory response; specialist calculation remains external",
+      "allowed_decisions": [
+        "needs_data",
+        "suspected_flaky",
+        "insufficient_controls",
+        "no_mixed_outcomes"
+      ]
+    },
+    {
+      "profile_id": "1.07",
+      "name": "Similar Incident Retrieval",
+      "specialist_method": "temporal_tfidf",
+      "model": "Qwen/Qwen3-4B-Instruct-2507",
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "seed": 42,
+      "max_length": 2048,
+      "max_new_tokens": 512,
+      "rank": 8,
+      "alpha": 16,
+      "epochs": 2,
+      "learning_rate": 0.0001,
+      "smoke_steps": 2,
+      "quantization": "NF4 double quantization",
+      "compute_dtype": "float16",
+      "source_candidates": [
+        "postmortems.app",
+        "internal incidents"
+      ],
+      "status": "awaiting_admitted_corpus",
+      "expert_validated": false,
+      "training_role": "French evidence-grounded advisory response; specialist calculation remains external",
+      "allowed_decisions": [
+        "needs_data",
+        "retrieved"
+      ]
+    },
+    {
+      "profile_id": "1.08",
+      "name": "Recommended Fix Generation",
+      "specialist_method": "runbook_retrieval",
+      "model": "Qwen/Qwen3-4B-Instruct-2507",
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "seed": 42,
+      "max_length": 2048,
+      "max_new_tokens": 512,
+      "rank": 8,
+      "alpha": 16,
+      "epochs": 2,
+      "learning_rate": 0.0001,
+      "smoke_steps": 2,
+      "quantization": "NF4 double quantization",
+      "compute_dtype": "float16",
+      "source_candidates": [
+        "approved internal runbooks"
+      ],
+      "status": "awaiting_admitted_corpus",
+      "expert_validated": false,
+      "training_role": "French evidence-grounded advisory response; specialist calculation remains external",
+      "allowed_decisions": [
+        "needs_data",
+        "recommendations"
+      ]
+    },
+    {
+      "profile_id": "1.09",
+      "name": "Culprit Commit Detection",
+      "specialist_method": "candidate_ranking",
+      "model": "Qwen/Qwen3-4B-Instruct-2507",
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "seed": 42,
+      "max_length": 2048,
+      "max_new_tokens": 512,
+      "rank": 8,
+      "alpha": 16,
+      "epochs": 2,
+      "learning_rate": 0.0001,
+      "smoke_steps": 2,
+      "quantization": "NF4 double quantization",
+      "compute_dtype": "float16",
+      "source_candidates": [
+        "Defects4J",
+        "BugsInPy",
+        "verified introducing commits"
+      ],
+      "status": "awaiting_admitted_corpus",
+      "expert_validated": false,
+      "training_role": "French evidence-grounded advisory response; specialist calculation remains external",
+      "allowed_decisions": [
+        "needs_data",
+        "candidates"
+      ]
+    },
+    {
+      "profile_id": "2.01",
+      "name": "Action Risk / Confidence Scoring",
+      "specialist_method": "action_risk_rules",
+      "model": "Qwen/Qwen3-4B-Instruct-2507",
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "seed": 42,
+      "max_length": 2048,
+      "max_new_tokens": 512,
+      "rank": 8,
+      "alpha": 16,
+      "epochs": 2,
+      "learning_rate": 0.0001,
+      "smoke_steps": 2,
+      "quantization": "NF4 double quantization",
+      "compute_dtype": "float16",
+      "source_candidates": [
+        "internal action checks and policies"
+      ],
+      "status": "awaiting_admitted_corpus",
+      "expert_validated": false,
+      "training_role": "French evidence-grounded advisory response; specialist calculation remains external",
+      "allowed_decisions": [
+        "needs_data",
+        "high",
+        "unknown",
+        "bounded"
+      ]
+    },
+    {
+      "profile_id": "2.02",
+      "name": "AI Root-Cause Explanation",
+      "specialist_method": "evidence_dossier",
+      "model": "Qwen/Qwen3-4B-Instruct-2507",
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "seed": 42,
+      "max_length": 2048,
+      "max_new_tokens": 512,
+      "rank": 8,
+      "alpha": 16,
+      "epochs": 2,
+      "learning_rate": 0.0001,
+      "smoke_steps": 2,
+      "quantization": "NF4 double quantization",
+      "compute_dtype": "float16",
+      "source_candidates": [
+        "RCAEval",
+        "reviewed incident evidence"
+      ],
+      "status": "awaiting_admitted_corpus",
+      "expert_validated": false,
+      "training_role": "French evidence-grounded advisory response; specialist calculation remains external",
+      "allowed_decisions": [
+        "needs_data",
+        "evidence_dossier"
+      ]
+    },
+    {
+      "profile_id": "2.03",
+      "name": "Automated Fault Localization",
+      "specialist_method": "evidence_localization",
+      "model": "Qwen/Qwen3-4B-Instruct-2507",
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "seed": 42,
+      "max_length": 2048,
+      "max_new_tokens": 512,
+      "rank": 8,
+      "alpha": 16,
+      "epochs": 2,
+      "learning_rate": 0.0001,
+      "smoke_steps": 2,
+      "quantization": "NF4 double quantization",
+      "compute_dtype": "float16",
+      "source_candidates": [
+        "reviewed component/configuration evidence; RCAEval only for service task"
+      ],
+      "status": "awaiting_admitted_corpus",
+      "expert_validated": false,
+      "training_role": "French evidence-grounded advisory response; specialist calculation remains external",
+      "allowed_decisions": [
+        "needs_data",
+        "localized",
+        "unknown"
+      ]
+    },
+    {
+      "profile_id": "2.04",
+      "name": "Human Approval Threshold",
+      "specialist_method": "approval_policy",
+      "model": "Qwen/Qwen3-4B-Instruct-2507",
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "seed": 42,
+      "max_length": 2048,
+      "max_new_tokens": 512,
+      "rank": 8,
+      "alpha": 16,
+      "epochs": 2,
+      "learning_rate": 0.0001,
+      "smoke_steps": 2,
+      "quantization": "NF4 double quantization",
+      "compute_dtype": "float16",
+      "source_candidates": [
+        "internal approval-policy test cases"
+      ],
+      "status": "awaiting_admitted_corpus",
+      "expert_validated": false,
+      "training_role": "French evidence-grounded advisory response; specialist calculation remains external",
+      "allowed_decisions": [
+        "needs_data",
+        "denied",
+        "approval_required",
+        "approved_for_review",
+        "eligible_for_review"
+      ]
+    },
+    {
+      "profile_id": "2.06",
+      "name": "Rollback Success Prediction",
+      "specialist_method": "supervised_logistic",
+      "model": "Qwen/Qwen3-4B-Instruct-2507",
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "seed": 42,
+      "max_length": 2048,
+      "max_new_tokens": 512,
+      "rank": 8,
+      "alpha": 16,
+      "epochs": 2,
+      "learning_rate": 0.0001,
+      "smoke_steps": 2,
+      "quantization": "NF4 double quantization",
+      "compute_dtype": "float16",
+      "source_candidates": [
+        "internal rollback outcomes"
+      ],
+      "status": "awaiting_admitted_corpus",
+      "expert_validated": false,
+      "training_role": "French evidence-grounded advisory response; specialist calculation remains external",
+      "allowed_decisions": [
+        "needs_data",
+        "scored"
+      ]
+    },
+    {
+      "profile_id": "2.07",
+      "name": "Dry-Run Action Simulation",
+      "specialist_method": "isolated_state_simulation",
+      "model": "Qwen/Qwen3-4B-Instruct-2507",
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "seed": 42,
+      "max_length": 2048,
+      "max_new_tokens": 512,
+      "rank": 8,
+      "alpha": 16,
+      "epochs": 2,
+      "learning_rate": 0.0001,
+      "smoke_steps": 2,
+      "quantization": "NF4 double quantization",
+      "compute_dtype": "float16",
+      "source_candidates": [
+        "recorded isolated-state simulations"
+      ],
+      "status": "awaiting_admitted_corpus",
+      "expert_validated": false,
+      "training_role": "French evidence-grounded advisory response; specialist calculation remains external",
+      "allowed_decisions": [
+        "needs_data",
+        "simulation_passed",
+        "simulation_failed"
+      ]
+    },
+    {
+      "profile_id": "2.08",
+      "name": "AI Remediation Ranking",
+      "specialist_method": "admissible_ranking",
+      "model": "Qwen/Qwen3-4B-Instruct-2507",
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "seed": 42,
+      "max_length": 2048,
+      "max_new_tokens": 512,
+      "rank": 8,
+      "alpha": 16,
+      "epochs": 2,
+      "learning_rate": 0.0001,
+      "smoke_steps": 2,
+      "quantization": "NF4 double quantization",
+      "compute_dtype": "float16",
+      "source_candidates": [
+        "internal admissible actions and outcomes"
+      ],
+      "status": "awaiting_admitted_corpus",
+      "expert_validated": false,
+      "training_role": "French evidence-grounded advisory response; specialist calculation remains external",
+      "allowed_decisions": [
+        "needs_data",
+        "ranked",
+        "no_admissible_action"
+      ]
+    },
+    {
+      "profile_id": "2.09",
+      "name": "Policy-Based Automation Guardrails",
+      "specialist_method": "policy_guard",
+      "model": "Qwen/Qwen3-4B-Instruct-2507",
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "seed": 42,
+      "max_length": 2048,
+      "max_new_tokens": 512,
+      "rank": 8,
+      "alpha": 16,
+      "epochs": 2,
+      "learning_rate": 0.0001,
+      "smoke_steps": 2,
+      "quantization": "NF4 double quantization",
+      "compute_dtype": "float16",
+      "source_candidates": [
+        "versioned policy test cases"
+      ],
+      "status": "awaiting_admitted_corpus",
+      "expert_validated": false,
+      "training_role": "French evidence-grounded advisory response; specialist calculation remains external",
+      "allowed_decisions": [
+        "needs_data",
+        "denied",
+        "approval_required",
+        "approved_for_review",
+        "eligible_for_review"
+      ]
+    },
+    {
+      "profile_id": "2.11",
+      "name": "Human Override Learning",
+      "specialist_method": "feedback_learning",
+      "model": "Qwen/Qwen3-4B-Instruct-2507",
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "seed": 42,
+      "max_length": 2048,
+      "max_new_tokens": 512,
+      "rank": 8,
+      "alpha": 16,
+      "epochs": 2,
+      "learning_rate": 0.0001,
+      "smoke_steps": 2,
+      "quantization": "NF4 double quantization",
+      "compute_dtype": "float16",
+      "source_candidates": [
+        "internal overrides and verified outcomes"
+      ],
+      "status": "awaiting_admitted_corpus",
+      "expert_validated": false,
+      "training_role": "French evidence-grounded advisory response; specialist calculation remains external",
+      "allowed_decisions": [
+        "needs_data",
+        "preferences_learned"
+      ]
+    },
+    {
+      "profile_id": "2.14",
+      "name": "Action Audit Trail",
+      "specialist_method": "append_only_audit",
+      "model": "Qwen/Qwen3-4B-Instruct-2507",
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "seed": 42,
+      "max_length": 2048,
+      "max_new_tokens": 512,
+      "rank": 8,
+      "alpha": 16,
+      "epochs": 2,
+      "learning_rate": 0.0001,
+      "smoke_steps": 2,
+      "quantization": "NF4 double quantization",
+      "compute_dtype": "float16",
+      "source_candidates": [
+        "recorded append-only audit checks"
+      ],
+      "status": "awaiting_admitted_corpus",
+      "expert_validated": false,
+      "training_role": "French evidence-grounded advisory response; specialist calculation remains external",
+      "allowed_decisions": [
+        "needs_data",
+        "audited"
+      ]
+    },
+    {
+      "profile_id": "3.01",
+      "name": "Pre-Flight Deployment Risk Scoring",
+      "specialist_method": "supervised_logistic",
+      "model": "Qwen/Qwen3-4B-Instruct-2507",
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "seed": 42,
+      "max_length": 2048,
+      "max_new_tokens": 512,
+      "rank": 8,
+      "alpha": 16,
+      "epochs": 2,
+      "learning_rate": 0.0001,
+      "smoke_steps": 2,
+      "quantization": "NF4 double quantization",
+      "compute_dtype": "float16",
+      "source_candidates": [
+        "internal deployments and later incidents"
+      ],
+      "status": "awaiting_admitted_corpus",
+      "expert_validated": false,
+      "training_role": "French evidence-grounded advisory response; specialist calculation remains external",
+      "allowed_decisions": [
+        "needs_data",
+        "scored"
+      ]
+    },
+    {
+      "profile_id": "3.02",
+      "name": "Module-Level Defect Prediction",
+      "specialist_method": "supervised_logistic",
+      "model": "Qwen/Qwen3-4B-Instruct-2507",
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "seed": 42,
+      "max_length": 2048,
+      "max_new_tokens": 512,
+      "rank": 8,
+      "alpha": 16,
+      "epochs": 2,
+      "learning_rate": 0.0001,
+      "smoke_steps": 2,
+      "quantization": "NF4 double quantization",
+      "compute_dtype": "float16",
+      "source_candidates": [
+        "ApacheJIT",
+        "verified module-change labels"
+      ],
+      "status": "awaiting_admitted_corpus",
+      "expert_validated": false,
+      "training_role": "French evidence-grounded advisory response; specialist calculation remains external",
+      "allowed_decisions": [
+        "needs_data",
+        "scored"
+      ]
+    },
+    {
+      "profile_id": "3.03",
+      "name": "Dependency Vulnerability Gating",
+      "specialist_method": "scanner_policy",
+      "model": "Qwen/Qwen3-4B-Instruct-2507",
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "seed": 42,
+      "max_length": 2048,
+      "max_new_tokens": 512,
+      "rank": 8,
+      "alpha": 16,
+      "epochs": 2,
+      "learning_rate": 0.0001,
+      "smoke_steps": 2,
+      "quantization": "NF4 double quantization",
+      "compute_dtype": "float16",
+      "source_candidates": [
+        "OSV",
+        "NVD",
+        "dated SBOM/scanner reports"
+      ],
+      "status": "awaiting_admitted_corpus",
+      "expert_validated": false,
+      "training_role": "French evidence-grounded advisory response; specialist calculation remains external",
+      "allowed_decisions": [
+        "needs_data",
+        "blocked",
+        "unknown",
+        "no_policy_violation"
+      ]
+    },
+    {
+      "profile_id": "3.04",
+      "name": "Configuration Drift Detection",
+      "specialist_method": "structural_diff",
+      "model": "Qwen/Qwen3-4B-Instruct-2507",
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "seed": 42,
+      "max_length": 2048,
+      "max_new_tokens": 512,
+      "rank": 8,
+      "alpha": 16,
+      "epochs": 2,
+      "learning_rate": 0.0001,
+      "smoke_steps": 2,
+      "quantization": "NF4 double quantization",
+      "compute_dtype": "float16",
+      "source_candidates": [
+        "versioned expected/observed configuration pairs"
+      ],
+      "status": "awaiting_admitted_corpus",
+      "expert_validated": false,
+      "training_role": "French evidence-grounded advisory response; specialist calculation remains external",
+      "allowed_decisions": [
+        "needs_data",
+        "differences"
+      ]
+    },
+    {
+      "profile_id": "3.05",
+      "name": "IaC Misconfiguration Detection",
+      "specialist_method": "iac_static_rules",
+      "model": "Qwen/Qwen3-4B-Instruct-2507",
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "seed": 42,
+      "max_length": 2048,
+      "max_new_tokens": 512,
+      "rank": 8,
+      "alpha": 16,
+      "epochs": 2,
+      "learning_rate": 0.0001,
+      "smoke_steps": 2,
+      "quantization": "NF4 double quantization",
+      "compute_dtype": "float16",
+      "source_candidates": [
+        "IaCSecBench",
+        "verified IaC fixtures"
+      ],
+      "status": "awaiting_admitted_corpus",
+      "expert_validated": false,
+      "training_role": "French evidence-grounded advisory response; specialist calculation remains external",
+      "allowed_decisions": [
+        "needs_data",
+        "misconfiguration",
+        "unknown",
+        "no_scoped_violation"
+      ]
+    },
+    {
+      "profile_id": "3.06",
+      "name": "Test Coverage Gap Detection",
+      "specialist_method": "versioned_coverage_diff",
+      "model": "Qwen/Qwen3-4B-Instruct-2507",
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "seed": 42,
+      "max_length": 2048,
+      "max_new_tokens": 512,
+      "rank": 8,
+      "alpha": 16,
+      "epochs": 2,
+      "learning_rate": 0.0001,
+      "smoke_steps": 2,
+      "quantization": "NF4 double quantization",
+      "compute_dtype": "float16",
+      "source_candidates": [
+        "Defects4J coverage",
+        "same-revision changed/covered executable lines"
+      ],
+      "status": "awaiting_admitted_corpus",
+      "expert_validated": false,
+      "training_role": "French evidence-grounded advisory response; specialist calculation remains external",
+      "allowed_decisions": [
+        "needs_data",
+        "unknown",
+        "coverage_gaps",
+        "covered"
+      ]
+    },
+    {
+      "profile_id": "3.12",
+      "name": "Rollback Readiness Score",
+      "specialist_method": "three_state_readiness",
+      "model": "Qwen/Qwen3-4B-Instruct-2507",
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "seed": 42,
+      "max_length": 2048,
+      "max_new_tokens": 512,
+      "rank": 8,
+      "alpha": 16,
+      "epochs": 2,
+      "learning_rate": 0.0001,
+      "smoke_steps": 2,
+      "quantization": "NF4 double quantization",
+      "compute_dtype": "float16",
+      "source_candidates": [
+        "internal rollback-readiness evidence"
+      ],
+      "status": "awaiting_admitted_corpus",
+      "expert_validated": false,
+      "training_role": "French evidence-grounded advisory response; specialist calculation remains external",
+      "allowed_decisions": [
+        "needs_data",
+        "not_ready",
+        "unknown",
+        "ready_for_human_review"
+      ]
+    },
+    {
+      "profile_id": "4.01",
+      "name": "Delivery Timeline Forecasting",
+      "specialist_method": "empirical_dag_forecast",
+      "model": "Qwen/Qwen3-4B-Instruct-2507",
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "seed": 42,
+      "max_length": 2048,
+      "max_new_tokens": 512,
+      "rank": 8,
+      "alpha": 16,
+      "epochs": 2,
+      "learning_rate": 0.0001,
+      "smoke_steps": 2,
+      "quantization": "NF4 double quantization",
+      "compute_dtype": "float16",
+      "source_candidates": [
+        "LRTS",
+        "CI-Datasets",
+        "internal DAG durations"
+      ],
+      "status": "awaiting_admitted_corpus",
+      "expert_validated": false,
+      "training_role": "French evidence-grounded advisory response; specialist calculation remains external",
+      "allowed_decisions": [
+        "needs_data",
+        "forecast"
+      ]
+    },
+    {
+      "profile_id": "4.02",
+      "name": "Cross-Pipeline Dependency Risk Propagation",
+      "specialist_method": "typed_dependency_graph",
+      "model": "Qwen/Qwen3-4B-Instruct-2507",
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "seed": 42,
+      "max_length": 2048,
+      "max_new_tokens": 512,
+      "rank": 8,
+      "alpha": 16,
+      "epochs": 2,
+      "learning_rate": 0.0001,
+      "smoke_steps": 2,
+      "quantization": "NF4 double quantization",
+      "compute_dtype": "float16",
+      "source_candidates": [
+        "actual versioned pipeline dependency graphs"
+      ],
+      "status": "awaiting_admitted_corpus",
+      "expert_validated": false,
+      "training_role": "French evidence-grounded advisory response; specialist calculation remains external",
+      "allowed_decisions": [
+        "needs_data",
+        "propagated"
+      ]
+    },
+    {
+      "profile_id": "4.03",
+      "name": "Early-Warning Anomaly Detection",
+      "specialist_method": "robust_temporal_threshold",
+      "model": "Qwen/Qwen3-4B-Instruct-2507",
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "seed": 42,
+      "max_length": 2048,
+      "max_new_tokens": 512,
+      "rank": 8,
+      "alpha": 16,
+      "epochs": 2,
+      "learning_rate": 0.0001,
+      "smoke_steps": 2,
+      "quantization": "NF4 double quantization",
+      "compute_dtype": "float16",
+      "source_candidates": [
+        "NAB",
+        "internal CI metric histories"
+      ],
+      "status": "awaiting_admitted_corpus",
+      "expert_validated": false,
+      "training_role": "French evidence-grounded advisory response; specialist calculation remains external",
+      "allowed_decisions": [
+        "needs_data",
+        "anomaly_signal",
+        "within_baseline",
+        "transient_deviation",
+        "duplicate_episode"
+      ]
+    },
+    {
+      "profile_id": "4.04",
+      "name": "Large-Scale CI/CD Behavior Analysis",
+      "specialist_method": "cohort_analytics",
+      "model": "Qwen/Qwen3-4B-Instruct-2507",
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "seed": 42,
+      "max_length": 2048,
+      "max_new_tokens": 512,
+      "rank": 8,
+      "alpha": 16,
+      "epochs": 2,
+      "learning_rate": 0.0001,
+      "smoke_steps": 2,
+      "quantization": "NF4 double quantization",
+      "compute_dtype": "float16",
+      "source_candidates": [
+        "LRTS",
+        "CI-Datasets"
+      ],
+      "status": "awaiting_admitted_corpus",
+      "expert_validated": false,
+      "training_role": "French evidence-grounded advisory response; specialist calculation remains external",
+      "allowed_decisions": [
+        "needs_data",
+        "descriptive"
+      ]
+    },
+    {
+      "profile_id": "4.05",
+      "name": "SLA Breach Prediction",
+      "specialist_method": "forecast_tail",
+      "model": "Qwen/Qwen3-4B-Instruct-2507",
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "seed": 42,
+      "max_length": 2048,
+      "max_new_tokens": 512,
+      "rank": 8,
+      "alpha": 16,
+      "epochs": 2,
+      "learning_rate": 0.0001,
+      "smoke_steps": 2,
+      "quantization": "NF4 double quantization",
+      "compute_dtype": "float16",
+      "source_candidates": [
+        "internal DAG durations and SLA deadlines"
+      ],
+      "status": "awaiting_admitted_corpus",
+      "expert_validated": false,
+      "training_role": "French evidence-grounded advisory response; specialist calculation remains external",
+      "allowed_decisions": [
+        "needs_data",
+        "sla_estimate"
+      ]
+    },
+    {
+      "profile_id": "4.09",
+      "name": "Critical Path Detection",
+      "specialist_method": "dag_longest_path",
+      "model": "Qwen/Qwen3-4B-Instruct-2507",
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "seed": 42,
+      "max_length": 2048,
+      "max_new_tokens": 512,
+      "rank": 8,
+      "alpha": 16,
+      "epochs": 2,
+      "learning_rate": 0.0001,
+      "smoke_steps": 2,
+      "quantization": "NF4 double quantization",
+      "compute_dtype": "float16",
+      "source_candidates": [
+        "actual DAGs and measured job durations"
+      ],
+      "status": "awaiting_admitted_corpus",
+      "expert_validated": false,
+      "training_role": "French evidence-grounded advisory response; specialist calculation remains external",
+      "allowed_decisions": [
+        "needs_data",
+        "critical_path"
+      ]
+    },
+    {
+      "profile_id": "4.10",
+      "name": "Incident Impact Mapping",
+      "specialist_method": "graph_impact_ownership",
+      "model": "Qwen/Qwen3-4B-Instruct-2507",
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "seed": 42,
+      "max_length": 2048,
+      "max_new_tokens": 512,
+      "rank": 8,
+      "alpha": 16,
+      "epochs": 2,
+      "learning_rate": 0.0001,
+      "smoke_steps": 2,
+      "quantization": "NF4 double quantization",
+      "compute_dtype": "float16",
+      "source_candidates": [
+        "internal service/dependency/ownership graphs"
+      ],
+      "status": "awaiting_admitted_corpus",
+      "expert_validated": false,
+      "training_role": "French evidence-grounded advisory response; specialist calculation remains external",
+      "allowed_decisions": [
+        "needs_data",
+        "impact_mapped"
+      ]
+    }
+  ],
+  "profile_count": 31,
+  "training_executed": false,
+  "inventory": {
+    "tool-distillation-v1": {
+      "manifest_sha256": "b1e0e4e53ec20d054f0b498d794a881f50843d03ee7ef391dad1ed2fede637f3",
+      "manifest": {
+        "counts": {
+          "train": 384,
+          "validation": 64,
+          "test": 64
+        },
+        "ideas": [
+          "1.01",
+          "1.02",
+          "1.03",
+          "1.04",
+          "2.01",
+          "2.02",
+          "2.03",
+          "2.08",
+          "3.01",
+          "3.02",
+          "3.03",
+          "3.04",
+          "4.01",
+          "4.02",
+          "4.03",
+          "4.04"
+        ],
+        "synthetic": true,
+        "expert_validated": false,
+        "independent_real_test": false,
+        "limitations": [
+          "Shared fixture templates across partitions; parameter variants are not independent incidents.",
+          "Teaches specialist-output interpretation, not numerical prediction or independent diagnosis.",
+          "Public GHALogs pending annotations are excluded."
+        ],
+        "generator_sha256": "9aa37afe786af8dd7b893d1abbf82c2627cf6208990621fb24afcabbd4c0a097"
+      }
+    },
+    "rcaeval-re2ss-v1": {
+      "manifest_sha256": "e1d987259c3c1ff80b748898c4c1684bf7bdeedcacd31ad0f8ff21611e4b0758",
+      "manifest": {
+        "dataset": "RCAEval-RE2-SS",
+        "revision": "afeacb11bcc94dadfd1c8f483ee4377b2b8b614e",
+        "case_count": 90,
+        "rows": {
+          "train": 120,
+          "validation": 30,
+          "test": 30
+        },
+        "families": {
+          "train": 20,
+          "validation": 5,
+          "test": 5
+        },
+        "split": "disjoint service/fault families; repetitions and task views grouped",
+        "expert_validated": false,
+        "independent_system_test": false,
+        "limitations": [
+          "Single laboratory benchmark system, injected faults.",
+          "Only service localization and cautious cause-candidate output; not all 16 ideas.",
+          "Reference citation tests provenance transport, not causal evidence selection.",
+          "No claims of independently human-annotated explanations."
+        ],
+        "license_source": "https://huggingface.co/datasets/phamquiluan/RCAEval",
+        "generator_sha256": "2fb4b9687001c0bb6e417139851d324d453924fae8b6137ba0a695d47970922d"
+      }
+    },
+    "localization-reviewed-v1": {
+      "split_line_counts": {
+        "train": 0,
+        "validation": 0
+      }
+    },
+    "localization-reviewed-v2": {
+      "split_line_counts": {
+        "train": 0,
+        "validation": 0
+      }
+    }
+  },
+  "inventory_scope": "named historical manifests and empty reviewed exports only; not exhaustive admission scan",
+  "notebook_packaging": "one private notebook per admitted profile; no dataset placeholders submitted",
+  "expert_validated": false
+}

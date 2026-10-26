@@ -1,0 +1,86 @@
+{
+  "windows_memory_bytes": {
+    "total": 16312909824,
+    "available": 556969984,
+    "percent": 96.6,
+    "used": 15755939840,
+    "free": 556969984
+  },
+  "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU, 4096 MiB, 1297 MiB, 592.27",
+  "models": {
+    "llama": {
+      "weights_bytes_observed": 4920753328,
+      "estimated_float16_KV_bytes_ctx8192": 1073741824,
+      "runtime_overhead_estimate_GiB": [
+        0.5,
+        1.5
+      ],
+      "estimated_total_GiB": [
+        6.082808658480644,
+        7.082808658480644
+      ],
+      "preflight_loaded_model_observed": {
+        "models": [
+          {
+            "name": "llama3.1:8b",
+            "model": "llama3.1:8b",
+            "size": 6154417601,
+            "digest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+            "details": {
+              "parent_model": "",
+              "format": "gguf",
+              "family": "llama",
+              "families": [
+                "llama"
+              ],
+              "parameter_size": "8.0B",
+              "quantization_level": "Q4_K_M"
+            },
+            "expires_at": "2026-10-13T11:26:21.817534272+01:00",
+            "size_vram": 2233068421,
+            "context_length": 8192,
+            "runner": "llamacpp"
+          }
+        ]
+      },
+      "preflight_wall_seconds": 1.6719204000546597
+    },
+    "qwen": {
+      "weights_bytes_observed": 2497279183,
+      "estimated_float16_KV_bytes_ctx8192": 1207959552,
+      "runtime_overhead_estimate_GiB": [
+        0.5,
+        1.5
+      ],
+      "estimated_total_GiB": [
+        3.9507724782451987,
+        4.950772478245199
+      ],
+      "preflight_loaded_model_observed": {
+        "models": [
+          {
+            "name": "idp-qwen3-code-localization-base:q4_k_m",
+            "model": "idp-qwen3-code-localization-base:q4_k_m",
+            "size": 3817383794,
+            "digest": "7d7065e8df3f81ac345cdaf143c700447882b2a14af79ce4aca1014ba640d112",
+            "details": {
+              "parent_model": "",
+              "format": "gguf",
+              "family": "qwen3",
+              "families": [
+                "qwen3"
+              ],
+              "parameter_size": "4.0B",
+              "quantization_level": "Q4_K_M"
+            },
+            "expires_at": "2026-10-13T11:26:31.039545299+01:00",
+            "size_vram": 2289618124,
+            "context_length": 8192,
+            "runner": "llamacpp"
+          }
+        ]
+      },
+      "preflight_wall_seconds": 9.100878999975976
+    }
+  }
+}

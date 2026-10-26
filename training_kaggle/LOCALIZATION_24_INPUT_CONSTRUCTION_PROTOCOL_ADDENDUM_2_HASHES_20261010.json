@@ -1,0 +1,10 @@
+{
+  "schema": "localization-24-input-construction-addendum-2-hashes-v1",
+  "date": "2026-10-10",
+  "sha256": {
+    "construction_protocol": "c77178c3d38a36c11fee0d4250d2068c36db2d8bc27fd50eb7d474efbbc285ac",
+    "construction_addendum_2": "523917d044b23eda0353014e7f5fa0e9b9c43945ca5051dbeaab172f765f50d6",
+    "budget_length_audit": "09d8f04d8956b3af60dedd9ef49b19cc1ed3595c05566e46396e921073b6d363",
+    "reproduction_queue": "349e8d9d1758b6c27a3ca1bd25baa5dfeb0a0c1eb6d469ba53eaa4dc19bd1a78"
+  }
+}

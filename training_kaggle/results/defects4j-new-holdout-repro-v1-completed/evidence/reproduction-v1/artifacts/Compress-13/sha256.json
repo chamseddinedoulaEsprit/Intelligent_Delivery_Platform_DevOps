@@ -1,0 +1,13 @@
+{
+  "test.json": "64a64d9d4e6603e27c9e7c23b0452a2e6ea82019322f4a5e9c9d49ea1d06f4f3",
+  "compile.stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "test.stdout.txt": "e4c04cd70c0de152ce2110cfb3718f8e012a762ee0e913d2acc1a25fe1f405b5",
+  "test.stderr.txt": "cdb8c5245c063a34668cdbaf812d0bedcc14491ce03336a5e3afbffdebe0261f",
+  "checkout.stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "compile.stderr.txt": "c93682ce5d62f8fda98e6c3f9b27da261ae37efef35691c2857a7099498dfb90",
+  "checkout.json": "87b31410fd54a7a73c1bea2489ce5648529e261ceab941ac9c44837d37953db2",
+  "checkout.stderr.txt": "016078f64923d1620087778280936681b7ec9c9b1ae9eee468dca59a51c1b359",
+  "candidates.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "compile.json": "3dbe51eae2d1153c8acc58b22407879dc376d9d4e56b47a5d9a5aa999248989e",
+  "stack_trace.txt": "bc2a1b39deb06c97efc31d514094b231f4a6c8f85dae69239c0500a715d3a43e"
+}

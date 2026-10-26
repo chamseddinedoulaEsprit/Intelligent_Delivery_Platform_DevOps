@@ -1,0 +1,8 @@
+{
+  "profile_id": "4.03",
+  "returncode": 0,
+  "status": "completed",
+  "supervision": "real_metric_observations_tool_interpretation_not_human_anomaly_labels",
+  "expert_validated": false,
+  "activated": false
+}

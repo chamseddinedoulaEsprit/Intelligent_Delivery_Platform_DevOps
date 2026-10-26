@@ -1,0 +1,985 @@
+--- /dev/null
++++ b/devops_portal/delivery/evidence_contracts.py
+@@ -0,0 +1,284 @@
++"""Versioned evidence contracts. Pure validation: no network, Git, model or execution.
++
++The envelope is reserved metadata inside Artifact.payload, covered by its existing
++SHA256. It never goes to an analyzer. All times need an explicit UTC offset.
++"""
++from dataclasses import dataclass
++import math
++import re
++from delivery_agents.validation import instant, canonical
++
++VERSION = 1
++MAX_BYTES = 196608
++MAX_ROWS = 1000
++CONTROL_KEYS = ('test_id', 'commit_id', 'environment_id', 'artifact_id', 'seed', 'order_id')
++
++
++@dataclass(frozen=True)
++class Contract:
++    required: dict
++    optional: tuple = ()
++
++
++# Names already stored by delivery.registry remain canonical; no migration of choices.
++CONTRACTS = {
++    'JOB_LOG': Contract({'log': str, 'job_context': dict}),
++    'GIT_DIFF': Contract({'base': str, 'head': str, 'diff': str}),
++    'GIT_DIFF_STATS': Contract({'additions': int, 'deletions': int, 'previous_runs': int,
++        'previous_failures': int, 'history': list, 'decision_at': str},
++        ('num_parents','is_merge','message_length','trigger_hour','trigger_weekday')),
++    'TEST_EXECUTIONS': Contract({'test_attempts': list, 'decision_at': str}, ('synthetic',)),
++    'COVERAGE_REPORT': Contract({'commit_sha': str, 'format': str, 'files': list}),
++    'JOB_TIMINGS': Contract({'duration_statistics': dict, 'metadata': dict}),
++    'PIPELINE_HISTORY': Contract({'runs': list, 'period_start': str, 'period_end': str, 'decision_at': str}),
++    'PIPELINE_STATES': Contract({'pipeline_graph': dict, 'decision_at': str}),
++    'OBSERVATIONS': Contract({'observations': list, 'decision_at': str}, ('hypotheses',)),
++    'DEPENDENCY_MANIFEST': Contract({'manifest_type': str, 'manifest_text': str}, ('packages','roots','dependencies')),
++    'EXPECTED_CONFIG': Contract({'expected_config': dict, 'reference_version': str}, ('approved_changes',)),
++    'OBSERVED_CONFIG': Contract({'current_config': dict}),
++    'METRIC_SERIES': Contract({'context': str, 'history': list, 'observed_value': (int,float), 'decision_at': str}, ('minimum_delta','metadata')),
++    'IAC_RESOURCES': Contract({'iac_resources': list, 'decision_at': str}),
++    'ACTION_PROPOSAL': Contract({'action': dict, 'checks': dict, 'decision_at': str}, ('candidates',)),
++    'ACTION_POLICY': Contract({'policy': dict, 'decision_at': str}),
++    'INCIDENT_HISTORY': Contract({'documents': list, 'decision_at': str}),
++    'COMPONENT_MAP': Contract({'components': list, 'decision_at': str}),
++    'PIPELINE_MANIFEST': Contract({'version': int, 'jobs': list}),
++    'WORKFLOW_DEFINITION': Contract({'workflow_yaml': str}),
++}
++# Designed contracts only: not enabled for storage/import or dispatch in this phase.
++RESERVED = {
++    'GIT_COMMIT_METADATA': Contract({'commit_sha': str, 'parents': list, 'committed_at': str, 'message': str}),
++    'SBOM': Contract({'format': str, 'packages': list, 'dependencies': list}),
++    'PIPELINE_DEPENDENCIES': Contract({'nodes': list, 'edges': list, 'decision_at': str}),
++    'IAC_SOURCE': Contract({'commit_sha': str, 'relative_path': str, 'format': str, 'content': str}),
++    'REMEDIATION_CANDIDATES': Contract({'candidates': list, 'decision_at': str}),
++}
++ALIASES = {'INCIDENT_OBSERVATIONS': 'OBSERVATIONS', 'IAC_NORMALIZED_RESOURCES': 'IAC_RESOURCES'}
++
++MESSAGES = {
++    'MISSING': 'Preuve absente.', 'INVALID': 'Format ou contenu de preuve invalide.',
++    'SCHEMA_UNSUPPORTED': 'Schéma ou version incompatible ; preuve conservée pour consultation.',
++    'LEGACY_UNDOCUMENTED': 'Preuve legacy sans provenance suffisante pour cette analyse ; fournir un rapport versionné.',
++    'HASH_MISMATCH': 'Intégrité de la preuve refusée.', 'SIZE_LIMIT': 'Preuve au-delà de 192 Kio ou de la limite de lignes.',
++    'WRONG_REPOSITORY': 'Preuve associée à un autre dépôt.', 'WRONG_COMMIT': 'Preuve associée à un autre commit.',
++    'WRONG_PIPELINE': 'Preuve associée à un autre pipeline.', 'WRONG_JOB': 'Preuve associée à un autre job.',
++    'WRONG_ATTEMPT': 'Preuve associée à une autre tentative.',
++    'TEMPORAL_INVALID': 'Dates incohérentes ou données non disponibles à la décision.',
++    'EXPIRED': 'Preuve expirée pour la décision demandée.',
++    'PROVENANCE_INSUFFICIENT': 'Provenance insuffisante ou assertion non corroborée.',
++    'ORIGIN_MISMATCH': 'Origine incompatible ; aucune requalification automatique autorisée.',
++    'RERUNS_NOT_COMPARABLE': 'Fournir au moins trois tentatives distinctes et comparables du même commit.',
++    'DEPENDENCIES_UNRESOLVED': 'Versions exactes non résolues ; fournir un manifeste verrouillé admissible.',
++    'STATES_MISSING': 'États horodatés ou dépendances de pipeline manquants.',
++    'CAPABILITY_UNAVAILABLE': 'Connecteur sécurisé de couverture vers 8005 non activé ; aucun chemin local transmis.',
++    'EVENT_NOT_RELEVANT': 'Analyse non pertinente pour cet événement.',
++    'PREDICTION_CLOSED': 'Prédiction pré-exécution fermée : le pipeline a déjà démarré.',
++}
++
++
++class ContractError(ValueError):
++    def __init__(self, code, field=''):
++        self.code, self.field = code, field
++        super().__init__(code)
++
++
++def require(condition, code='INVALID', field=''):
++    if not condition:
++        raise ContractError(code, field)
++
++
++def reason(code, kind='', artifact_id=None, field=''):
++    # Never echo submitted values, statements, paths or exception strings.
++    return {'code': code, 'artifact_type': kind, 'artifact_id': artifact_id,
++            'field': field, 'message': MESSAGES[code] + (' Type : ' + kind if kind else '')}
++
++
++def timestamp(value):
++    try:
++        return instant(value)
++    except (TypeError, ValueError, OverflowError):
++        raise ContractError('TEMPORAL_INVALID') from None
++
++
++def finite(value, minimum=0):
++    return type(value) in (int,float) and math.isfinite(value) and value >= minimum
++
++
++def rows(value, maximum=MAX_ROWS, *, empty=False):
++    require(isinstance(value,list) and len(value)<=maximum and (empty or value), 'INVALID')
++    require(all(isinstance(r,dict) for r in value))
++    return value
++
++
++def available(records, decision, *, strict=False):
++    for row in records:
++        t=timestamp(row.get('available_at'))
++        require(t < decision if strict else t <= decision, 'TEMPORAL_INVALID')
++        if 'observed_at' in row:
++            require(timestamp(row['observed_at']) <= t, 'TEMPORAL_INVALID')
++
++
++def validate_data(kind, payload, commit_sha):
++    catalogue = {**CONTRACTS, **RESERVED}
++    require(kind in catalogue, 'SCHEMA_UNSUPPORTED')
++    require(isinstance(payload,dict))
++    try:
++        size = len(canonical(payload).encode())
++    except (TypeError, ValueError, RecursionError):
++        raise ContractError('INVALID') from None
++    require(size <= MAX_BYTES, 'SIZE_LIMIT')
++    for key, types in catalogue[kind].required.items():
++        val=payload.get(key)
++        require(isinstance(val,types) and not (isinstance(val,bool) and types != bool), field=key)
++        if types == str: require(bool(val.strip()), field=key)
++        if isinstance(val,list): require(len(val)<=MAX_ROWS, 'SIZE_LIMIT',key)
++    p=payload
++    decision=timestamp(p['decision_at']) if 'decision_at' in p else None
++    if kind=='JOB_LOG':
++        require(p['job_context'].get('commit_sha')==commit_sha,'WRONG_COMMIT')
++        require(type(p['job_context'].get('attempt')) is int and p['job_context']['attempt']>=1,'WRONG_ATTEMPT')
++    elif kind=='GIT_DIFF':
++        require(p['head']==commit_sha,'WRONG_COMMIT')
++        require(re.fullmatch(r'[0-9a-f]{40}|[0-9a-f]{64}',p['base']) is not None)
++    elif kind=='GIT_DIFF_STATS':
++        for name in ('additions','deletions','previous_runs','previous_failures'):
++            require(type(p[name]) is int and p[name]>=0,field=name)
++        history=rows(p['history'],100,empty=True)
++        available(history,decision,strict=True)
++        require(len({r.get('id') for r in history})==len(history) and all(r.get('id') for r in history))
++        require(all(r.get('status') in ('SUCCEEDED','FAILED','COMPLETED_WITH_ERRORS','CANCELLED') for r in history))
++        require(p['previous_runs']==len(history) and p['previous_failures']==sum(r['status'] in ('FAILED','COMPLETED_WITH_ERRORS') for r in history))
++        for r in history: require(timestamp(r.get('finished_at'))<=timestamp(r['available_at']),'TEMPORAL_INVALID')
++    elif kind=='TEST_EXECUTIONS':
++        rr=rows(p['test_attempts'],100)
++        require(len(rr)>=3,'RERUNS_NOT_COMPARABLE')
++        require(all(all(k in r and r[k] is not None and str(r[k]) for k in CONTROL_KEYS) for r in rr),'RERUNS_NOT_COMPARABLE')
++        require(all(r['commit_id']==commit_sha for r in rr),'WRONG_COMMIT')
++        require(len({tuple(str(r[k]) for k in CONTROL_KEYS) for r in rr})==1,'RERUNS_NOT_COMPARABLE')
++        require(all(type(r.get('attempt')) is int and r['attempt']>=1 and r.get('execution_id') for r in rr),'RERUNS_NOT_COMPARABLE')
++        require(len({r['execution_id'] for r in rr})==len(rr) and len({r['attempt'] for r in rr})==len(rr),'RERUNS_NOT_COMPARABLE')
++        require(all(r.get('outcome') in ('pass','fail') for r in rr),'RERUNS_NOT_COMPARABLE')
++        available(rr,decision)
++    elif kind=='COVERAGE_REPORT':
++        require(p['commit_sha']==commit_sha,'WRONG_COMMIT')
++        require(p['format'] in ('coverage.py','cobertura','jacoco','lcov'))
++        paths=set()
++        for f in rows(p['files']):
++            path=f.get('path','')
++            require(isinstance(path,str) and path and not path.startswith(('/','\\')) and ':' not in path and '..' not in path.replace('\\','/').split('/'))
++            require(path not in paths);paths.add(path)
++            executable=f.get('executable_lines');covered=f.get('covered_lines')
++            require(isinstance(executable,list) and isinstance(covered,list) and len(executable)<=10000 and len(covered)<=10000)
++            require(all(type(v) is int and v>=1 for v in executable+covered))
++            require(len(set(executable))==len(executable) and len(set(covered))==len(covered) and set(covered)<=set(executable))
++    elif kind=='JOB_TIMINGS':
++        require(p['metadata'].get('commit_sha')==commit_sha,'WRONG_COMMIT')
++        require(0<len(p['duration_statistics'])<=100)
++        for stat in p['duration_statistics'].values():
++            require(isinstance(stat,dict) and finite(stat.get('duration_s')))
++            require(type(stat.get('samples')) is int and stat['samples']>=1)
++            for key in ('min_s','max_s','stddev_s'):
++                if key in stat: require(finite(stat[key]))
++            require(stat.get('min_s',stat['duration_s'])<=stat['duration_s']<=stat.get('max_s',stat['duration_s']))
++            if stat['samples']<3: require(p['metadata'].get('low_confidence') is True)
++    elif kind=='PIPELINE_HISTORY':
++        start,end=timestamp(p['period_start']),timestamp(p['period_end'])
++        require(start<end<=decision,'TEMPORAL_INVALID')
++        rr=rows(p['runs'],100);available(rr,decision)
++        require(len({r.get('id') for r in rr})==len(rr) and all(r.get('id') for r in rr))
++        for r in rr:
++            t=timestamp(r.get('finished_at'))
++            require(start<=t<end and t<=timestamp(r['available_at']),'TEMPORAL_INVALID')
++            require(r.get('status') in ('success','failed','cancelled') and finite(r.get('duration_min')) and bool(r.get('pipeline_type')))
++    elif kind=='PIPELINE_STATES':
++        g=p['pipeline_graph'];nodes=g.get('nodes')
++        require(isinstance(nodes,dict) and 0<len(nodes)<=100,'STATES_MISSING')
++        ids=set(nodes)
++        require(all(isinstance(r,dict) and r.get('state') in ('success','failed','running','queued','cancelled','blocked') for r in nodes.values()),'STATES_MISSING')
++        available(nodes.values(),decision)
++        edges=rows(g.get('edges'),500,empty=True)
++        require(all(e.get('from') in ids and e.get('to') in ids and e.get('from')!=e.get('to') and e.get('kind') in ('hard','soft','artifact','trigger') for e in edges),'STATES_MISSING')
++        require(g.get('source') in ids,'STATES_MISSING')
++        remaining=set(ids)
++        while remaining:
++            roots={n for n in remaining if not any(e['to']==n and e['from'] in remaining for e in edges)}
++            require(bool(roots),'STATES_MISSING');remaining-=roots
++    elif kind in ('OBSERVATIONS','INCIDENT_HISTORY','COMPONENT_MAP','IAC_RESOURCES'):
++        key={'OBSERVATIONS':'observations','INCIDENT_HISTORY':'documents','COMPONENT_MAP':'components','IAC_RESOURCES':'iac_resources'}[kind]
++        rr=rows(p[key]);available(rr,decision)
++        if kind=='OBSERVATIONS': require(all(isinstance(r.get('statement'),str) and r['statement'] and r.get('id') for r in rr))
++        if kind=='IAC_RESOURCES': require(all(r.get('id') and r.get('type') for r in rr))
++    elif kind=='METRIC_SERIES':
++        rr=rows(p['history'],100);require(len(rr)>=3)
++        require(finite(p['observed_value']))
++        available(rr,decision,strict=True)
++        require(all(r.get('context')==p['context'] and finite(r.get('value')) for r in rr))
++    elif kind=='DEPENDENCY_MANIFEST':
++        # Existing parser is pure. No OSV call, package install or model invocation.
++        from pipeline_prototypes.dependencies import parse_manifest
++        try: graph=parse_manifest(p['manifest_type'],p['manifest_text'])
++        except (ValueError,TypeError,KeyError,AttributeError): raise ContractError('DEPENDENCIES_UNRESOLVED') from None
++        require(bool(graph.get('packages')) and len(graph['packages'])<=200,'DEPENDENCIES_UNRESOLVED')
++        require(not any(x!='requirements_without_lock_has_no_transitive_graph' for x in graph.get('missing',[])),'DEPENDENCIES_UNRESOLVED')
++        require(all(r.get('version') and not re.search(r'[<>=*~^\s]',r['version']) for r in graph['packages']),'DEPENDENCIES_UNRESOLVED')
++    elif kind=='ACTION_PROPOSAL':
++        require(all(type(p['action'].get(k)) is bool for k in ('destructive','reversible')))
++        if 'candidates' in p: rows(p['candidates'],100)
++    elif kind=='PIPELINE_MANIFEST':
++        from workflow.services.pipeline_manifest import validate_manifest
++        validate_manifest({k:v for k,v in p.items() if k!='_evidence'})
++    elif kind=='GIT_COMMIT_METADATA':
++        require(p['commit_sha']==commit_sha,'WRONG_COMMIT')
++        timestamp(p['committed_at'])
++        require(len(p['parents'])<=32 and len(set(p['parents']))==len(p['parents']))
++        require(all(isinstance(v,str) and v!=commit_sha and re.fullmatch(r'[0-9a-f]{40}|[0-9a-f]{64}',v) for v in p['parents']))
++    elif kind=='SBOM':
++        require(p['format'] in ('CycloneDX','SPDX'))
++        packages=rows(p['packages'],200);ids={r.get('id') for r in packages}
++        require(None not in ids and len(ids)==len(packages))
++        require(all(all(isinstance(r.get(k),str) and r[k] for k in ('name','version','ecosystem')) for r in packages),'DEPENDENCIES_UNRESOLVED')
++        require(all(not re.search(r'[<>=*~^\s]',r['version']) for r in packages),'DEPENDENCIES_UNRESOLVED')
++        for edge in rows(p['dependencies'],1000,empty=True):
++            require(edge.get('from') in ids and edge.get('to') in ids)
++    elif kind=='PIPELINE_DEPENDENCIES':
++        nodes=rows(p['nodes'],100);available(nodes,decision)
++        ids={n.get('id') for n in nodes};require(None not in ids and len(ids)==len(nodes))
++        edges=rows(p['edges'],500,empty=True)
++        require(all(e.get('from') in ids and e.get('to') in ids and e.get('kind') in ('hard','soft','artifact','trigger') for e in edges))
++    elif kind=='IAC_SOURCE':
++        require(p['commit_sha']==commit_sha,'WRONG_COMMIT')
++        path=p['relative_path']
++        require(not path.startswith(('/','\\')) and ':' not in path and '..' not in path.replace('\\','/').split('/'))
++        require(p['format'] in ('hcl','yaml','json','dockerfile'))
++    elif kind=='REMEDIATION_CANDIDATES':
++        rr=rows(p['candidates'],100);available(rr,decision)
++        require(all(r.get('id') and isinstance(r.get('evidence_ids'),list) and r['evidence_ids'] for r in rr))
++
++
++def validate_envelope(kind, payload, *, run, job, origin, producer, observed_at, stored_at, now):
++    m=payload.get('_evidence')
++    require(isinstance(m,dict),'LEGACY_UNDOCUMENTED')
++    require(m.get('schema_id')=='idp.evidence.'+kind and type(m.get('schema_version')) is int and m['schema_version']==VERSION,'SCHEMA_UNSUPPORTED')
++    ctx=m.get('context');require(isinstance(ctx,dict),'PROVENANCE_INSUFFICIENT')
++    for field,expected,code in [('repository_id',str(run.repository_id),'WRONG_REPOSITORY'),('commit_sha',run.commit.sha,'WRONG_COMMIT'),('pipeline_id',str(run.pk),'WRONG_PIPELINE'),('job_id',str(job.pk) if job else None,'WRONG_JOB'),('attempt',job.attempt if job else None,'WRONG_ATTEMPT')]:
++        require(field in ctx and ctx[field]==expected,code)
++    require(m.get('original_origin')==origin,'ORIGIN_MISMATCH')
++    require(m.get('origin_kind') in ('OBSERVED','MEASURED','CALCULATED','MODEL_OUTPUT','SYNTHETIC'),'ORIGIN_MISMATCH')
++    require(type(m.get('synthetic')) is bool,'ORIGIN_MISMATCH')
++    if origin=='SYNTHETIC_TEST': require(m['synthetic'] and m['origin_kind']=='SYNTHETIC','ORIGIN_MISMATCH')
++    if origin=='MEASURED_SIMULATION':
++        calculated={'GIT_DIFF_STATS','JOB_TIMINGS','PIPELINE_HISTORY','METRIC_SERIES','WORKFLOW_DEFINITION','PIPELINE_MANIFEST'}
++        require(m['synthetic'] and run.mode=='LOCAL_DEMO' and run.repository.kind=='SIMULATION','ORIGIN_MISMATCH')
++        require(m['origin_kind']==('CALCULATED' if kind in calculated else 'MEASURED'),'ORIGIN_MISMATCH')
++    if origin=='USER_IMPORT': require(not m['synthetic'] and m['origin_kind']!='SYNTHETIC','ORIGIN_MISMATCH')
++    if 'synthetic' in payload: require(payload['synthetic']==m['synthetic'],'ORIGIN_MISMATCH')
++    if m['origin_kind']=='MODEL_OUTPUT': raise ContractError('PROVENANCE_INSUFFICIENT')
++    source=m.get('source');require(isinstance(source,dict),'PROVENANCE_INSUFFICIENT')
++    require(source.get('producer')==producer and isinstance(source.get('reference'),str) and 0<len(source['reference'])<=240,'PROVENANCE_INSUFFICIENT')
++    require(source.get('attestation')==('local_record' if origin=='MEASURED_SIMULATION' else 'user_claim'),'PROVENANCE_INSUFFICIENT')
++    observed,available_at,collected=(timestamp(m.get(k)) for k in ('observed_at','available_at','collected_at'))
++    require(observed==observed_at and observed<=available_at<=collected<=stored_at<=now,'TEMPORAL_INVALID')
++    if 'decision_at' in payload: require(timestamp(payload['decision_at'])<=collected,'TEMPORAL_INVALID')
++    if 'expires_at' in m: require(timestamp(m['expires_at'])>=now,'EXPIRED')
++    validate_data(kind,payload,run.commit.sha)
++    return m
+--- a/devops_portal/delivery/services/dispatch.py
++++ b/devops_portal/delivery/services/dispatch.py
+@@ -24,65 +24,89 @@
+ }
+ 
+ 
+-def prepare(event, spec):
+-    evidence, inputs, missing = [], {}, []
++def assess(event, spec):
++    """Deterministic read-only report; never probe backend or execute an analyzer."""
++    from .provenance import inspect_artifact
++    from delivery.evidence_contracts import reason
++    evidence, inputs, reasons, reports = [], {}, [], []
++    if spec.event != event.kind:
++        reasons.append(reason('EVENT_NOT_RELEVANT'))
++        return inputs, evidence, reasons, reports
+     for kind in spec.artifacts:
+         candidates = Artifact.objects.filter(pipeline=event.pipeline, kind=kind).order_by('-created_at', '-pk')
+         if kind == 'ACTION_PROPOSAL' and event.kind == 'intervention_proposed':
+             proposal = InterventionProposal.objects.filter(pipeline=event.pipeline,
+                 pk=event.event_key.removeprefix('proposal:')).first()
+             candidates = candidates.filter(pk=proposal.action_artifact_id) if proposal else candidates.none()
+-        if kind in ('JOB_LOG', 'OBSERVATIONS') and event.job_id:
+-            # Prefer the matching job; explicit unscoped reports remain user imports, not measurements.
+-            if candidates.filter(job=event.job).exists():
+-                candidates = candidates.filter(job=event.job)
+-            else:
+-                candidates = candidates.filter(job__isnull=True)
+-        elif kind == 'JOB_LOG':
+-            candidates = candidates.filter(job=event.job) if event.job_id else candidates.filter(job__isnull=True)
+-        item = candidates.first()
++        if kind in ('JOB_LOG', 'OBSERVATIONS', 'TEST_EXECUTIONS', 'COVERAGE_REPORT') and event.job_id:
++            # No unscoped fallback and no older-valid fallback after an invalid newer report.
++            matching = candidates.filter(job=event.job)
++            item = matching.first() or candidates.first()
++        else:
++            item = candidates.first()
+         if item is None:
+-            missing.append('Fournir ' + kind + ' pour ce commit et cette exécution.')
++            reasons.append(reason('MISSING', kind))
+             if spec.identifier == '4.03' and kind == 'METRIC_SERIES':
+-                missing.append('La collecte automatique exige trois exécutions antérieures de même dépôt, mode, manifest, statut et parcours de jobs. Une exécution interrompue n’est pas comparée à un parcours complet.')
+-            if spec.identifier == '4.09' and kind == 'JOB_TIMINGS':
+-                missing.append('Des jobs non exécutés n’ont pas de durée mesurée. Le chemin critique complet reste indisponible ; aucune durée n’est remplacée par zéro.')
++                reasons[-1]['message'] += ' Fournir trois exécutions antérieures comparables.'
+             continue
+-        if hashlib.sha256(encoded(item.payload)).hexdigest() != item.sha256:
+-            missing.append('Intégrité de la preuve refusée : ' + kind)
++        report = inspect_artifact(item, event.pipeline, expected_job=event.job, analyzer=spec.identifier)
++        reports.append(report)
++        if not report['admissible']:
++            reasons.extend(report['reasons'])
+             continue
++        # Historical observations used for incident investigation must already
++        # exist at that event; import time does not grant temporal admissibility.
++        if spec.identifier in ('1.04', '1.07', '2.02', '2.03', '3.05', '4.02'):
++            from delivery.evidence_contracts import timestamp
++            from datetime import timedelta
++            if item.observed_at > event.created_at or ('decision_at' in item.payload and
++                    timestamp(item.payload['decision_at']) > event.created_at):
++                reasons.append(reason('TEMPORAL_INVALID',kind,str(item.pk)))
++                continue
+         evidence.append(str(item.pk))
+-        inputs.update({k: v for k, v in item.payload.items() if k in spec.fields})
++        inputs.update({k:v for k,v in item.payload.items() if k in spec.fields})
+         if kind == 'JOB_LOG' and spec.identifier == '1.07':
+-            inputs['query_text'] = item.payload.get('log', '')[:8000]
++            inputs['query_text'] = item.payload['log'][:8000]
+             inputs['decision_at'] = event.created_at.isoformat()
+         if kind == 'JOB_LOG' and spec.identifier == '2.03':
+-            inputs['logs'] = [{'id': str(item.pk), 'text': item.payload.get('log', ''),
+-                              'available_at': item.observed_at.isoformat()}]
++            inputs['logs'] = [{'id':str(item.pk), 'text':item.payload['log'],
++                              'available_at':item.observed_at.isoformat()}]
+             inputs['decision_at'] = event.created_at.isoformat()
+     if spec.identifier == '3.06':
+-        missing.append('Connecteur sécurisé de couverture vers 8005 non activé ; aucun chemin local transmis.')
+-    else:
++        reasons.append(reason('CAPABILITY_UNAVAILABLE'))
++    elif not reasons:
+         for field in REQUIRED[spec.identifier]:
+             if field not in inputs or inputs[field] is None:
+-                missing.append('Champ requis absent : ' + field)
+-        # A field name alone is not evidence. Validate its basic shape before backend submission.
+-        list_fields = {'test_attempts', 'documents', 'observations', 'logs', 'components', 'candidates', 'iac_resources', 'history', 'runs'}
+-        object_fields = {'action', 'checks', 'policy', 'expected_config', 'current_config', 'pipeline_graph', 'duration_statistics'}
+-        text_fields = {'log', 'query_text', 'manifest_type', 'manifest_text', 'reference_version', 'workflow_yaml', 'context'}
+-        for name in REQUIRED[spec.identifier]:
+-            if name not in inputs:
++                reasons.append(reason('INVALID', field=field))
++    if spec.identifier == '1.02' and event.pipeline.started_at and not any(r['code']=='PREDICTION_CLOSED' for r in reasons):
++        reasons.append(reason('PREDICTION_CLOSED'))
++    return inputs, evidence, reasons, reports
++
++
++def prepare(event, spec):
++    # Backward-compatible service signature and human-readable missing list.
++    inputs, evidence, reasons, reports = assess(event, spec)
++    return inputs, evidence, [r['message'] for r in reasons]
++
++
++def capabilities(user, run_id):
++    """Future Agent Registry interface: permissions first; no calls or mutations."""
++    run = owned_pipeline(user, run_id)
++    answer = []
++    for event in run.events.exclude(kind='evidence_added').order_by('created_at', 'pk'):
++        for spec in SPECS.values():
++            if spec.event != event.kind:
+                 continue
+-            value = inputs[name]
+-            if ((name in list_fields and (not isinstance(value, list) or not value)) or
+-                (name in object_fields and not isinstance(value, dict)) or
+-                (name in text_fields and (not isinstance(value, str) or not value.strip()))):
+-                missing.append('Champ vide ou format invalide : ' + name)
+-        if spec.identifier == '1.04' and isinstance(inputs.get('test_attempts'), list) and len(inputs['test_attempts']) < 3:
+-            missing.append('Fournir au moins trois reruns ; leur comparabilité sera vérifiée par l’analyseur.')
+-    if spec.identifier == '1.02' and event.pipeline.started_at:
+-        missing.append('Prédiction pré-exécution fermée : le pipeline a déjà démarré.')
+-    return inputs, evidence, missing
++            _, evidence, reasons, reports = assess(event, spec)
++            existing = AnalysisRun.objects.filter(event=event, analyzer=spec.identifier).first()
++            answer.append({'event_id':str(event.pk), 'analyzer':spec.identifier,
++                'admissible':not reasons, 'reasons':reasons, 'evidence_ids':evidence,
++                'evidence_reports':reports, 'engine_configured':spec.engine,
++                'engine_availability':'unverified_without_authorized_backend_request',
++                'analysis_status':existing.status if existing else None,
++                'engine_observed':existing.engine_observed if existing else None,
++                'limitations':[spec.limit], 'authorizes_execution':False})
++    return answer
+ 
+ 
+ def refresh_plan(user, run_id):
+@@ -94,7 +118,9 @@
+             row, _ = AnalysisRun.objects.get_or_create(event=event, analyzer=spec.identifier)
+             if row.backend_run_id or row.status not in ('WAITING_DATA', 'READY'):
+                 continue  # Frozen inputs for submitted analyses, never silently recomputed.
+-            inputs, evidence, missing = prepare(event, spec)
++            inputs, evidence, reasons, reports = assess(event, spec)
++            missing = [r['message'] for r in reasons]
++            inputs['_evidence_report'] = {'contract_version':1, 'reasons':reasons, 'artifacts':reports}
+             row.input_snapshot, row.evidence_ids, row.missing = inputs, evidence, missing
+             row.status = 'WAITING_DATA' if missing else 'READY'
+             row.save()
+@@ -118,7 +144,7 @@
+             return AnalysisRun.objects.get(pk=row.pk)
+         batch = BackendRun.objects.create(owner=owner_for_user(user), stage='incident', mode='demo' if
+             row.event.pipeline.mode == 'LOCAL_DEMO' else 'real', intent='Analyse des preuves du pipeline',
+-            inputs={row.analyzer: row.input_snapshot}, state='authorization_pending')
++            inputs={row.analyzer: {k:v for k,v in row.input_snapshot.items() if k != '_evidence_report'}}, state='authorization_pending')
+         batch.plan = {'analyzers': [row.analyzer], 'source': 'rules', 'authorizes_execution': False,
+             'access_context': bind_run(batch, user, session)}
+         batch.state = 'queued'
+--- a/devops_portal/delivery/services/evidence.py
++++ b/devops_portal/delivery/services/evidence.py
+@@ -13,12 +13,33 @@
+ 
+ 
+ def put(run, kind, payload, *, producer, origin, observed_at, job=None):
++    from .provenance import envelope
++    from delivery.evidence_contracts import validate_envelope, ContractError
+     payload_check(payload)
+-    digest = hashlib.sha256(encoded(payload)).hexdigest()
+-    key = hashlib.sha256(encoded([str(run.pk), str(job.pk) if job else None, kind, digest, producer, origin])).hexdigest()
++    now = timezone.now()
++    if timezone.is_naive(observed_at) or observed_at > now:
++        raise ValidationError('invalid_observation_timestamp')
++    # Stable semantic identity is calculated before adding the collector timestamp.
++    # Never rewrite a previous row or change its original provenance.
++    identity = hashlib.sha256(encoded(payload)).hexdigest()
++    key = hashlib.sha256(encoded(['evidence-v1', str(run.pk), str(job.pk) if job else None,
++        kind, identity, producer, origin, observed_at.isoformat()])).hexdigest()
+     old = Artifact.objects.filter(dedup_key=key).first()
+     if old:
+         return old
++    if '_evidence' not in payload and origin == 'MEASURED_SIMULATION':
++        payload = envelope(run, kind, payload, origin=origin, producer=producer,
++            observed_at=observed_at, job=job, collected_at=now)
++    if '_evidence' in payload:
++        try:
++            validate_envelope(kind, payload, run=run, job=job, origin=origin, producer=producer,
++                observed_at=observed_at, stored_at=now, now=now)
++        except ContractError as exc:
++            # Unknown schemas remain importable for consultation, never admissible.
++            if exc.code != 'SCHEMA_UNSUPPORTED':
++                raise ValidationError(exc.code) from None
++    payload_check(payload)
++    digest = hashlib.sha256(encoded(payload)).hexdigest()
+     return Artifact.objects.create(pipeline=run, job=job, kind=kind, payload=payload, sha256=digest,
+         dedup_key=key, producer=producer, origin=origin, observed_at=observed_at)
+ 
+@@ -30,7 +51,7 @@
+ 
+ def collect_commit(user, run_id):
+     run = owned_pipeline(user, run_id)
+-    now = timezone.now()
++    now = run.created_at
+     origin = 'MEASURED_SIMULATION' if run.mode == 'LOCAL_DEMO' else 'USER_IMPORT'
+     put(run, 'PIPELINE_MANIFEST', run.manifest_snapshot, producer='pipeline_manifest', origin=origin, observed_at=now)
+     emit(run, 'commit_created', 'commit_created')
+@@ -60,7 +81,10 @@
+         'num_parents': len(run.commit.parent_shas), 'is_merge': int(len(run.commit.parent_shas) > 1),
+         'message_length': len(run.commit.message), 'trigger_hour': run.created_at.hour,
+         'trigger_weekday': run.created_at.weekday(), 'previous_runs': len(prior),
+-        'previous_failures': sum(x.status in ('FAILED', 'COMPLETED_WITH_ERRORS') for x in prior)}
++        'previous_failures': sum(x.status in ('FAILED', 'COMPLETED_WITH_ERRORS') for x in prior),
++        'decision_at': run.created_at.isoformat(),
++        'history': [{'id': str(x.pk), 'status': x.status, 'finished_at': x.finished_at.isoformat(),
++                     'available_at': x.finished_at.isoformat()} for x in prior]}
+     put(run, 'GIT_DIFF_STATS', payload, producer='secure_diff_and_prior_runs', origin=origin, observed_at=now)
+ 
+ 
+@@ -145,10 +169,18 @@
+     run = owned_pipeline(user, run_id)
+     if run.repository.project.archived:
+         raise ValidationError('project_archived')
+-    if observed_at > timezone.now():
++    if timezone.is_naive(observed_at) or observed_at > timezone.now():
+         raise ValidationError('future_observation_refused')
+     require_public_content(payload, sensitive_values=sensitive_values)
+-    item = put(run, kind, payload, producer='django_user:' + str(user.pk),
++    # Context in an import is an assertion to check, never ownership authority.
++    # The URL and request.user already selected the only admissible pipeline.
++    job = None
++    meta = payload.get('_evidence') if isinstance(payload, dict) else None
++    if isinstance(meta, dict) and isinstance(meta.get('context'), dict) and meta['context'].get('job_id'):
++        job = run.jobs.filter(pk=meta['context']['job_id']).first()
++        if job is None:
++            raise ValidationError('WRONG_JOB')
++    item = put(run, kind, payload, job=job, producer='django_user:' + str(user.pk),
+         origin='SYNTHETIC_TEST' if synthetic else 'USER_IMPORT', observed_at=observed_at)
+     emit(run, 'evidence_added', 'evidence:' + str(item.pk))
+     return item
+--- /dev/null
++++ b/devops_portal/delivery/services/provenance.py
+@@ -0,0 +1,156 @@
++"""Read-only admissibility and metadata. Imported assertions are never attestations."""
++from copy import deepcopy
++import hashlib
++from django.core.exceptions import ValidationError
++from django.utils import timezone
++from delivery.models import encoded, payload_check
++from delivery.evidence_contracts import (ContractError, require, reason, timestamp,
++    validate_data, validate_envelope)
++from workflow.services.pipelines import owned_pipeline
++
++CALCULATED = {'GIT_DIFF_STATS','JOB_TIMINGS','PIPELINE_HISTORY','METRIC_SERIES','WORKFLOW_DEFINITION','PIPELINE_MANIFEST'}
++LOCAL_PRODUCERS = {'pipeline_manifest','manifest_adapter','secure_git_reader','secure_diff_and_prior_runs',
++    'bounded_pipeline_runner','bounded_pipeline_runner_v2','same_repo_mode_manifest_history_v2','same_execution_shape_history_v2'}
++
++
++def envelope(run, kind, payload, *, origin, producer, observed_at, job=None, collected_at=None):
++    """Internal collector only. Client metadata is never replaced by this helper."""
++    collected_at=collected_at or timezone.now()
++    data=deepcopy(payload)
++    data['_evidence']={
++        'schema_id':'idp.evidence.'+kind,'schema_version':1,
++        'context':{'repository_id':str(run.repository_id),'commit_sha':run.commit.sha,
++            'pipeline_id':str(run.pk),'job_id':str(job.pk) if job else None,'attempt':job.attempt if job else None},
++        'origin_kind':'SYNTHETIC' if origin=='SYNTHETIC_TEST' else 'CALCULATED' if kind in CALCULATED else 'MEASURED' if origin=='MEASURED_SIMULATION' else 'OBSERVED',
++        'original_origin':origin,'synthetic':origin in ('MEASURED_SIMULATION','SYNTHETIC_TEST'),
++        'source':{'producer':producer,'reference':str(job.pk if job else run.pk),
++            'attestation':'local_record' if origin=='MEASURED_SIMULATION' else 'user_claim'},
++        'observed_at':observed_at.isoformat(),'available_at':observed_at.isoformat(),
++        'collected_at':collected_at.isoformat(),
++    }
++    return data
++
++
++def job_log_matches(item, run, job):
++    p=item.payload
++    require(job is not None,'WRONG_JOB')
++    expected=job.stdout+('\n' if job.stdout and job.stderr else '')+job.stderr
++    require(p.get('log')==expected,'PROVENANCE_INSUFFICIENT')
++    ctx=p.get('job_context',{})
++    require(ctx.get('job_key')==job.job_key,'WRONG_JOB')
++    require(ctx.get('attempt')==job.attempt,'WRONG_ATTEMPT')
++    require(ctx.get('commit_sha')==run.commit.sha,'WRONG_COMMIT')
++    require(ctx.get('exit_code')==job.exit_code,'PROVENANCE_INSUFFICIENT')
++    require(item.observed_at==job.finished_at,'TEMPORAL_INVALID')
++
++
++def measured_matches(item,run,job):
++    """Compare local measurements with their persisted records, not with a label."""
++    p=item.payload
++    if item.kind=='JOB_LOG': job_log_matches(item,run,job)
++    elif item.kind=='OBSERVATIONS':
++        require(job is not None,'WRONG_JOB')
++        expected='Job '+job.job_key+' : '+job.status+'; exit_code='+str(job.exit_code)+'.'
++        for r in p['observations']:
++            if r.get('stream') in ('stdout','stderr'):
++                require(getattr(job,r['stream']).startswith(r['statement']),'PROVENANCE_INSUFFICIENT')
++            else: require(r['statement']==expected,'PROVENANCE_INSUFFICIENT')
++    elif item.kind=='JOB_TIMINGS':
++        latest={j.job_key:j for j in run.jobs.order_by('job_key','attempt')}
++        require(set(p['duration_statistics'])==set(latest),'PROVENANCE_INSUFFICIENT')
++        for key,j in latest.items():
++            require(j.duration_ms is not None and p['duration_statistics'][key]['duration_s']==j.duration_ms/1000,'PROVENANCE_INSUFFICIENT')
++    elif item.kind=='PIPELINE_MANIFEST':
++        require({k:v for k,v in p.items() if k!='_evidence'}==run.manifest_snapshot,'PROVENANCE_INSUFFICIENT')
++    elif item.kind=='WORKFLOW_DEFINITION':
++        lines=['jobs:']
++        for j in run.manifest_snapshot['jobs']:
++            lines.extend(['  '+j['job_key']+':','    needs: ['+', '.join(j['needs'])+']'])
++        require(p['workflow_yaml']=='\n'.join(lines)+'\n','PROVENANCE_INSUFFICIENT')
++    elif item.kind=='PIPELINE_HISTORY':
++        from workflow.models import PipelineRun
++        for r in p['runs']:
++            old=PipelineRun.objects.filter(pk=r['id'],repository_id=run.repository_id,
++                mode=run.mode,manifest_sha256=run.manifest_sha256).first()
++            require(old is not None and old.started_at is not None and old.finished_at is not None,'PROVENANCE_INSUFFICIENT')
++            expected={'SUCCEEDED':'success','CANCELLED':'cancelled'}.get(old.status,'failed')
++            require(r['status']==expected and timestamp(r['finished_at'])==old.finished_at and
++                r['duration_min']==(old.finished_at-old.started_at).total_seconds()/60,'PROVENANCE_INSUFFICIENT')
++    elif item.kind=='METRIC_SERIES':
++        require(run.started_at is not None and run.finished_at is not None,'PROVENANCE_INSUFFICIENT')
++        require(p['observed_value']==(run.finished_at-run.started_at).total_seconds(),'PROVENANCE_INSUFFICIENT')
++        require(all(timestamp(r['available_at'])<run.started_at for r in p['history']),'TEMPORAL_INVALID')
++
++
++def inspect_artifact(item, run, *, expected_job=None, analyzer=None, now=None):
++    """Internal service; caller must establish ownership before querying records."""
++    now=now or timezone.now()
++    result={'artifact_id':str(item.pk),'artifact_type':item.kind,'admissible':False,
++        'original_origin':item.origin,'trust':'user_assertion','reasons':[],'warnings':[],
++        'schema_version':None}
++    try:
++        payload_check(item.payload)
++        require(hashlib.sha256(encoded(item.payload)).hexdigest()==item.sha256,'HASH_MISMATCH')
++        require(item.pipeline_id==run.pk,'WRONG_PIPELINE')
++        require(run.commit.repository_id==run.repository_id,'WRONG_REPOSITORY')
++        job=item.job
++        if job: require(job.pipeline_run_id==run.pk,'WRONG_JOB')
++        if item.kind in ('JOB_LOG','OBSERVATIONS','TEST_EXECUTIONS','COVERAGE_REPORT') and expected_job:
++            require(item.job_id==expected_job.pk,'WRONG_JOB')
++            require(job.attempt==expected_job.attempt,'WRONG_ATTEMPT')
++        if item.kind=='JOB_LOG':
++            require(job is not None,'WRONG_JOB')
++            require(item.payload.get('job_context',{}).get('attempt')==job.attempt,'WRONG_ATTEMPT')
++            require(item.payload.get('job_context',{}).get('job_key')==job.job_key,'WRONG_JOB')
++        require(item.observed_at<=item.created_at<=now,'TEMPORAL_INVALID')
++        meta=item.payload.get('_evidence')
++        if meta is None:
++            # Narrow, explicit compatibility; never mutate or promote legacy evidence.
++            require(item.origin=='MEASURED_SIMULATION' and run.mode=='LOCAL_DEMO' and run.repository.kind=='SIMULATION','LEGACY_UNDOCUMENTED')
++            require(item.kind in ('JOB_LOG','JOB_TIMINGS','WORKFLOW_DEFINITION','PIPELINE_MANIFEST') and item.producer in LOCAL_PRODUCERS,'LEGACY_UNDOCUMENTED')
++            validate_data(item.kind,item.payload,run.commit.sha)
++            measured_matches(item,run,job)
++            result['warnings'].append('LEGACY_CORROBORATED_LOCAL_RECORD_NOT_EXTERNAL_TRUTH')
++            result['schema_version']=0
++        else:
++            validate_envelope(item.kind,item.payload,run=run,job=job,origin=item.origin,producer=item.producer,
++                observed_at=item.observed_at,stored_at=item.created_at,now=now)
++            result['schema_version']=1
++        if item.origin=='MEASURED_SIMULATION':
++            require(item.producer in LOCAL_PRODUCERS,'PROVENANCE_INSUFFICIENT')
++            measured_matches(item,run,job)
++            result['trust']='local_record_not_independent_attestation'
++            result['warnings'].append('SIMULATION_NOT_PRODUCTION')
++        else:
++            result['warnings'].append('USER_ASSERTION_NOT_INDEPENDENTLY_VERIFIED')
++        if item.origin=='SYNTHETIC_TEST': result['warnings'].append('SYNTHETIC_TEST')
++        if analyzer=='1.02':
++            require(run.started_at is None,'PREDICTION_CLOSED')
++            require(item.kind=='GIT_DIFF_STATS' and isinstance(meta,dict),'PROVENANCE_INSUFFICIENT')
++            p=item.payload;decision=timestamp(p['decision_at'])
++            require(decision==run.created_at and decision<=now,'TEMPORAL_INVALID')
++            # Commit fields are immutable facts already present when the run is requested.
++            # Only their collection may occur later; historical outcomes must precede decision.
++            require(run.commit.committed_at<=decision,'TEMPORAL_INVALID')
++            require(item.origin=='MEASURED_SIMULATION' and item.producer=='secure_diff_and_prior_runs','PROVENANCE_INSUFFICIENT')
++            from workflow.models import PipelineRun
++            for row in p['history']:
++                old=PipelineRun.objects.filter(pk=row['id'],repository_id=run.repository_id,mode=run.mode).first()
++                require(old is not None and old.pk!=run.pk and old.finished_at is not None,'PROVENANCE_INSUFFICIENT')
++                require(old.finished_at<decision and old.status==row['status'] and old.finished_at==timestamp(row['finished_at']),'TEMPORAL_INVALID')
++        result['admissible']=True
++    except ContractError as exc:
++        result['reasons'].append(reason(exc.code,item.kind,str(item.pk),exc.field))
++    except (ValidationError, ValueError, TypeError, KeyError, AttributeError, OverflowError, RecursionError):
++        result['reasons'].append(reason('INVALID',item.kind,str(item.pk)))
++    return result
++
++
++def inspect_evidence(user, run_id, artifact_id, *, analyzer=None, expected_job_id=None):
++    """Future registry read interface. No calls to analyzers, Git, models or backend."""
++    from django.shortcuts import get_object_or_404
++    from delivery.models import Artifact
++    run=owned_pipeline(user,run_id)
++    item=get_object_or_404(Artifact,pk=artifact_id,pipeline=run)
++    job=get_object_or_404(run.jobs,pk=expected_job_id) if expected_job_id else None
++    return inspect_artifact(item,run,expected_job=job,analyzer=analyzer)
+--- /dev/null
++++ b/devops_portal/delivery/test_evidence_contracts.py
+@@ -0,0 +1,282 @@
++"""Synthetic contract fixtures; no learned labels, network or model execution."""
++from copy import deepcopy
++from datetime import timedelta
++import hashlib
++import json
++from pathlib import Path
++from tempfile import TemporaryDirectory
++from unittest import TestCase as UnitTestCase
++from unittest.mock import patch
++from django.core.exceptions import ValidationError
++from django.http import Http404
++from django.test import TestCase
++from django.utils import timezone
++from delivery.evidence_contracts import validate_data, ContractError, timestamp, CONTRACTS
++from delivery.models import Artifact, WorkflowEvent, AnalysisRun, encoded
++from delivery.services.provenance import envelope, inspect_artifact, inspect_evidence
++from delivery.services.evidence import import_evidence, put, collect_finished, emit
++from delivery.services.dispatch import capabilities, refresh_plan, assess, submit_analysis
++from delivery.registry import SPECS
++from delivery import tests as existing
++
++SHA='a'*40
++T='2026-10-01T10:00:00+00:00'
++BEFORE='2026-10-01T09:00:00+00:00'
++FUTURE='2026-10-01T11:00:00+00:00'
++
++
++def reruns():
++    return {'decision_at':T,'synthetic':True,'test_attempts':[
++        dict(test_id='test_add',commit_id=SHA,environment_id='fixture-env',artifact_id='fixture-app',
++            seed='42',order_id='fixed',attempt=n,execution_id='synthetic-'+str(n),
++            outcome='fail' if n==2 else 'pass',available_at=BEFORE) for n in (1,2,3)]}
++
++
++class SchemaTests(UnitTestCase):
++    def rejects(self,kind,data,code):
++        with self.assertRaises(ContractError) as caught: validate_data(kind,data,SHA)
++        self.assertEqual(caught.exception.code,code)
++
++    def test_three_comparable_distinct_reruns(self): validate_data('TEST_EXECUTIONS',reruns(),SHA)
++
++    def test_reruns_different_commit_refused(self):
++        p=reruns();p['test_attempts'][1]['commit_id']='b'*40
++        self.rejects('TEST_EXECUTIONS',p,'WRONG_COMMIT')
++
++    def test_reruns_different_conditions_refused(self):
++        p=reruns();p['test_attempts'][1]['seed']='43'
++        self.rejects('TEST_EXECUTIONS',p,'RERUNS_NOT_COMPARABLE')
++
++    def test_duplicate_rerun_not_three_executions(self):
++        p=reruns();p['test_attempts'][1]=deepcopy(p['test_attempts'][0])
++        self.rejects('TEST_EXECUTIONS',p,'RERUNS_NOT_COMPARABLE')
++
++    def test_two_reruns_refused(self):
++        p=reruns();p['test_attempts'].pop()
++        self.rejects('TEST_EXECUTIONS',p,'RERUNS_NOT_COMPARABLE')
++
++    def test_future_rerun_refused(self):
++        p=reruns();p['test_attempts'][0]['available_at']=FUTURE
++        self.rejects('TEST_EXECUTIONS',p,'TEMPORAL_INVALID')
++
++    def test_coverage_other_commit(self):
++        self.rejects('COVERAGE_REPORT',{'commit_sha':'b'*40,'format':'lcov','files':[]},'WRONG_COMMIT')
++
++    def test_coverage_subset_and_relative_paths(self):
++        p={'commit_sha':SHA,'format':'coverage.py','files':[{'path':'app.py','executable_lines':[1,2],'covered_lines':[1]}]}
++        validate_data('COVERAGE_REPORT',p,SHA)
++        for invalid in ({'path':'../app.py','executable_lines':[1],'covered_lines':[1]},
++                        {'path':'app.py','executable_lines':[1],'covered_lines':[2]}):
++            p['files']=[invalid];self.rejects('COVERAGE_REPORT',p,'INVALID')
++
++    def test_resolved_dependencies(self):
++        validate_data('DEPENDENCY_MANIFEST',{'manifest_type':'requirements.txt','manifest_text':'demo-package==1.2.3'},SHA)
++
++    def test_unresolved_dependencies(self):
++        for text in ('demo-package>=1','demo-package==1.*','demo-package'):
++            self.rejects('DEPENDENCY_MANIFEST',{'manifest_type':'requirements.txt','manifest_text':text},'DEPENDENCIES_UNRESOLVED')
++
++    def test_missing_pipeline_states(self):
++        self.rejects('PIPELINE_STATES',{'pipeline_graph':{'nodes':{'build':{}},'edges':[],'source':'build'},'decision_at':T},'STATES_MISSING')
++
++    def test_state_graph_actual_backend_shape(self):
++        p={'pipeline_graph':{'nodes':{'build':{'state':'failed','available_at':BEFORE},'test':{'state':'blocked','available_at':BEFORE}},
++                            'edges':[{'from':'build','to':'test','kind':'hard'}],'source':'build'},'decision_at':T}
++        validate_data('PIPELINE_STATES',p,SHA)
++        p['pipeline_graph']['edges'].append({'from':'test','to':'build','kind':'hard'})
++        self.rejects('PIPELINE_STATES',p,'STATES_MISSING')
++
++    def test_history_strictly_before_prediction(self):
++        p={'additions':1,'deletions':0,'previous_runs':1,'previous_failures':1,'decision_at':T,
++           'history':[{'id':'earlier','status':'FAILED','finished_at':BEFORE,'available_at':BEFORE}]}
++        validate_data('GIT_DIFF_STATS',p,SHA)
++        for stamp in (T,FUTURE):
++            p['history'][0]['available_at']=stamp
++            self.rejects('GIT_DIFF_STATS',p,'TEMPORAL_INVALID')
++
++    def test_history_counts_cannot_be_invented(self):
++        self.rejects('GIT_DIFF_STATS',{'additions':1,'deletions':0,'previous_runs':3,'previous_failures':1,'history':[],'decision_at':T},'INVALID')
++
++    def test_naive_timestamp_refused(self):
++        with self.assertRaises(ContractError): timestamp('2026-10-01T12:00:00')
++
++    def test_oversized_json(self):
++        self.rejects('WORKFLOW_DEFINITION',{'workflow_yaml':'x'*196609},'SIZE_LIMIT')
++
++    def test_wrong_json_type(self):
++        self.rejects('WORKFLOW_DEFINITION',{'workflow_yaml':[]},'INVALID')
++
++    def test_no_zero_replacement_for_absent_duration(self):
++        self.rejects('JOB_TIMINGS',{'metadata':{'commit_sha':SHA,'low_confidence':True},
++            'duration_statistics':{'build':{'duration_s':None,'samples':1}}},'INVALID')
++
++    def test_negative_or_boolean_stats_refused(self):
++        for value in (-1,True):
++            self.rejects('GIT_DIFF_STATS',{'additions':value,'deletions':0,'previous_runs':0,'previous_failures':0,'history':[],'decision_at':T},'INVALID')
++
++
++class EvidenceIntegrationTests(TestCase):
++    @classmethod
++    def setUpClass(cls):
++        super().setUpClass()
++        cls.fixture=TemporaryDirectory();cls.addClassCleanup(cls.fixture.cleanup)
++        cls.fixture_path=Path(cls.fixture.name)/'source'
++        cls.shas=existing.build_fixture(cls.fixture_path)
++    setUpTestData=classmethod(existing.WorkspaceTests.setUpTestData.__func__)
++    setUp=existing.WorkspaceTests.setUp
++    new=existing.WorkspaceTests.new
++    finish=existing.WorkspaceTests.finish
++    ready=existing.WorkspaceTests.ready
++    authorize=existing.WorkspaceTests.authorize
++
++    def prepared(self):
++        run=self.new();return run,run.evidence.get(kind='GIT_DIFF_STATS')
++
++    def mutate(self,item,fn):
++        item.payload=deepcopy(item.payload);fn(item.payload)
++        item.sha256=hashlib.sha256(encoded(item.payload)).hexdigest()
++        return item
++
++    def codes(self,item,run,**kwargs):
++        return [r['code'] for r in inspect_artifact(item,run,**kwargs)['reasons']]
++
++    def test_correct_context_hash_accepted(self):
++        run,a=self.prepared()
++        self.assertTrue(inspect_artifact(a,run,analyzer='1.02')['admissible'])
++        self.assertIn('SIMULATION_NOT_PRODUCTION',inspect_artifact(a,run)['warnings'])
++
++    def test_wrong_commit_refused_even_with_valid_hash(self):
++        run,a=self.prepared();self.mutate(a,lambda p:p['_evidence']['context'].update(commit_sha='b'*40))
++        self.assertIn('WRONG_COMMIT',self.codes(a,run))
++
++    def test_wrong_repository_refused(self):
++        run,a=self.prepared();self.mutate(a,lambda p:p['_evidence']['context'].update(repository_id='other'))
++        self.assertIn('WRONG_REPOSITORY',self.codes(a,run))
++
++    def test_wrong_pipeline_refused(self):
++        run,a=self.prepared();other=self.new()
++        self.assertIn('WRONG_PIPELINE',self.codes(a,other))
++
++    def test_wrong_job_and_attempt_refused(self):
++        run=self.finish();a=run.evidence.filter(kind='JOB_LOG').first()
++        other=next(j for j in run.jobs.all() if j.pk!=a.job_id)
++        self.assertIn('WRONG_JOB',self.codes(a,run,expected_job=other))
++        self.mutate(a,lambda p:p['_evidence']['context'].update(attempt=2))
++        self.assertIn('WRONG_ATTEMPT',self.codes(a,run,expected_job=a.job))
++
++    def test_other_user_and_other_pipeline_inaccessible(self):
++        run,a=self.prepared()
++        with self.assertRaises(Http404): inspect_evidence(self.bob,run.pk,a.pk)
++        with self.assertRaises(Http404): inspect_evidence(self.alice,self.new().pk,a.pk)
++        with self.assertRaises(Http404): capabilities(self.bob,run.pk)
++
++    def test_bad_hash_refused(self):
++        run,a=self.prepared();a.sha256='0'*64
++        self.assertIn('HASH_MISMATCH',self.codes(a,run))
++
++    def test_unknown_schema_refused_but_still_consultable(self):
++        run,a=self.prepared();self.mutate(a,lambda p:p['_evidence'].update(schema_version=999))
++        self.assertIn('SCHEMA_UNSUPPORTED',self.codes(a,run))
++        # A foreign schema can be retained as a user import, without normalization.
++        p=deepcopy(a.payload);observed=timezone.now()
++        p['_evidence']['context']['job_id']=None
++        imported=import_evidence(self.alice,run.pk,kind=a.kind,payload=p,observed_at=observed)
++        self.assertFalse(inspect_artifact(imported,run)['admissible'])
++        self.assertEqual(self.client.get(f'/workspace/evidence/{imported.pk}/').status_code,200)
++
++    def test_expiration_and_temporal_incoherence(self):
++        run,a=self.prepared()
++        self.mutate(a,lambda p:p['_evidence'].update(expires_at='2000-01-01T00:00:00+00:00'))
++        self.assertIn('EXPIRED',self.codes(a,run))
++        a.refresh_from_db()
++        self.mutate(a,lambda p:p['_evidence'].update(collected_at='2100-01-01T00:00:00+00:00'))
++        self.assertIn('TEMPORAL_INVALID',self.codes(a,run))
++
++    def test_no_silent_origin_upgrade(self):
++        run,a=self.prepared();self.mutate(a,lambda p:p['_evidence'].update(original_origin='OBSERVED'))
++        self.assertIn('ORIGIN_MISMATCH',self.codes(a,run))
++        a.refresh_from_db();self.assertEqual(a.origin,'MEASURED_SIMULATION')
++
++    def test_legacy_import_stays_readable_but_not_admissible(self):
++        run=self.new();p={'observations':[{'id':'one','statement':'Synthetic fixture'}],'decision_at':timezone.now().isoformat()}
++        a=import_evidence(self.alice,run.pk,kind='OBSERVATIONS',payload=p,observed_at=timezone.now(),synthetic=True)
++        old=a.sha256
++        self.assertIn('LEGACY_UNDOCUMENTED',self.codes(a,run))
++        self.assertEqual(self.client.get(f'/workspace/evidence/{a.pk}/').status_code,200)
++        a.refresh_from_db();self.assertEqual(a.origin,'SYNTHETIC_TEST');self.assertEqual(a.sha256,old)
++
++    def test_legacy_job_log_corroborated_without_rewrite(self):
++        run=self.finish();a=run.evidence.filter(kind='JOB_LOG').first()
++        self.mutate(a,lambda p:p.pop('_evidence'))
++        r=inspect_artifact(a,run,expected_job=a.job)
++        self.assertTrue(r['admissible']);self.assertEqual(r['schema_version'],0)
++        self.assertNotIn('_evidence',a.payload)
++        self.mutate(a,lambda p:p.update(log='invented log'))
++        self.assertIn('PROVENANCE_INSUFFICIENT',self.codes(a,run,expected_job=a.job))
++
++    def test_identical_import_idempotent_and_event_once(self):
++        run=self.new();p={'opaque':'synthetic fixture'};t=timezone.now()
++        a=import_evidence(self.alice,run.pk,kind='OBSERVATIONS',payload=p,observed_at=t,synthetic=True)
++        b=import_evidence(self.alice,run.pk,kind='OBSERVATIONS',payload=p,observed_at=t,synthetic=True)
++        self.assertEqual(a.pk,b.pk)
++        self.assertEqual(WorkflowEvent.objects.filter(pipeline=run,event_key='evidence:'+str(a.pk)).count(),1)
++
++    def test_versioned_wrong_commit_import_refused(self):
++        run=self.new();t=timezone.now()
++        p=envelope(run,'COVERAGE_REPORT',{'commit_sha':'b'*40,'format':'lcov','files':[]},
++            origin='USER_IMPORT',producer='django_user:'+str(self.alice.pk),observed_at=t)
++        with self.assertRaises(ValidationError): import_evidence(self.alice,run.pk,kind='COVERAGE_REPORT',payload=p,observed_at=t)
++
++    def test_predicted_history_invented_run_refused(self):
++        run,a=self.prepared()
++        def edit(p):
++            t=(run.created_at-timedelta(days=1)).isoformat()
++            p.update(previous_runs=1,previous_failures=1,history=[{'id':'00000000-0000-0000-0000-000000000001','status':'FAILED','finished_at':t,'available_at':t}])
++        self.mutate(a,edit)
++        self.assertIn('PROVENANCE_INSUFFICIENT',self.codes(a,run,analyzer='1.02'))
++
++    def test_capability_and_event_reasons_distinct(self):
++        run=self.finish();event=run.events.get(kind='tests_completed')
++        _,_,reasons,_=assess(event,SPECS['3.06'])
++        self.assertIn('CAPABILITY_UNAVAILABLE',[r['code'] for r in reasons])
++        self.assertIn('MISSING',[r['code'] for r in reasons])
++        _,_,reasons,_=assess(event,SPECS['1.01'])
++        self.assertEqual(reasons[0]['code'],'EVENT_NOT_RELEVANT')
++
++    def test_supervisor_query_is_read_only_no_model_or_backend(self):
++        run=self.new();counts=(Artifact.objects.count(),WorkflowEvent.objects.count(),AnalysisRun.objects.count())
++        with patch('console.services.Backend.catalog') as cat,patch('console.services.Backend.submit') as post:
++            first=capabilities(self.alice,run.pk);second=capabilities(self.alice,run.pk)
++        self.assertEqual(first,second);cat.assert_not_called();post.assert_not_called()
++        self.assertEqual(counts,(Artifact.objects.count(),WorkflowEvent.objects.count(),AnalysisRun.objects.count()))
++        self.assertTrue(all(not r['authorizes_execution'] for r in first))
++
++    def test_metadata_never_sent_to_backend(self):
++        row=self.ready();session=self.authorize()
++        with patch('console.services.Backend.catalog',return_value=[]): submit_analysis(self.alice,session,row.pk)
++        row.refresh_from_db()
++        self.assertIn('_evidence_report',row.input_snapshot)
++        self.assertNotIn('_evidence_report',row.backend_run.inputs['1.01'])
++        self.assertNotIn('_evidence',row.backend_run.inputs['1.01'])
++
++    def test_invalid_newest_proof_not_replaced_by_older_valid(self):
++        run=self.new();t=timezone.now()
++        p={'expected_config':{'pool':1},'reference_version':'fixture'}
++        valid=envelope(run,'EXPECTED_CONFIG',p,origin='USER_IMPORT',producer='django_user:'+str(self.alice.pk),observed_at=t)
++        import_evidence(self.alice,run.pk,kind='EXPECTED_CONFIG',payload=valid,observed_at=t)
++        import_evidence(self.alice,run.pk,kind='EXPECTED_CONFIG',payload={'broken':True},observed_at=timezone.now())
++        e=emit(run,'release_requested','test-release')
++        _,_,reasons,_=assess(e,SPECS['3.04'])
++        self.assertIn('LEGACY_UNDOCUMENTED',[r['code'] for r in reasons])
++
++    def test_secrets_not_echoed_in_reports(self):
++        run,a=self.prepared()
++        a.payload={'token':'do-not-echo-this-synthetic-token'}
++        r=inspect_artifact(a,run)
++        self.assertFalse(r['admissible']);self.assertNotIn('do-not-echo',json.dumps(r))
++
++    def test_no_explicit_job_unscoped_fallback(self):
++        run=self.finish();event=run.events.get(kind='job_failed')
++        t=timezone.now();p={'observations':[{'id':'x','statement':'Synthetic','available_at':t.isoformat()}],'decision_at':t.isoformat()}
++        a=import_evidence(self.alice,run.pk,kind='OBSERVATIONS',payload=p,observed_at=t)
++        self.assertIn('WRONG_JOB',self.codes(a,run,expected_job=event.job))
+--- a/devops_portal/delivery/tests.py
++++ b/devops_portal/delivery/tests.py
+@@ -319,9 +319,17 @@
+ 
+     def test_26_proposals_retain_their_own_action(self):
+         run = self.new()
+-        one = self.evidence(run, kind='ACTION_PROPOSAL', payload={'action': {'id': 'first', 'kind': 'restart'}, 'checks': {}})
++        from delivery.services.provenance import envelope
++        def versioned_action(identifier):
++            observed = timezone.now()
++            payload = envelope(run, 'ACTION_PROPOSAL', {
++                'action': {'id': identifier, 'kind': 'restart', 'destructive': False, 'reversible': True},
++                'checks': {}, 'decision_at': observed.isoformat()}, origin='USER_IMPORT',
++                producer='django_user:' + str(self.alice.pk), observed_at=observed)
++            return import_evidence(self.alice, run.pk, kind='ACTION_PROPOSAL', payload=payload, observed_at=observed)
++        one = versioned_action('first')
+         p1 = propose(self.alice, run.pk, title='First proposal', artifact_id=one.pk)
+-        two = self.evidence(run, kind='ACTION_PROPOSAL', payload={'action': {'id': 'second', 'kind': 'restart'}, 'checks': {}})
++        two = versioned_action('second')
+         propose(self.alice, run.pk, title='Second proposal', artifact_id=two.pk)
+         refresh_plan(self.alice, run.pk)
+         row = AnalysisRun.objects.get(event__event_key='proposal:' + str(p1.pk), analyzer='2.01')

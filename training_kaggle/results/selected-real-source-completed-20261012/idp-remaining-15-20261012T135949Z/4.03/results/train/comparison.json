@@ -1,0 +1,169 @@
+{
+  "base": {
+    "cases": 32,
+    "schema_valid": 4,
+    "accepted": 4,
+    "rejected_by_guard": 28,
+    "model_abstained": 0,
+    "candidate_accepted": 4,
+    "decision_exact": 4,
+    "evidence_ids_exact": 4
+  },
+  "adapter": {
+    "cases": 32,
+    "schema_valid": 31,
+    "accepted": 30,
+    "rejected_by_guard": 2,
+    "model_abstained": 0,
+    "candidate_accepted": 30,
+    "decision_exact": 30,
+    "evidence_ids_exact": 30
+  },
+  "profile_id": "4.03",
+  "expert_validated": false,
+  "promotion": "not_performed",
+  "semantic_review": "not_performed",
+  "discordant_decisions": [
+    {
+      "sample_id": "38e70e9ead8227fd:24",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "38e70e9ead8227fd:49",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "38e70e9ead8227fd:74",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "38e70e9ead8227fd:99",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "38e70e9ead8227fd:124",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "38e70e9ead8227fd:149",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "38e70e9ead8227fd:174",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "38e70e9ead8227fd:199",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "38e70e9ead8227fd:224",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "38e70e9ead8227fd:249",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "38e70e9ead8227fd:274",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "38e70e9ead8227fd:324",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "38e70e9ead8227fd:349",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "38e70e9ead8227fd:374",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "38e70e9ead8227fd:399",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "7c174adfc457b201:24",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "7c174adfc457b201:74",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "7c174adfc457b201:124",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "7c174adfc457b201:149",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "7c174adfc457b201:174",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "7c174adfc457b201:199",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "7c174adfc457b201:224",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "7c174adfc457b201:249",
+      "base": true,
+      "adapter": false
+    },
+    {
+      "sample_id": "7c174adfc457b201:274",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "7c174adfc457b201:324",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "7c174adfc457b201:349",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "7c174adfc457b201:374",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "7c174adfc457b201:399",
+      "base": false,
+      "adapter": true
+    }
+  ],
+  "limitation": "Decision and existing-reference counts do not validate explanation relevance or business efficacy."
+}

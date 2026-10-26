@@ -1,0 +1,11 @@
+{
+  "adapter_sha256": {
+    "adapter_config.json": "0a00189065f24536a7922eb91bfb0af5f29fa03712a03242a67c21480c269b69",
+    "adapter_model.safetensors": "68e3545e787d877982083304ba64ab1d2eb9487ef5774267d8ce68d4d99d16eb"
+  },
+  "base_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "notebook_sha256": "c16d1f996630f95712d378d5ed3247afdf17fe1cc70866d6c2c35c62f6e66d71",
+  "conversion_executed": false,
+  "training_executed": false,
+  "expert_validated": false
+}

@@ -1,0 +1,68 @@
+{
+  "rows_verified": 153,
+  "counts": {
+    "train": 112,
+    "val": 20,
+    "test": 21
+  },
+  "schema_semantics_span_quote_sha_checks_passed": true,
+  "errors": [],
+  "duplicate_ids": 0,
+  "duplicate_windows": 0,
+  "project_overlap": 0,
+  "cross_partition_near_duplicate_windows": [],
+  "shared_exact_excerpts": [
+    {
+      "id1": "01f03379f2f8d4c124909097483390c55be3617eadd9d9fba6c50bc45f4f14fd",
+      "partition1": "train",
+      "id2": "6737854163908e322497ef67e2be892d76f77d337f5904f8fa60b97d986f6221",
+      "partition2": "test"
+    },
+    {
+      "id1": "0ee8db38d4be2c50ede1638b22fae2b71553ca5bd99f47499f2bad209f397970",
+      "partition1": "train",
+      "id2": "6737854163908e322497ef67e2be892d76f77d337f5904f8fa60b97d986f6221",
+      "partition2": "test"
+    },
+    {
+      "id1": "705ce576e5b13a28c769bf331356b52bc15a4bdb473bfac8da8449b138195b9d",
+      "partition1": "train",
+      "id2": "6737854163908e322497ef67e2be892d76f77d337f5904f8fa60b97d986f6221",
+      "partition2": "test"
+    },
+    {
+      "id1": "828c11240818a4efd1c473a0afe281d357005e9c67532d4a23b024ddc199b0c7",
+      "partition1": "train",
+      "id2": "6737854163908e322497ef67e2be892d76f77d337f5904f8fa60b97d986f6221",
+      "partition2": "test"
+    },
+    {
+      "id1": "d4512e3285990601ec65d6e18d0a160e6180fad8e4c21b64bbd691f8280419d9",
+      "partition1": "train",
+      "id2": "6737854163908e322497ef67e2be892d76f77d337f5904f8fa60b97d986f6221",
+      "partition2": "test"
+    },
+    {
+      "id1": "fbff859d41714fb8aecaac6ef12b41a31724302cad5e8d41317407624ad58506",
+      "partition1": "train",
+      "id2": "6737854163908e322497ef67e2be892d76f77d337f5904f8fa60b97d986f6221",
+      "partition2": "test"
+    }
+  ],
+  "relative_start_deciles": {
+    "0": 3,
+    "1": 10,
+    "2": 11,
+    "3": 4,
+    "4": 3,
+    "5": 6,
+    "6": 13,
+    "7": 16,
+    "8": 18,
+    "9": 69
+  },
+  "id_contract": "SHA256 of canonical input; LOG-001 refers to input.log",
+  "test_content_seen_only_by_integrity_audit": true,
+  "models_executed": 0,
+  "training_approved": false
+}

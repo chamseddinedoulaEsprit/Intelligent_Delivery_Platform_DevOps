@@ -1,0 +1,7 @@
+{
+  "status": "completed",
+  "rows": 24,
+  "inputs_sha256": "1e13f22d4e66ed65a5d811b156144f8483ba5bc4622ff098dad31560ec8f2147",
+  "manifest_sha256": "fde18e4686778b1e2ef3616bda1744025314b30f3047ccb6495d915d9fef7162",
+  "model_evaluation_performed": false
+}

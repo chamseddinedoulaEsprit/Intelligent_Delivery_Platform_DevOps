@@ -1,0 +1,44 @@
+{
+  "project_overlap": {
+    "train/val": [],
+    "train/test": [],
+    "val/test": []
+  },
+  "duplicate_ids": 0,
+  "cross_partition_near_duplicates_at_frozen_threshold": [],
+  "shared_exact_excerpts_across_partitions": [
+    {
+      "log1": "TeX/soulmachine@leetcode/failed/250792311.log",
+      "log2": "TypeScript/angular@angular/failed/504754325.log"
+    },
+    {
+      "log1": "TeX/soulmachine@leetcode/failed/224191617.log",
+      "log2": "TypeScript/angular@angular/failed/504754325.log"
+    },
+    {
+      "log1": "TeX/soulmachine@leetcode/failed/224191504.log",
+      "log2": "TypeScript/angular@angular/failed/504754325.log"
+    },
+    {
+      "log1": "TeX/soulmachine@leetcode/failed/224192148.log",
+      "log2": "TypeScript/angular@angular/failed/504754325.log"
+    },
+    {
+      "log1": "TypeScript/angular@angular/failed/504754325.log",
+      "log2": "TeX/soulmachine@leetcode/failed/224191374.log"
+    },
+    {
+      "log1": "TypeScript/angular@angular/failed/504754325.log",
+      "log2": "TeX/soulmachine@leetcode/failed/172062089.log"
+    }
+  ],
+  "thresholds": {
+    "full_log_jaccard": 0.95,
+    "excerpt_jaccard": 0.9
+  },
+  "test_examples_with_detected_train_log_leakage": [],
+  "limitations": [
+    "This similarity audit is not proof of absence of all semantic leakage.",
+    "Shared generic error excerpts are reported separately."
+  ]
+}

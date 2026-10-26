@@ -1,0 +1,9 @@
+{% extends 'delivery/base.html' %}{% block workspace %}
+<h1>Investiguer ce pipeline</h1>
+<p>Pipeline {{ run.pk }} · commit {{ run.commit.sha }}</p>
+<p>Le superviseur examine les faits et prépare un plan borné. Chaque nouvelle analyse nécessite ensuite votre demande explicite et votre autorisation backend personnelle.</p>
+<p>Prototype consultatif · quatre rôles partagent les moteurs existants · aucune remédiation exécutée.</p>
+<form method="post" action="{% url 'supervisor:start' run.pk %}">{% csrf_token %}{{ form.as_p }}<button>Préparer l’investigation</button></form>
+<h2>Investigations précédentes</h2>
+{% for inv in history %}<p><a href="{% url 'supervisor:detail' inv.pk %}">{{ inv.created_at }} · {{ inv.status }}</a></p>{% empty %}<p>Aucune investigation enregistrée.</p>{% endfor %}
+{% endblock %}

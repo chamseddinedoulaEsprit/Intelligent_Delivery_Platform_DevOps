@@ -1,0 +1,39 @@
+{
+  "source": "applied live portal",
+  "test_database": "in memory",
+  "checks": [
+    {
+      "log": "tests-applied.log",
+      "command": [
+        "C:\\Users\\chams\\OneDrive\\Bureau\\projetPIDEV\\Intelligent_Delivery_Platform_DevOps\\devops_portal\\manage.py",
+        "test",
+        "workflow",
+        "console",
+        "delivery",
+        "--settings=workflow.test_settings",
+        "-v",
+        "2"
+      ],
+      "exit_code": 0
+    },
+    {
+      "log": "migration-check-applied.log",
+      "command": [
+        "C:\\Users\\chams\\OneDrive\\Bureau\\projetPIDEV\\Intelligent_Delivery_Platform_DevOps\\devops_portal\\manage.py",
+        "makemigrations",
+        "--check",
+        "--dry-run"
+      ],
+      "exit_code": 0
+    },
+    {
+      "log": "django-check-applied.log",
+      "command": [
+        "C:\\Users\\chams\\OneDrive\\Bureau\\projetPIDEV\\Intelligent_Delivery_Platform_DevOps\\devops_portal\\manage.py",
+        "check"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "migration_applied": false
+}

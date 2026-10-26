@@ -1,0 +1,17 @@
+{
+  "installed": true,
+  "model": "idp-qwen3-anomaly-403:nab-v1-q4_k_m",
+  "digest": "2a03c6de938f5c47efda87e1b449958fc08005d59111366433192556e681b77b",
+  "gguf_sha256": "7caca31c95a4db69d7c4afad4d24a866334061848d7e049fd084cd94c7cd08ef",
+  "adapter_sha256": {
+    "adapter_config.json": "00df6097b50638df3d370876e9941bc4a7edd837d782337d55f1a9b2a81302fd",
+    "adapter_model.safetensors": "7ce67ca6dc93aba26b99150253c835e7b13985d3ad10f2df24a3a6bca391e284"
+  },
+  "smoke_passed": true,
+  "generated_tokens": 84,
+  "stop_reason": "stop",
+  "application_activated": false,
+  "status": "prototype",
+  "expert_validated": false,
+  "audit_directory": "/mnt/c/Users/chams/OneDrive/Bureau/projetPIDEV/Intelligent_Delivery_Platform_DevOps/lab/local-profile-403/install-20261012T195003518695Z"
+}

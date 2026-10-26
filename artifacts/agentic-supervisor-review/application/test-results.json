@@ -1,0 +1,37 @@
+{
+  "source": "actual devops_portal",
+  "test_database": "memory",
+  "supervisor_migration_exercised_in_test_database": true,
+  "checks": [
+    {
+      "log": "tests-applied.log",
+      "args": [
+        "test",
+        "workflow",
+        "console",
+        "delivery",
+        "supervisor",
+        "--settings=workflow.test_settings",
+        "-v",
+        "2"
+      ],
+      "exit_code": 0
+    },
+    {
+      "log": "final-model-check.log",
+      "args": [
+        "makemigrations",
+        "--check",
+        "--dry-run"
+      ],
+      "exit_code": 0
+    },
+    {
+      "log": "final-django-check.log",
+      "args": [
+        "check"
+      ],
+      "exit_code": 0
+    }
+  ]
+}

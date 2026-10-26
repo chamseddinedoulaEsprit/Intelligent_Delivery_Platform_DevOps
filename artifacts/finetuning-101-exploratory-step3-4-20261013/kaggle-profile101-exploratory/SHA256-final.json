@@ -1,0 +1,14 @@
+{
+  "date": "2026-10-13",
+  "status": "abandoned_do_not_run",
+  "hashes": {
+    "dataset-train-val-only.zip": "48667f6826b4d356fe4d3758ddacbd0654ff63f653d47e7f96393e1622a214d6",
+    "input/1_01/manifest.json": "7464079b86be3df51670345e46723b7cb208f9fd7c11f90c9b2fd6959a380dab",
+    "input/1_01/train.jsonl": "70d64f6b67338b640cad43c934bf926ad521693dfe0ee70adc54059d732ef8e8",
+    "input/1_01/val.jsonl": "6df4442255e757c0cb0fdab91bfbf026d102620245018108c1f1cb857c26026f",
+    "profile101.ipynb": "4f693029157cc51b06a3a5385eaa1645c9b7418e573baf566270bb19a442c081",
+    "README.md": "380eb977a4d0df550246ac80bc2496ce65bd4903af93424c73c565ae2df8cecf",
+    "requirements.txt": "a9aa283864a521b516b04cd32fb9704f6c036c7fadf593845667061f2088f7d9"
+  },
+  "historical_manifest": "SHA256.json"
+}

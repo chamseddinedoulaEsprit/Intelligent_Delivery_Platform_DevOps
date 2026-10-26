@@ -1,0 +1,14 @@
+[
+  {
+    "log": "e2e.log",
+    "args": [
+      "test",
+      "supervisor.tests.SupervisorTests.test_end_to_end_failed_pipeline_results_and_django",
+      "--settings=supervisor.test_settings",
+      "-v",
+      "2",
+      "--failfast"
+    ],
+    "exit_code": 0
+  }
+]

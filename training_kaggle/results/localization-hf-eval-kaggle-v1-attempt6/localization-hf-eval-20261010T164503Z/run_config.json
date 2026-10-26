@@ -1,0 +1,59 @@
+{
+  "schema": "localization-hf-evaluation-v1",
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "requested_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "tokenizer_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "hub_resolved_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "split": "validation",
+  "examples": 8,
+  "projects": [
+    "Chart",
+    "JxPath",
+    "Mockito"
+  ],
+  "seed": 42,
+  "gpu": "Tesla T4",
+  "decoding": {
+    "temperature": 0.0,
+    "do_sample": false,
+    "num_beams": 1,
+    "prompt_max_length": 2048,
+    "max_new_tokens": 256,
+    "truncation": false
+  },
+  "quantization": {
+    "load_in_4bit": true,
+    "quant_type": "nf4",
+    "double_quant": true,
+    "bnb_compute_dtype": "float16",
+    "model_dtype": "float16",
+    "attn_implementation": "eager"
+  },
+  "adapter_dir_discovery_matches": [
+    "/kaggle/input/datasets/chamsdl/idp-qwen3-localization-hf-eval-input-v1/adapter"
+  ],
+  "adapter_dir_used": "/kaggle/input/datasets/chamsdl/idp-qwen3-localization-hf-eval-input-v1/adapter",
+  "adapter_hashes": {
+    "adapter_config.json": "9e0179f34974a99cc395867443a42d68b8c9d6dbf53a466978e5297bfe823735",
+    "adapter_model.safetensors": "872dfce79cb715c4b8c66a5105196eb566568d3f11bcf229e079d33b4df5ccf8"
+  },
+  "adapter_expected_hashes": {
+    "adapter_config.json": "9e0179f34974a99cc395867443a42d68b8c9d6dbf53a466978e5297bfe823735",
+    "adapter_model.safetensors": "872dfce79cb715c4b8c66a5105196eb566568d3f11bcf229e079d33b4df5ccf8"
+  },
+  "validation_paths_matching_hash": [
+    "/kaggle/input/datasets/chamsdl/idp-qwen3-localization-hf-eval-input-v1/validation.jsonl"
+  ],
+  "validation_path_used": "/kaggle/input/datasets/chamsdl/idp-qwen3-localization-hf-eval-input-v1/validation.jsonl",
+  "validation_sha256": "71b9db791af55811b06a9de8df725d84d2954bc1f6d312f032deda6b0e29b8f8",
+  "jsonschema_version": "4.26.0",
+  "constraint_C": {
+    "available": false,
+    "version": null,
+    "reason": "not installed/importable: PackageNotFoundError: No package metadata was found for lm-format-enforcer"
+  },
+  "reference_fields_excluded_from_model_input": true,
+  "label_semantics": "weak patch-file overlap, not causal ground truth",
+  "ollama_compared": false,
+  "conversation_template_sha256": "64f85b198065d0fba2a81f37e10ed68161ce2c19a754c7100e67e0ca2ee9c326"
+}

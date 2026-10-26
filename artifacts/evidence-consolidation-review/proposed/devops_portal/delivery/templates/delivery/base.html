@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% load tz %}
+{% block head %}<style>
+.workspace-nav{margin:20px 0;padding:16px;background:#e9eff8;border-radius:12px}.workspace-nav a{text-decoration:none;font-weight:600}.stages{display:flex;flex-wrap:wrap;gap:12px;padding:0;list-style:none}.stages li{flex:1;min-width:145px;border:1px solid #ccd8e6;padding:16px;border-radius:10px;background:#fff}.stage-FAILED,.stage-TIMED_OUT{border-top:5px solid #ac2933!important}.stage-SUCCEEDED{border-top:5px solid #24805a!important}.stage-SKIPPED{border-top:5px solid #8e9aaa!important}.status{font-size:14px;font-weight:650}.small-id{font:12px monospace;overflow-wrap:anywhere}.proofs{display:flex;flex-wrap:wrap;gap:12px}summary{cursor:pointer;font-weight:600}pre{max-height:450px;overflow:auto}.table-scroll{overflow-x:auto}.inline{display:inline-block}.compact{padding:8px 14px}section:target{outline:3px solid #255bce}.kpi{font-size:30px;font-weight:700}
+</style>{% endblock %}
+{% block content %}
+<nav class="workspace-nav" aria-label="Navigation DevOps"><a href="{% url 'delivery:dashboard' %}">Vue d’ensemble</a><a href="{% url 'workflow:project_list' %}">Projets et dépôts</a><a href="{% url 'delivery:objective' 'developer' %}">Développeur</a><a href="{% url 'delivery:objective' 'investigation' %}">Investigation</a><a href="{% url 'delivery:objective' 'security' %}">Sécurité</a><a href="{% url 'delivery:analytics' %}">Livraisons</a><a href="{% url 'home' %}">Connexion backend</a></nav>
+{% timezone 'Africa/Tunis' %}{% block workspace %}{% endblock %}{% endtimezone %}
+{% endblock %}

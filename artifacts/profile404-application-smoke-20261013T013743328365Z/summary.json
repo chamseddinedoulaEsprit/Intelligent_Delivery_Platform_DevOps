@@ -1,0 +1,14 @@
+{
+  "profile": "idp-qwen3-code-localization-base:q4_k_m",
+  "profile_version": "profile-404-qwen-base-contract-v2-prototype",
+  "status": "review_required",
+  "model_called": true,
+  "execution_kind": "real_ollama",
+  "generated_tokens": 175,
+  "stop_reason": "stop",
+  "rejected_by_guard": false,
+  "model_abstained": false,
+  "error": null,
+  "artifact_directory": "C:\\Users\\chams\\OneDrive\\Bureau\\projetPIDEV\\Intelligent_Delivery_Platform_DevOps\\artifacts\\profile404-application-smoke-20261013T013743328365Z",
+  "benchmark": false
+}

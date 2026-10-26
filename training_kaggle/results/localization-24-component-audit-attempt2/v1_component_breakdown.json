@@ -1,0 +1,301 @@
+{
+  "schema": "localization-prompt-decomposition-v1",
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "chat_template_sha256": "64f85b198065d0fba2a81f37e10ed68161ce2c19a754c7100e67e0ca2ee9c326",
+  "inputs_sha256": "1e13f22d4e66ed65a5d811b156144f8483ba5bc4622ff098dad31560ec8f2147",
+  "prompt_b_sha256": "119d19b6daa1b909c75fe8a49bc589d0384f3c303f105e5626663991e867b4e8",
+  "references_opened": false,
+  "model_weights_loaded": false,
+  "model_evaluation_performed": false,
+  "rows": [
+    {
+      "incident_id": "Compress-22",
+      "component_tokens": {
+        "instruction_b": 363,
+        "trace": 1227,
+        "test_evidence": 24,
+        "candidate_excerpts": 2385,
+        "rest": 1407
+      },
+      "total_prompt_tokens": 5406,
+      "candidate_count_source_files": 7
+    },
+    {
+      "incident_id": "Compress-25",
+      "component_tokens": {
+        "instruction_b": 363,
+        "trace": 978,
+        "test_evidence": 18,
+        "candidate_excerpts": 2456,
+        "rest": 1372
+      },
+      "total_prompt_tokens": 5187,
+      "candidate_count_source_files": 7
+    },
+    {
+      "incident_id": "Compress-16",
+      "component_tokens": {
+        "instruction_b": 363,
+        "trace": 912,
+        "test_evidence": 20,
+        "candidate_excerpts": 2488,
+        "rest": 1313
+      },
+      "total_prompt_tokens": 5096,
+      "candidate_count_source_files": 7
+    },
+    {
+      "incident_id": "Compress-15",
+      "component_tokens": {
+        "instruction_b": 363,
+        "trace": 813,
+        "test_evidence": 18,
+        "candidate_excerpts": 2595,
+        "rest": 1347
+      },
+      "total_prompt_tokens": 5136,
+      "candidate_count_source_files": 7
+    },
+    {
+      "incident_id": "Compress-19",
+      "component_tokens": {
+        "instruction_b": 363,
+        "trace": 944,
+        "test_evidence": 21,
+        "candidate_excerpts": 2508,
+        "rest": 1362
+      },
+      "total_prompt_tokens": 5198,
+      "candidate_count_source_files": 7
+    },
+    {
+      "incident_id": "Compress-13",
+      "component_tokens": {
+        "instruction_b": 363,
+        "trace": 1749,
+        "test_evidence": 38,
+        "candidate_excerpts": 2512,
+        "rest": 1329
+      },
+      "total_prompt_tokens": 5991,
+      "candidate_count_source_files": 7
+    },
+    {
+      "incident_id": "Compress-10",
+      "component_tokens": {
+        "instruction_b": 363,
+        "trace": 821,
+        "test_evidence": 18,
+        "candidate_excerpts": 2509,
+        "rest": 1343
+      },
+      "total_prompt_tokens": 5054,
+      "candidate_count_source_files": 7
+    },
+    {
+      "incident_id": "Compress-37",
+      "component_tokens": {
+        "instruction_b": 363,
+        "trace": 981,
+        "test_evidence": 22,
+        "candidate_excerpts": 2477,
+        "rest": 1329
+      },
+      "total_prompt_tokens": 5172,
+      "candidate_count_source_files": 7
+    },
+    {
+      "incident_id": "Jsoup-91",
+      "component_tokens": {
+        "instruction_b": 363,
+        "trace": 2840,
+        "test_evidence": 38,
+        "candidate_excerpts": 832,
+        "rest": 649
+      },
+      "total_prompt_tokens": 4722,
+      "candidate_count_source_files": 3
+    },
+    {
+      "incident_id": "Jsoup-85",
+      "component_tokens": {
+        "instruction_b": 363,
+        "trace": 700,
+        "test_evidence": 10,
+        "candidate_excerpts": 2233,
+        "rest": 1234
+      },
+      "total_prompt_tokens": 4540,
+      "candidate_count_source_files": 7
+    },
+    {
+      "incident_id": "Jsoup-84",
+      "component_tokens": {
+        "instruction_b": 363,
+        "trace": 1085,
+        "test_evidence": 19,
+        "candidate_excerpts": 2416,
+        "rest": 1242
+      },
+      "total_prompt_tokens": 5125,
+      "candidate_count_source_files": 7
+    },
+    {
+      "incident_id": "Jsoup-53",
+      "component_tokens": {
+        "instruction_b": 363,
+        "trace": 986,
+        "test_evidence": 11,
+        "candidate_excerpts": 2197,
+        "rest": 1205
+      },
+      "total_prompt_tokens": 4762,
+      "candidate_count_source_files": 7
+    },
+    {
+      "incident_id": "Jsoup-43",
+      "component_tokens": {
+        "instruction_b": 363,
+        "trace": 1834,
+        "test_evidence": 27,
+        "candidate_excerpts": 2482,
+        "rest": 1225
+      },
+      "total_prompt_tokens": 5931,
+      "candidate_count_source_files": 7
+    },
+    {
+      "incident_id": "Jsoup-46",
+      "component_tokens": {
+        "instruction_b": 363,
+        "trace": 924,
+        "test_evidence": 12,
+        "candidate_excerpts": 2224,
+        "rest": 1212
+      },
+      "total_prompt_tokens": 4735,
+      "candidate_count_source_files": 7
+    },
+    {
+      "incident_id": "Jsoup-67",
+      "component_tokens": {
+        "instruction_b": 363,
+        "trace": 913,
+        "test_evidence": 10,
+        "candidate_excerpts": 2371,
+        "rest": 1248
+      },
+      "total_prompt_tokens": 4905,
+      "candidate_count_source_files": 7
+    },
+    {
+      "incident_id": "Jsoup-17",
+      "component_tokens": {
+        "instruction_b": 363,
+        "trace": 924,
+        "test_evidence": 11,
+        "candidate_excerpts": 2575,
+        "rest": 1249
+      },
+      "total_prompt_tokens": 5122,
+      "candidate_count_source_files": 7
+    },
+    {
+      "incident_id": "Time-22",
+      "component_tokens": {
+        "instruction_b": 363,
+        "trace": 1641,
+        "test_evidence": 28,
+        "candidate_excerpts": 2451,
+        "rest": 1218
+      },
+      "total_prompt_tokens": 5701,
+      "candidate_count_source_files": 7
+    },
+    {
+      "incident_id": "Time-23",
+      "component_tokens": {
+        "instruction_b": 363,
+        "trace": 773,
+        "test_evidence": 12,
+        "candidate_excerpts": 2453,
+        "rest": 1254
+      },
+      "total_prompt_tokens": 4855,
+      "candidate_count_source_files": 7
+    },
+    {
+      "incident_id": "Time-27",
+      "component_tokens": {
+        "instruction_b": 363,
+        "trace": 799,
+        "test_evidence": 18,
+        "candidate_excerpts": 2471,
+        "rest": 1255
+      },
+      "total_prompt_tokens": 4906,
+      "candidate_count_source_files": 7
+    },
+    {
+      "incident_id": "Time-15",
+      "component_tokens": {
+        "instruction_b": 363,
+        "trace": 758,
+        "test_evidence": 13,
+        "candidate_excerpts": 2603,
+        "rest": 1291
+      },
+      "total_prompt_tokens": 5028,
+      "candidate_count_source_files": 7
+    },
+    {
+      "incident_id": "Time-16",
+      "component_tokens": {
+        "instruction_b": 363,
+        "trace": 6031,
+        "test_evidence": 126,
+        "candidate_excerpts": 2495,
+        "rest": 1245
+      },
+      "total_prompt_tokens": 10260,
+      "candidate_count_source_files": 7
+    },
+    {
+      "incident_id": "Time-25",
+      "component_tokens": {
+        "instruction_b": 363,
+        "trace": 2672,
+        "test_evidence": 69,
+        "candidate_excerpts": 2453,
+        "rest": 1259
+      },
+      "total_prompt_tokens": 6816,
+      "candidate_count_source_files": 7
+    },
+    {
+      "incident_id": "Time-19",
+      "component_tokens": {
+        "instruction_b": 363,
+        "trace": 826,
+        "test_evidence": 15,
+        "candidate_excerpts": 2445,
+        "rest": 1232
+      },
+      "total_prompt_tokens": 4881,
+      "candidate_count_source_files": 7
+    },
+    {
+      "incident_id": "Time-24",
+      "component_tokens": {
+        "instruction_b": 363,
+        "trace": 5843,
+        "test_evidence": 155,
+        "candidate_excerpts": 2503,
+        "rest": 1244
+      },
+      "total_prompt_tokens": 10108,
+      "candidate_count_source_files": 7
+    }
+  ]
+}

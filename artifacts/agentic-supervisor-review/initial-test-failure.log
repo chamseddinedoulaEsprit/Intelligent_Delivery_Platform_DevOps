@@ -1,0 +1,799 @@
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Found 39 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: staticfiles, supervisor
+  Apply all migrations: auth, console, contenttypes, delivery, sessions, workflow
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table supervisor_investigation
+    Creating table supervisor_investigationstep
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0001_initial... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying console.0001_initial... OK
+  Applying workflow.0001_initial... OK
+  Applying workflow.0002_pipeline_runs... OK
+  Applying delivery.0001_evidence_workflow... OK
+  Applying sessions.0001_initial...test_430_stale_detected_without_write_or_reexecution (supervisor.tests.SupervisorTests.test_430_stale_detected_without_write_or_reexecution) ... ERROR
+test_anonymous_refused (supervisor.tests.SupervisorTests.test_anonymous_refused) ... ERROR
+test_call_budget_stops_without_new_submission (supervisor.tests.SupervisorTests.test_call_budget_stops_without_new_submission) ... ERROR
+test_cancellation_is_idempotent_no_backend_side_effect (supervisor.tests.SupervisorTests.test_cancellation_is_idempotent_no_backend_side_effect) ... ERROR
+test_changed_input_snapshot_rejected (supervisor.tests.SupervisorTests.test_changed_input_snapshot_rejected) ... ok
+test_crashed_reservation_never_replayed (supervisor.tests.SupervisorTests.test_crashed_reservation_never_replayed) ... ERROR
+test_cross_pipeline_step_rejected (supervisor.tests.SupervisorTests.test_cross_pipeline_step_rejected) ... ERROR
+test_csrf_required_and_get_cannot_submit (supervisor.tests.SupervisorTests.test_csrf_required_and_get_cannot_submit) ... ERROR
+test_dependencies_cannot_cycle (supervisor.tests.SupervisorTests.test_dependencies_cannot_cycle) ... ERROR
+test_end_to_end_failed_pipeline_results_and_django (supervisor.tests.SupervisorTests.test_end_to_end_failed_pipeline_results_and_django) ... ERROR
+test_expired_grant_worker_refuses (supervisor.tests.SupervisorTests.test_expired_grant_worker_refuses) ... ERROR
+test_expired_investigation_no_submission (supervisor.tests.SupervisorTests.test_expired_investigation_no_submission) ... ERROR
+test_explicit_request_uses_existing_dispatch_once (supervisor.tests.SupervisorTests.test_explicit_request_uses_existing_dispatch_once) ... ERROR
+test_get_is_read_only_no_new_records (supervisor.tests.SupervisorTests.test_get_is_read_only_no_new_records) ... ERROR
+test_invented_excerpt_rejected (supervisor.tests.SupervisorTests.test_invented_excerpt_rejected) ... ok
+test_missing_evidence_excludes_capability (supervisor.tests.SupervisorTests.test_missing_evidence_excludes_capability) ... ERROR
+test_missing_validation_not_promoted (supervisor.tests.SupervisorTests.test_missing_validation_not_promoted) ... ok
+test_new_request_key_new_investigation (supervisor.tests.SupervisorTests.test_new_request_key_new_investigation) ... ERROR
+test_new_step_over_ten_rejected (supervisor.tests.SupervisorTests.test_new_step_over_ten_rejected) ... ERROR
+test_no_available_capability_ends_blocked (supervisor.tests.SupervisorTests.test_no_available_capability_ends_blocked) ... ERROR
+test_no_token_stops_without_backend_run (supervisor.tests.SupervisorTests.test_no_token_stops_without_backend_run) ... ERROR
+test_output_bounded_in_utf8_bytes (supervisor.tests.SupervisorTests.test_output_bounded_in_utf8_bytes) ... ok
+test_owner_b_cannot_start_or_direct_access (supervisor.tests.SupervisorTests.test_owner_b_cannot_start_or_direct_access) ... ERROR
+test_partial_results_kept (supervisor.tests.SupervisorTests.test_partial_results_kept) ... ERROR
+test_prompt_injection_log_cannot_select_tool (supervisor.tests.SupervisorTests.test_prompt_injection_log_cannot_select_tool) ... ERROR
+test_registry_sixteen_four_roles_actual_unverified (supervisor.tests.SupervisorTests.test_registry_sixteen_four_roles_actual_unverified) ... ERROR
+test_replay_same_key_same_investigation (supervisor.tests.SupervisorTests.test_replay_same_key_same_investigation) ... ERROR
+test_result_valid_with_exact_excerpt (supervisor.tests.SupervisorTests.test_result_valid_with_exact_excerpt) ... ok
+test_same_key_different_goal_rejected (supervisor.tests.SupervisorTests.test_same_key_different_goal_rejected) ... ERROR
+test_scoped_evidence_reader_refuses_other_owner (supervisor.tests.SupervisorTests.test_scoped_evidence_reader_refuses_other_owner) ... ok
+test_secret_pattern_rejected (supervisor.tests.SupervisorTests.test_secret_pattern_rejected) ... ok
+test_start_is_admissible_bounded_no_submission (supervisor.tests.SupervisorTests.test_start_is_admissible_bounded_no_submission) ... ERROR
+test_tools_unknown_and_free_shell_refused (supervisor.tests.SupervisorTests.test_tools_unknown_and_free_shell_refused) ... ok
+test_two_sessions_never_replace_first_grant (supervisor.tests.SupervisorTests.test_two_sessions_never_replace_first_grant) ... ERROR
+test_unknown_goal_refused (supervisor.tests.SupervisorTests.test_unknown_goal_refused) ... ok
+test_valid_log_accepted (supervisor.tests.SupervisorTests.test_valid_log_accepted) ... ok
+test_viewer_post_refused_by_backend_authority (supervisor.tests.SupervisorTests.test_viewer_post_refused_by_backend_authority) ... ERROR
+test_wrong_commit_rejected (supervisor.tests.SupervisorTests.test_wrong_commit_rejected) ... ok
+test_wrong_provenance_rejected (supervisor.tests.SupervisorTests.test_wrong_provenance_rejected) ... ok
+
+======================================================================
+ERROR: test_430_stale_detected_without_write_or_reexecution (supervisor.tests.SupervisorTests.test_430_stale_detected_without_write_or_reexecution)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tests.py", line 187, in test_430_stale_detected_without_write_or_reexecution
+    inv=self.inv(run)
+        ^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tests.py", line 43, in inv
+    return start(self.alice,(run or self.finish()).pk,key or uuid.uuid4(),goal)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\services.py", line 172, in start
+    caps,ms=call(user,inv,'list_capabilities',{})
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\services.py", line 42, in call
+    output=read_tool(user,inv.pipeline_id,name,args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tools.py", line 113, in read_tool
+    if name=='list_capabilities' and not arguments: return capability_view(user,pipeline_id)
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tools.py", line 44, in capability_view
+    return bounded({'registry':registry(),'events':rows})
+                               ^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\registry.py", line 15, in registry
+    input_contract={a:{f:t.__name__ for f,t in CONTRACTS[a].required.items()} for a in s.artifacts},
+                         ^^^^^^^^^^
+AttributeError: 'tuple' object has no attribute '__name__'. Did you mean: '__ne__'?
+
+======================================================================
+ERROR: test_anonymous_refused (supervisor.tests.SupervisorTests.test_anonymous_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tests.py", line 94, in test_anonymous_refused
+    inv=self.inv()
+        ^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tests.py", line 43, in inv
+    return start(self.alice,(run or self.finish()).pk,key or uuid.uuid4(),goal)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\services.py", line 172, in start
+    caps,ms=call(user,inv,'list_capabilities',{})
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\services.py", line 42, in call
+    output=read_tool(user,inv.pipeline_id,name,args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tools.py", line 113, in read_tool
+    if name=='list_capabilities' and not arguments: return capability_view(user,pipeline_id)
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tools.py", line 44, in capability_view
+    return bounded({'registry':registry(),'events':rows})
+                               ^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\registry.py", line 15, in registry
+    input_contract={a:{f:t.__name__ for f,t in CONTRACTS[a].required.items()} for a in s.artifacts},
+                         ^^^^^^^^^^
+AttributeError: 'tuple' object has no attribute '__name__'. Did you mean: '__ne__'?
+
+======================================================================
+ERROR: test_call_budget_stops_without_new_submission (supervisor.tests.SupervisorTests.test_call_budget_stops_without_new_submission)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tests.py", line 225, in test_call_budget_stops_without_new_submission
+    inv=self.inv();inv.tool_calls=15;inv.save()
+        ^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tests.py", line 43, in inv
+    return start(self.alice,(run or self.finish()).pk,key or uuid.uuid4(),goal)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\services.py", line 172, in start
+    caps,ms=call(user,inv,'list_capabilities',{})
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\services.py", line 42, in call
+    output=read_tool(user,inv.pipeline_id,name,args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tools.py", line 113, in read_tool
+    if name=='list_capabilities' and not arguments: return capability_view(user,pipeline_id)
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tools.py", line 44, in capability_view
+    return bounded({'registry':registry(),'events':rows})
+                               ^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\registry.py", line 15, in registry
+    input_contract={a:{f:t.__name__ for f,t in CONTRACTS[a].required.items()} for a in s.artifacts},
+                         ^^^^^^^^^^
+AttributeError: 'tuple' object has no attribute '__name__'. Did you mean: '__ne__'?
+
+======================================================================
+ERROR: test_cancellation_is_idempotent_no_backend_side_effect (supervisor.tests.SupervisorTests.test_cancellation_is_idempotent_no_backend_side_effect)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tests.py", line 230, in test_cancellation_is_idempotent_no_backend_side_effect
+    inv=self.inv();a=cancel(self.alice,inv.pk);b=cancel(self.alice,inv.pk)
+        ^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tests.py", line 43, in inv
+    return start(self.alice,(run or self.finish()).pk,key or uuid.uuid4(),goal)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\services.py", line 172, in start
+    caps,ms=call(user,inv,'list_capabilities',{})
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\services.py", line 42, in call
+    output=read_tool(user,inv.pipeline_id,name,args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tools.py", line 113, in read_tool
+    if name=='list_capabilities' and not arguments: return capability_view(user,pipeline_id)
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tools.py", line 44, in capability_view
+    return bounded({'registry':registry(),'events':rows})
+                               ^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\registry.py", line 15, in registry
+    input_contract={a:{f:t.__name__ for f,t in CONTRACTS[a].required.items()} for a in s.artifacts},
+                         ^^^^^^^^^^
+AttributeError: 'tuple' object has no attribute '__name__'. Did you mean: '__ne__'?
+
+======================================================================
+ERROR: test_crashed_reservation_never_replayed (supervisor.tests.SupervisorTests.test_crashed_reservation_never_replayed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tests.py", line 247, in test_crashed_reservation_never_replayed
+    inv=self.inv();s=self.first(inv);s.status='REQUESTING';s.save()
+        ^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tests.py", line 43, in inv
+    return start(self.alice,(run or self.finish()).pk,key or uuid.uuid4(),goal)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\services.py", line 172, in start
+    caps,ms=call(user,inv,'list_capabilities',{})
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\services.py", line 42, in call
+    output=read_tool(user,inv.pipeline_id,name,args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tools.py", line 113, in read_tool
+    if name=='list_capabilities' and not arguments: return capability_view(user,pipeline_id)
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tools.py", line 44, in capability_view
+    return bounded({'registry':registry(),'events':rows})
+                               ^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\registry.py", line 15, in registry
+    input_contract={a:{f:t.__name__ for f,t in CONTRACTS[a].required.items()} for a in s.artifacts},
+                         ^^^^^^^^^^
+AttributeError: 'tuple' object has no attribute '__name__'. Did you mean: '__ne__'?
+
+======================================================================
+ERROR: test_cross_pipeline_step_rejected (supervisor.tests.SupervisorTests.test_cross_pipeline_step_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tests.py", line 239, in test_cross_pipeline_step_rejected
+    inv=self.inv();other=self.finish();s=self.first(inv);s.analysis=self.ready(other)
+        ^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tests.py", line 43, in inv
+    return start(self.alice,(run or self.finish()).pk,key or uuid.uuid4(),goal)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\services.py", line 172, in start
+    caps,ms=call(user,inv,'list_capabilities',{})
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\services.py", line 42, in call
+    output=read_tool(user,inv.pipeline_id,name,args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tools.py", line 113, in read_tool
+    if name=='list_capabilities' and not arguments: return capability_view(user,pipeline_id)
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tools.py", line 44, in capability_view
+    return bounded({'registry':registry(),'events':rows})
+                               ^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\registry.py", line 15, in registry
+    input_contract={a:{f:t.__name__ for f,t in CONTRACTS[a].required.items()} for a in s.artifacts},
+                         ^^^^^^^^^^
+AttributeError: 'tuple' object has no attribute '__name__'. Did you mean: '__ne__'?
+
+======================================================================
+ERROR: test_csrf_required_and_get_cannot_submit (supervisor.tests.SupervisorTests.test_csrf_required_and_get_cannot_submit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tests.py", line 273, in test_csrf_required_and_get_cannot_submit
+    inv=self.inv();s=self.first(inv);client=Client(enforce_csrf_checks=True);client.force_login(self.alice)
+        ^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tests.py", line 43, in inv
+    return start(self.alice,(run or self.finish()).pk,key or uuid.uuid4(),goal)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\services.py", line 172, in start
+    caps,ms=call(user,inv,'list_capabilities',{})
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\services.py", line 42, in call
+    output=read_tool(user,inv.pipeline_id,name,args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tools.py", line 113, in read_tool
+    if name=='list_capabilities' and not arguments: return capability_view(user,pipeline_id)
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tools.py", line 44, in capability_view
+    return bounded({'registry':registry(),'events':rows})
+                               ^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\registry.py", line 15, in registry
+    input_contract={a:{f:t.__name__ for f,t in CONTRACTS[a].required.items()} for a in s.artifacts},
+                         ^^^^^^^^^^
+AttributeError: 'tuple' object has no attribute '__name__'. Did you mean: '__ne__'?
+
+======================================================================
+ERROR: test_dependencies_cannot_cycle (supervisor.tests.SupervisorTests.test_dependencies_cannot_cycle)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tests.py", line 235, in test_dependencies_cannot_cycle
+    inv=self.inv();s=self.first(inv);s.depends_on=[s.ordinal]
+        ^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tests.py", line 43, in inv
+    return start(self.alice,(run or self.finish()).pk,key or uuid.uuid4(),goal)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\services.py", line 172, in start
+    caps,ms=call(user,inv,'list_capabilities',{})
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\services.py", line 42, in call
+    output=read_tool(user,inv.pipeline_id,name,args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tools.py", line 113, in read_tool
+    if name=='list_capabilities' and not arguments: return capability_view(user,pipeline_id)
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tools.py", line 44, in capability_view
+    return bounded({'registry':registry(),'events':rows})
+                               ^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\registry.py", line 15, in registry
+    input_contract={a:{f:t.__name__ for f,t in CONTRACTS[a].required.items()} for a in s.artifacts},
+                         ^^^^^^^^^^
+AttributeError: 'tuple' object has no attribute '__name__'. Did you mean: '__ne__'?
+
+======================================================================
+ERROR: test_end_to_end_failed_pipeline_results_and_django (supervisor.tests.SupervisorTests.test_end_to_end_failed_pipeline_results_and_django)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tests.py", line 257, in test_end_to_end_failed_pipeline_results_and_django
+    run=self.finish();inv=self.inv(run);s=self.authorize();step=self.first(inv)
+                          ^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tests.py", line 43, in inv
+    return start(self.alice,(run or self.finish()).pk,key or uuid.uuid4(),goal)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\services.py", line 172, in start
+    caps,ms=call(user,inv,'list_capabilities',{})
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\services.py", line 42, in call
+    output=read_tool(user,inv.pipeline_id,name,args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tools.py", line 113, in read_tool
+    if name=='list_capabilities' and not arguments: return capability_view(user,pipeline_id)
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tools.py", line 44, in capability_view
+    return bounded({'registry':registry(),'events':rows})
+                               ^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\registry.py", line 15, in registry
+    input_contract={a:{f:t.__name__ for f,t in CONTRACTS[a].required.items()} for a in s.artifacts},
+                         ^^^^^^^^^^
+AttributeError: 'tuple' object has no attribute '__name__'. Did you mean: '__ne__'?
+
+======================================================================
+ERROR: test_expired_grant_worker_refuses (supervisor.tests.SupervisorTests.test_expired_grant_worker_refuses)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tests.py", line 169, in test_expired_grant_worker_refuses
+    inv=self.inv();s=self.authorize()
+        ^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tests.py", line 43, in inv
+    return start(self.alice,(run or self.finish()).pk,key or uuid.uuid4(),goal)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\services.py", line 172, in start
+    caps,ms=call(user,inv,'list_capabilities',{})
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\services.py", line 42, in call
+    output=read_tool(user,inv.pipeline_id,name,args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tools.py", line 113, in read_tool
+    if name=='list_capabilities' and not arguments: return capability_view(user,pipeline_id)
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tools.py", line 44, in capability_view
+    return bounded({'registry':registry(),'events':rows})
+                               ^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\registry.py", line 15, in registry
+    input_contract={a:{f:t.__name__ for f,t in CONTRACTS[a].required.items()} for a in s.artifacts},
+                         ^^^^^^^^^^
+AttributeError: 'tuple' object has no attribute '__name__'. Did you mean: '__ne__'?
+
+======================================================================
+ERROR: test_expired_investigation_no_submission (supervisor.tests.SupervisorTests.test_expired_investigation_no_submission)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tests.py", line 220, in test_expired_investigation_no_submission
+    inv=self.inv();inv.started_at-=timedelta(seconds=121);inv.deadline_at-=timedelta(seconds=121);inv.save()
+        ^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tests.py", line 43, in inv
+    return start(self.alice,(run or self.finish()).pk,key or uuid.uuid4(),goal)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\services.py", line 172, in start
+    caps,ms=call(user,inv,'list_capabilities',{})
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\services.py", line 42, in call
+    output=read_tool(user,inv.pipeline_id,name,args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tools.py", line 113, in read_tool
+    if name=='list_capabilities' and not arguments: return capability_view(user,pipeline_id)
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tools.py", line 44, in capability_view
+    return bounded({'registry':registry(),'events':rows})
+                               ^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\registry.py", line 15, in registry
+    input_contract={a:{f:t.__name__ for f,t in CONTRACTS[a].required.items()} for a in s.artifacts},
+                         ^^^^^^^^^^
+AttributeError: 'tuple' object has no attribute '__name__'. Did you mean: '__ne__'?
+
+======================================================================
+ERROR: test_explicit_request_uses_existing_dispatch_once (supervisor.tests.SupervisorTests.test_explicit_request_uses_existing_dispatch_once)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tests.py", line 151, in test_explicit_request_uses_existing_dispatch_once
+    inv=self.inv();session=self.authorize();step=self.first(inv)
+        ^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tests.py", line 43, in inv
+    return start(self.alice,(run or self.finish()).pk,key or uuid.uuid4(),goal)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\services.py", line 172, in start
+    caps,ms=call(user,inv,'list_capabilities',{})
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\services.py", line 42, in call
+    output=read_tool(user,inv.pipeline_id,name,args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tools.py", line 113, in read_tool
+    if name=='list_capabilities' and not arguments: return capability_view(user,pipeline_id)
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tools.py", line 44, in capability_view
+    return bounded({'registry':registry(),'events':rows})
+                               ^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\registry.py", line 15, in registry
+    input_contract={a:{f:t.__name__ for f,t in CONTRACTS[a].required.items()} for a in s.artifacts},
+                         ^^^^^^^^^^
+AttributeError: 'tuple' object has no attribute '__name__'. Did you mean: '__ne__'?
+
+======================================================================
+ERROR: test_get_is_read_only_no_new_records (supervisor.tests.SupervisorTests.test_get_is_read_only_no_new_records)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tests.py", line 99, in test_get_is_read_only_no_new_records
+    inv=self.inv();counts=(Investigation.objects.count(),AnalysisRun.objects.count(),BackendRun.objects.count())
+        ^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tests.py", line 43, in inv
+    return start(self.alice,(run or self.finish()).pk,key or uuid.uuid4(),goal)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\services.py", line 172, in start
+    caps,ms=call(user,inv,'list_capabilities',{})
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\services.py", line 42, in call
+    output=read_tool(user,inv.pipeline_id,name,args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tools.py", line 113, in read_tool
+    if name=='list_capabilities' and not arguments: return capability_view(user,pipeline_id)
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tools.py", line 44, in capability_view
+    return bounded({'registry':registry(),'events':rows})
+                               ^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\registry.py", line 15, in registry
+    input_contract={a:{f:t.__name__ for f,t in CONTRACTS[a].required.items()} for a in s.artifacts},
+                         ^^^^^^^^^^
+AttributeError: 'tuple' object has no attribute '__name__'. Did you mean: '__ne__'?
+
+======================================================================
+ERROR: test_missing_evidence_excludes_capability (supervisor.tests.SupervisorTests.test_missing_evidence_excludes_capability)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tests.py", line 107, in test_missing_evidence_excludes_capability
+    inv=self.inv()
+        ^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tests.py", line 43, in inv
+    return start(self.alice,(run or self.finish()).pk,key or uuid.uuid4(),goal)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\services.py", line 172, in start
+    caps,ms=call(user,inv,'list_capabilities',{})
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\services.py", line 42, in call
+    output=read_tool(user,inv.pipeline_id,name,args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tools.py", line 113, in read_tool
+    if name=='list_capabilities' and not arguments: return capability_view(user,pipeline_id)
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tools.py", line 44, in capability_view
+    return bounded({'registry':registry(),'events':rows})
+                               ^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\registry.py", line 15, in registry
+    input_contract={a:{f:t.__name__ for f,t in CONTRACTS[a].required.items()} for a in s.artifacts},
+                         ^^^^^^^^^^
+AttributeError: 'tuple' object has no attribute '__name__'. Did you mean: '__ne__'?
+
+======================================================================
+ERROR: test_new_request_key_new_investigation (supervisor.tests.SupervisorTests.test_new_request_key_new_investigation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tests.py", line 79, in test_new_request_key_new_investigation
+    run=self.finish();a=self.inv(run);b=self.inv(run);self.assertNotEqual(a.pk,b.pk)
+                        ^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tests.py", line 43, in inv
+    return start(self.alice,(run or self.finish()).pk,key or uuid.uuid4(),goal)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\services.py", line 172, in start
+    caps,ms=call(user,inv,'list_capabilities',{})
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\services.py", line 42, in call
+    output=read_tool(user,inv.pipeline_id,name,args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tools.py", line 113, in read_tool
+    if name=='list_capabilities' and not arguments: return capability_view(user,pipeline_id)
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tools.py", line 44, in capability_view
+    return bounded({'registry':registry(),'events':rows})
+                               ^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\registry.py", line 15, in registry
+    input_contract={a:{f:('/'.join(x.__name__ for x in t) if isinstance(t,tuple) else t.__name__)
+                         ^^^^^^^^^^
+AttributeError: 'tuple' object has no attribute '__name__'. Did you mean: '__ne__'?
+
+======================================================================
+ERROR: test_new_step_over_ten_rejected (supervisor.tests.SupervisorTests.test_new_step_over_ten_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tests.py", line 243, in test_new_step_over_ten_rejected
+    inv=self.inv()
+        ^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tests.py", line 43, in inv
+    return start(self.alice,(run or self.finish()).pk,key or uuid.uuid4(),goal)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\services.py", line 172, in start
+    caps,ms=call(user,inv,'list_capabilities',{})
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\services.py", line 42, in call
+    output=read_tool(user,inv.pipeline_id,name,args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tools.py", line 113, in read_tool
+    if name=='list_capabilities' and not arguments: return capability_view(user,pipeline_id)
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tools.py", line 44, in capability_view
+    return bounded({'registry':registry(),'events':rows})
+                               ^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\registry.py", line 15, in registry
+    input_contract={a:{f:('/'.join(x.__name__ for x in t) if isinstance(t,tuple) else t.__name__)
+                         ^^^^^^^^^^
+AttributeError: 'tuple' object has no attribute '__name__'. Did you mean: '__ne__'?
+
+======================================================================
+ERROR: test_no_available_capability_ends_blocked (supervisor.tests.SupervisorTests.test_no_available_capability_ends_blocked)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tests.py", line 112, in test_no_available_capability_ends_blocked
+    inv=self.inv(self.new(),goal='delivery');self.assertEqual(inv.status,'BLOCKED')
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tests.py", line 43, in inv
+    return start(self.alice,(run or self.finish()).pk,key or uuid.uuid4(),goal)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\services.py", line 172, in start
+    caps,ms=call(user,inv,'list_capabilities',{})
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\services.py", line 42, in call
+    output=read_tool(user,inv.pipeline_id,name,args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tools.py", line 113, in read_tool
+    if name=='list_capabilities' and not arguments: return capability_view(user,pipeline_id)
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tools.py", line 44, in capability_view
+    return bounded({'registry':registry(),'events':rows})
+                               ^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\registry.py", line 15, in registry
+    input_contract={a:{f:('/'.join(x.__name__ for x in t) if isinstance(t,tuple) else t.__name__)
+                         ^^^^^^^^^^
+AttributeError: 'tuple' object has no attribute '__name__'. Did you mean: '__ne__'?
+
+======================================================================
+ERROR: test_no_token_stops_without_backend_run (supervisor.tests.SupervisorTests.test_no_token_stops_without_backend_run)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tests.py", line 146, in test_no_token_stops_without_backend_run
+    inv=self.inv();out=request_step(self.alice,{},inv.pk,self.first(inv).pk)
+        ^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tests.py", line 43, in inv
+    return start(self.alice,(run or self.finish()).pk,key or uuid.uuid4(),goal)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\services.py", line 172, in start
+    caps,ms=call(user,inv,'list_capabilities',{})
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\services.py", line 42, in call
+    output=read_tool(user,inv.pipeline_id,name,args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tools.py", line 113, in read_tool
+    if name=='list_capabilities' and not arguments: return capability_view(user,pipeline_id)
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tools.py", line 44, in capability_view
+    return bounded({'registry':registry(),'events':rows})
+                               ^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\registry.py", line 15, in registry
+    input_contract={a:{f:('/'.join(x.__name__ for x in t) if isinstance(t,tuple) else t.__name__)
+                         ^^^^^^^^^^
+AttributeError: 'tuple' object has no attribute '__name__'. Did you mean: '__ne__'?
+
+======================================================================
+ERROR: test_owner_b_cannot_start_or_direct_access (supervisor.tests.SupervisorTests.test_owner_b_cannot_start_or_direct_access)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tests.py", line 86, in test_owner_b_cannot_start_or_direct_access
+    inv=self.inv()
+        ^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tests.py", line 43, in inv
+    return start(self.alice,(run or self.finish()).pk,key or uuid.uuid4(),goal)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\services.py", line 172, in start
+    caps,ms=call(user,inv,'list_capabilities',{})
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\services.py", line 42, in call
+    output=read_tool(user,inv.pipeline_id,name,args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tools.py", line 113, in read_tool
+    if name=='list_capabilities' and not arguments: return capability_view(user,pipeline_id)
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tools.py", line 44, in capability_view
+    return bounded({'registry':registry(),'events':rows})
+                               ^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\registry.py", line 15, in registry
+    input_contract={a:{f:('/'.join(x.__name__ for x in t) if isinstance(t,tuple) else t.__name__)
+                         ^^^^^^^^^^
+AttributeError: 'tuple' object has no attribute '__name__'. Did you mean: '__ne__'?
+
+======================================================================
+ERROR: test_partial_results_kept (supervisor.tests.SupervisorTests.test_partial_results_kept)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tests.py", line 252, in test_partial_results_kept
+    run=self.finish();row=self.success(run);inv=self.inv(run)
+                                                ^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tests.py", line 43, in inv
+    return start(self.alice,(run or self.finish()).pk,key or uuid.uuid4(),goal)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\services.py", line 172, in start
+    caps,ms=call(user,inv,'list_capabilities',{})
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\services.py", line 42, in call
+    output=read_tool(user,inv.pipeline_id,name,args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tools.py", line 113, in read_tool
+    if name=='list_capabilities' and not arguments: return capability_view(user,pipeline_id)
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tools.py", line 44, in capability_view
+    return bounded({'registry':registry(),'events':rows})
+                               ^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\registry.py", line 15, in registry
+    input_contract={a:{f:('/'.join(x.__name__ for x in t) if isinstance(t,tuple) else t.__name__)
+                         ^^^^^^^^^^
+AttributeError: 'tuple' object has no attribute '__name__'. Did you mean: '__ne__'?
+
+======================================================================
+ERROR: test_prompt_injection_log_cannot_select_tool (supervisor.tests.SupervisorTests.test_prompt_injection_log_cannot_select_tool)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tests.py", line 215, in test_prompt_injection_log_cannot_select_tool
+    inv=self.inv(run)
+        ^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tests.py", line 43, in inv
+    return start(self.alice,(run or self.finish()).pk,key or uuid.uuid4(),goal)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\services.py", line 172, in start
+    caps,ms=call(user,inv,'list_capabilities',{})
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\anaconda3\Lib\unittest\mock.py", line 1134, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\anaconda3\Lib\unittest\mock.py", line 1138, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\anaconda3\Lib\unittest\mock.py", line 1211, in _execute_mock_call
+    return self._mock_wraps(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\services.py", line 42, in call
+    output=read_tool(user,inv.pipeline_id,name,args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tools.py", line 113, in read_tool
+    if name=='list_capabilities' and not arguments: return capability_view(user,pipeline_id)
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tools.py", line 44, in capability_view
+    return bounded({'registry':registry(),'events':rows})
+                               ^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\registry.py", line 15, in registry
+    input_contract={a:{f:('/'.join(x.__name__ for x in t) if isinstance(t,tuple) else t.__name__)
+                         ^^^^^^^^^^
+AttributeError: 'tuple' object has no attribute '__name__'. Did you mean: '__ne__'?
+
+======================================================================
+ERROR: test_registry_sixteen_four_roles_actual_unverified (supervisor.tests.SupervisorTests.test_registry_sixteen_four_roles_actual_unverified)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tests.py", line 60, in test_registry_sixteen_four_roles_actual_unverified
+    rows=registry();self.assertEqual(len(rows),16)
+         ^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\registry.py", line 15, in registry
+    input_contract={a:{f:('/'.join(x.__name__ for x in t) if isinstance(t,tuple) else t.__name__)
+                         ^^^^^^^^^^
+AttributeError: 'tuple' object has no attribute '__name__'. Did you mean: '__ne__'?
+
+======================================================================
+ERROR: test_replay_same_key_same_investigation (supervisor.tests.SupervisorTests.test_replay_same_key_same_investigation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tests.py", line 75, in test_replay_same_key_same_investigation
+    run=self.finish();key=uuid.uuid4();a=self.inv(run,key=key);b=self.inv(run,key=key)
+                                         ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tests.py", line 43, in inv
+    return start(self.alice,(run or self.finish()).pk,key or uuid.uuid4(),goal)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\services.py", line 172, in start
+    caps,ms=call(user,inv,'list_capabilities',{})
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\services.py", line 42, in call
+    output=read_tool(user,inv.pipeline_id,name,args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tools.py", line 113, in read_tool
+    if name=='list_capabilities' and not arguments: return capability_view(user,pipeline_id)
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tools.py", line 44, in capability_view
+    return bounded({'registry':registry(),'events':rows})
+                               ^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\registry.py", line 15, in registry
+    input_contract={a:{f:('/'.join(x.__name__ for x in t) if isinstance(t,tuple) else t.__name__)
+                         ^^^^^^^^^^
+AttributeError: 'tuple' object has no attribute '__name__'. Did you mean: '__ne__'?
+
+======================================================================
+ERROR: test_same_key_different_goal_rejected (supervisor.tests.SupervisorTests.test_same_key_different_goal_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tests.py", line 82, in test_same_key_different_goal_rejected
+    run=self.finish();inv=self.inv(run)
+                          ^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tests.py", line 43, in inv
+    return start(self.alice,(run or self.finish()).pk,key or uuid.uuid4(),goal)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\services.py", line 172, in start
+    caps,ms=call(user,inv,'list_capabilities',{})
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\services.py", line 42, in call
+    output=read_tool(user,inv.pipeline_id,name,args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tools.py", line 113, in read_tool
+    if name=='list_capabilities' and not arguments: return capability_view(user,pipeline_id)
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tools.py", line 44, in capability_view
+    return bounded({'registry':registry(),'events':rows})
+                               ^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\registry.py", line 15, in registry
+    input_contract={a:{f:('/'.join(x.__name__ for x in t) if isinstance(t,tuple) else t.__name__)
+                         ^^^^^^^^^^
+AttributeError: 'tuple' object has no attribute '__name__'. Did you mean: '__ne__'?
+
+======================================================================
+ERROR: test_start_is_admissible_bounded_no_submission (supervisor.tests.SupervisorTests.test_start_is_admissible_bounded_no_submission)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tests.py", line 66, in test_start_is_admissible_bounded_no_submission
+    inv=self.inv();self.assertLessEqual(inv.steps.count(),10);self.assertLessEqual(inv.tool_calls,15)
+        ^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tests.py", line 43, in inv
+    return start(self.alice,(run or self.finish()).pk,key or uuid.uuid4(),goal)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\services.py", line 172, in start
+    caps,ms=call(user,inv,'list_capabilities',{})
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\services.py", line 42, in call
+    output=read_tool(user,inv.pipeline_id,name,args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tools.py", line 113, in read_tool
+    if name=='list_capabilities' and not arguments: return capability_view(user,pipeline_id)
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tools.py", line 44, in capability_view
+    return bounded({'registry':registry(),'events':rows})
+                               ^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\registry.py", line 15, in registry
+    input_contract={a:{f:('/'.join(x.__name__ for x in t) if isinstance(t,tuple) else t.__name__)
+                         ^^^^^^^^^^
+AttributeError: 'tuple' object has no attribute '__name__'. Did you mean: '__ne__'?
+
+======================================================================
+ERROR: test_two_sessions_never_replace_first_grant (supervisor.tests.SupervisorTests.test_two_sessions_never_replace_first_grant)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tests.py", line 159, in test_two_sessions_never_replace_first_grant
+    inv=self.inv();a=self.authorize();other=Client();other.force_login(self.alice)
+        ^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tests.py", line 43, in inv
+    return start(self.alice,(run or self.finish()).pk,key or uuid.uuid4(),goal)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\services.py", line 172, in start
+    started_at=now,finished_at=timezone.now(),duration_ms=ms)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\services.py", line 42, in call
+    output=read_tool(user,inv.pipeline_id,name,args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tools.py", line 113, in read_tool
+    limitations=[SPECS[row.analyzer].limit])
+                                             
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tools.py", line 44, in capability_view
+    scope(user,pipeline_id)
+                            
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\registry.py", line 15, in registry
+    input_contract={a:{f:('/'.join(x.__name__ for x in t) if isinstance(t,tuple) else t.__name__)
+                         ^^^^^^^^^^
+AttributeError: 'tuple' object has no attribute '__name__'. Did you mean: '__ne__'?
+
+======================================================================
+ERROR: test_viewer_post_refused_by_backend_authority (supervisor.tests.SupervisorTests.test_viewer_post_refused_by_backend_authority)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tests.py", line 176, in test_viewer_post_refused_by_backend_authority
+    inv=self.inv();s=self.authorize()
+        ^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tests.py", line 43, in inv
+    return start(self.alice,(run or self.finish()).pk,key or uuid.uuid4(),goal)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\services.py", line 172, in start
+    started_at=now,finished_at=timezone.now(),duration_ms=ms)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\services.py", line 42, in call
+    output=read_tool(user,inv.pipeline_id,name,args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tools.py", line 113, in read_tool
+    limitations=[SPECS[row.analyzer].limit])
+                                             
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\tools.py", line 44, in capability_view
+    scope(user,pipeline_id)
+                            
+  File "C:\Users\chams\OneDrive\Bureau\projetPIDEV\Intelligent_Delivery_Platform_DevOps\artifacts\agentic-supervisor-review\proposed\devops_portal\supervisor\registry.py", line 15, in registry
+    input_contract={a:{f:('/'.join(x.__name__ for x in t) if isinstance(t,tuple) else t.__name__)
+                         ^^^^^^^^^^
+AttributeError: 'tuple' object has no attribute '__name__'. Did you mean: '__ne__'?
+
+----------------------------------------------------------------------
+Ran 39 tests in 111.522s
+
+FAILED (errors=27)
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+ OK
+System check identified no issues (0 silenced).

@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "jobs": [
+    {"job_key": "checks", "stage": "CHECKS", "command_id": "demo.checks.v1", "needs": [], "timeout_s": 5, "max_attempts": 1},
+    {"job_key": "build", "stage": "BUILD", "command_id": "demo.build.v1", "needs": ["checks"], "timeout_s": 5, "max_attempts": 1},
+    {"job_key": "tests", "stage": "TESTS", "command_id": "demo.tests.v1", "needs": ["build"], "timeout_s": 5, "max_attempts": 1},
+    {"job_key": "prepare", "stage": "PREPARE", "command_id": "demo.prepare.v1", "needs": ["tests"], "timeout_s": 5, "max_attempts": 1},
+    {"job_key": "delivery", "stage": "DEMO_DELIVERY", "command_id": "demo.delivery.v1", "needs": ["prepare"], "timeout_s": 5, "max_attempts": 1},
+    {"job_key": "observe", "stage": "OBSERVE", "command_id": "demo.observe.v1", "needs": ["delivery"], "timeout_s": 5, "max_attempts": 1}
+  ]
+}

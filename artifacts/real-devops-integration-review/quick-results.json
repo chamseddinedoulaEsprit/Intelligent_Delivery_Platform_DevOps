@@ -1,0 +1,13 @@
+[
+  {
+    "log": "ci-tests.log",
+    "args": [
+      "test",
+      "ci_integration",
+      "--settings=workflow.test_settings",
+      "-v",
+      "2"
+    ],
+    "exit_code": 0
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "files": {
+    "dataset-audit.json": "295d306a3e7ab287895ff8d65c18e4bb116e1a15fce2937dae3fc0ec0bb6a7b6",
+    "evaluation.json": "806df6aeb1d728041d5cceacc12a91dfaa4eb90b2ec227ab6745e6ef172a01f9",
+    "model.pkl": "12a932929655883832cb0861fc50f3508d1781c77591f08bf691b615943d0340",
+    "shap-blocked.json": "ca9949d8349a2cc4d3aeeaae8ae2f1eaa37c540729b663b8dceafefc4c7220b8",
+    "test-predictions.jsonl": "47779776aa8fe594cbf459d7c0e1851d51ef709cb59c5fd2f8d3dc7d8e052ed5",
+    "test.jsonl": "0ff5e19394dcf799b50642d0b1934a8ba3d00b7bcfdf66a63bdf41bcc5f65576",
+    "train.jsonl": "9be8ae68ae3dc34346e58fc7bad616d7d3ab26cf3e53d2471ea734fd1b250193",
+    "val.jsonl": "a660ea309df54c0d1e29a4fed747e58a245b210d07d6bced423a53b46eb8d010"
+  },
+  "source_sha256": "b6a89418e39e6144f4ac71496256474c7bc27651e099557fe074d7798da1e73e"
+}

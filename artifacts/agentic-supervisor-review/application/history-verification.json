@@ -1,0 +1,29 @@
+{
+  "integrity": "ok",
+  "foreign_key_errors": 0,
+  "new_tables": [
+    "supervisor_investigation",
+    "supervisor_investigationstep"
+  ],
+  "historical_schemas_unchanged": true,
+  "historical_business_rows_unchanged": true,
+  "artifacts_identical": 86,
+  "analyses_identical": 95,
+  "metadata_additions": {
+    "migration": 1,
+    "content_types": 2,
+    "permissions": 8,
+    "user_or_group_grants": 0
+  },
+  "historical_desynchronizations": [
+    [
+      "467336c8b57348d78ed5d5849506415d",
+      "4.03",
+      "QUEUED",
+      "65e4f85a313c413194de6c00a03c08c5",
+      "completed"
+    ]
+  ],
+  "approved_source_hashes_match": true,
+  "unexpected_source_changes": []
+}

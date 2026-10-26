@@ -1,0 +1,4 @@
+{"gradient_tensors": 288, "nonfinite_tensors": 0, "amp_fp16": false, "step": 0}
+{"gradient_tensors": 288, "nonfinite_tensors": 0, "amp_fp16": false, "step": 1}
+{"gradient_tensors": 288, "nonfinite_tensors": 0, "amp_fp16": false, "step": 2}
+{"gradient_tensors": 288, "nonfinite_tensors": 0, "amp_fp16": false, "step": 3}

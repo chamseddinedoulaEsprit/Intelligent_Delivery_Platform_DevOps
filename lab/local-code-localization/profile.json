@@ -1,0 +1,41 @@
+{
+  "profile_id": "2.03-code-localization",
+  "title": "Qwen code localization (local Ollama)",
+  "status": "prototype",
+  "default_enabled": false,
+  "task_contract": "fault_localization",
+  "endpoint": "POST /api/code-localization",
+  "backend": "ollama",
+  "ollama_base_url_env": "IDP_OLLAMA_URL",
+  "selected_model_env": "IDP_CODE_LOCALIZATION_OLLAMA_MODEL",
+  "model_tags": {
+    "base": "idp-qwen3-code-localization-base:q4_k_m",
+    "weak_adapter_experimental": "idp-qwen3-code-localization-weak-v1:q4_k_m"
+  },
+  "default_model_role": "base",
+  "generation": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 320
+  },
+  "safety": {
+    "guard_required": true,
+    "authorizes_execution": false,
+    "automatic_patch_application": false
+  },
+  "streaming": {
+    "ollama_api_supported": true,
+    "application_endpoint_currently_buffered": true,
+    "accepted_result_only_after_guard": true
+  },
+  "provenance": {
+    "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+    "base_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+    "adapter_sha256": "872dfce79cb715c4b8c66a5105196eb566568d3f11bcf229e079d33b4df5ccf8",
+    "adapter_training_quantization": "NF4",
+    "local_merge_dtype": "bfloat16",
+    "local_gguf_quantization": "Q4_K_M",
+    "adapter_status": "weak_patch_overlap_supervision; no demonstrated gain; not expert validated"
+  }
+}

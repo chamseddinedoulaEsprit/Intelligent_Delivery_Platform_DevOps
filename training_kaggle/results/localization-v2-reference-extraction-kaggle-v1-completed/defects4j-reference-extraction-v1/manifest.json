@@ -1,0 +1,14 @@
+{
+  "schema": "defects4j-weak-patch-reference-v1",
+  "source_repository": "https://github.com/rjust/defects4j",
+  "requested_revision": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+  "resolved_revision": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+  "rows": 24,
+  "patches_found": 24,
+  "references_attached_to_model_run": false,
+  "model_loaded": false,
+  "model_evaluated": false,
+  "scoring_performed": false,
+  "rows_with_no_source_targets": 0,
+  "limitation": "Patch-file overlap is weak supervision, not verified causal localization."
+}

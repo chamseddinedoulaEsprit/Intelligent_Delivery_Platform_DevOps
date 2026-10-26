@@ -1,0 +1,309 @@
+{
+  "blocked_reason": "Fresh buggy sources and recorded traces unavailable in checked artifact locations; WSL status command returned E_ACCESSDENIED.",
+  "cases": [
+    {
+      "bug_id": 9,
+      "candidate_count": null,
+      "cohort": "development",
+      "construction_status": "pending_verified_buggy_source_and_recorded_trace",
+      "historical_worktree_exists": false,
+      "incident_id": "Codec-9",
+      "official_trigger_trace_exists": false,
+      "project": "Codec",
+      "prompt_tokens": null
+    },
+    {
+      "bug_id": 10,
+      "candidate_count": null,
+      "cohort": "development",
+      "construction_status": "pending_verified_buggy_source_and_recorded_trace",
+      "historical_worktree_exists": false,
+      "incident_id": "Codec-10",
+      "official_trigger_trace_exists": false,
+      "project": "Codec",
+      "prompt_tokens": null
+    },
+    {
+      "bug_id": 11,
+      "candidate_count": null,
+      "cohort": "development",
+      "construction_status": "pending_verified_buggy_source_and_recorded_trace",
+      "historical_worktree_exists": false,
+      "incident_id": "Codec-11",
+      "official_trigger_trace_exists": false,
+      "project": "Codec",
+      "prompt_tokens": null
+    },
+    {
+      "bug_id": 12,
+      "candidate_count": null,
+      "cohort": "development",
+      "construction_status": "pending_verified_buggy_source_and_recorded_trace",
+      "historical_worktree_exists": false,
+      "incident_id": "Codec-12",
+      "official_trigger_trace_exists": false,
+      "project": "Codec",
+      "prompt_tokens": null
+    },
+    {
+      "bug_id": 9,
+      "candidate_count": null,
+      "cohort": "development",
+      "construction_status": "pending_verified_buggy_source_and_recorded_trace",
+      "historical_worktree_exists": false,
+      "incident_id": "Csv-9",
+      "official_trigger_trace_exists": false,
+      "project": "Csv",
+      "prompt_tokens": null
+    },
+    {
+      "bug_id": 10,
+      "candidate_count": null,
+      "cohort": "development",
+      "construction_status": "pending_verified_buggy_source_and_recorded_trace",
+      "historical_worktree_exists": false,
+      "incident_id": "Csv-10",
+      "official_trigger_trace_exists": false,
+      "project": "Csv",
+      "prompt_tokens": null
+    },
+    {
+      "bug_id": 11,
+      "candidate_count": null,
+      "cohort": "development",
+      "construction_status": "pending_verified_buggy_source_and_recorded_trace",
+      "historical_worktree_exists": false,
+      "incident_id": "Csv-11",
+      "official_trigger_trace_exists": false,
+      "project": "Csv",
+      "prompt_tokens": null
+    },
+    {
+      "bug_id": 12,
+      "candidate_count": null,
+      "cohort": "development",
+      "construction_status": "pending_verified_buggy_source_and_recorded_trace",
+      "historical_worktree_exists": false,
+      "incident_id": "Csv-12",
+      "official_trigger_trace_exists": false,
+      "project": "Csv",
+      "prompt_tokens": null
+    },
+    {
+      "bug_id": 9,
+      "candidate_count": null,
+      "cohort": "development",
+      "construction_status": "pending_verified_buggy_source_and_recorded_trace",
+      "historical_worktree_exists": false,
+      "incident_id": "Gson-9",
+      "official_trigger_trace_exists": false,
+      "project": "Gson",
+      "prompt_tokens": null
+    },
+    {
+      "bug_id": 10,
+      "candidate_count": null,
+      "cohort": "development",
+      "construction_status": "pending_verified_buggy_source_and_recorded_trace",
+      "historical_worktree_exists": false,
+      "incident_id": "Gson-10",
+      "official_trigger_trace_exists": false,
+      "project": "Gson",
+      "prompt_tokens": null
+    },
+    {
+      "bug_id": 11,
+      "candidate_count": null,
+      "cohort": "development",
+      "construction_status": "pending_verified_buggy_source_and_recorded_trace",
+      "historical_worktree_exists": false,
+      "incident_id": "Gson-11",
+      "official_trigger_trace_exists": false,
+      "project": "Gson",
+      "prompt_tokens": null
+    },
+    {
+      "bug_id": 12,
+      "candidate_count": null,
+      "cohort": "development",
+      "construction_status": "pending_verified_buggy_source_and_recorded_trace",
+      "historical_worktree_exists": false,
+      "incident_id": "Gson-12",
+      "official_trigger_trace_exists": false,
+      "project": "Gson",
+      "prompt_tokens": null
+    },
+    {
+      "bug_id": 9,
+      "candidate_count": null,
+      "cohort": "sealed_evaluation",
+      "construction_status": "pending_verified_buggy_source_and_recorded_trace",
+      "historical_worktree_exists": false,
+      "incident_id": "JacksonCore-9",
+      "official_trigger_trace_exists": false,
+      "project": "JacksonCore",
+      "prompt_tokens": null
+    },
+    {
+      "bug_id": 10,
+      "candidate_count": null,
+      "cohort": "sealed_evaluation",
+      "construction_status": "pending_verified_buggy_source_and_recorded_trace",
+      "historical_worktree_exists": false,
+      "incident_id": "JacksonCore-10",
+      "official_trigger_trace_exists": false,
+      "project": "JacksonCore",
+      "prompt_tokens": null
+    },
+    {
+      "bug_id": 11,
+      "candidate_count": null,
+      "cohort": "sealed_evaluation",
+      "construction_status": "pending_verified_buggy_source_and_recorded_trace",
+      "historical_worktree_exists": false,
+      "incident_id": "JacksonCore-11",
+      "official_trigger_trace_exists": false,
+      "project": "JacksonCore",
+      "prompt_tokens": null
+    },
+    {
+      "bug_id": 12,
+      "candidate_count": null,
+      "cohort": "sealed_evaluation",
+      "construction_status": "pending_verified_buggy_source_and_recorded_trace",
+      "historical_worktree_exists": false,
+      "incident_id": "JacksonCore-12",
+      "official_trigger_trace_exists": false,
+      "project": "JacksonCore",
+      "prompt_tokens": null
+    },
+    {
+      "bug_id": 9,
+      "candidate_count": null,
+      "cohort": "sealed_evaluation",
+      "construction_status": "pending_verified_buggy_source_and_recorded_trace",
+      "historical_worktree_exists": false,
+      "incident_id": "JacksonDatabind-9",
+      "official_trigger_trace_exists": false,
+      "project": "JacksonDatabind",
+      "prompt_tokens": null
+    },
+    {
+      "bug_id": 10,
+      "candidate_count": null,
+      "cohort": "sealed_evaluation",
+      "construction_status": "pending_verified_buggy_source_and_recorded_trace",
+      "historical_worktree_exists": false,
+      "incident_id": "JacksonDatabind-10",
+      "official_trigger_trace_exists": false,
+      "project": "JacksonDatabind",
+      "prompt_tokens": null
+    },
+    {
+      "bug_id": 11,
+      "candidate_count": null,
+      "cohort": "sealed_evaluation",
+      "construction_status": "pending_verified_buggy_source_and_recorded_trace",
+      "historical_worktree_exists": false,
+      "incident_id": "JacksonDatabind-11",
+      "official_trigger_trace_exists": false,
+      "project": "JacksonDatabind",
+      "prompt_tokens": null
+    },
+    {
+      "bug_id": 12,
+      "candidate_count": null,
+      "cohort": "sealed_evaluation",
+      "construction_status": "pending_verified_buggy_source_and_recorded_trace",
+      "historical_worktree_exists": false,
+      "incident_id": "JacksonDatabind-12",
+      "official_trigger_trace_exists": false,
+      "project": "JacksonDatabind",
+      "prompt_tokens": null
+    }
+  ],
+  "catalogs": {
+    "Codec": {
+      "active_id_count": 18,
+      "sha256": "9f9739ebfa0a3aa08772d49d19fb5cc27528212f9db883855521cfaff1499850"
+    },
+    "Csv": {
+      "active_id_count": 16,
+      "sha256": "7cbf1ddba64beb2cb05d3bb8ee961d7ab2b98570eef47450a4384ae87a41233c"
+    },
+    "Gson": {
+      "active_id_count": 18,
+      "sha256": "6b8b8ea3aaf8dfeed96a5f1cc8f0b6b15c69106d03c80f6f43b396946f090958"
+    },
+    "JacksonCore": {
+      "active_id_count": 26,
+      "sha256": "5103fbb7b8a20dfb09976c3bb6533bf0707f57e57b14ab5806a2ce494ea8e1d7"
+    },
+    "JacksonDatabind": {
+      "active_id_count": 110,
+      "sha256": "237ef50887fe69377330bded24811b008f245cf82c2860b06a755830e694e002"
+    }
+  },
+  "construction_blocked": true,
+  "date": "2026-10-11",
+  "frozen_model_input_rows": 0,
+  "historical_sources": {
+    "historical_reproduction": {
+      "path": "datasets/defects4j-reproduction-v3/reproduction_packets.jsonl",
+      "rows": 134,
+      "sha256": "d738e8a15d31b473e3f9df179d39a357a83e3e81c9000482dbbd22fd281f30ee",
+      "unique_cases": 134
+    },
+    "old_8": {
+      "path": "results/localization-hf-eval-kaggle-v1-completed/localization-hf-eval-20261010T164922Z/validation-inputs.jsonl",
+      "rows": 8,
+      "sha256": "71b9db791af55811b06a9de8df725d84d2954bc1f6d312f032deda6b0e29b8f8",
+      "unique_cases": 8
+    },
+    "v1_18": {
+      "path": "datasets/localization-ranking-test-v4/test-inputs.jsonl",
+      "rows": 18,
+      "sha256": "7e2491fc712e523f724a4cd62b5fd4bd692004de9ca5d2b1c14b133907f1c350",
+      "unique_cases": 18
+    },
+    "v2_24": {
+      "path": "results/localization-v2-one-shot-completed/localization-v2-one-shot-20261011T012904Z/test-inputs.jsonl",
+      "rows": 24,
+      "sha256": "3dafe581e113476d971bb554236417ce4a9cf6dad0a62cefe1bebb370538235d",
+      "unique_cases": 24
+    },
+    "validation_18": {
+      "path": "datasets/localization-validation-answer-review-v3/review_packets.jsonl",
+      "rows": 18,
+      "sha256": "f245924822096677e76aad34daec1cec78820a639e3bbb3587b068e397e184fb",
+      "unique_cases": 18
+    }
+  },
+  "intersections": {
+    "historical_reproduction": [],
+    "old_8": [],
+    "v1_18": [],
+    "v2_24": [],
+    "validation_18": []
+  },
+  "model_generation_executed": false,
+  "model_loaded": false,
+  "project_split": {
+    "development": [
+      "Codec",
+      "Csv",
+      "Gson"
+    ],
+    "sealed_evaluation": [
+      "JacksonCore",
+      "JacksonDatabind"
+    ]
+  },
+  "protocol_sha256": "075d8c628a7263467874911e79245cbc136cd13e595e31767cc31b59288d75ae",
+  "references_opened": false,
+  "reservation_sha256": "ef5f0a4811020f0bad6cad2411c05e51a365d266ee76918c20d588a1595a7b4b",
+  "reserved_rows": 20,
+  "schema": "hybrid-localization-phase1-reservation-v1",
+  "semantic_relevance_human_validated": false,
+  "status": "prototype"
+}

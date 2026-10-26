@@ -1,0 +1,23 @@
+{
+  "id": "4f7a58a35ad4ca6d3d0e2aa004a661a283cf237a7707b55439ca46151e076f97",
+  "project": "redox-os/redox",
+  "original_partition": "val",
+  "model": "llama",
+  "model_tag": "llama3.1:8b",
+  "model_digest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+  "timestamp_utc": "2026-10-13T10:09:46.335435+00:00",
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 8192,
+    "num_predict": 512
+  },
+  "attempts": [],
+  "status": "non_evaluable",
+  "metrics": {
+    "exact_span": 0.0,
+    "char_f1": 0.0,
+    "gold_contained": 0.0
+  },
+  "non_evaluable_reason": "common_prompt_budget_exceeded_no_truncation"
+}

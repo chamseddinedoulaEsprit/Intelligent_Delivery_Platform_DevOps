@@ -1,0 +1,5 @@
+{
+  "status": "not_submitted",
+  "reason": "CSV field larger than Python default 131072 bytes; upstream description excluded from prompts",
+  "correction": "Bounded parser limit 32 MB in new corpus v2; previous files preserved"
+}

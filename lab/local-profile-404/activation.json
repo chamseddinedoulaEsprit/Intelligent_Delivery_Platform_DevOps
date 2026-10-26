@@ -1,0 +1,16 @@
+{
+  "enabled": true,
+  "model": "idp-qwen3-code-localization-base:q4_k_m",
+  "model_digest": "7d7065e8df3f81ac345cdaf143c700447882b2a14af79ce4aca1014ba640d112",
+  "smoke_passed": true,
+  "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "gguf_sha256": "f7f98ed2ba0fd75e817b9d5de6cf592caf3da36f6e4d850c8cc907e388b5bdb5",
+  "weights_fine_tuned": false,
+  "generated_tokens": 207,
+  "stop_reason": "stop",
+  "status": "prototype",
+  "semantic_review": "not_performed",
+  "independent_performance_validated": false,
+  "audit_directory": "/mnt/c/Users/chams/OneDrive/Bureau/projetPIDEV/Intelligent_Delivery_Platform_DevOps/artifacts/profile404-base-install-20261013T012215561381Z",
+  "activated_at": "2026-10-13T01:23:11.366282+00:00"
+}

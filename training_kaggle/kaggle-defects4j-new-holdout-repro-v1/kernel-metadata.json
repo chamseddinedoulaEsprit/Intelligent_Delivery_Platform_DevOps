@@ -1,0 +1,13 @@
+{
+  "id": "chamsdl/idp-defects4j-new-holdout-reproduction-v1",
+  "title": "IDP Defects4J New Holdout Reproduction v1",
+  "code_file": "reproduction.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": []
+}

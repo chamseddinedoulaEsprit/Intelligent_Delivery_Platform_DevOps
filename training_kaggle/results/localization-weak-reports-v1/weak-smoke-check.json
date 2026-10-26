@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "steps": 2,
+  "train_loss": 1.7191176414489746,
+  "finite_nonzero_gradient_steps": 2,
+  "adapter_saved": true,
+  "expert_validated": false,
+  "causal_validated": false
+}

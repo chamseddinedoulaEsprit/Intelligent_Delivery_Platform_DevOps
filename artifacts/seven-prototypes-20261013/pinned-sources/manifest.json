@@ -1,0 +1,108 @@
+{
+  "sources": [
+    {
+      "dataset": "GHALogs",
+      "repository": "D2KLab/gha-dataset",
+      "revision": "f1cc6685cb58585eb0c619ea01b06c25bb10e131",
+      "files": [
+        {
+          "file": "README.md",
+          "url": "https://raw.githubusercontent.com/D2KLab/gha-dataset/f1cc6685cb58585eb0c619ea01b06c25bb10e131/README.md",
+          "sha256": "760b1098f6f7f295e5cd7f0a5e6ff2f9e7ca924e8459c3044be76c829ae272d6",
+          "bytes": 3270
+        },
+        {
+          "file": "LICENSE",
+          "url": "https://raw.githubusercontent.com/D2KLab/gha-dataset/f1cc6685cb58585eb0c619ea01b06c25bb10e131/LICENSE",
+          "status": "unavailable",
+          "error_type": "HTTPError"
+        },
+        {
+          "file": "LICENSE.md",
+          "url": "https://raw.githubusercontent.com/D2KLab/gha-dataset/f1cc6685cb58585eb0c619ea01b06c25bb10e131/LICENSE.md",
+          "status": "unavailable",
+          "error_type": "HTTPError"
+        }
+      ],
+      "data_license_not_inferred_from_code_license": true
+    },
+    {
+      "dataset": "OpenRCA",
+      "repository": "microsoft/OpenRCA",
+      "revision": "c1bd4af7f635171a1c31cdd567c07d698dff6abc",
+      "files": [
+        {
+          "file": "README.md",
+          "url": "https://raw.githubusercontent.com/microsoft/OpenRCA/c1bd4af7f635171a1c31cdd567c07d698dff6abc/README.md",
+          "sha256": "c08d18bd45b1dbb0ce06964095b91da4b55457fa04ae134c4920256ed04a3e3d",
+          "bytes": 9152
+        },
+        {
+          "file": "LICENSE",
+          "url": "https://raw.githubusercontent.com/microsoft/OpenRCA/c1bd4af7f635171a1c31cdd567c07d698dff6abc/LICENSE",
+          "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+          "bytes": 1141
+        },
+        {
+          "file": "LICENSE.md",
+          "url": "https://raw.githubusercontent.com/microsoft/OpenRCA/c1bd4af7f635171a1c31cdd567c07d698dff6abc/LICENSE.md",
+          "status": "unavailable",
+          "error_type": "HTTPError"
+        }
+      ],
+      "data_license_not_inferred_from_code_license": true
+    },
+    {
+      "dataset": "AIOpsLab",
+      "repository": "microsoft/AIOpsLab",
+      "revision": "ccf08d0d1d5fa5b30f120e2e8549662d44411b35",
+      "files": [
+        {
+          "file": "README.md",
+          "url": "https://raw.githubusercontent.com/microsoft/AIOpsLab/ccf08d0d1d5fa5b30f120e2e8549662d44411b35/README.md",
+          "sha256": "02a7d09401d464e432e73101420c8cabd0fa4a6dd8544cca380522af8a83717a",
+          "bytes": 22640
+        },
+        {
+          "file": "LICENSE",
+          "url": "https://raw.githubusercontent.com/microsoft/AIOpsLab/ccf08d0d1d5fa5b30f120e2e8549662d44411b35/LICENSE",
+          "status": "unavailable",
+          "error_type": "HTTPError"
+        },
+        {
+          "file": "LICENSE.md",
+          "url": "https://raw.githubusercontent.com/microsoft/AIOpsLab/ccf08d0d1d5fa5b30f120e2e8549662d44411b35/LICENSE.md",
+          "status": "unavailable",
+          "error_type": "HTTPError"
+        }
+      ],
+      "data_license_not_inferred_from_code_license": true
+    },
+    {
+      "dataset": "cfgdrift",
+      "repository": "Dongzhiyu0402/cfgdrift",
+      "revision": "3a9345ec2f0d251b6eaaacbdd2976cd512452b06",
+      "files": [
+        {
+          "file": "README.md",
+          "url": "https://raw.githubusercontent.com/Dongzhiyu0402/cfgdrift/3a9345ec2f0d251b6eaaacbdd2976cd512452b06/README.md",
+          "sha256": "d04083e4505cea1afbb3ec1297b56ae5415682c846cb3fdd70fd6f44387853ef",
+          "bytes": 21573
+        },
+        {
+          "file": "LICENSE",
+          "url": "https://raw.githubusercontent.com/Dongzhiyu0402/cfgdrift/3a9345ec2f0d251b6eaaacbdd2976cd512452b06/LICENSE",
+          "sha256": "56b168127585e1b1fc585d302d08c7f3ae5631cef1a9674fcb84b4d85f8798b3",
+          "bytes": 1070
+        },
+        {
+          "file": "LICENSE.md",
+          "url": "https://raw.githubusercontent.com/Dongzhiyu0402/cfgdrift/3a9345ec2f0d251b6eaaacbdd2976cd512452b06/LICENSE.md",
+          "status": "unavailable",
+          "error_type": "HTTPError"
+        }
+      ],
+      "data_license_not_inferred_from_code_license": true
+    }
+  ]
+}

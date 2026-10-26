@@ -1,0 +1,96 @@
+{
+  "run": 37009481166,
+  "attempt": 1,
+  "commit": "7aee79f4f0b19c517fe9091bf556e4ba14c5ce62",
+  "before": {
+    "ready": [
+      "1.01",
+      "3.03",
+      "4.04"
+    ],
+    "waiting_data": [
+      "1.02",
+      "1.07",
+      "2.02",
+      "2.03",
+      "3.05",
+      "4.02",
+      "4.03",
+      "4.09"
+    ],
+    "reasons": [
+      "MISSING:COMPONENT_MAP",
+      "MISSING:GIT_DIFF_STATS",
+      "MISSING:IAC_RESOURCES",
+      "MISSING:INCIDENT_HISTORY",
+      "MISSING:METRIC_SERIES",
+      "MISSING:OBSERVATIONS",
+      "MISSING:PIPELINE_STATES",
+      "MISSING:WORKFLOW_DEFINITION",
+      "PREDICTION_CLOSED:Pr\u00e9diction pr\u00e9-ex\u00e9cution ferm\u00e9e : le pipeline a d\u00e9j\u00e0 d\u00e9marr\u00e9",
+      "TEMPORAL_INVALID:JOB_LOG"
+    ]
+  },
+  "after": {
+    "ready": [
+      "1.01",
+      "4.04",
+      "4.09"
+    ],
+    "waiting_data": [
+      "1.07",
+      "2.02",
+      "2.03",
+      "4.02",
+      "4.03"
+    ],
+    "reasons": [
+      "MISSING:COMPONENT_MAP",
+      "MISSING:INCIDENT_HISTORY",
+      "MISSING:METRIC_SERIES",
+      "MISSING:OBSERVATIONS",
+      "MISSING:PIPELINE_STATES"
+    ],
+    "issues": [
+      "tests:report_absent_or_ambiguous"
+    ],
+    "evidence": [
+      [
+        "JOB_LOG",
+        "decisive_log_windows_v1"
+      ],
+      [
+        "JOB_LOG",
+        "decisive_log_windows_v1"
+      ],
+      [
+        "JOB_LOG",
+        "github_actions_public_v1"
+      ],
+      [
+        "JOB_LOG",
+        "github_actions_public_v1"
+      ],
+      [
+        "JOB_LOG",
+        "github_actions_public_v1"
+      ],
+      [
+        "JOB_LOG",
+        "github_actions_public_v1"
+      ],
+      [
+        "JOB_TIMINGS",
+        "github_actions_public_v1"
+      ],
+      [
+        "PIPELINE_HISTORY",
+        "github_actions_public_v1"
+      ],
+      [
+        "WORKFLOW_DEFINITION",
+        "git_reader_workflow_v1"
+      ]
+    ]
+  }
+}

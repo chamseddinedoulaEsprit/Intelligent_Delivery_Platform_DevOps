@@ -1,0 +1,13 @@
+{
+  "id": "chamsdl/idp-qwen-localization-v2-one-shot",
+  "title": "IDP Qwen Localization V2 One Shot",
+  "code_file": "evaluation.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": []
+}

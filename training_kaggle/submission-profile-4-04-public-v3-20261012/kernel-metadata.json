@@ -1,0 +1,15 @@
+{
+  "id": "chamsdl/idp-profile-4-04-qlora",
+  "title": "IDP Profile 4.04 QLoRA",
+  "code_file": "training.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [
+    "chamsdl/idp-profile404-public-bundle-20261012"
+  ],
+  "competition_sources": [],
+  "kernel_sources": []
+}

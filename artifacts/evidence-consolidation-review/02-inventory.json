@@ -1,0 +1,2229 @@
+{
+  "audited_at": "2026-10-19T14:58:21.815555+00:00",
+  "read_only": true,
+  "counts": {
+    "workflow_project": 2,
+    "workflow_repository": 1,
+    "workflow_commit": 3,
+    "workflow_pipelinerun": 9,
+    "workflow_jobrun": 54,
+    "delivery_artifact": 86,
+    "delivery_workflowevent": 36,
+    "delivery_analysisrun": 95,
+    "delivery_interventionproposal": 0
+  },
+  "migrations": [
+    [
+      "console",
+      "0001_initial"
+    ],
+    [
+      "delivery",
+      "0001_evidence_workflow"
+    ],
+    [
+      "workflow",
+      "0001_initial"
+    ],
+    [
+      "workflow",
+      "0002_pipeline_runs"
+    ]
+  ],
+  "analysis_statuses": [
+    {
+      "analyzer": "1.01",
+      "status": "READY",
+      "count": 2
+    },
+    {
+      "analyzer": "1.01",
+      "status": "SUCCEEDED",
+      "count": 1
+    },
+    {
+      "analyzer": "1.02",
+      "status": "WAITING_DATA",
+      "count": 9
+    },
+    {
+      "analyzer": "1.04",
+      "status": "WAITING_DATA",
+      "count": 8
+    },
+    {
+      "analyzer": "1.07",
+      "status": "WAITING_DATA",
+      "count": 3
+    },
+    {
+      "analyzer": "2.02",
+      "status": "READY",
+      "count": 2
+    },
+    {
+      "analyzer": "2.02",
+      "status": "SUCCEEDED",
+      "count": 1
+    },
+    {
+      "analyzer": "2.03",
+      "status": "WAITING_DATA",
+      "count": 3
+    },
+    {
+      "analyzer": "3.03",
+      "status": "WAITING_DATA",
+      "count": 9
+    },
+    {
+      "analyzer": "3.04",
+      "status": "WAITING_DATA",
+      "count": 8
+    },
+    {
+      "analyzer": "3.05",
+      "status": "WAITING_DATA",
+      "count": 9
+    },
+    {
+      "analyzer": "3.06",
+      "status": "WAITING_DATA",
+      "count": 8
+    },
+    {
+      "analyzer": "4.02",
+      "status": "WAITING_DATA",
+      "count": 8
+    },
+    {
+      "analyzer": "4.03",
+      "status": "FAILED",
+      "count": 1
+    },
+    {
+      "analyzer": "4.03",
+      "status": "QUEUED",
+      "count": 1
+    },
+    {
+      "analyzer": "4.03",
+      "status": "READY",
+      "count": 2
+    },
+    {
+      "analyzer": "4.03",
+      "status": "SUCCEEDED",
+      "count": 1
+    },
+    {
+      "analyzer": "4.03",
+      "status": "WAITING_DATA",
+      "count": 3
+    },
+    {
+      "analyzer": "4.04",
+      "status": "FAILED",
+      "count": 1
+    },
+    {
+      "analyzer": "4.04",
+      "status": "READY",
+      "count": 6
+    },
+    {
+      "analyzer": "4.04",
+      "status": "SUCCEEDED",
+      "count": 1
+    },
+    {
+      "analyzer": "4.09",
+      "status": "FAILED",
+      "count": 1
+    },
+    {
+      "analyzer": "4.09",
+      "status": "READY",
+      "count": 4
+    },
+    {
+      "analyzer": "4.09",
+      "status": "WAITING_DATA",
+      "count": 3
+    }
+  ],
+  "by_type": [
+    {
+      "kind": "GIT_DIFF",
+      "count": 4,
+      "origins": {
+        "MEASURED_SIMULATION": 4
+      },
+      "producers": {
+        "secure_git_reader": 4
+      },
+      "hash_ok": 4,
+      "issue_counts": {},
+      "fields": [
+        "base",
+        "diff",
+        "head"
+      ],
+      "schema": "legacy/unversioned"
+    },
+    {
+      "kind": "GIT_DIFF_STATS",
+      "count": 4,
+      "origins": {
+        "MEASURED_SIMULATION": 4
+      },
+      "producers": {
+        "secure_diff_and_prior_runs": 4
+      },
+      "hash_ok": 4,
+      "issue_counts": {},
+      "fields": [
+        "additions",
+        "deletions",
+        "is_merge",
+        "message_length",
+        "num_parents",
+        "previous_failures",
+        "previous_runs",
+        "trigger_hour",
+        "trigger_weekday"
+      ],
+      "schema": "legacy/unversioned"
+    },
+    {
+      "kind": "JOB_LOG",
+      "count": 39,
+      "origins": {
+        "MEASURED_SIMULATION": 39
+      },
+      "producers": {
+        "bounded_pipeline_runner": 39
+      },
+      "hash_ok": 39,
+      "issue_counts": {},
+      "fields": [
+        "job_context",
+        "log"
+      ],
+      "schema": "legacy/unversioned"
+    },
+    {
+      "kind": "JOB_TIMINGS",
+      "count": 5,
+      "origins": {
+        "MEASURED_SIMULATION": 5
+      },
+      "producers": {
+        "bounded_pipeline_runner": 5
+      },
+      "hash_ok": 5,
+      "issue_counts": {},
+      "fields": [
+        "duration_statistics",
+        "metadata"
+      ],
+      "schema": "legacy/unversioned"
+    },
+    {
+      "kind": "METRIC_SERIES",
+      "count": 5,
+      "origins": {
+        "MEASURED_SIMULATION": 5
+      },
+      "producers": {
+        "same_cohort_history": 4,
+        "same_execution_shape_history_v2": 1
+      },
+      "hash_ok": 5,
+      "issue_counts": {},
+      "fields": [
+        "context",
+        "decision_at",
+        "history",
+        "metadata",
+        "observed_value"
+      ],
+      "schema": "legacy/unversioned"
+    },
+    {
+      "kind": "OBSERVATIONS",
+      "count": 3,
+      "origins": {
+        "MEASURED_SIMULATION": 3
+      },
+      "producers": {
+        "bounded_pipeline_runner": 3
+      },
+      "hash_ok": 3,
+      "issue_counts": {},
+      "fields": [
+        "decision_at",
+        "observations"
+      ],
+      "schema": "legacy/unversioned"
+    },
+    {
+      "kind": "PIPELINE_HISTORY",
+      "count": 8,
+      "origins": {
+        "MEASURED_SIMULATION": 8
+      },
+      "producers": {
+        "same_repo_mode_manifest_history": 7,
+        "same_repo_mode_manifest_history_v2": 1
+      },
+      "hash_ok": 8,
+      "issue_counts": {
+        "RUN_OUTSIDE_REPORTED_PERIOD": 7
+      },
+      "fields": [
+        "decision_at",
+        "period_end",
+        "period_start",
+        "runs"
+      ],
+      "schema": "legacy/unversioned"
+    },
+    {
+      "kind": "PIPELINE_MANIFEST",
+      "count": 9,
+      "origins": {
+        "MEASURED_SIMULATION": 9
+      },
+      "producers": {
+        "pipeline_manifest": 9
+      },
+      "hash_ok": 9,
+      "issue_counts": {},
+      "fields": [
+        "jobs",
+        "version"
+      ],
+      "schema": "legacy/unversioned"
+    },
+    {
+      "kind": "WORKFLOW_DEFINITION",
+      "count": 9,
+      "origins": {
+        "MEASURED_SIMULATION": 9
+      },
+      "producers": {
+        "manifest_adapter": 9
+      },
+      "hash_ok": 9,
+      "issue_counts": {},
+      "fields": [
+        "workflow_yaml"
+      ],
+      "schema": "legacy/unversioned"
+    }
+  ],
+  "by_origin": {
+    "MEASURED_SIMULATION": 86
+  },
+  "by_producer": {
+    "secure_git_reader": 4,
+    "secure_diff_and_prior_runs": 4,
+    "bounded_pipeline_runner": 47,
+    "same_cohort_history": 4,
+    "same_execution_shape_history_v2": 1,
+    "same_repo_mode_manifest_history": 7,
+    "same_repo_mode_manifest_history_v2": 1,
+    "pipeline_manifest": 9,
+    "manifest_adapter": 9
+  },
+  "by_pipeline": {
+    "464b0b64fff448d09ed5b1b291984470": 9,
+    "561f738f75224d0295554652c285eafc": 12,
+    "2cdc9b676a854ee990fdc128ea3976cf": 10,
+    "be13ef1af34640669ac4a9edabb04c08": 10,
+    "f989b3929e164d0da1edcc898c5ced4f": 10,
+    "94735cf60a8947c989ed5d2309d06f4f": 11,
+    "4d6867c435b6407baeda8f57fdd34452": 11,
+    "7eabae3b3a1e4668a1f9cbeedf5b7eb3": 11,
+    "7aa0e1a837364e0194b8d98a8b0ef3e2": 2
+  },
+  "by_commit": {
+    "b9164a4644df71b41fe044832b9203f47c0479a8": 29,
+    "97921297b2dc7c06a89cfb5255001077afd0812d": 12,
+    "d1d354adcbc5d7f60b905a9204aebe96569f3e55": 45
+  },
+  "artifacts": [
+    {
+      "id": "c6e3228dbae24b0bb56e6afb206a48b2",
+      "kind": "GIT_DIFF",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "secure_git_reader",
+      "pipeline": "464b0b64fff448d09ed5b1b291984470",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "b9164a4644df71b41fe044832b9203f47c0479a8",
+      "job": null,
+      "attempt": null,
+      "observed_at": "2026-10-18 08:56:46.306692",
+      "created_at": "2026-10-18 08:56:46.757314",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "base",
+        "diff",
+        "head"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "e82f92471cf24d64997a7b5b52733aa9",
+      "kind": "GIT_DIFF",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "secure_git_reader",
+      "pipeline": "561f738f75224d0295554652c285eafc",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "97921297b2dc7c06a89cfb5255001077afd0812d",
+      "job": null,
+      "attempt": null,
+      "observed_at": "2026-10-18 14:34:37.072299",
+      "created_at": "2026-10-18 14:34:37.538808",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "base",
+        "diff",
+        "head"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "c5c8126d9e464bc9a70eeca981d291d4",
+      "kind": "GIT_DIFF",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "secure_git_reader",
+      "pipeline": "2cdc9b676a854ee990fdc128ea3976cf",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "b9164a4644df71b41fe044832b9203f47c0479a8",
+      "job": null,
+      "attempt": null,
+      "observed_at": "2026-10-18 22:04:44.272151",
+      "created_at": "2026-10-18 22:04:44.737005",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "base",
+        "diff",
+        "head"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "8f069dd8c2a14f828034d4a5ebafca64",
+      "kind": "GIT_DIFF",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "secure_git_reader",
+      "pipeline": "be13ef1af34640669ac4a9edabb04c08",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "b9164a4644df71b41fe044832b9203f47c0479a8",
+      "job": null,
+      "attempt": null,
+      "observed_at": "2026-10-18 22:11:16.188604",
+      "created_at": "2026-10-18 22:11:16.631456",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "base",
+        "diff",
+        "head"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "b05807454bea41bc973df9faeb3b7e35",
+      "kind": "GIT_DIFF_STATS",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "secure_diff_and_prior_runs",
+      "pipeline": "464b0b64fff448d09ed5b1b291984470",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "b9164a4644df71b41fe044832b9203f47c0479a8",
+      "job": null,
+      "attempt": null,
+      "observed_at": "2026-10-18 08:56:46.306692",
+      "created_at": "2026-10-18 08:56:46.768645",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "additions",
+        "deletions",
+        "is_merge",
+        "message_length",
+        "num_parents",
+        "previous_failures",
+        "previous_runs",
+        "trigger_hour",
+        "trigger_weekday"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "5ede93ef33464d8f8d069a9a25b0f78b",
+      "kind": "GIT_DIFF_STATS",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "secure_diff_and_prior_runs",
+      "pipeline": "561f738f75224d0295554652c285eafc",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "97921297b2dc7c06a89cfb5255001077afd0812d",
+      "job": null,
+      "attempt": null,
+      "observed_at": "2026-10-18 14:34:37.072299",
+      "created_at": "2026-10-18 14:34:37.549060",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "additions",
+        "deletions",
+        "is_merge",
+        "message_length",
+        "num_parents",
+        "previous_failures",
+        "previous_runs",
+        "trigger_hour",
+        "trigger_weekday"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "5d326add77f34dcd9dd3d339baa728ce",
+      "kind": "GIT_DIFF_STATS",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "secure_diff_and_prior_runs",
+      "pipeline": "2cdc9b676a854ee990fdc128ea3976cf",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "b9164a4644df71b41fe044832b9203f47c0479a8",
+      "job": null,
+      "attempt": null,
+      "observed_at": "2026-10-18 22:04:44.272151",
+      "created_at": "2026-10-18 22:04:44.746784",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "additions",
+        "deletions",
+        "is_merge",
+        "message_length",
+        "num_parents",
+        "previous_failures",
+        "previous_runs",
+        "trigger_hour",
+        "trigger_weekday"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "61372c00bed044f69f75a4279317eac1",
+      "kind": "GIT_DIFF_STATS",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "secure_diff_and_prior_runs",
+      "pipeline": "be13ef1af34640669ac4a9edabb04c08",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "b9164a4644df71b41fe044832b9203f47c0479a8",
+      "job": null,
+      "attempt": null,
+      "observed_at": "2026-10-18 22:11:16.188604",
+      "created_at": "2026-10-18 22:11:16.640101",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "additions",
+        "deletions",
+        "is_merge",
+        "message_length",
+        "num_parents",
+        "previous_failures",
+        "previous_runs",
+        "trigger_hour",
+        "trigger_weekday"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "e4765b88eb734b538227b010d92c47d6",
+      "kind": "JOB_LOG",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "bounded_pipeline_runner",
+      "pipeline": "f989b3929e164d0da1edcc898c5ced4f",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "d1d354adcbc5d7f60b905a9204aebe96569f3e55",
+      "job": "6f057f7563d34857a515ecbe164f6d5e",
+      "attempt": 1,
+      "observed_at": "2026-10-18 08:53:01.311890",
+      "created_at": "2026-10-18 08:53:02.134942",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "job_context",
+        "log"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "773605fe080a4bf586397278a6ddca1f",
+      "kind": "JOB_LOG",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "bounded_pipeline_runner",
+      "pipeline": "f989b3929e164d0da1edcc898c5ced4f",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "d1d354adcbc5d7f60b905a9204aebe96569f3e55",
+      "job": "f92188f66dad435592a45297257535e8",
+      "attempt": 1,
+      "observed_at": "2026-10-18 08:53:01.100892",
+      "created_at": "2026-10-18 08:53:02.141814",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "job_context",
+        "log"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "5831ec9a72324afb9157419119a48600",
+      "kind": "JOB_LOG",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "bounded_pipeline_runner",
+      "pipeline": "f989b3929e164d0da1edcc898c5ced4f",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "d1d354adcbc5d7f60b905a9204aebe96569f3e55",
+      "job": "e210eea000594c61b33f604d619dc332",
+      "attempt": 1,
+      "observed_at": "2026-10-18 08:53:01.926779",
+      "created_at": "2026-10-18 08:53:02.147212",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "job_context",
+        "log"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "6e822816e3e640cab83811a5d990ca7f",
+      "kind": "JOB_LOG",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "bounded_pipeline_runner",
+      "pipeline": "f989b3929e164d0da1edcc898c5ced4f",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "d1d354adcbc5d7f60b905a9204aebe96569f3e55",
+      "job": "fab3a2c2cf0c457680527de3bc4ca9fe",
+      "attempt": 1,
+      "observed_at": "2026-10-18 08:53:02.107414",
+      "created_at": "2026-10-18 08:53:02.152815",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "job_context",
+        "log"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "fc37564386414b829507a51075d9438f",
+      "kind": "JOB_LOG",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "bounded_pipeline_runner",
+      "pipeline": "f989b3929e164d0da1edcc898c5ced4f",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "d1d354adcbc5d7f60b905a9204aebe96569f3e55",
+      "job": "67747fc7fadd44f0856f0a214046e04a",
+      "attempt": 1,
+      "observed_at": "2026-10-18 08:53:01.740233",
+      "created_at": "2026-10-18 08:53:02.159545",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "job_context",
+        "log"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "3b98ca13fe9a4e9fa0e1f7a32417138b",
+      "kind": "JOB_LOG",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "bounded_pipeline_runner",
+      "pipeline": "f989b3929e164d0da1edcc898c5ced4f",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "d1d354adcbc5d7f60b905a9204aebe96569f3e55",
+      "job": "82e070f0d05040c6b9e5dda973bd5c2e",
+      "attempt": 1,
+      "observed_at": "2026-10-18 08:53:01.526618",
+      "created_at": "2026-10-18 08:53:02.164521",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "job_context",
+        "log"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "0f42dd2b62dd4e07b155bafac463d2af",
+      "kind": "JOB_LOG",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "bounded_pipeline_runner",
+      "pipeline": "464b0b64fff448d09ed5b1b291984470",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "b9164a4644df71b41fe044832b9203f47c0479a8",
+      "job": "04354e4eff6a4c3e9e1b930a70eee5fb",
+      "attempt": 1,
+      "observed_at": "2026-10-18 08:56:56.026412",
+      "created_at": "2026-10-18 08:56:56.287297",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "job_context",
+        "log"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "0a9aa658f7ea487c80dc06e2d20125e1",
+      "kind": "JOB_LOG",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "bounded_pipeline_runner",
+      "pipeline": "464b0b64fff448d09ed5b1b291984470",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "b9164a4644df71b41fe044832b9203f47c0479a8",
+      "job": "7deaf4349daa42d3b9c8869fb3acdff1",
+      "attempt": 1,
+      "observed_at": "2026-10-18 08:56:55.827116",
+      "created_at": "2026-10-18 08:56:56.293335",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "job_context",
+        "log"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "aee947475efc43c59246b90b280771e3",
+      "kind": "JOB_LOG",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "bounded_pipeline_runner",
+      "pipeline": "464b0b64fff448d09ed5b1b291984470",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "b9164a4644df71b41fe044832b9203f47c0479a8",
+      "job": "5180314ec06a4f118c4039a53fc6022d",
+      "attempt": 1,
+      "observed_at": "2026-10-18 08:56:56.229440",
+      "created_at": "2026-10-18 08:56:56.299509",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "job_context",
+        "log"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "9453b2a136114ea3bed1394ec5ba3cc8",
+      "kind": "JOB_LOG",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "bounded_pipeline_runner",
+      "pipeline": "561f738f75224d0295554652c285eafc",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "97921297b2dc7c06a89cfb5255001077afd0812d",
+      "job": "89bed8faa8c34479b8817e3ce2da5840",
+      "attempt": 1,
+      "observed_at": "2026-10-18 14:34:44.828481",
+      "created_at": "2026-10-18 14:34:45.512324",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "job_context",
+        "log"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "d54445c2c9f148fe98344b0b65777570",
+      "kind": "JOB_LOG",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "bounded_pipeline_runner",
+      "pipeline": "561f738f75224d0295554652c285eafc",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "97921297b2dc7c06a89cfb5255001077afd0812d",
+      "job": "50958951dc644861bb94f8d06ecea5d5",
+      "attempt": 1,
+      "observed_at": "2026-10-18 14:34:44.670542",
+      "created_at": "2026-10-18 14:34:45.519157",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "job_context",
+        "log"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "8dbb4ed4a9444befab012232041a3477",
+      "kind": "JOB_LOG",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "bounded_pipeline_runner",
+      "pipeline": "561f738f75224d0295554652c285eafc",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "97921297b2dc7c06a89cfb5255001077afd0812d",
+      "job": "ada09758fb724b15a8b586616d28e0b2",
+      "attempt": 1,
+      "observed_at": "2026-10-18 14:34:45.326866",
+      "created_at": "2026-10-18 14:34:45.524980",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "job_context",
+        "log"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "c9df4c75bb9b4c39af549a9f0f55848b",
+      "kind": "JOB_LOG",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "bounded_pipeline_runner",
+      "pipeline": "561f738f75224d0295554652c285eafc",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "97921297b2dc7c06a89cfb5255001077afd0812d",
+      "job": "7ed848fd1ce24f269b21a6ac1996b22b",
+      "attempt": 1,
+      "observed_at": "2026-10-18 14:34:45.485094",
+      "created_at": "2026-10-18 14:34:45.533894",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "job_context",
+        "log"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "ea421e139299447697bb6ad65ce65c4d",
+      "kind": "JOB_LOG",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "bounded_pipeline_runner",
+      "pipeline": "561f738f75224d0295554652c285eafc",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "97921297b2dc7c06a89cfb5255001077afd0812d",
+      "job": "e725348d82c7420e848abf8a44fc1393",
+      "attempt": 1,
+      "observed_at": "2026-10-18 14:34:45.168517",
+      "created_at": "2026-10-18 14:34:45.540317",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "job_context",
+        "log"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "18d8929686694b46a6d7984f5a02fb89",
+      "kind": "JOB_LOG",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "bounded_pipeline_runner",
+      "pipeline": "561f738f75224d0295554652c285eafc",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "97921297b2dc7c06a89cfb5255001077afd0812d",
+      "job": "84386c995be541f8914d794b57abd355",
+      "attempt": 1,
+      "observed_at": "2026-10-18 14:34:44.987028",
+      "created_at": "2026-10-18 14:34:45.546798",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "job_context",
+        "log"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "87ea1e837ca042f0a4cf033f7c6364d0",
+      "kind": "JOB_LOG",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "bounded_pipeline_runner",
+      "pipeline": "2cdc9b676a854ee990fdc128ea3976cf",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "b9164a4644df71b41fe044832b9203f47c0479a8",
+      "job": "87a8f8e37acc483b826c4a8d6926843c",
+      "attempt": 1,
+      "observed_at": "2026-10-18 22:05:18.635346",
+      "created_at": "2026-10-18 22:05:18.900889",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "job_context",
+        "log"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "e49ba44b49ab4f8c9a27ac36907837c7",
+      "kind": "JOB_LOG",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "bounded_pipeline_runner",
+      "pipeline": "2cdc9b676a854ee990fdc128ea3976cf",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "b9164a4644df71b41fe044832b9203f47c0479a8",
+      "job": "59b0bafc567c47259a10777b1d6864fb",
+      "attempt": 1,
+      "observed_at": "2026-10-18 22:05:18.446820",
+      "created_at": "2026-10-18 22:05:18.908481",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "job_context",
+        "log"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "4d3c78c723c144abb734d325d8f31807",
+      "kind": "JOB_LOG",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "bounded_pipeline_runner",
+      "pipeline": "2cdc9b676a854ee990fdc128ea3976cf",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "b9164a4644df71b41fe044832b9203f47c0479a8",
+      "job": "298b53cf75c34cd9aab2d57cc802aeed",
+      "attempt": 1,
+      "observed_at": "2026-10-18 22:05:18.826377",
+      "created_at": "2026-10-18 22:05:18.917143",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "job_context",
+        "log"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "8c5a1d48872948f09d180766a797721b",
+      "kind": "JOB_LOG",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "bounded_pipeline_runner",
+      "pipeline": "94735cf60a8947c989ed5d2309d06f4f",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "d1d354adcbc5d7f60b905a9204aebe96569f3e55",
+      "job": "0c4cc5230e7c4948b7c9e4824fd822c9",
+      "attempt": 1,
+      "observed_at": "2026-10-18 22:07:16.624138",
+      "created_at": "2026-10-18 22:07:17.421158",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "job_context",
+        "log"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "b32590ea63db4a379f6437d80e3d7718",
+      "kind": "JOB_LOG",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "bounded_pipeline_runner",
+      "pipeline": "94735cf60a8947c989ed5d2309d06f4f",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "d1d354adcbc5d7f60b905a9204aebe96569f3e55",
+      "job": "c7581a69012248e89db46b68093c3e43",
+      "attempt": 1,
+      "observed_at": "2026-10-18 22:07:16.413186",
+      "created_at": "2026-10-18 22:07:17.429765",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "job_context",
+        "log"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "0a8e923c7ef045afa0098a36b3f98687",
+      "kind": "JOB_LOG",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "bounded_pipeline_runner",
+      "pipeline": "94735cf60a8947c989ed5d2309d06f4f",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "d1d354adcbc5d7f60b905a9204aebe96569f3e55",
+      "job": "0c51f84f5d6f431e99e1e70cb134dd60",
+      "attempt": 1,
+      "observed_at": "2026-10-18 22:07:17.196932",
+      "created_at": "2026-10-18 22:07:17.438373",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "job_context",
+        "log"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "8f11912b5ae5433caf458d5bd7b54a64",
+      "kind": "JOB_LOG",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "bounded_pipeline_runner",
+      "pipeline": "94735cf60a8947c989ed5d2309d06f4f",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "d1d354adcbc5d7f60b905a9204aebe96569f3e55",
+      "job": "810a8674c76e4147bd7f5509161f66df",
+      "attempt": 1,
+      "observed_at": "2026-10-18 22:07:17.386428",
+      "created_at": "2026-10-18 22:07:17.446834",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "job_context",
+        "log"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "915565452aa5412e9528affab4ddf8ee",
+      "kind": "JOB_LOG",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "bounded_pipeline_runner",
+      "pipeline": "94735cf60a8947c989ed5d2309d06f4f",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "d1d354adcbc5d7f60b905a9204aebe96569f3e55",
+      "job": "938b7e039950494f87d8006a6d9b3b4a",
+      "attempt": 1,
+      "observed_at": "2026-10-18 22:07:17.003977",
+      "created_at": "2026-10-18 22:07:17.455899",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "job_context",
+        "log"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "8293cc94716f4a9580e7202a4fb09b84",
+      "kind": "JOB_LOG",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "bounded_pipeline_runner",
+      "pipeline": "94735cf60a8947c989ed5d2309d06f4f",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "d1d354adcbc5d7f60b905a9204aebe96569f3e55",
+      "job": "f776fc5f8db54dc8b0e021d980ceda77",
+      "attempt": 1,
+      "observed_at": "2026-10-18 22:07:16.811218",
+      "created_at": "2026-10-18 22:07:17.463912",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "job_context",
+        "log"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "627ba31324234e2eab4089c619f0493d",
+      "kind": "JOB_LOG",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "bounded_pipeline_runner",
+      "pipeline": "4d6867c435b6407baeda8f57fdd34452",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "d1d354adcbc5d7f60b905a9204aebe96569f3e55",
+      "job": "11979015f5b9440185e0b20ae87d8a18",
+      "attempt": 1,
+      "observed_at": "2026-10-18 22:09:06.995996",
+      "created_at": "2026-10-18 22:09:07.769588",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "job_context",
+        "log"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "26a92a0d6b8e4e38919a7401c6d405a9",
+      "kind": "JOB_LOG",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "bounded_pipeline_runner",
+      "pipeline": "4d6867c435b6407baeda8f57fdd34452",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "d1d354adcbc5d7f60b905a9204aebe96569f3e55",
+      "job": "5304cba708114670a70a0e411c4c06f2",
+      "attempt": 1,
+      "observed_at": "2026-10-18 22:09:06.822773",
+      "created_at": "2026-10-18 22:09:07.776668",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "job_context",
+        "log"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "881269471db243eba63665bb752558a8",
+      "kind": "JOB_LOG",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "bounded_pipeline_runner",
+      "pipeline": "4d6867c435b6407baeda8f57fdd34452",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "d1d354adcbc5d7f60b905a9204aebe96569f3e55",
+      "job": "05526d6834d64065a4abda29332cc2c8",
+      "attempt": 1,
+      "observed_at": "2026-10-18 22:09:07.563630",
+      "created_at": "2026-10-18 22:09:07.784034",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "job_context",
+        "log"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "3de792f1babc4ee9b8d8b4ab6f042b37",
+      "kind": "JOB_LOG",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "bounded_pipeline_runner",
+      "pipeline": "4d6867c435b6407baeda8f57fdd34452",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "d1d354adcbc5d7f60b905a9204aebe96569f3e55",
+      "job": "7d30dcab6c6948cc997d70f75ab5bdb2",
+      "attempt": 1,
+      "observed_at": "2026-10-18 22:09:07.740446",
+      "created_at": "2026-10-18 22:09:07.790735",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "job_context",
+        "log"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "8a5f489bc6334a10b7b62815ace2e0e1",
+      "kind": "JOB_LOG",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "bounded_pipeline_runner",
+      "pipeline": "4d6867c435b6407baeda8f57fdd34452",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "d1d354adcbc5d7f60b905a9204aebe96569f3e55",
+      "job": "c2e95c6064ae43e792be94857135a87e",
+      "attempt": 1,
+      "observed_at": "2026-10-18 22:09:07.383692",
+      "created_at": "2026-10-18 22:09:07.796859",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "job_context",
+        "log"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "b316177ac95c46b0b70bbd1a9e495593",
+      "kind": "JOB_LOG",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "bounded_pipeline_runner",
+      "pipeline": "4d6867c435b6407baeda8f57fdd34452",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "d1d354adcbc5d7f60b905a9204aebe96569f3e55",
+      "job": "50a5534735dd45d7aef45af0cc8e691a",
+      "attempt": 1,
+      "observed_at": "2026-10-18 22:09:07.182228",
+      "created_at": "2026-10-18 22:09:07.803823",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "job_context",
+        "log"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "9ff1eec064754d39887c73f05ece4a9d",
+      "kind": "JOB_LOG",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "bounded_pipeline_runner",
+      "pipeline": "be13ef1af34640669ac4a9edabb04c08",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "b9164a4644df71b41fe044832b9203f47c0479a8",
+      "job": "5ae7f75b12a84ddc9fe2a14d359ab060",
+      "attempt": 1,
+      "observed_at": "2026-10-18 22:11:21.365666",
+      "created_at": "2026-10-18 22:11:21.599370",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "job_context",
+        "log"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "dd7af3e765db488084c35f8ebe0be09d",
+      "kind": "JOB_LOG",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "bounded_pipeline_runner",
+      "pipeline": "be13ef1af34640669ac4a9edabb04c08",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "b9164a4644df71b41fe044832b9203f47c0479a8",
+      "job": "54aef356f4b849e8b96c8dbcfdaa5ef3",
+      "attempt": 1,
+      "observed_at": "2026-10-18 22:11:21.187312",
+      "created_at": "2026-10-18 22:11:21.605991",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "job_context",
+        "log"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "fe9b1a9f285b4b5aa98a2ec4324c742a",
+      "kind": "JOB_LOG",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "bounded_pipeline_runner",
+      "pipeline": "be13ef1af34640669ac4a9edabb04c08",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "b9164a4644df71b41fe044832b9203f47c0479a8",
+      "job": "fc80817a56c44fe69b07adaecb7b318d",
+      "attempt": 1,
+      "observed_at": "2026-10-18 22:11:21.544349",
+      "created_at": "2026-10-18 22:11:21.612702",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "job_context",
+        "log"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "24e55c3c22d84e7aa5741cc4bce50945",
+      "kind": "JOB_LOG",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "bounded_pipeline_runner",
+      "pipeline": "7eabae3b3a1e4668a1f9cbeedf5b7eb3",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "d1d354adcbc5d7f60b905a9204aebe96569f3e55",
+      "job": "315b9d959bf14a3cac2ea8b38a310aaf",
+      "attempt": 1,
+      "observed_at": "2026-10-19 09:38:54.347653",
+      "created_at": "2026-10-19 09:38:55.207827",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "job_context",
+        "log"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "a6c142e5ed0c4cecbc3eef8b0c278a32",
+      "kind": "JOB_LOG",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "bounded_pipeline_runner",
+      "pipeline": "7eabae3b3a1e4668a1f9cbeedf5b7eb3",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "d1d354adcbc5d7f60b905a9204aebe96569f3e55",
+      "job": "2c1547ad4eaf4cca99ae3acd67fc10c6",
+      "attempt": 1,
+      "observed_at": "2026-10-19 09:38:54.136985",
+      "created_at": "2026-10-19 09:38:55.214861",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "job_context",
+        "log"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "e2129e5321ee48a6a4ce5b7c05f8f1cd",
+      "kind": "JOB_LOG",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "bounded_pipeline_runner",
+      "pipeline": "7eabae3b3a1e4668a1f9cbeedf5b7eb3",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "d1d354adcbc5d7f60b905a9204aebe96569f3e55",
+      "job": "8f65b6dea251400c99e1bf7f12e77fe0",
+      "attempt": 1,
+      "observed_at": "2026-10-19 09:38:54.963437",
+      "created_at": "2026-10-19 09:38:55.222095",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "job_context",
+        "log"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "547a18a5c967489aada5ed58bf1ad18c",
+      "kind": "JOB_LOG",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "bounded_pipeline_runner",
+      "pipeline": "7eabae3b3a1e4668a1f9cbeedf5b7eb3",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "d1d354adcbc5d7f60b905a9204aebe96569f3e55",
+      "job": "fa650c57ab7e4942b77ebf31e464b27e",
+      "attempt": 1,
+      "observed_at": "2026-10-19 09:38:55.171875",
+      "created_at": "2026-10-19 09:38:55.229314",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "job_context",
+        "log"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "c7ae788e5da14f48b1d6af9a8b3f095a",
+      "kind": "JOB_LOG",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "bounded_pipeline_runner",
+      "pipeline": "7eabae3b3a1e4668a1f9cbeedf5b7eb3",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "d1d354adcbc5d7f60b905a9204aebe96569f3e55",
+      "job": "8c50150e6ef443448dfec25c749faa95",
+      "attempt": 1,
+      "observed_at": "2026-10-19 09:38:54.751767",
+      "created_at": "2026-10-19 09:38:55.236815",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "job_context",
+        "log"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "8c41526c3f5b40d5bb9f007d21468da8",
+      "kind": "JOB_LOG",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "bounded_pipeline_runner",
+      "pipeline": "7eabae3b3a1e4668a1f9cbeedf5b7eb3",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "d1d354adcbc5d7f60b905a9204aebe96569f3e55",
+      "job": "135c589d439d40bbab130f45a4fff781",
+      "attempt": 1,
+      "observed_at": "2026-10-19 09:38:54.563471",
+      "created_at": "2026-10-19 09:38:55.244465",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "job_context",
+        "log"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "d7c201f21a1e42a3b8ffac019490a398",
+      "kind": "JOB_TIMINGS",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "bounded_pipeline_runner",
+      "pipeline": "f989b3929e164d0da1edcc898c5ced4f",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "d1d354adcbc5d7f60b905a9204aebe96569f3e55",
+      "job": null,
+      "attempt": null,
+      "observed_at": "2026-10-18 08:53:02.119624",
+      "created_at": "2026-10-18 08:53:02.176589",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "duration_statistics",
+        "metadata"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "2e5c43fdcbf54b6cbaa789ea7dc4b55c",
+      "kind": "JOB_TIMINGS",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "bounded_pipeline_runner",
+      "pipeline": "561f738f75224d0295554652c285eafc",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "97921297b2dc7c06a89cfb5255001077afd0812d",
+      "job": null,
+      "attempt": null,
+      "observed_at": "2026-10-18 14:34:45.496047",
+      "created_at": "2026-10-18 14:34:45.559313",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "duration_statistics",
+        "metadata"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "137f8f6fd4714fb0b2fa110b9b387089",
+      "kind": "JOB_TIMINGS",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "bounded_pipeline_runner",
+      "pipeline": "94735cf60a8947c989ed5d2309d06f4f",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "d1d354adcbc5d7f60b905a9204aebe96569f3e55",
+      "job": null,
+      "attempt": null,
+      "observed_at": "2026-10-18 22:07:17.402804",
+      "created_at": "2026-10-18 22:07:17.482873",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "duration_statistics",
+        "metadata"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "1eefe27758b24c4bb1d201e59ff55157",
+      "kind": "JOB_TIMINGS",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "bounded_pipeline_runner",
+      "pipeline": "4d6867c435b6407baeda8f57fdd34452",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "d1d354adcbc5d7f60b905a9204aebe96569f3e55",
+      "job": null,
+      "attempt": null,
+      "observed_at": "2026-10-18 22:09:07.755519",
+      "created_at": "2026-10-18 22:09:07.817617",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "duration_statistics",
+        "metadata"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "2dbd941eefef47208e9b94e9f5a2e7d0",
+      "kind": "JOB_TIMINGS",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "bounded_pipeline_runner",
+      "pipeline": "7eabae3b3a1e4668a1f9cbeedf5b7eb3",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "d1d354adcbc5d7f60b905a9204aebe96569f3e55",
+      "job": null,
+      "attempt": null,
+      "observed_at": "2026-10-19 09:38:55.190572",
+      "created_at": "2026-10-19 09:38:55.257786",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "duration_statistics",
+        "metadata"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "34b15e90b1704da1a76e68cd03a436f8",
+      "kind": "METRIC_SERIES",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "same_cohort_history",
+      "pipeline": "2cdc9b676a854ee990fdc128ea3976cf",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "b9164a4644df71b41fe044832b9203f47c0479a8",
+      "job": null,
+      "attempt": null,
+      "observed_at": "2026-10-18 22:05:18.878497",
+      "created_at": "2026-10-18 22:05:18.968166",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "context",
+        "decision_at",
+        "history",
+        "observed_value"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "d6ea86ae72234bff98901b696bec78c6",
+      "kind": "METRIC_SERIES",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "same_cohort_history",
+      "pipeline": "94735cf60a8947c989ed5d2309d06f4f",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "d1d354adcbc5d7f60b905a9204aebe96569f3e55",
+      "job": null,
+      "attempt": null,
+      "observed_at": "2026-10-18 22:07:17.402804",
+      "created_at": "2026-10-18 22:07:17.506863",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "context",
+        "decision_at",
+        "history",
+        "observed_value"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "b93e032cc939481a879c11208028f7f0",
+      "kind": "METRIC_SERIES",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "same_cohort_history",
+      "pipeline": "4d6867c435b6407baeda8f57fdd34452",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "d1d354adcbc5d7f60b905a9204aebe96569f3e55",
+      "job": null,
+      "attempt": null,
+      "observed_at": "2026-10-18 22:09:07.755519",
+      "created_at": "2026-10-18 22:09:07.833837",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "context",
+        "decision_at",
+        "history",
+        "observed_value"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "5a813d4c787d4609a3a2bcd667f5d3dd",
+      "kind": "METRIC_SERIES",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "same_cohort_history",
+      "pipeline": "be13ef1af34640669ac4a9edabb04c08",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "b9164a4644df71b41fe044832b9203f47c0479a8",
+      "job": null,
+      "attempt": null,
+      "observed_at": "2026-10-18 22:11:21.584891",
+      "created_at": "2026-10-18 22:11:21.648818",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "context",
+        "decision_at",
+        "history",
+        "observed_value"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "de961e005aa4484c846c1a230f5e87f0",
+      "kind": "METRIC_SERIES",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "same_execution_shape_history_v2",
+      "pipeline": "7eabae3b3a1e4668a1f9cbeedf5b7eb3",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "d1d354adcbc5d7f60b905a9204aebe96569f3e55",
+      "job": null,
+      "attempt": null,
+      "observed_at": "2026-10-19 09:38:55.190572",
+      "created_at": "2026-10-19 09:38:55.281297",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "context",
+        "decision_at",
+        "history",
+        "metadata",
+        "observed_value"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "f78a8d161e3045f59342844979d20d74",
+      "kind": "OBSERVATIONS",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "bounded_pipeline_runner",
+      "pipeline": "464b0b64fff448d09ed5b1b291984470",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "b9164a4644df71b41fe044832b9203f47c0479a8",
+      "job": "5180314ec06a4f118c4039a53fc6022d",
+      "attempt": 1,
+      "observed_at": "2026-10-18 08:56:56.229440",
+      "created_at": "2026-10-18 08:56:56.305598",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "decision_at",
+        "observations"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "213cd9a3c40e48ca807b93c0a4d3045a",
+      "kind": "OBSERVATIONS",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "bounded_pipeline_runner",
+      "pipeline": "2cdc9b676a854ee990fdc128ea3976cf",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "b9164a4644df71b41fe044832b9203f47c0479a8",
+      "job": "298b53cf75c34cd9aab2d57cc802aeed",
+      "attempt": 1,
+      "observed_at": "2026-10-18 22:05:18.826377",
+      "created_at": "2026-10-18 22:05:18.928249",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "decision_at",
+        "observations"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "15cb0e782ea64a8689ebb2522c712704",
+      "kind": "OBSERVATIONS",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "bounded_pipeline_runner",
+      "pipeline": "be13ef1af34640669ac4a9edabb04c08",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "b9164a4644df71b41fe044832b9203f47c0479a8",
+      "job": "fc80817a56c44fe69b07adaecb7b318d",
+      "attempt": 1,
+      "observed_at": "2026-10-18 22:11:21.544349",
+      "created_at": "2026-10-18 22:11:21.619833",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "decision_at",
+        "observations"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "8ce9feddc53e4524abe160210726bbcc",
+      "kind": "PIPELINE_HISTORY",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "same_repo_mode_manifest_history",
+      "pipeline": "f989b3929e164d0da1edcc898c5ced4f",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "d1d354adcbc5d7f60b905a9204aebe96569f3e55",
+      "job": null,
+      "attempt": null,
+      "observed_at": "2026-10-18 08:53:02.119624",
+      "created_at": "2026-10-18 08:53:02.183222",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "decision_at",
+        "period_end",
+        "period_start",
+        "runs"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": [
+        "RUN_OUTSIDE_REPORTED_PERIOD"
+      ]
+    },
+    {
+      "id": "5918fcb29ea548ba85bf92855c77aad6",
+      "kind": "PIPELINE_HISTORY",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "same_repo_mode_manifest_history",
+      "pipeline": "464b0b64fff448d09ed5b1b291984470",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "b9164a4644df71b41fe044832b9203f47c0479a8",
+      "job": null,
+      "attempt": null,
+      "observed_at": "2026-10-18 08:56:56.272744",
+      "created_at": "2026-10-18 08:56:56.322412",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "decision_at",
+        "period_end",
+        "period_start",
+        "runs"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": [
+        "RUN_OUTSIDE_REPORTED_PERIOD"
+      ]
+    },
+    {
+      "id": "a72adbdbd1374c909c31547c29a87688",
+      "kind": "PIPELINE_HISTORY",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "same_repo_mode_manifest_history",
+      "pipeline": "561f738f75224d0295554652c285eafc",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "97921297b2dc7c06a89cfb5255001077afd0812d",
+      "job": null,
+      "attempt": null,
+      "observed_at": "2026-10-18 14:34:45.496047",
+      "created_at": "2026-10-18 14:34:45.568037",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "decision_at",
+        "period_end",
+        "period_start",
+        "runs"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": [
+        "RUN_OUTSIDE_REPORTED_PERIOD"
+      ]
+    },
+    {
+      "id": "44695242497640c897d028e8e92f21f1",
+      "kind": "PIPELINE_HISTORY",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "same_repo_mode_manifest_history",
+      "pipeline": "2cdc9b676a854ee990fdc128ea3976cf",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "b9164a4644df71b41fe044832b9203f47c0479a8",
+      "job": null,
+      "attempt": null,
+      "observed_at": "2026-10-18 22:05:18.878497",
+      "created_at": "2026-10-18 22:05:18.956080",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "decision_at",
+        "period_end",
+        "period_start",
+        "runs"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": [
+        "RUN_OUTSIDE_REPORTED_PERIOD"
+      ]
+    },
+    {
+      "id": "1f37d42d908d4e6aa607bc405f9cf357",
+      "kind": "PIPELINE_HISTORY",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "same_repo_mode_manifest_history",
+      "pipeline": "94735cf60a8947c989ed5d2309d06f4f",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "d1d354adcbc5d7f60b905a9204aebe96569f3e55",
+      "job": null,
+      "attempt": null,
+      "observed_at": "2026-10-18 22:07:17.402804",
+      "created_at": "2026-10-18 22:07:17.495665",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "decision_at",
+        "period_end",
+        "period_start",
+        "runs"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": [
+        "RUN_OUTSIDE_REPORTED_PERIOD"
+      ]
+    },
+    {
+      "id": "7554d25327684070b8f37b00391cf577",
+      "kind": "PIPELINE_HISTORY",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "same_repo_mode_manifest_history",
+      "pipeline": "4d6867c435b6407baeda8f57fdd34452",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "d1d354adcbc5d7f60b905a9204aebe96569f3e55",
+      "job": null,
+      "attempt": null,
+      "observed_at": "2026-10-18 22:09:07.755519",
+      "created_at": "2026-10-18 22:09:07.826594",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "decision_at",
+        "period_end",
+        "period_start",
+        "runs"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": [
+        "RUN_OUTSIDE_REPORTED_PERIOD"
+      ]
+    },
+    {
+      "id": "f0fa5cb3b964468db7d1ed95dd6ee661",
+      "kind": "PIPELINE_HISTORY",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "same_repo_mode_manifest_history",
+      "pipeline": "be13ef1af34640669ac4a9edabb04c08",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "b9164a4644df71b41fe044832b9203f47c0479a8",
+      "job": null,
+      "attempt": null,
+      "observed_at": "2026-10-18 22:11:21.584891",
+      "created_at": "2026-10-18 22:11:21.641587",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "decision_at",
+        "period_end",
+        "period_start",
+        "runs"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": [
+        "RUN_OUTSIDE_REPORTED_PERIOD"
+      ]
+    },
+    {
+      "id": "0bd623e5491d46acab868449af96bf0c",
+      "kind": "PIPELINE_HISTORY",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "same_repo_mode_manifest_history_v2",
+      "pipeline": "7eabae3b3a1e4668a1f9cbeedf5b7eb3",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "d1d354adcbc5d7f60b905a9204aebe96569f3e55",
+      "job": null,
+      "attempt": null,
+      "observed_at": "2026-10-19 09:38:55.267802",
+      "created_at": "2026-10-19 09:38:55.272804",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "decision_at",
+        "period_end",
+        "period_start",
+        "runs"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "2d2df34727aa4c599faf382707aa3b98",
+      "kind": "PIPELINE_MANIFEST",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "pipeline_manifest",
+      "pipeline": "f989b3929e164d0da1edcc898c5ced4f",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "d1d354adcbc5d7f60b905a9204aebe96569f3e55",
+      "job": null,
+      "attempt": null,
+      "observed_at": "2026-10-18 08:49:47.698906",
+      "created_at": "2026-10-18 08:49:47.702930",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "jobs",
+        "version"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "00d4da799d7346a79db85c21583d4b2b",
+      "kind": "PIPELINE_MANIFEST",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "pipeline_manifest",
+      "pipeline": "7aa0e1a837364e0194b8d98a8b0ef3e2",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "d1d354adcbc5d7f60b905a9204aebe96569f3e55",
+      "job": null,
+      "attempt": null,
+      "observed_at": "2026-10-18 08:56:40.735978",
+      "created_at": "2026-10-18 08:56:40.741303",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "jobs",
+        "version"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "66db0e6487a243659a7b8d28ec834321",
+      "kind": "PIPELINE_MANIFEST",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "pipeline_manifest",
+      "pipeline": "464b0b64fff448d09ed5b1b291984470",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "b9164a4644df71b41fe044832b9203f47c0479a8",
+      "job": null,
+      "attempt": null,
+      "observed_at": "2026-10-18 08:56:46.306692",
+      "created_at": "2026-10-18 08:56:46.311693",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "jobs",
+        "version"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "c33c36dc731a462291354e25949435cb",
+      "kind": "PIPELINE_MANIFEST",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "pipeline_manifest",
+      "pipeline": "561f738f75224d0295554652c285eafc",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "97921297b2dc7c06a89cfb5255001077afd0812d",
+      "job": null,
+      "attempt": null,
+      "observed_at": "2026-10-18 14:34:37.072299",
+      "created_at": "2026-10-18 14:34:37.078818",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "jobs",
+        "version"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "a2a6e1917ab34630a50af170e966c753",
+      "kind": "PIPELINE_MANIFEST",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "pipeline_manifest",
+      "pipeline": "2cdc9b676a854ee990fdc128ea3976cf",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "b9164a4644df71b41fe044832b9203f47c0479a8",
+      "job": null,
+      "attempt": null,
+      "observed_at": "2026-10-18 22:04:44.272151",
+      "created_at": "2026-10-18 22:04:44.278180",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "jobs",
+        "version"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "c10d1e4dfffd4e06bf3f2e41942bdb05",
+      "kind": "PIPELINE_MANIFEST",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "pipeline_manifest",
+      "pipeline": "94735cf60a8947c989ed5d2309d06f4f",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "d1d354adcbc5d7f60b905a9204aebe96569f3e55",
+      "job": null,
+      "attempt": null,
+      "observed_at": "2026-10-18 22:07:13.091426",
+      "created_at": "2026-10-18 22:07:13.098801",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "jobs",
+        "version"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "84a0757ab7c14b50bbfc2aa2c2bff029",
+      "kind": "PIPELINE_MANIFEST",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "pipeline_manifest",
+      "pipeline": "4d6867c435b6407baeda8f57fdd34452",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "d1d354adcbc5d7f60b905a9204aebe96569f3e55",
+      "job": null,
+      "attempt": null,
+      "observed_at": "2026-10-18 22:09:03.975664",
+      "created_at": "2026-10-18 22:09:03.982498",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "jobs",
+        "version"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "3e251239a8624575bd710b9902011e64",
+      "kind": "PIPELINE_MANIFEST",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "pipeline_manifest",
+      "pipeline": "be13ef1af34640669ac4a9edabb04c08",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "b9164a4644df71b41fe044832b9203f47c0479a8",
+      "job": null,
+      "attempt": null,
+      "observed_at": "2026-10-18 22:11:16.188604",
+      "created_at": "2026-10-18 22:11:16.194122",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "jobs",
+        "version"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "fc3f4b8edeff4d7985e0c9f113ace496",
+      "kind": "PIPELINE_MANIFEST",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "pipeline_manifest",
+      "pipeline": "7eabae3b3a1e4668a1f9cbeedf5b7eb3",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "d1d354adcbc5d7f60b905a9204aebe96569f3e55",
+      "job": null,
+      "attempt": null,
+      "observed_at": "2026-10-19 09:38:49.527337",
+      "created_at": "2026-10-19 09:38:49.533156",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "jobs",
+        "version"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "441b13dfc1584d4d92bec740382d40a9",
+      "kind": "WORKFLOW_DEFINITION",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "manifest_adapter",
+      "pipeline": "f989b3929e164d0da1edcc898c5ced4f",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "d1d354adcbc5d7f60b905a9204aebe96569f3e55",
+      "job": null,
+      "attempt": null,
+      "observed_at": "2026-10-18 08:49:47.698906",
+      "created_at": "2026-10-18 08:49:47.715489",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "workflow_yaml"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "f4b3798d70a542ce87eeec05d855b14e",
+      "kind": "WORKFLOW_DEFINITION",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "manifest_adapter",
+      "pipeline": "7aa0e1a837364e0194b8d98a8b0ef3e2",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "d1d354adcbc5d7f60b905a9204aebe96569f3e55",
+      "job": null,
+      "attempt": null,
+      "observed_at": "2026-10-18 08:56:40.735978",
+      "created_at": "2026-10-18 08:56:40.752244",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "workflow_yaml"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "5682e867a56c4e889bfdee841bff10cc",
+      "kind": "WORKFLOW_DEFINITION",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "manifest_adapter",
+      "pipeline": "464b0b64fff448d09ed5b1b291984470",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "b9164a4644df71b41fe044832b9203f47c0479a8",
+      "job": null,
+      "attempt": null,
+      "observed_at": "2026-10-18 08:56:46.306692",
+      "created_at": "2026-10-18 08:56:46.323336",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "workflow_yaml"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "fed1c76e98354754b0c6bedf553ad2c1",
+      "kind": "WORKFLOW_DEFINITION",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "manifest_adapter",
+      "pipeline": "561f738f75224d0295554652c285eafc",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "97921297b2dc7c06a89cfb5255001077afd0812d",
+      "job": null,
+      "attempt": null,
+      "observed_at": "2026-10-18 14:34:37.072299",
+      "created_at": "2026-10-18 14:34:37.090498",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "workflow_yaml"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "1eb61728989b438d82a423fea924f461",
+      "kind": "WORKFLOW_DEFINITION",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "manifest_adapter",
+      "pipeline": "2cdc9b676a854ee990fdc128ea3976cf",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "b9164a4644df71b41fe044832b9203f47c0479a8",
+      "job": null,
+      "attempt": null,
+      "observed_at": "2026-10-18 22:04:44.272151",
+      "created_at": "2026-10-18 22:04:44.297678",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "workflow_yaml"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "e6ca644606c64d328f94a2bf5dc5b957",
+      "kind": "WORKFLOW_DEFINITION",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "manifest_adapter",
+      "pipeline": "94735cf60a8947c989ed5d2309d06f4f",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "d1d354adcbc5d7f60b905a9204aebe96569f3e55",
+      "job": null,
+      "attempt": null,
+      "observed_at": "2026-10-18 22:07:13.091426",
+      "created_at": "2026-10-18 22:07:13.113035",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "workflow_yaml"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "e35de7d2e57e4856b0b080dcbfe8af27",
+      "kind": "WORKFLOW_DEFINITION",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "manifest_adapter",
+      "pipeline": "4d6867c435b6407baeda8f57fdd34452",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "d1d354adcbc5d7f60b905a9204aebe96569f3e55",
+      "job": null,
+      "attempt": null,
+      "observed_at": "2026-10-18 22:09:03.975664",
+      "created_at": "2026-10-18 22:09:03.992878",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "workflow_yaml"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "61b3afb4436e4e0e98539b37ad7807e7",
+      "kind": "WORKFLOW_DEFINITION",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "manifest_adapter",
+      "pipeline": "be13ef1af34640669ac4a9edabb04c08",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "b9164a4644df71b41fe044832b9203f47c0479a8",
+      "job": null,
+      "attempt": null,
+      "observed_at": "2026-10-18 22:11:16.188604",
+      "created_at": "2026-10-18 22:11:16.205275",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "workflow_yaml"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    },
+    {
+      "id": "287a6eae42f64332bf6c073d65c4958a",
+      "kind": "WORKFLOW_DEFINITION",
+      "origin": "MEASURED_SIMULATION",
+      "producer": "manifest_adapter",
+      "pipeline": "7eabae3b3a1e4668a1f9cbeedf5b7eb3",
+      "repository": "875121ce29c14bff879e1c72f5889495",
+      "commit": "d1d354adcbc5d7f60b905a9204aebe96569f3e55",
+      "job": null,
+      "attempt": null,
+      "observed_at": "2026-10-19 09:38:49.527337",
+      "created_at": "2026-10-19 09:38:49.544328",
+      "sha256_present": true,
+      "hash_ok": true,
+      "payload_fields": [
+        "workflow_yaml"
+      ],
+      "schema": "legacy/unversioned",
+      "issues": []
+    }
+  ],
+  "limitation": "No log contents, sessions, credentials or model test data exported; source truth not independently attested."
+}

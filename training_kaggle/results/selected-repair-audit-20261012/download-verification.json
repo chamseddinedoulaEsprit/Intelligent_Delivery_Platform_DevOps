@@ -1,0 +1,17 @@
+[
+  {
+    "manifest": "training_kaggle\\results\\selected-107-attempt3-diagnosis-20261012\\idp-profile-1-07-20261012T111719Z\\SHA256.json",
+    "files": 33,
+    "failures": []
+  },
+  {
+    "manifest": "training_kaggle\\results\\selected-107-attempt3-diagnosis-20261012\\idp-profile-1-07-20261012T111719Z\\smoke\\SHA256.json",
+    "files": 14,
+    "failures": []
+  },
+  {
+    "manifest": "training_kaggle\\results\\selected-107-attempt3-diagnosis-20261012\\idp-profile-1-07-20261012T111719Z\\train\\SHA256.json",
+    "files": 16,
+    "failures": []
+  }
+]

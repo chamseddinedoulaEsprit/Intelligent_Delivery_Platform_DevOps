@@ -1,0 +1,6 @@
+{
+  "previous_error": "Kaggle notebook source limit <1 MB",
+  "change": "Move identical compressed frozen bundle to private attached dataset, hash verified before extraction",
+  "training_configuration_changed": false,
+  "dataset_bundle_sha256": "d1a1ab890ad40b9697da4639a7ef1f729eb8ef4b2a684e3faa8b6e04c557fb68"
+}

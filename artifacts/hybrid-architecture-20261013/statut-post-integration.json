@@ -1,0 +1,21 @@
+{
+  "date": "2026-10-13",
+  "approved_diff_applied": true,
+  "unit_tests": {
+    "passed": 74,
+    "duration_s": 2.304,
+    "log": "unittest-post-integration.log"
+  },
+  "platform_server_registration_verified": true,
+  "live_port_8005_updated": false,
+  "wsl_access": "E_ACCESSDENIED",
+  "windows_fcntl_available": false,
+  "coverage_installed": false,
+  "test_101_opened": false,
+  "pending_diff": "integration-presentation-proposee.diff",
+  "pending_files": [
+    "model_workflow/server.py",
+    "model_workflow/dashboard.html"
+  ],
+  "full_api_browser_test_completed": false
+}

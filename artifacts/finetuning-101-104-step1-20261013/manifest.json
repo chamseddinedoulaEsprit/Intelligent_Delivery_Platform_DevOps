@@ -1,0 +1,408 @@
+{
+  "step": 1,
+  "date": "2026-10-13",
+  "status": "prototype",
+  "files": {
+    "audit-environment.json": {
+      "sha256": "5b2bad977d671770c3d1b5dd51eb34afde950ef2ff295e943148018afe700f8e",
+      "bytes": 1052
+    },
+    "counts-final.json": {
+      "sha256": "da3995da3e421811d0683f22320d3547b3f2fd96d29812dbb38789749ca5bf9a",
+      "bytes": 211310
+    },
+    "counts-verified-v2.json": {
+      "sha256": "3d9e9c7d36702e3570879d708c58ea7097a0aee6ecf8db16e600739e485cffd1",
+      "bytes": 210046
+    },
+    "counts-verified.json": {
+      "sha256": "a96cc0e9f2a3f7968bb6f8482bc201146bd38d220cec2231345769af55fc8785",
+      "bytes": 173152
+    },
+    "evidence.json": {
+      "sha256": "2f49acb389005a014044033a51ff7772a26ed70513c4ac3335896cfb100558a0",
+      "bytes": 4973890
+    },
+    "lrts-zenodo.json": {
+      "sha256": "f34bae1756edd89c880f5b7982f5ced9319673c0593fc1b7d07269945d0b4389",
+      "bytes": 7911
+    },
+    "rapport-etape1.md": {
+      "sha256": "b03ffd2acd2d7229c4aae2dcfc0424cedcde9366ae5b1cee6265ef54407eb830",
+      "bytes": 22939
+    },
+    "supplement/Amal-AK__FLAKYCAT/commit.json": {
+      "sha256": "48532ed633549860cfd46fdea6cd450ad22f14c4d59b3c13e8c31aee3dfa86bf",
+      "bytes": 14262
+    },
+    "supplement/Amal-AK__FLAKYCAT/README.md": {
+      "sha256": "8b7b2cecb7bdb5e72cb88c0cf69d2fcc67529480b5bdd62adac59dca05acc034",
+      "bytes": 2434
+    },
+    "supplement/Amal-AK__FLAKYCAT/repository.json": {
+      "sha256": "4f029a273f4e8efcbf90ba877ed5f27d36d3155450ab590e48cce7ec1a142ad8",
+      "bytes": 4928
+    },
+    "supplement/Amal-AK__FLAKYCAT/tree.json": {
+      "sha256": "faab3a5e0d56ba1ae2fbb0790c190871dcf6581dcb45e9b1b6148634ab7d336d",
+      "bytes": 407871
+    },
+    "supplement/ci-repair-hf-api.json": {
+      "sha256": "fed70495331e7687a64fe2837cbeadaa52d28b34d6e153812ca4e464ffe6f9b9",
+      "bytes": 1326
+    },
+    "supplement/ci-repair-hf-README.md": {
+      "sha256": "b885c9abbc238046f28b351878482bc1f532315fd6c89825efd299763be38863",
+      "bytes": 2351
+    },
+    "supplement/D2KLab__gha-dataset/CATEGORIES.md": {
+      "sha256": "861a3021bf7c8990f93905642738599da9c19b592477593fddcf88796163a6f6",
+      "bytes": 3912
+    },
+    "supplement/D2KLab__gha-dataset/commit.json": {
+      "sha256": "7c44c87ab8adff25cc86bd003989e25cfae38a086693a9c02a7deee032a66bad",
+      "bytes": 2593
+    },
+    "supplement/D2KLab__gha-dataset/README.md": {
+      "sha256": "760b1098f6f7f295e5cd7f0a5e6ff2f9e7ca924e8459c3044be76c829ae272d6",
+      "bytes": 3270
+    },
+    "supplement/D2KLab__gha-dataset/repository.json": {
+      "sha256": "53061389b33172d39fbfc36cabb4ca70260a72fd0ddcd7f7cd2ae795d9f11e8e",
+      "bytes": 6078
+    },
+    "supplement/D2KLab__gha-dataset/tree.json": {
+      "sha256": "8cc7832a5ab8f6c691e45fcdc2bd8ec62122178e0498fe8d73a1503aab1722d2",
+      "bytes": 8702
+    },
+    "supplement/ghalogs-zenodo.json": {
+      "sha256": "0c7b0c5a06ef02e9d7dee95c276567c4c2807c8479010db8a2eae34afd3c257f",
+      "bytes": 6227
+    },
+    "supplement/logchunks-archive-inventory.json": {
+      "sha256": "0e7a34778a4cb8faa90c8f1394691cf3d8c368d3c43d3de8e04061b6966ee21e",
+      "bytes": 71774
+    },
+    "supplement/logchunks-doc-0.txt": {
+      "sha256": "c3ef6e6d1085b73b5203d708e5330ed4c349020ec6a56ac6e6f294d299b113dd",
+      "bytes": 1626
+    },
+    "supplement/logchunks-doc-1.txt": {
+      "sha256": "2ae920e70fb45cb9aa8c989f7b4b1831242186bbddf42d78a279de6c986c9278",
+      "bytes": 1164
+    },
+    "supplement/LogChunks.zip": {
+      "sha256": "fa2e3d10fc700cfe06b92b286741666a6389b46548356da9f0679c0d89be7fa8",
+      "bytes": 24108826
+    },
+    "supplement/RabeyaMuna__CI-REPAIR-BENCH/commit.json": {
+      "sha256": "6f2714076d7811538b82a0f57c84c58e74247be54bd21d46e53b0a03dd1dbf1a",
+      "bytes": 56253
+    },
+    "supplement/RabeyaMuna__CI-REPAIR-BENCH/README.md": {
+      "sha256": "891ea31717e88d54e1a578eb16a6efc3bce459c69c2722c00447e100ad75c37a",
+      "bytes": 2834
+    },
+    "supplement/RabeyaMuna__CI-REPAIR-BENCH/repository.json": {
+      "sha256": "418f175b2b46152196b27998ca00ef4cf3ab9e8af61a12a7ea5ba3013f8a390b",
+      "bytes": 5438
+    },
+    "supplement/RabeyaMuna__CI-REPAIR-BENCH/tree.json": {
+      "sha256": "0be2c7997c8258c5fc3805d60a4e4e705d29822982f68d90944d6f71d55babf2",
+      "bytes": 206278
+    },
+    "supplement/zhengly1__workflow_failure/commit.json": {
+      "sha256": "5b50b6ae961dc116235aab1e72e25e7d0a2c6f41b820077084bf5c76212ea822",
+      "bytes": 18534
+    },
+    "supplement/zhengly1__workflow_failure/README.md": {
+      "sha256": "4b56171b46089d16b4b606a1c0db6a286818d17402fb8dea056b70f60b8cde8b",
+      "bytes": 1577
+    },
+    "supplement/zhengly1__workflow_failure/replication-labeling.xlsx": {
+      "sha256": "39647c82583a2039b69fcf57fa30808d46f9bbf3cbcf6caf023921c2588de860",
+      "bytes": 102606
+    },
+    "supplement/zhengly1__workflow_failure/repository.json": {
+      "sha256": "7ff765ff1e342dce9187c5189de8252bf7435a4ca2c0947da630dfbaaca7b562",
+      "bytes": 5324
+    },
+    "supplement/zhengly1__workflow_failure/tree.json": {
+      "sha256": "e2eff171eca92080a27d232dfd8732cc8bad2811202e43e8541f7842e8986057",
+      "bytes": 8006
+    },
+    "supplement-v2/Amal-AK__FLAKYCAT/commit.json": {
+      "sha256": "48532ed633549860cfd46fdea6cd450ad22f14c4d59b3c13e8c31aee3dfa86bf",
+      "bytes": 14262
+    },
+    "supplement-v2/Amal-AK__FLAKYCAT/README.md": {
+      "sha256": "8b7b2cecb7bdb5e72cb88c0cf69d2fcc67529480b5bdd62adac59dca05acc034",
+      "bytes": 2434
+    },
+    "supplement-v2/Amal-AK__FLAKYCAT/repository.json": {
+      "sha256": "4f029a273f4e8efcbf90ba877ed5f27d36d3155450ab590e48cce7ec1a142ad8",
+      "bytes": 4928
+    },
+    "supplement-v2/Amal-AK__FLAKYCAT/tree.json": {
+      "sha256": "faab3a5e0d56ba1ae2fbb0790c190871dcf6581dcb45e9b1b6148634ab7d336d",
+      "bytes": 407871
+    },
+    "supplement-v2/ci-repair-hf-api.json": {
+      "sha256": "fed70495331e7687a64fe2837cbeadaa52d28b34d6e153812ca4e464ffe6f9b9",
+      "bytes": 1326
+    },
+    "supplement-v2/ci-repair-hf-README.md": {
+      "sha256": "b885c9abbc238046f28b351878482bc1f532315fd6c89825efd299763be38863",
+      "bytes": 2351
+    },
+    "supplement-v2/D2KLab__gha-dataset/CATEGORIES.md": {
+      "sha256": "861a3021bf7c8990f93905642738599da9c19b592477593fddcf88796163a6f6",
+      "bytes": 3912
+    },
+    "supplement-v2/D2KLab__gha-dataset/commit.json": {
+      "sha256": "7c44c87ab8adff25cc86bd003989e25cfae38a086693a9c02a7deee032a66bad",
+      "bytes": 2593
+    },
+    "supplement-v2/D2KLab__gha-dataset/README.md": {
+      "sha256": "760b1098f6f7f295e5cd7f0a5e6ff2f9e7ca924e8459c3044be76c829ae272d6",
+      "bytes": 3270
+    },
+    "supplement-v2/D2KLab__gha-dataset/repository.json": {
+      "sha256": "53061389b33172d39fbfc36cabb4ca70260a72fd0ddcd7f7cd2ae795d9f11e8e",
+      "bytes": 6078
+    },
+    "supplement-v2/D2KLab__gha-dataset/tree.json": {
+      "sha256": "8cc7832a5ab8f6c691e45fcdc2bd8ec62122178e0498fe8d73a1503aab1722d2",
+      "bytes": 8702
+    },
+    "supplement-v2/evidence.json": {
+      "sha256": "aeffb1369193c26d121a7860dcdec52b1a7a8702b689fb5dcb97bfd9b2435b2f",
+      "bytes": 341893
+    },
+    "supplement-v2/ghalogs-zenodo.json": {
+      "sha256": "0c7b0c5a06ef02e9d7dee95c276567c4c2807c8479010db8a2eae34afd3c257f",
+      "bytes": 6227
+    },
+    "supplement-v2/logchunks-archive-inventory.json": {
+      "sha256": "0e7a34778a4cb8faa90c8f1394691cf3d8c368d3c43d3de8e04061b6966ee21e",
+      "bytes": 71774
+    },
+    "supplement-v2/logchunks-doc-0.txt": {
+      "sha256": "c3ef6e6d1085b73b5203d708e5330ed4c349020ec6a56ac6e6f294d299b113dd",
+      "bytes": 1626
+    },
+    "supplement-v2/logchunks-doc-1.txt": {
+      "sha256": "2ae920e70fb45cb9aa8c989f7b4b1831242186bbddf42d78a279de6c986c9278",
+      "bytes": 1164
+    },
+    "supplement-v2/logchunks-xml-summary.json": {
+      "sha256": "bc0a48ae587d08bedbcb1c9383e87d972f0b3170b10e38f25d1d4afa14bd8bb4",
+      "bytes": 377267
+    },
+    "supplement-v2/LogChunks.zip": {
+      "sha256": "fa2e3d10fc700cfe06b92b286741666a6389b46548356da9f0679c0d89be7fa8",
+      "bytes": 24108826
+    },
+    "supplement-v2/Project_Info.csv": {
+      "sha256": "f0064b25ed64995842465b67c6fec86b5ddf72d30e1a7dc5b64abd8b0208e9fd",
+      "bytes": 1738
+    },
+    "supplement-v2/RabeyaMuna__CI-REPAIR-BENCH/commit.json": {
+      "sha256": "6f2714076d7811538b82a0f57c84c58e74247be54bd21d46e53b0a03dd1dbf1a",
+      "bytes": 56253
+    },
+    "supplement-v2/RabeyaMuna__CI-REPAIR-BENCH/README.md": {
+      "sha256": "891ea31717e88d54e1a578eb16a6efc3bce459c69c2722c00447e100ad75c37a",
+      "bytes": 2834
+    },
+    "supplement-v2/RabeyaMuna__CI-REPAIR-BENCH/repository.json": {
+      "sha256": "418f175b2b46152196b27998ca00ef4cf3ab9e8af61a12a7ea5ba3013f8a390b",
+      "bytes": 5438
+    },
+    "supplement-v2/RabeyaMuna__CI-REPAIR-BENCH/tree.json": {
+      "sha256": "0be2c7997c8258c5fc3805d60a4e4e705d29822982f68d90944d6f71d55babf2",
+      "bytes": 206278
+    },
+    "supplement-v2/source-samples/gr-data.csv-0-source.txt": {
+      "sha256": "9af44ae54dcfe073bdbf7e60bf326a1ec6822cdda3f3760fbac03c789d6bd28b",
+      "bytes": 37984
+    },
+    "supplement-v2/source-samples/gr-data.csv-tree.json": {
+      "sha256": "4c84268e1404481fdc75c788a0372276e5e8bf32a1216c4f76c89dc7d051a0ab",
+      "bytes": 106193
+    },
+    "supplement-v2/source-samples/pr-data.csv-0-source.txt": {
+      "sha256": "3b42447c423bf496bc99be5bd261ea6174f29ca10c6a1b50fcba2992015f354d",
+      "bytes": 2918
+    },
+    "supplement-v2/source-samples/pr-data.csv-tree.json": {
+      "sha256": "0d144b27c72cf2cc2ea672f9ee263425c1f0ef1f18069ea91d0135928ecb6af2",
+      "bytes": 174006
+    },
+    "supplement-v2/source-samples/py-data.csv-0-source.txt": {
+      "sha256": "89c8bed1626358c0093175f86be28ab0280a6d51e898156efcc7f2d33b7cd0d8",
+      "bytes": 27954
+    },
+    "supplement-v2/source-samples/py-data.csv-tree.json": {
+      "sha256": "53b99dd23c748762dcc4f0d66b3bcbe9b865a9e94b208e8333405919d971dafa",
+      "bytes": 21897
+    },
+    "supplement-v2/test_results.csv": {
+      "sha256": "86210ed8ac0171a3d64cf5ab83d503cc97e82845e0299b9f55599a8414218f13",
+      "bytes": 3516114
+    },
+    "supplement-v2/zhengly1__workflow_failure/commit.json": {
+      "sha256": "5b50b6ae961dc116235aab1e72e25e7d0a2c6f41b820077084bf5c76212ea822",
+      "bytes": 18534
+    },
+    "supplement-v2/zhengly1__workflow_failure/README.md": {
+      "sha256": "4b56171b46089d16b4b606a1c0db6a286818d17402fb8dea056b70f60b8cde8b",
+      "bytes": 1577
+    },
+    "supplement-v2/zhengly1__workflow_failure/replication-labeling.xlsx": {
+      "sha256": "39647c82583a2039b69fcf57fa30808d46f9bbf3cbcf6caf023921c2588de860",
+      "bytes": 102606
+    },
+    "supplement-v2/zhengly1__workflow_failure/repository.json": {
+      "sha256": "7ff765ff1e342dce9187c5189de8252bf7435a4ca2c0947da630dfbaaca7b562",
+      "bytes": 5324
+    },
+    "supplement-v2/zhengly1__workflow_failure/tree.json": {
+      "sha256": "e2eff171eca92080a27d232dfd8732cc8bad2811202e43e8541f7842e8986057",
+      "bytes": 8006
+    },
+    "upstream/AlshammariA__FlakeFlagger/commit.json": {
+      "sha256": "502c18d83b887a74cb29c1d88849051769a9c93019fb1ce085e3d361208d7564",
+      "bytes": 5545
+    },
+    "upstream/AlshammariA__FlakeFlagger/LICENSE": {
+      "sha256": "4eff6749fa569e8fff6df1c26bdc2263f576f1ba522a35e1ba9d90c06e806c0d",
+      "bytes": 1519
+    },
+    "upstream/AlshammariA__FlakeFlagger/README.md": {
+      "sha256": "18473978532f9b31d458d2bb870b7de97c9bdc816686219c691c9c5efeb4c9da",
+      "bytes": 3282
+    },
+    "upstream/AlshammariA__FlakeFlagger/repository.json": {
+      "sha256": "bab24fd01dc4e0e1146f7d3013b1026aa8e086b38f1fbe9edf8bbc54d91463a0",
+      "bytes": 5514
+    },
+    "upstream/AlshammariA__FlakeFlagger/test-rerun-scripts/test_results.csv": {
+      "sha256": "32dbe055a2a1103279004566a2448dfc68283082d6e6038cd5ba7100fe29cb61",
+      "bytes": 2949697
+    },
+    "upstream/AlshammariA__FlakeFlagger/tree.json": {
+      "sha256": "9b6db02a87056a637cd1330c13cf49c12b6231a7a5b268b63127f1d77e65a393",
+      "bytes": 8723704
+    },
+    "upstream/logpai__loghub/commit.json": {
+      "sha256": "82339a0d3bb8f72e728689f8502a534a30fe8351aca4d18ba28b742821793178",
+      "bytes": 21256
+    },
+    "upstream/logpai__loghub/LICENSE": {
+      "sha256": "9ffa6ae259833cdc6e7ed8a0219fec72ef6455fb457b3c44096cb1ac1f0696d4",
+      "bytes": 553
+    },
+    "upstream/logpai__loghub/README.md": {
+      "sha256": "b9819b1e12d959a0c046a9a4213b4e4d7bd0647fe474dba0137af5770bc004fd",
+      "bytes": 6954
+    },
+    "upstream/logpai__loghub/repository.json": {
+      "sha256": "7d9582ceaae9992aa9559d4ebd780bb38bbd10598bd20cb7b8ee6b6ed5f42c1c",
+      "bytes": 6066
+    },
+    "upstream/logpai__loghub/tree.json": {
+      "sha256": "fdec72693fdf6c81f0b838eeadd35dbf0cd52ca513b585a8ad99c71388cdd585",
+      "bytes": 20233
+    },
+    "upstream/lrtsuser__LRTS/commit.json": {
+      "sha256": "05aa0d83b0c9e14785121165ce1177b9b7b51979e795e967ea595a8e2defb4f0",
+      "bytes": 10936
+    },
+    "upstream/lrtsuser__LRTS/LICENSE": {
+      "sha256": "a5c13d2e9555a6788c6d036bde4d0f39f1bcb3f5fc7a14669a0518a66b70fbe3",
+      "bytes": 1065
+    },
+    "upstream/lrtsuser__LRTS/README.md": {
+      "sha256": "e1ed716d7df00a4c3cec65042f0103e8baf6a94b2bd6164f69503a6b4d10e09b",
+      "bytes": 10313
+    },
+    "upstream/lrtsuser__LRTS/repository.json": {
+      "sha256": "2241fa8053979701043aa8e4d31a94a46c054d4fea89b2ea77ffca615be9d384",
+      "bytes": 4911
+    },
+    "upstream/lrtsuser__LRTS/tree.json": {
+      "sha256": "be6bc8d94a318899f8c763c6a5c373c121ae15c141dd3f666be655a9cc4403f7",
+      "bytes": 584481
+    },
+    "upstream/TestingResearchIllinois__idoft/commit.json": {
+      "sha256": "5fb5ebd7c0d7d675fe6910337bc0b5add06e39e53f85416e997aa7df7543af78",
+      "bytes": 6066
+    },
+    "upstream/TestingResearchIllinois__idoft/gr-data.csv": {
+      "sha256": "ad10192d4c691aad89fcbbf532aa5db1823f157f97720b036d55079875ed1ae9",
+      "bytes": 244381
+    },
+    "upstream/TestingResearchIllinois__idoft/pr-data.csv": {
+      "sha256": "4d9a8b9a0cbb597792efe328f4bf29300de585681b77d97fdaa98c90d96f93fb",
+      "bytes": 1993724
+    },
+    "upstream/TestingResearchIllinois__idoft/py-data.csv": {
+      "sha256": "a1cf7425cd23096ae653af275fbba6c82d7d72ce5e17bb3db754e46e0e4c3c32",
+      "bytes": 288095
+    },
+    "upstream/TestingResearchIllinois__idoft/readme.md": {
+      "sha256": "4949220df1a944481354c428e9986bbbebf2891c914dc170668f033eadcb9a81",
+      "bytes": 19400
+    },
+    "upstream/TestingResearchIllinois__idoft/repository.json": {
+      "sha256": "7abb261332a06fd8af46bc7fc511c62169c9daa061da36ec041a6e1489aefa0e",
+      "bytes": 6888
+    },
+    "upstream/TestingResearchIllinois__idoft/tree.json": {
+      "sha256": "ddd6bc40fa031a19c05e2f0fa6596e0ff934806a158ec10d7f0d7de98f29e655",
+      "bytes": 22913
+    },
+    "upstream/UT-SE-Research__iDFlakies/commit.json": {
+      "sha256": "60ffc5b47fa41a502fc96895db709a422fa1b9158a270af668e36499ece8bc89",
+      "bytes": 269906
+    },
+    "upstream/UT-SE-Research__iDFlakies/README-deploy.md": {
+      "sha256": "e310cf68c65b357afe868fc1eaa14fa0e6bb7351f837923359f226cf2e09162f",
+      "bytes": 2573
+    },
+    "upstream/UT-SE-Research__iDFlakies/README-gradle.md": {
+      "sha256": "5799e621cfe27dffc4c8d2abf3bf455569fed3f0edaedd9cefe7fdff64913ede",
+      "bytes": 6914
+    },
+    "upstream/UT-SE-Research__iDFlakies/README.md": {
+      "sha256": "7d5c1842db58ffe6b02ad7014d1e8632a5f30006685ac3f3f045f87171c0802f",
+      "bytes": 9484
+    },
+    "upstream/UT-SE-Research__iDFlakies/repository.json": {
+      "sha256": "1d6e12d3fcbb3eeaf70c57fddc4e085f6fe537300be30cba95df5d73dd88f1f1",
+      "bytes": 6418
+    },
+    "upstream/UT-SE-Research__iDFlakies/tree.json": {
+      "sha256": "9b75342a651329ec457e84939cfd42f35f8db8d5679615b45862b089c4bbbb8b",
+      "bytes": 1386581
+    },
+    "upstream/zenodo-3632351.json": {
+      "sha256": "da20d2ec6969c27b3dbb57e384acc0c8c548646a5506e46467fcac9c90fbb0d2",
+      "bytes": 4364
+    },
+    "upstream/zenodo-4450723.json": {
+      "sha256": "c67bce884b0056934d948a6cf8eb81dd8aca201152a2ae38cd53e9895ddb25f8",
+      "bytes": 13270
+    }
+  },
+  "scripts_sha256": {
+    "training_kaggle/verify_profiles_101_104_datasets.py": "9cab27d197bb5e817c3dbfc169665e0450f5c8a56fcdfe80e7d6c0a8c308ecaa",
+    "training_kaggle/verify_profiles_101_104_supplement.py": "1db1a3644e592b3a553ab5630faad87fb51c17186a29f429454df09d3d28f32b",
+    "training_kaggle/count_profiles_101_104_sources.py": "8c50e0fce4706b1fa54248394c3ce38c1ef3302bf4c2d50646968c0feb50cd7f"
+  },
+  "authoritative_counts": "counts-final.json",
+  "corpora_constructed": 0,
+  "generations": 0,
+  "installations": 0
+}

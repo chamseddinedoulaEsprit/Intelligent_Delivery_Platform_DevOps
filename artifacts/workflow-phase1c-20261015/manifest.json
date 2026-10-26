@@ -1,0 +1,30 @@
+{
+  "phase": "1C",
+  "date": "2026-10-15",
+  "applied": false,
+  "algorithm": "SHA256",
+  "files": {
+    "audit-architecture.md": "9f20915bef62b97a78e997273f2d179641d557ad10301480d8eba0315ef4c744",
+    "integration-proposee.diff": "b9e20917dc85f7869f257cf560172aa1507ad93dad0ecab4ee443efd2afd1031",
+    "migration-drift.txt": "93e6e2d5be3c054add80c0f19101608803f7ca8a7df1fa41f76bbb9a1f570f4a",
+    "prepare_review.py": "aec9fa979f0c415e5285f5304f37f8426c7e1705c127556d513782b15df706da",
+    "proposed/devops_portal/portal/urls.py": "4549741b4ad7c4f0db423d8931a2212f638bf74f4aec34466c0c503c71c745e8",
+    "proposed/devops_portal/templates/base.html": "060a3af9e1236f743f49b2a560f2862a6ef1ff927fdfa7200e0560007b3009df",
+    "proposed/devops_portal/workflow/forms.py": "f773fc5625c2f3dee0727ad9d098504cff53407fa19cfbeda8c1caeede1afb29",
+    "proposed/devops_portal/workflow/services/portal.py": "f160a754bddde7363045fc121d187bda89c9637f9192fd4fe3673602e00b3a8b",
+    "proposed/devops_portal/workflow/templates/workflow/pagination.html": "62415010a1853f5e9c8f85e370c3a97575b1c4cdb7733ce92a55d37f3e9c9ed1",
+    "proposed/devops_portal/workflow/templates/workflow/project_detail.html": "15a82e95364b3885ffcc2d8de9412de4476912d2b665c0b53a2a1ac9202a292a",
+    "proposed/devops_portal/workflow/templates/workflow/project_form.html": "0e3fc0a73114b071e09f56e12be6d3c265a5b9b0232d0eb138178c5fca41949d",
+    "proposed/devops_portal/workflow/templates/workflow/project_list.html": "fba8490f7aa52a9e0aabd4e3f0ebf2eabda19d46a84edb3f9eb0bd8d59f1980e",
+    "proposed/devops_portal/workflow/templates/workflow/repository_detail.html": "ab9c86da371f63f07d6be574d4a870d1e40672b9b1db8ae25d3d895af77ab697",
+    "proposed/devops_portal/workflow/templates/workflow/repository_form.html": "822f8f304e5cd3bedc916d535fbddbeeba78cb13e822a04b97346c077cfab916",
+    "proposed/devops_portal/workflow/tests/test_portal.py": "a5eb2371b6e512c1f3a33ffb126598d13924eb7f9ded2f6e525b16490b7b5783",
+    "proposed/devops_portal/workflow/urls.py": "ee400b8b74c0c77d7b5474f968f76836e961bd1cde54d4321cf6166a57f2f0e3",
+    "proposed/devops_portal/workflow/views.py": "1ba5dbb1884913c72a36209b67c67072176d6fc8ed87215dfe1351c9f7e5df82",
+    "rapport-revue.md": "e02c0ad1011c68f536db38e7f6205cf6b4a3c3f4f9e6aa57a5cd3281c1b4a44b",
+    "source-hashes.json": "2d0d231c7c2f6624f637456ca8b2e5ab82941fe1b19d825d106db17fe88ed00d",
+    "tests-proposition.log": "7a5458300fbb5309bc2045d27537ccf38d7be039efd0077c93756fd12ce75a54",
+    "verification.json": "93b457ccb44832b29f98f345c7857b36741fd53962b7e4bc5a06fba4bef97418",
+    "verify_proposal.py": "d12e11e793c66f5991949474dab4dce0a54bc4507932bf363477d0dc1c8a277d"
+  }
+}

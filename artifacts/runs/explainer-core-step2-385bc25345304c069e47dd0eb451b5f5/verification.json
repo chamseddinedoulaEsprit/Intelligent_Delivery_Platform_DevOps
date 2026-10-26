@@ -1,0 +1,9 @@
+﻿{
+    "command":  "python -m unittest discover -s tests_explainers -v",
+    "exit_code":  0,
+    "python":  "C:\\Users\\chams\\anaconda3\\python.exe",
+    "dependencies":  "jsonschema=4.23.0, PyYAML=6.0.1",
+    "venv_status":  "previous attempt: 18 tests, 14 errors because jsonschema is absent; nothing installed",
+    "operations_sha256":  "E8C5BC0C70FFEEC0547DB4545A7C0E2321133AC52B7E6FE52BB38B523D16F04A",
+    "log_sha256":  "5910C35F9600535F077DA82BD42EDAE58254729B5C98BA9662879C7A71F74ACC"
+}

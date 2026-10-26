@@ -1,0 +1,10 @@
+{
+  "idea": "3.03",
+  "scenario": "unpinned",
+  "origin": "declared_versions_from_repository",
+  "http_status": 202,
+  "job_id": "cf557a078b2a409bb980a1b0acb28cb1",
+  "error_type": "KeyError",
+  "outcome": "transport_error",
+  "elapsed_s": 0.578
+}

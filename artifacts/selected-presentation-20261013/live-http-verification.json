@@ -1,0 +1,28 @@
+{
+  "url": "http://127.0.0.1:8005",
+  "selected_ids": [
+    "1.01",
+    "1.02",
+    "1.04",
+    "1.07",
+    "2.01",
+    "2.02",
+    "2.03",
+    "2.08",
+    "3.03",
+    "3.04",
+    "3.05",
+    "3.06",
+    "4.02",
+    "4.03",
+    "4.04",
+    "4.09"
+  ],
+  "ideas": 16,
+  "scenarios": 48,
+  "authenticated_catalog_verified": true,
+  "page_sha256": "4ce516a9c4d994a93bb37290915d5d9500bd22b763ee4750adc9a2829be67b0f",
+  "script_sha256": "c4197920ea4bbc217739b2cede43236671e4c6cfab5d36c82771410345852654",
+  "model_calls_performed": 0,
+  "browser_visual_check_performed": false
+}

@@ -1,0 +1,28 @@
+{
+  "profile_id": "2.03",
+  "name": "Automated Fault Localization",
+  "specialist_method": "evidence_localization",
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "seed": 42,
+  "max_length": 2048,
+  "max_new_tokens": 512,
+  "rank": 8,
+  "alpha": 16,
+  "epochs": 2,
+  "learning_rate": 0.0001,
+  "smoke_steps": 2,
+  "quantization": "NF4 double quantization",
+  "compute_dtype": "float16",
+  "source_candidates": [
+    "reviewed component/configuration evidence; RCAEval only for service task"
+  ],
+  "status": "awaiting_admitted_corpus",
+  "expert_validated": false,
+  "training_role": "French evidence-grounded advisory response; specialist calculation remains external",
+  "allowed_decisions": [
+    "needs_data",
+    "localized",
+    "unknown"
+  ]
+}

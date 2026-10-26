@@ -1,0 +1,44 @@
+{
+  "files": [
+    {
+      "bytes": 159,
+      "path": "environment.json",
+      "sha256": "0d0436db1eca1056cdca3cd6204f52e2f76d357d28b0a6cfce065ed2b207dab3"
+    },
+    {
+      "bytes": 51,
+      "path": "execution_status.json",
+      "sha256": "9cb15710bd44664f1a910a016a1e8c60228d30f0d51dd20d987057ab372425e8"
+    },
+    {
+      "bytes": 144227,
+      "path": "generations.jsonl",
+      "sha256": "cd32c96f9469388f8de2ea7a344bdbde17eb37490d1db1c1a45a239ca56462f1"
+    },
+    {
+      "bytes": 36393,
+      "path": "input-manifest.json",
+      "sha256": "45beb9dea0de6f25f11e104b63dc5484d617da1d707ebcecdbeabea9e6c6a74c"
+    },
+    {
+      "bytes": 1603,
+      "path": "prompt_lengths.json",
+      "sha256": "8c65364a38c7987c0563b10ab742bde43349e0a0c901ce837b0f755a556aa454"
+    },
+    {
+      "bytes": 2888,
+      "path": "prompt_templates.json",
+      "sha256": "a530c654940d2576d15825278639afaa038061b07624eff208d5b936b520a663"
+    },
+    {
+      "bytes": 1330,
+      "path": "run_config.json",
+      "sha256": "366940662ad0e825b9faa88a513f7d03b5c43a150f21af373b0efcb53ad9f7fd"
+    },
+    {
+      "bytes": 160119,
+      "path": "test-inputs.jsonl",
+      "sha256": "3dafe581e113476d971bb554236417ce4a9cf6dad0a62cefe1bebb370538235d"
+    }
+  ]
+}

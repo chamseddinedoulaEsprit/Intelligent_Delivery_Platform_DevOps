@@ -1,0 +1,36 @@
+{
+  "checked_at": "20261013T011159Z",
+  "result_root": "training_kaggle\\results\\profile404-contract-v2-completed-20261013\\idp-profile-4-04-20261013T000755Z",
+  "sha256_entries_verified": 33,
+  "metrics_recounted_from_archived_generations": {
+    "base": {
+      "cases": 57,
+      "schema_valid": 57,
+      "accepted": 57,
+      "rejected_by_guard": 0,
+      "model_abstained": 0,
+      "decision_exact": 57,
+      "evidence_ids_exact": 57,
+      "stop_reasons": {
+        "eos": 57
+      }
+    },
+    "adapter": {
+      "cases": 57,
+      "schema_valid": 57,
+      "accepted": 57,
+      "rejected_by_guard": 0,
+      "model_abstained": 0,
+      "decision_exact": 57,
+      "evidence_ids_exact": 57,
+      "stop_reasons": {
+        "eos": 57
+      }
+    }
+  },
+  "new_generations": 0,
+  "test_status": "diagnostic_only_after_observed_failure",
+  "semantic_review": "not_performed",
+  "ollama_installation_performed": false,
+  "status": "prototype"
+}

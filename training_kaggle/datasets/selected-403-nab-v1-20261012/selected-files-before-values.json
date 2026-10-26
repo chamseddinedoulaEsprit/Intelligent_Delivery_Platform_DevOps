@@ -1,0 +1,16 @@
+{
+  "realAWSCloudwatch": [
+    "data/realAWSCloudwatch/ec2_cpu_utilization_24ae8d.csv",
+    "data/realAWSCloudwatch/ec2_cpu_utilization_53ea38.csv",
+    "data/realAWSCloudwatch/ec2_cpu_utilization_5f5533.csv",
+    "data/realAWSCloudwatch/ec2_cpu_utilization_77c1ca.csv"
+  ],
+  "realAdExchange": [
+    "data/realAdExchange/exchange-2_cpc_results.csv",
+    "data/realAdExchange/exchange-2_cpm_results.csv"
+  ],
+  "realTraffic": [
+    "data/realTraffic/TravelTime_387.csv",
+    "data/realTraffic/TravelTime_451.csv"
+  ]
+}

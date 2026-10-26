@@ -1,0 +1,14 @@
+[
+  {
+    "log": "diagnostic.log",
+    "args": [
+      "test",
+      "supervisor.tests.SupervisorTests.test_start_is_admissible_bounded_no_submission",
+      "--settings=supervisor.test_settings",
+      "-v",
+      "2",
+      "--failfast"
+    ],
+    "exit_code": 0
+  }
+]

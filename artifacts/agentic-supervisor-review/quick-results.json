@@ -1,0 +1,13 @@
+[
+  {
+    "log": "supervisor-tests.log",
+    "args": [
+      "test",
+      "supervisor",
+      "--settings=supervisor.test_settings",
+      "-v",
+      "2"
+    ],
+    "exit_code": 0
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "id": "430dcfb14f35ab9b6c7e9fcf8a025c301c08dfc89c8883cbd5db2a6c6057b266",
+  "project": "SwiftyJSON/SwiftyJSON",
+  "original_partition": "val",
+  "model": "qwen",
+  "model_tag": "idp-qwen3-code-localization-base:q4_k_m",
+  "model_digest": "7d7065e8df3f81ac345cdaf143c700447882b2a14af79ce4aca1014ba640d112",
+  "timestamp_utc": "2026-10-13T10:45:04.748098+00:00",
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 8192,
+    "num_predict": 512
+  },
+  "attempts": [],
+  "status": "non_evaluable",
+  "metrics": {
+    "exact_span": 0.0,
+    "char_f1": 0.0,
+    "gold_contained": 0.0
+  },
+  "non_evaluable_reason": "common_prompt_budget_exceeded_no_truncation"
+}

@@ -1,0 +1,51 @@
+[
+  {
+    "path": "/",
+    "status": 200,
+    "bytes": 43603,
+    "sha256": "0e6dc2d76d60df0dc7e4ea20ccb4e34d031a0c87f74c52cb19ba88c2e13ff5c2",
+    "references_new_panel": true
+  },
+  {
+    "path": "/analysis/assets/seven-prototypes.js",
+    "status": 200,
+    "bytes": 7080,
+    "sha256": "3615f1a3b99fca584e5f076f8a884ad7d47934ec3c129777cdc72a1cd6fce838",
+    "references_new_panel": false
+  },
+  {
+    "path": "/analysis/assets/hybrid-dashboard.js",
+    "status": 200,
+    "bytes": 5137,
+    "sha256": "a53181083da1b8757a135d9bf038947d288f60948ee78ef08b6d2e9de7d79757",
+    "references_new_panel": false
+  },
+  {
+    "path": "/analysis/predict-pipeline-failure",
+    "unauthenticated_status": 401
+  },
+  {
+    "path": "/analysis/evaluate-action",
+    "unauthenticated_status": 401
+  },
+  {
+    "path": "/analysis/root-cause-analysis",
+    "unauthenticated_status": 401
+  },
+  {
+    "path": "/analysis/rank-remediations",
+    "unauthenticated_status": 401
+  },
+  {
+    "path": "/analysis/scan-dependencies",
+    "unauthenticated_status": 401
+  },
+  {
+    "path": "/analysis/detect-config-drift",
+    "unauthenticated_status": 401
+  },
+  {
+    "path": "/analysis/propagate-risk",
+    "unauthenticated_status": 401
+  }
+]

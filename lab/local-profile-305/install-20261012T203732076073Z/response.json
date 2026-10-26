@@ -1,0 +1,17 @@
+{
+  "model": "idp-qwen3-iac-305:contract-v2-q4_k_m",
+  "created_at": "2026-10-12T20:38:36.237161886Z",
+  "message": {
+    "role": "assistant",
+    "content": "{\n  \"task\": \"3.05\",\n  \"decision\": \"no_scoped_violation\",\n  \"evidence_ids\": [\"manual-install-305\"],\n  \"explanation\": \"Le calcul IaC borné fourni n'indique pas de violation portée, car l'intégration manuelle a été validée par un test de fumée. Cependant, les limites du calcul sont clairement définies : l'analyseur est borné et ne couvre pas l'ensemble du système. Aucune preuve ne confirme la présence d'éléments critiques ou d'erreurs non supportées.\",\n  \"next_check\": \"Vérifier les preuves et les limites du calcul avec un opérateur avant toute action.\",\n  \"authorizes_execution\": false\n}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 12717153846,
+  "load_duration": 6584367984,
+  "prompt_eval_count": 308,
+  "prompt_eval_cached_count": 0,
+  "prompt_eval_duration": 351529000,
+  "eval_count": 181,
+  "eval_duration": 5756705000
+}

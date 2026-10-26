@@ -1,0 +1,872 @@
+--- a/devops_portal/portal/urls.py
++++ b/devops_portal/portal/urls.py
+@@ -1,4 +1,6 @@
+-from django.urls import path
++from django.urls import include, path
+ from console import views
+ 
+ urlpatterns = [path('', views.home, name='home'), path('login/', views.login, name='login'), path('logout/', views.logout, name='logout'), path('plan/', views.plan, name='plan'), path('runs/<uuid:pk>/', views.run, name='run'), path('runs/<uuid:pk>/start/', views.start, name='start'), path('health/', views.health)]
++
++urlpatterns += [path('projects/', include('workflow.urls'))]
+--- a/devops_portal/templates/base.html
++++ b/devops_portal/templates/base.html
+@@ -1,2 +1,2 @@
+ <!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Delivery Workspace</title><style>
+-:root{font:16px/1.6 system-ui;color:#152239;background:#f3f6fa}body{margin:0}header{background:#132741;color:white;padding:22px 5%;display:flex;justify-content:space-between;align-items:center}header a{color:white;text-decoration:none}main{max-width:1200px;margin:auto;padding:30px}h1{font-size:30px}h2{font-size:21px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.card,section{background:white;border:1px solid #dce3ed;border-radius:12px;padding:22px;margin-bottom:20px}.badge{background:#e8eef9;color:#264b7c;border-radius:20px;padding:5px 12px;font-size:13px}label{display:block;margin:16px 0 6px;font-weight:600}input,select,textarea{box-sizing:border-box;width:100%;padding:12px;border:1px solid #b6c2d3;border-radius:7px;font:inherit}textarea{font-family:monospace}button,.button{background:#255bce;color:white;border:0;border-radius:7px;padding:12px 20px;font:inherit;cursor:pointer;display:inline-block}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f2f5fa;padding:16px}small,.muted{color:#52647c}.warning{border-left:4px solid #cf8b1c;padding:12px;background:#fff6e6}a{color:#255bce}table{width:100%;text-align:left}td,th{padding:10px;border-bottom:1px solid #dde4ee}nav{display:flex;gap:12px;flex-wrap:wrap}details{margin:16px 0}header form{margin:0}header button{background:#314762}</style>{% block head %}{% endblock %}</head><body><header><a href="/">◈ Delivery Workspace</a><span>DevOps · analyses consultatives</span>{% if request.user.is_authenticated %}<span>{{ request.user.get_username }}</span><form action="/logout/" method="post">{% csrf_token %}<button>Se déconnecter</button></form>{% endif %}</header><main><span class="badge">Prototype · aucune commande de déploiement exécutée</span>{% block content %}{% endblock %}</main></body></html>
++:root{font:16px/1.6 system-ui;color:#152239;background:#f3f6fa}body{margin:0}header{background:#132741;color:white;padding:22px 5%;display:flex;justify-content:space-between;align-items:center}header a{color:white;text-decoration:none}main{max-width:1200px;margin:auto;padding:30px}h1{font-size:30px}h2{font-size:21px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.card,section{background:white;border:1px solid #dce3ed;border-radius:12px;padding:22px;margin-bottom:20px}.badge{background:#e8eef9;color:#264b7c;border-radius:20px;padding:5px 12px;font-size:13px}label{display:block;margin:16px 0 6px;font-weight:600}input,select,textarea{box-sizing:border-box;width:100%;padding:12px;border:1px solid #b6c2d3;border-radius:7px;font:inherit}textarea{font-family:monospace}button,.button{background:#255bce;color:white;border:0;border-radius:7px;padding:12px 20px;font:inherit;cursor:pointer;display:inline-block}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f2f5fa;padding:16px}small,.muted{color:#52647c}.warning{border-left:4px solid #cf8b1c;padding:12px;background:#fff6e6}a{color:#255bce}table{width:100%;text-align:left}td,th{padding:10px;border-bottom:1px solid #dde4ee}nav{display:flex;gap:12px;flex-wrap:wrap}details{margin:16px 0}header form{margin:0}header button{background:#314762}</style>{% block head %}{% endblock %}</head><body><header><a href="/">◈ Delivery Workspace</a><span>DevOps · analyses consultatives</span>{% if request.user.is_authenticated %}<a href="{% url 'workflow:project_list' %}">Mes projets</a><span>{{ request.user.get_username }}</span><form action="/logout/" method="post">{% csrf_token %}<button>Se déconnecter</button></form>{% endif %}</header><main><span class="badge">Prototype · aucune commande de déploiement exécutée</span>{% block content %}{% endblock %}</main></body></html>
+--- /dev/null
++++ b/devops_portal/workflow/forms.py
+@@ -0,0 +1,44 @@
++"""Explicit field allowlists: ownership, roots and Git commands are not fields."""
++from django import forms
++from django.core.exceptions import ValidationError
++from workflow.models import Repository
++from .services.portal import _local_path
++
++
++class ProjectForm(forms.Form):
++    name = forms.CharField(label='Nom du projet', max_length=160)
++    slug = forms.SlugField(label='Identifiant lisible', max_length=160,
++        help_text='Lettres ASCII, chiffres, tirets et soulignements ; unique parmi vos projets.')
++    description = forms.CharField(label='Description', max_length=2000, required=False,
++                                  widget=forms.Textarea(attrs={'rows': 4}))
++
++
++class RepositoryForm(forms.Form):
++    name = forms.CharField(label='Nom du dépôt', max_length=160)
++    path = forms.CharField(label='Chemin absolu du dépôt sur le serveur', max_length=4096,
++        help_text='Dépôt local existant dans une racine autorisée. Aucun clone ni URL distante.')
++    kind = forms.ChoiceField(label='Origine déclarée', choices=Repository.Kind.choices,
++        help_text='REAL et SIMULATION utilisent uniquement la lecture Git, sans exécution du dépôt.')
++    default_branch = forms.RegexField(label='Branche locale', max_length=255, initial='main',
++        regex=r'\A[A-Za-z0-9][A-Za-z0-9._/-]{0,254}\Z')
++
++    def clean_path(self):
++        try:
++            return _local_path(self.cleaned_data['path'])
++        except ValueError:
++            raise ValidationError('Utilisez un chemin local absolu valide, sans URL ni traversée.') from None
++
++    def clean_default_branch(self):
++        branch = self.cleaned_data['default_branch']
++        if any(part in branch for part in ('..', '//', '@{')):
++            raise ValidationError('Nom de branche non pris en charge.')
++        return branch
++
++
++class CommitImportForm(forms.Form):
++    limit = forms.IntegerField(label='Nombre maximal de commits récents', min_value=1,
++        max_value=100, initial=25, help_text='1 à 100 ; réimporter les mêmes SHA ne crée aucun doublon.')
++
++
++class RepositoryValidationForm(forms.Form):
++    pass
+--- /dev/null
++++ b/devops_portal/workflow/services/portal.py
+@@ -0,0 +1,153 @@
++"""Ownership-bound portal operations; all Git work stays in the phase 1A reader."""
++from pathlib import Path
++import re
++
++from django.core.exceptions import ValidationError
++from django.db import IntegrityError, transaction
++from django.shortcuts import get_object_or_404
++from django.utils import timezone
++
++from console.authorization import safe_payload
++from workflow.models import Repository
++from .projects import create_project, get_owned_project
++from .git_reader import GitReader, GitReadError, register_repository, MAX_COMMITS
++
++INPUT_ERROR = 'Enregistrement impossible : données invalides, doublon ou dépôt indisponible.'
++READ_ERROR = 'Lecture impossible : dépôt, branche ou racine indisponible, format refusé ou budget dépassé.'
++SENSITIVE_ERROR = 'Contenu potentiellement sensible refusé. Retirez les secrets avant de continuer.'
++_SECRET_PATTERN = re.compile(
++    r'-----BEGIN [A-Z ]*PRIVATE KEY-----|'
++    r'\b[a-z][a-z0-9+.-]{0,31}://[^\s/@]{0,1024}(?::[^\s/@]{0,1024})?@|'
++    r'\b(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|AKIA[A-Z0-9]{16})\b',
++    re.IGNORECASE)
++
++
++class PortalInputError(ValueError):
++    """Static, displayable message; never wrap Git stderr or submitted values."""
++
++
++def require_public_content(value, *, sensitive_values=()):
++    """Reuse existing redaction as a rejection guard, never alter hashed facts.
++
++    Only known credentials and recognized patterns can be detected; this is not
++    an exhaustive arbitrary-secret detector. No secret is logged or persisted.
++    """
++    try:
++        changed = safe_payload(value) != value
++    except (ValueError, TypeError, RecursionError):
++        raise PortalInputError(SENSITIVE_ERROR) from None
++    if changed:
++        raise PortalInputError(SENSITIVE_ERROR)
++    if isinstance(value, dict):
++        values = value.values()
++    elif isinstance(value, (tuple, list)):
++        values = value
++    elif isinstance(value, str):
++        if _SECRET_PATTERN.search(value) or any(s and s in value for s in sensitive_values):
++            raise PortalInputError(SENSITIVE_ERROR)
++        return
++    else:
++        return
++    for item in values:
++        require_public_content(item, sensitive_values=sensitive_values)
++
++
++def display_text(value, *, sensitive_values=()):
++    """Legacy observations may predate the portal guard; never mutate them."""
++    try:
++        require_public_content(value, sensitive_values=sensitive_values)
++    except PortalInputError:
++        return '[Métadonnée potentiellement sensible masquée]'
++    return value
++
++
++def owned_repository(user, project_id, repository_id):
++    project = get_owned_project(user, project_id)
++    return get_object_or_404(Repository.objects.filter(project=project), pk=repository_id)
++
++
++def _writable_project(user, project_id):
++    project = get_owned_project(user, project_id)
++    if project.archived:
++        raise PortalInputError('Ce projet est archivé ; aucune nouvelle écriture n’est permise.')
++    return project
++
++
++def create_user_project(user, *, name, slug, description='', sensitive_values=()):
++    require_public_content([name, slug, description], sensitive_values=sensitive_values)
++    try:
++        with transaction.atomic():
++            return create_project(user, name=name, slug=slug, description=description)
++    except (ValidationError, IntegrityError):
++        raise PortalInputError(INPUT_ERROR) from None
++
++
++def _local_path(path):
++    # Fail before filesystem access on URLs, UNC/network paths and option input.
++    # Root containment and symlink/metadata checks remain the reader's policy.
++    if not isinstance(path, str) or not path or len(path.encode('utf-8')) > 4096:
++        raise PortalInputError(INPUT_ERROR)
++    if (any(ord(c) < 32 for c in path) or path.startswith(('//', '\\\\')) or
++            '://' in path or not Path(path).is_absolute() or '..' in Path(path).parts):
++        raise PortalInputError(INPUT_ERROR)
++    return path
++
++
++class _PublicMetadataReader(GitReader):
++    """Add only a pre-persistence guard; do not copy import or Git mechanics."""
++    def __init__(self, *args, sensitive_values=(), **kwargs):
++        self._sensitive_values = sensitive_values
++        super().__init__(*args, **kwargs)
++
++    def read_commit(self, sha):
++        payload = super().read_commit(sha)
++        require_public_content(payload, sensitive_values=self._sensitive_values)
++        return payload
++
++
++def add_repository(user, project_id, *, name, path, kind, default_branch='main', sensitive_values=()):
++    project = _writable_project(user, project_id)  # Ownership BEFORE any Git/filesystem read.
++    require_public_content([name, path, kind, default_branch], sensitive_values=sensitive_values)
++    _local_path(path)
++    if kind not in Repository.Kind.values:
++        raise PortalInputError(INPUT_ERROR)
++    try:
++        with transaction.atomic():
++            repository = register_repository(project=project, name=name, path=path,
++                                             kind=kind, default_branch=default_branch)
++            # An absent/default branch also rolls registration back, including empty repos.
++            GitReader(repository.pk, project_id=project.pk).resolve_branch()
++            repository.last_scanned_at = timezone.now()
++            repository.save(update_fields=['last_scanned_at', 'updated_at'])
++            return repository
++    except (GitReadError, OSError, ValidationError, IntegrityError):
++        raise PortalInputError(INPUT_ERROR) from None
++
++
++def validate_repository(user, project_id, repository_id):
++    repository = owned_repository(user, project_id, repository_id)
++    _writable_project(user, project_id)
++    try:
++        sha = GitReader(repository.pk, project_id=repository.project_id).resolve_branch()
++        repository.last_scanned_at = timezone.now()
++        repository.save(update_fields=['last_scanned_at', 'updated_at'])
++        return sha
++    except (GitReadError, OSError, ValidationError, Repository.DoesNotExist):
++        raise PortalInputError(READ_ERROR) from None
++
++
++def import_repository_commits(user, project_id, repository_id, *, limit=25, sensitive_values=()):
++    repository = owned_repository(user, project_id, repository_id)
++    _writable_project(user, project_id)
++    if type(limit) is not int or not 1 <= limit <= MAX_COMMITS:
++        raise PortalInputError('La limite doit être un entier compris entre 1 et 100.')
++    try:
++        with transaction.atomic():
++            reader = _PublicMetadataReader(repository.pk, project_id=repository.project_id,
++                                            sensitive_values=sensitive_values)
++            result = reader.import_commits(limit=limit)
++            repository.last_scanned_at = timezone.now()
++            repository.save(update_fields=['last_scanned_at', 'updated_at'])
++            return result
++    except (GitReadError, OSError, ValidationError, IntegrityError, Repository.DoesNotExist):
++        raise PortalInputError(READ_ERROR) from None
+--- /dev/null
++++ b/devops_portal/workflow/templates/workflow/pagination.html
+@@ -0,0 +1,5 @@
++<nav aria-label="Pagination">
++{% if page.has_previous %}<a href="?page={{ page.previous_page_number }}">Précédent</a>{% endif %}
++<span>Page {{ page.number }} sur {{ page.paginator.num_pages }} · {{ page.paginator.count }} élément(s)</span>
++{% if page.has_next %}<a href="?page={{ page.next_page_number }}">Suivant</a>{% endif %}
++</nav>
+--- /dev/null
++++ b/devops_portal/workflow/templates/workflow/project_detail.html
+@@ -0,0 +1,13 @@
++{% extends 'base.html' %}
++{% block content %}
++<nav><a href="{% url 'workflow:project_list' %}">Mes projets</a></nav>
++<h1>{{ project.name }}</h1><p>{{ project.description|linebreaksbr }}</p>
++{% if project.archived %}<p class="warning">Projet archivé. Les données enregistrées restent consultables ; les nouvelles écritures sont refusées.</p>
++{% else %}<p><a class="button" href="{% url 'workflow:repository_create' project.id %}">Enregistrer un dépôt local</a></p>{% endif %}
++<section><h2>Dépôts du projet</h2>
++<p>Les dépôts sont lus uniquement à votre demande. Aucun clone, test ou déploiement n’est lancé.</p>
++<table><thead><tr><th>Dépôt</th><th>Origine déclarée</th><th>Branche</th></tr></thead><tbody>
++{% for repository in repositories %}<tr><td><a href="{% url 'workflow:repository_detail' project.id repository.id %}">{{ repository.name }}</a></td><td>{{ repository.kind }}</td><td>{{ repository.branch }}</td></tr>
++{% empty %}<tr><td colspan="3">Aucun dépôt enregistré dans ce projet.</td></tr>{% endfor %}
++</tbody></table>{% include 'workflow/pagination.html' %}</section>
++{% endblock %}
+--- /dev/null
++++ b/devops_portal/workflow/templates/workflow/project_form.html
+@@ -0,0 +1,9 @@
++{% extends 'base.html' %}
++{% block content %}
++<nav><a href="{% url 'workflow:project_list' %}">Mes projets</a></nav>
++<h1>Créer un projet</h1>
++<p>Vous serez le propriétaire de ce projet. Ne saisissez aucun secret dans son nom ou sa description.</p>
++<section><form method="post" action="{% url 'workflow:project_create' %}">{% csrf_token %}
++{{ form.as_p }}<button type="submit">Créer mon projet</button>
++</form></section>
++{% endblock %}
+--- /dev/null
++++ b/devops_portal/workflow/templates/workflow/project_list.html
+@@ -0,0 +1,11 @@
++{% extends 'base.html' %}
++{% block content %}
++<h1>Mes projets</h1>
++<p>Vos projets sont liés à votre compte Django. Aucun jeton 8005 n’est nécessaire pour les consulter ou gérer leurs dépôts.</p>
++<p><a class="button" href="{% url 'workflow:project_create' %}">Créer un projet</a></p>
++<section><h2>Projets enregistrés</h2>
++<table><thead><tr><th>Projet</th><th>Identifiant</th><th>État</th></tr></thead><tbody>
++{% for project in projects %}<tr><td><a href="{% url 'workflow:project_detail' project.id %}">{{ project.name }}</a></td><td>{{ project.slug }}</td><td>{% if project.archived %}Archivé{% else %}Actif{% endif %}</td></tr>
++{% empty %}<tr><td colspan="3">Vous n’avez pas encore de projet. Créez-en un pour enregistrer un dépôt local.</td></tr>{% endfor %}
++</tbody></table>{% include 'workflow/pagination.html' %}</section>
++{% endblock %}
+--- /dev/null
++++ b/devops_portal/workflow/templates/workflow/repository_detail.html
+@@ -0,0 +1,26 @@
++{% extends 'base.html' %}
++{% block content %}
++<nav><a href="{% url 'workflow:project_list' %}">Mes projets</a><a href="{% url 'workflow:project_detail' project.id %}">{{ project.name }}</a></nav>
++<h1>{{ repository.name }}</h1>
++{% if notice %}<p class="warning" role="status">{{ notice }}</p>{% endif %}
++<section><h2>Informations enregistrées</h2>
++<dl><dt>Chemin canonique local</dt><dd><code>{{ repository.path }}</code></dd>
++<dt>Origine déclarée</dt><dd>{{ repository.kind }}</dd>
++<dt>Branche locale</dt><dd>{{ repository.branch }}</dd>
++<dt>Statut d’enregistrement</dt><dd>{{ repository.registration_status }}</dd>
++<dt>Dernière vérification réussie</dt><dd>{{ repository.last_scanned_at|default:'Pas de vérification enregistrée' }}</dd></dl>
++<p>Ces informations décrivent la dernière lecture réussie ; elles ne garantissent pas l’état actuel du dépôt. Les consultations de cette page ne lancent pas Git.</p>
++{% if not project.archived %}<form method="post" action="{% url 'workflow:repository_validate' project.id repository.id %}">{% csrf_token %}<button type="submit">Revérifier la branche</button></form>{% endif %}
++</section>
++{% if not project.archived %}<section><h2>Importer des observations de commits</h2>
++<p>Lecture seule de Git, écriture des métadonnées dans le portail. Aucun checkout, script, hook, test ou analyse n’est exécuté. Les imports portent sur les N commits les plus récents ; ils ne parcourent pas tout l’historique.</p>
++<form method="post" action="{% url 'workflow:repository_import' project.id repository.id %}">{% csrf_token %}{{ form.as_p }}<button type="submit">Importer les commits récents</button></form>
++{% if has_more %}<p class="warning">D’autres commits existent sur la branche. Seuls les commits demandés ont été lus ; la limite maximale reste 100 par import.</p>{% endif %}
++</section>{% endif %}
++<section><h2>Commits déjà importés</h2>
++<p>Tri par date de commit, puis SHA. Une pagination de la base locale ne déclenche aucune lecture Git.</p>
++<table><thead><tr><th>SHA</th><th>Message</th><th>Auteur</th><th>Date Git</th></tr></thead><tbody>
++{% for commit in commits %}<tr><td><code>{{ commit.sha }}</code><details><summary>Empreinte des métadonnées</summary><code>{{ commit.metadata_sha256 }}</code></details></td><td>{{ commit.subject }}</td><td>{{ commit.author }}</td><td>{{ commit.committed_at }}</td></tr>
++{% empty %}<tr><td colspan="4">Aucun commit importé. Utilisez l’import borné si le dépôt est accessible.</td></tr>{% endfor %}
++</tbody></table>{% include 'workflow/pagination.html' %}</section>
++{% endblock %}
+--- /dev/null
++++ b/devops_portal/workflow/templates/workflow/repository_form.html
+@@ -0,0 +1,10 @@
++{% extends 'base.html' %}
++{% block content %}
++<nav><a href="{% url 'workflow:project_detail' project.id %}">{{ project.name }}</a></nav>
++<h1>Enregistrer un dépôt Git local</h1>
++<p>Le dépôt doit déjà exister sur le serveur dans une racine autorisée par l’administrateur. Le chemin de votre ordinateur n’est utilisable que si le portail y accède localement.</p>
++<p class="warning">Aucun identifiant, mot de passe, jeton ou URL distante. REAL n’autorise aucune exécution du code du dépôt.</p>
++<section><form method="post" action="{% url 'workflow:repository_create' project.id %}">{% csrf_token %}
++{{ form.as_p }}<button type="submit">Vérifier et enregistrer</button>
++</form></section>
++{% endblock %}
+--- /dev/null
++++ b/devops_portal/workflow/tests/test_portal.py
+@@ -0,0 +1,371 @@
++"""Phase 1C UI/service checks. Temporary deterministic repositories; no HTTP."""
++from pathlib import Path
++import shutil
++import subprocess
++from tempfile import TemporaryDirectory
++import uuid
++from unittest.mock import patch
++
++from django.contrib.auth import get_user_model
++from django.http import Http404
++from django.test import TestCase, Client, override_settings
++from django.urls import reverse
++
++from workflow.models import Project, Repository, Commit
++from workflow.services.projects import create_project
++from workflow.services.portal import (add_repository, import_repository_commits,
++    validate_repository, PortalInputError)
++from workflow.services import git_reader
++from .fixtures import build_fixture, git, snapshot, expected_fixture_shas
++
++PASSWORD = 'fixed-unit-test-password-only'
++TOKEN = 'phase1c-test-only-token-0000000000000000'
++
++
++class PortalTests(TestCase):
++    @classmethod
++    def setUpClass(cls):
++        super().setUpClass()
++        cls.fixture_temp = TemporaryDirectory()
++        cls.addClassCleanup(cls.fixture_temp.cleanup)
++        cls.fixture_path = Path(cls.fixture_temp.name).resolve() / 'source'
++        cls.shas = build_fixture(cls.fixture_path)
++
++    @classmethod
++    def setUpTestData(cls):
++        cls.alice = get_user_model().objects.create_user(username='portal-alice', password=PASSWORD)
++        cls.bob = get_user_model().objects.create_user(username='portal-bob', password=PASSWORD)
++
++    def setUp(self):
++        self.no_network = patch('requests.sessions.Session.request', side_effect=AssertionError('Real HTTP forbidden'))
++        self.no_network.start()
++        self.addCleanup(self.no_network.stop)
++        self.temp = TemporaryDirectory()
++        self.addCleanup(self.temp.cleanup)
++        self.root = Path(self.temp.name).resolve()
++        self.path = self.root / 'repository'
++        shutil.copytree(self.fixture_path, self.path)
++        self.policy = override_settings(WORKFLOW_ALLOWED_REPOSITORY_ROOTS=(self.root,))
++        self.policy.enable()
++        self.addCleanup(self.policy.disable)
++        self.project = create_project(self.alice, name='Alice private project', slug='alice')
++        self.other = create_project(self.bob, name='Bob private project', slug='bob')
++        self.client.force_login(self.alice)
++
++    def url(self, action, project=None, repository=None):
++        args = []
++        if project:
++            args.append(project.pk)
++        if repository:
++            args.append(repository.pk)
++        return reverse('workflow:' + action, args=args)
++
++    def data(self, **changes):
++        return {'name': 'Local repo', 'path': str(self.path), 'kind': 'REAL', 'default_branch': 'main', **changes}
++
++    def register(self):
++        response = self.client.post(self.url('repository_create', self.project), self.data())
++        self.assertEqual(response.status_code, 302)
++        return Repository.objects.get(project=self.project)
++
++    def test_01_anonymous_refused_on_all_endpoints(self):
++        client = Client()
++        pk = uuid.uuid4()
++        routes = [('project_list', [], 'get'), ('project_create', [], 'post'),
++                  ('project_detail', [self.project.pk], 'get'),
++                  ('repository_create', [self.project.pk], 'post'),
++                  ('repository_detail', [self.project.pk, pk], 'get'),
++                  ('repository_validate', [self.project.pk, pk], 'post'),
++                  ('repository_import', [self.project.pk, pk], 'post')]
++        with patch('workflow.services.git_reader._Access') as access:
++            for name, args, method in routes:
++                with self.subTest(route=name):
++                    response = getattr(client, method)(reverse('workflow:' + name, args=args))
++                    self.assertEqual(response.status_code, 403)
++            access.assert_not_called()
++
++    def test_02_create_project_uses_django_identity(self):
++        response = self.client.post(self.url('project_create'), {'name': 'New private', 'slug': 'new-private'})
++        self.assertEqual(response.status_code, 302)
++        project = Project.objects.get(slug='new-private')
++        self.assertEqual(project.owner_user, self.alice)
++        self.assertIsNone(project.owner_key)
++        self.assertContains(self.client.get(response.url), 'New private')
++
++    def test_03_injected_owner_and_unknown_fields_refused(self):
++        for injected in ({'owner_user': self.bob.pk}, {'owner_key': 'b' * 64}, {'owner_user_id': self.bob.pk}):
++            response = self.client.post(self.url('project_create'), {'name': 'Injected', 'slug': 'injected', **injected})
++            self.assertEqual(response.status_code, 400)
++        self.assertFalse(Project.objects.filter(slug='injected').exists())
++
++    def test_04_relogin_keeps_project_and_backend_not_required(self):
++        self.client.post('/logout/')
++        response = self.client.post('/login/', {'username': self.alice.username, 'password': PASSWORD})
++        self.assertEqual(response.status_code, 302)
++        self.assertContains(self.client.get(self.url('project_list')), self.project.name)
++        self.assertEqual(self.client.get(self.url('project_detail', self.project)).status_code, 200)
++
++    def test_05_cross_user_project_ids_are_404(self):
++        self.assertNotContains(self.client.get(self.url('project_list')), self.other.name)
++        self.assertEqual(self.client.get(self.url('project_detail', self.other)).status_code, 404)
++        self.client.force_login(self.bob)
++        self.assertEqual(self.client.get(self.url('project_detail', self.project)).status_code, 404)
++        self.assertNotContains(self.client.get(self.url('project_list')), self.project.name)
++
++    def test_06_cross_user_repository_creation_refused_before_git(self):
++        with patch('workflow.services.git_reader._Access') as access:
++            response = self.client.post(self.url('repository_create', self.other), self.data())
++            self.assertEqual(response.status_code, 404)
++            access.assert_not_called()
++        self.assertFalse(Repository.objects.exists())
++
++    def test_07_valid_real_repository_is_read_only(self):
++        before = snapshot(self.path)
++        repository = self.register()
++        self.assertEqual(repository.kind, 'REAL')
++        self.assertEqual(repository.project, self.project)
++        self.assertEqual(repository.canonical_path, str(self.path))
++        self.assertEqual(repository.registration_status, 'VALID')
++        self.assertIsNotNone(repository.last_scanned_at)
++        self.assertFalse(Commit.objects.exists())
++        self.assertEqual(snapshot(self.path), before)
++
++    def test_08_outside_root_and_missing_repository_refused(self):
++        with TemporaryDirectory() as outside:
++            cases = [str(Path(outside).resolve()), str(self.root / 'missing'), str(self.root)]
++            for path in cases:
++                with self.subTest(path_kind='outside-or-invalid'):
++                    self.assertEqual(self.client.post(self.url('repository_create', self.project), self.data(path=path)).status_code, 400)
++        self.assertFalse(Repository.objects.exists())
++
++    def test_09_no_root_policy_means_no_registration(self):
++        with override_settings(WORKFLOW_ALLOWED_REPOSITORY_ROOTS=()):
++            self.assertEqual(self.client.post(self.url('repository_create', self.project), self.data()).status_code, 400)
++        self.assertFalse(Repository.objects.exists())
++
++    def test_10_missing_branch_rolls_back_registration(self):
++        response = self.client.post(self.url('repository_create', self.project), self.data(default_branch='absent'))
++        self.assertEqual(response.status_code, 400)
++        self.assertFalse(Repository.objects.exists())
++
++    def test_11_duplicate_path_and_name_are_generic(self):
++        self.register()
++        response = self.client.post(self.url('repository_create', self.project), self.data(name='Duplicate path'))
++        self.assertEqual(response.status_code, 400)
++        # A second owned project receives no information about the first registration.
++        another = create_project(self.alice, name='Second', slug='second')
++        response = self.client.post(self.url('repository_create', another), self.data())
++        self.assertEqual(response.status_code, 400)
++        other_path = self.root / 'other-path'
++        shutil.copytree(self.fixture_path, other_path)
++        response = self.client.post(self.url('repository_create', self.project), self.data(path=str(other_path)))
++        self.assertEqual(response.status_code, 400)
++        self.assertEqual(Repository.objects.count(), 1)
++
++    def test_12_cross_user_repository_routes_are_404(self):
++        repository = self.register()
++        self.client.force_login(self.bob)
++        with patch('workflow.services.git_reader._Access') as access:
++            self.assertEqual(self.client.get(self.url('repository_detail', self.project, repository)).status_code, 404)
++            for action in ('repository_validate', 'repository_import'):
++                self.assertEqual(self.client.post(self.url(action, self.project, repository), {'limit': 1}).status_code, 404)
++            access.assert_not_called()
++
++    def test_13_repository_cannot_be_swapped_between_project_urls(self):
++        repository = self.register()
++        another = create_project(self.alice, name='Second', slug='second')
++        self.assertEqual(self.client.get(self.url('repository_detail', another, repository)).status_code, 404)
++        for action in ('repository_validate', 'repository_import'):
++            self.assertEqual(self.client.post(self.url(action, another, repository), {'limit': 1}).status_code, 404)
++
++    def test_14_import_limit_and_idempotence(self):
++        self.assertEqual(self.shas, expected_fixture_shas())
++        repository = self.register()
++        before = snapshot(self.path)
++        url = self.url('repository_import', self.project, repository)
++        response = self.client.post(url, {'limit': 1})
++        self.assertEqual(response.status_code, 200)
++        self.assertTrue(response.context['has_more'])
++        self.assertEqual(Commit.objects.count(), 1)
++        self.assertEqual(Commit.objects.get().sha, self.shas[1])
++        self.assertEqual(self.client.post(url, {'limit': 1}).status_code, 200)
++        self.assertEqual(Commit.objects.count(), 1)
++        self.assertEqual(self.client.post(url, {'limit': 2}).status_code, 200)
++        self.assertEqual(Commit.objects.count(), 2)
++        self.assertEqual(snapshot(self.path), before)
++
++    def test_15_invalid_limits_and_client_git_options_never_reach_reader(self):
++        repository = self.register()
++        with patch('workflow.services.portal._PublicMetadataReader') as reader:
++            for limit in ('0', '101', '-1', 'true', '1.5', ''):
++                self.assertEqual(self.client.post(self.url('repository_import', self.project, repository), {'limit': limit}).status_code, 400)
++            self.assertEqual(self.client.post(self.url('repository_import', self.project, repository),
++                {'limit': 1, 'allowed_roots': str(self.root)}).status_code, 400)
++            reader.assert_not_called()
++
++    def test_16_gets_do_not_write_or_run_git(self):
++        repository = self.register()
++        with patch('workflow.services.git_reader._Access') as access:
++            self.assertEqual(self.client.get(self.url('repository_detail', self.project, repository)).status_code, 200)
++            for action in ('repository_validate', 'repository_import'):
++                self.assertEqual(self.client.get(self.url(action, self.project, repository)).status_code, 405)
++            access.assert_not_called()
++        self.assertFalse(Commit.objects.exists())
++
++    def test_17_revalidate_uses_reader_and_current_policy(self):
++        repository = self.register()
++        url = self.url('repository_validate', self.project, repository)
++        self.assertContains(self.client.post(url), self.shas[1])
++        with override_settings(WORKFLOW_ALLOWED_REPOSITORY_ROOTS=()):
++            self.assertEqual(self.client.post(url).status_code, 400)
++        self.assertEqual(self.client.get(self.url('repository_detail', self.project, repository)).status_code, 200)
++
++    def test_18_csrf_is_required_and_valid_csrf_works(self):
++        client = Client(enforce_csrf_checks=True)
++        client.force_login(self.alice)
++        url = self.url('project_create')
++        self.assertEqual(client.post(url, {'name': 'No CSRF', 'slug': 'no-csrf'}).status_code, 403)
++        self.assertEqual(client.get(url).status_code, 200)
++        response = client.post(url, {'name': 'With CSRF', 'slug': 'csrf-valid',
++            'csrfmiddlewaretoken': client.cookies['csrftoken'].value})
++        self.assertEqual(response.status_code, 302)
++        self.assertEqual(Project.objects.get(slug='csrf-valid').owner_user, self.alice)
++        repository = self.register()
++        for action in ('repository_validate', 'repository_import'):
++            self.assertEqual(client.post(self.url(action, self.project, repository), {'limit': 1}).status_code, 403)
++
++    def test_19_no_owner_roots_project_or_git_command_fields(self):
++        with patch('workflow.services.git_reader._Access') as access:
++            for name in ('owner_user', 'owner_key', 'project', 'project_id', 'canonical_path', 'allowed_roots', 'command'):
++                response = self.client.post(self.url('repository_create', self.project), self.data(**{name: 'untrusted'}))
++                self.assertEqual(response.status_code, 400)
++            access.assert_not_called()
++
++    def test_20_sensitive_submission_is_not_echoed_or_saved(self):
++        session = self.client.session
++        session['backend_authorization'] = {'token': TOKEN, 'generation': 'test-generation'}
++        session.save()
++        cases = [TOKEN, 'password=not-a-real-password', 'https://person:private@example.invalid/repo',
++                 '-----BEGIN PRIVATE KEY-----']
++        for secret in cases:
++            response = self.client.post(self.url('project_create'), {'name': 'Unsafe', 'slug': 'unsafe', 'description': secret})
++            self.assertEqual(response.status_code, 400)
++            self.assertNotIn(secret, response.content.decode())
++        self.assertFalse(Project.objects.filter(slug='unsafe').exists())
++
++    def test_21_secret_in_commit_rolls_back_whole_import(self):
++        repository = self.register()
++        git(self.path, 'commit', '--allow-empty', '-m', 'token=test-fixture-credential-not-real')
++        response = self.client.post(self.url('repository_import', self.project, repository), {'limit': 3})
++        self.assertEqual(response.status_code, 400)
++        self.assertFalse(Commit.objects.exists())
++        self.assertNotIn('test-fixture-credential-not-real', response.content.decode())
++
++    def test_22_known_session_credential_in_commit_is_rejected(self):
++        repository = self.register()
++        session = self.client.session
++        session['backend_authorization'] = {'token': TOKEN, 'generation': 'test-generation'}
++        session.save()
++        git(self.path, 'commit', '--allow-empty', '-m', TOKEN)
++        response = self.client.post(self.url('repository_import', self.project, repository), {'limit': 3})
++        self.assertEqual(response.status_code, 400)
++        self.assertFalse(Commit.objects.exists())
++        self.assertNotIn(TOKEN, response.content.decode())
++
++    def test_23_duplicate_slug_is_handled_and_same_slug_other_owner_allowed(self):
++        self.assertEqual(self.client.post(self.url('project_create'), {'name': 'Again', 'slug': self.project.slug}).status_code, 400)
++        self.assertEqual(self.client.post(self.url('project_create'), {'name': 'Same slug', 'slug': self.other.slug}).status_code, 302)
++
++    def test_24_archive_and_inactive_identity_refused(self):
++        self.project.archived = True
++        self.project.save()
++        self.assertEqual(self.client.post(self.url('repository_create', self.project), self.data()).status_code, 400)
++        self.assertFalse(Repository.objects.exists())
++        self.alice.is_active = False
++        self.alice.save()
++        self.assertEqual(self.client.get(self.url('project_list')).status_code, 403)
++
++    def test_25_service_layer_also_enforces_ownership(self):
++        repository = self.register()
++        with patch('workflow.services.git_reader._Access') as access:
++            with self.assertRaises(Http404):
++                add_repository(self.bob, self.project.pk, **self.data())
++            with self.assertRaises(Http404):
++                validate_repository(self.bob, self.project.pk, repository.pk)
++            with self.assertRaises(Http404):
++                import_repository_commits(self.bob, self.project.pk, repository.pk)
++            access.assert_not_called()
++
++    def test_26_reader_allowlist_covers_every_portal_git_process(self):
++        original = subprocess.Popen
++        observed = []
++        def checked(argv, *positional, **kwargs):
++            self.assertFalse(kwargs['shell'])
++            self.assertEqual(Path(argv[0]).resolve(), Path(shutil.which('git')).resolve())
++            index = next(i for i, value in enumerate(argv) if value.startswith('--work-tree='))
++            args = tuple(argv[index + 1:])
++            git_reader._validate_command(args)
++            observed.append(args[0])
++            return original(argv, *positional, **kwargs)
++        with patch('subprocess.Popen', side_effect=checked):
++            repository = self.register()
++            self.assertEqual(self.client.post(self.url('repository_import', self.project, repository), {'limit': 2}).status_code, 200)
++        self.assertTrue({'config', 'rev-parse', 'rev-list', 'cat-file', 'diff-tree'} <= set(observed))
++        self.assertTrue(set(observed) <= git_reader.ALLOWED_COMMANDS)
++
++    def test_27_pagination_is_bounded(self):
++        repository = self.register()
++        for n in range(23):
++            create_project(self.alice, name=f'Extra {n:02}', slug=f'extra-{n:02}')
++        response = self.client.get(self.url('project_list'))
++        self.assertEqual(len(response.context['projects']), 20)
++        self.assertEqual(response.context['page'].paginator.count, 24)
++        self.assertEqual(len(self.client.get(self.url('project_list') + '?page=2').context['projects']), 4)
++        # No fabricated commit SHAs: pagination uses real additional empty commits.
++        for n in range(25):
++            git(self.path, 'commit', '--allow-empty', '-m', 'pagination fixture ' + str(n))
++        self.assertEqual(self.client.post(self.url('repository_import', self.project, repository), {'limit': 27}).status_code, 200)
++        response = self.client.get(self.url('repository_detail', self.project, repository))
++        self.assertEqual(len(response.context['commits']), 25)
++        self.assertEqual(response.context['page'].paginator.count, 27)
++        self.assertEqual(len(self.client.get(self.url('repository_detail', self.project, repository) + '?page=2').context['commits']), 2)
++
++    def test_28_nonlocal_paths_and_revision_injection_rejected_before_git(self):
++        with patch('workflow.services.git_reader._Access') as access:
++            for path in ('relative/path', 'https://example.invalid/repo', '//host/share/repo', '\\\\host\\share\\repo', str(self.root / '..' / 'outside')):
++                self.assertEqual(self.client.post(self.url('repository_create', self.project), self.data(path=path)).status_code, 400)
++            for branch in ('--help', 'main..other', 'main//other', 'main@{1}', 'HEAD:app.py'):
++                self.assertEqual(self.client.post(self.url('repository_create', self.project), self.data(default_branch=branch)).status_code, 400)
++            access.assert_not_called()
++
++    def test_29_html_is_escaped_and_legacy_secret_is_hidden(self):
++        self.project.description = '<script>alert(1)</script>'
++        self.project.save()
++        self.assertContains(self.client.get(self.url('project_detail', self.project)), '&lt;script&gt;')
++        self.project.description = 'token=legacy-private-not-real'
++        self.project.save()
++        response = self.client.get(self.url('project_detail', self.project))
++        self.assertNotIn('legacy-private-not-real', response.content.decode())
++
++    def test_30_registration_errors_do_not_echo_git_stderr(self):
++        with patch('workflow.services.portal.register_repository', side_effect=git_reader.GitReadError('private git stderr')):
++            response = self.client.post(self.url('repository_create', self.project), self.data())
++        self.assertEqual(response.status_code, 400)
++        self.assertNotIn('private git stderr', response.content.decode())
++
++    def test_31_global_duplicate_does_not_reveal_other_owner(self):
++        response = self.client.post(self.url('repository_create', self.project),
++                                    self.data(name='Alice repository private label'))
++        self.assertEqual(response.status_code, 302)
++        self.client.force_login(self.bob)
++        response = self.client.post(self.url('repository_create', self.other), self.data(name='Bob request'))
++        self.assertEqual(response.status_code, 400)
++        self.assertNotIn('Alice repository private label', response.content.decode())
++        self.assertNotIn(self.project.name, response.content.decode())
++        self.assertEqual(Repository.objects.count(), 1)
++
++    def test_32_deeply_nested_json_input_is_refused_without_server_error(self):
++        response = self.client.post(self.url('project_create'), {'name': 'Nested input',
++            'slug': 'nested-input', 'description': '[' * 1100 + '0' + ']' * 1100})
++        self.assertEqual(response.status_code, 400)
++        self.assertFalse(Project.objects.filter(slug='nested-input').exists())
+--- /dev/null
++++ b/devops_portal/workflow/urls.py
+@@ -0,0 +1,13 @@
++from django.urls import path
++from . import views
++
++app_name = 'workflow'
++urlpatterns = [
++    path('', views.project_list, name='project_list'),
++    path('new/', views.project_create, name='project_create'),
++    path('<uuid:project_id>/', views.project_detail, name='project_detail'),
++    path('<uuid:project_id>/repositories/new/', views.repository_create, name='repository_create'),
++    path('<uuid:project_id>/repositories/<uuid:repository_id>/', views.repository_detail, name='repository_detail'),
++    path('<uuid:project_id>/repositories/<uuid:repository_id>/validate/', views.repository_validate, name='repository_validate'),
++    path('<uuid:project_id>/repositories/<uuid:repository_id>/import/', views.repository_import, name='repository_import'),
++]
+--- /dev/null
++++ b/devops_portal/workflow/views.py
+@@ -0,0 +1,168 @@
++"""Local project/repository management only. No backend token or role required."""
++from functools import wraps
++from django.core.paginator import Paginator
++from django.http import HttpResponseRedirect
++from django.shortcuts import render
++from django.urls import reverse
++from django.views.decorators.debug import sensitive_post_parameters, sensitive_variables
++from django.views.decorators.http import require_http_methods, require_POST
++
++from console.identity import require_user
++from .forms import ProjectForm, RepositoryForm, CommitImportForm, RepositoryValidationForm
++from .models import Repository, Commit
++from .services.projects import get_owned_project, owned_projects
++from .services.portal import (PortalInputError, require_public_content, display_text,
++    owned_repository, create_user_project, add_repository, validate_repository,
++    import_repository_commits)
++
++
++def django_identity(view):
++    @wraps(view)
++    def guarded(request, *args, **kwargs):
++        require_user(request.user)
++        return view(request, *args, **kwargs)
++    return guarded
++
++
++@sensitive_variables('value')
++def _sensitive_values(request):
++    value = request.session.get('backend_authorization') or {}
++    value = value.get('token') if isinstance(value, dict) else None
++    return (value,) if isinstance(value, str) else ()
++
++
++@sensitive_variables('submitted')
++def _form(request, form_type):
++    if request.method != 'POST':
++        return form_type()
++    allowed = set(form_type.base_fields) | {'csrfmiddlewaretoken'}
++    # Reject injected fields and repeated values without reflecting them in HTML.
++    try:
++        if set(request.POST) - allowed or any(len(v) != 1 for k, v in request.POST.lists()):
++            raise PortalInputError('Champs inattendus ou répétés : formulaire refusé.')
++        submitted = {k: v for k, v in request.POST.items() if k != 'csrfmiddlewaretoken'}
++        require_public_content(submitted, sensitive_values=_sensitive_values(request))
++    except PortalInputError as exc:
++        form = form_type({})
++        form.is_valid()
++        form.add_error(None, str(exc))
++        return form
++    return form_type(request.POST)
++
++
++def _project_context(request, project):
++    sensitive = _sensitive_values(request)
++    return {'id': project.pk, 'name': display_text(project.name, sensitive_values=sensitive),
++            'description': display_text(project.description, sensitive_values=sensitive),
++            'slug': display_text(project.slug, sensitive_values=sensitive), 'archived': project.archived}
++
++
++@django_identity
++@require_http_methods(['GET'])
++def project_list(request):
++    page = Paginator(owned_projects(request.user).order_by('name', 'pk'), 20).get_page(request.GET.get('page'))
++    return render(request, 'workflow/project_list.html', {'page': page,
++        'projects': [_project_context(request, p) for p in page.object_list]})
++
++
++@sensitive_post_parameters()
++@django_identity
++@require_http_methods(['GET', 'POST'])
++def project_create(request):
++    form = _form(request, ProjectForm)
++    if request.method == 'POST' and form.is_valid():
++        try:
++            project = create_user_project(request.user, **form.cleaned_data,
++                                          sensitive_values=_sensitive_values(request))
++            return HttpResponseRedirect(reverse('workflow:project_detail', args=[project.pk]))
++        except PortalInputError as exc:
++            form.add_error(None, str(exc))
++    return render(request, 'workflow/project_form.html', {'form': form},
++                  status=400 if request.method == 'POST' else 200)
++
++
++@django_identity
++@require_http_methods(['GET'])
++def project_detail(request, project_id):
++    project = get_owned_project(request.user, project_id)
++    page = Paginator(Repository.objects.filter(project=project).order_by('name', 'pk'), 20).get_page(request.GET.get('page'))
++    sensitive = _sensitive_values(request)
++    return render(request, 'workflow/project_detail.html', {'project': _project_context(request, project),
++        'page': page, 'repositories': [{'id': r.pk, 'name': display_text(r.name, sensitive_values=sensitive),
++            'kind': r.kind, 'branch': display_text(r.default_branch, sensitive_values=sensitive)} for r in page.object_list]})
++
++
++@sensitive_post_parameters()
++@django_identity
++@require_http_methods(['GET', 'POST'])
++def repository_create(request, project_id):
++    project = get_owned_project(request.user, project_id)
++    form = _form(request, RepositoryForm)
++    if request.method == 'POST' and form.is_valid():
++        try:
++            repository = add_repository(request.user, project.pk, **form.cleaned_data,
++                                        sensitive_values=_sensitive_values(request))
++            return HttpResponseRedirect(reverse('workflow:repository_detail', args=[project.pk, repository.pk]))
++        except PortalInputError as exc:
++            form.add_error(None, str(exc))
++    return render(request, 'workflow/repository_form.html', {'form': form,
++        'project': _project_context(request, project)}, status=400 if request.method == 'POST' else 200)
++
++
++def _repository_page(request, repository, *, notice=None, form=None, status=200, has_more=None):
++    page = Paginator(Commit.objects.filter(repository=repository).only(
++        'sha', 'message', 'author_name', 'committed_at', 'metadata_sha256').order_by('-committed_at', 'sha'),
++        25).get_page(request.GET.get('page'))
++    sensitive = _sensitive_values(request)
++    commits = [{'sha': c.sha, 'subject': display_text(c.message, sensitive_values=sensitive).split('\n', 1)[0][:180],
++                'author': display_text(c.author_name, sensitive_values=sensitive),
++                'committed_at': c.committed_at, 'metadata_sha256': c.metadata_sha256} for c in page.object_list]
++    return render(request, 'workflow/repository_detail.html', {
++        'project': _project_context(request, repository.project),
++        'repository': {'id': repository.pk, 'name': display_text(repository.name, sensitive_values=sensitive),
++            'path': display_text(repository.canonical_path, sensitive_values=sensitive),
++            'kind': repository.kind, 'branch': display_text(repository.default_branch, sensitive_values=sensitive),
++            'registration_status': repository.registration_status, 'last_scanned_at': repository.last_scanned_at},
++        'page': page, 'commits': commits, 'notice': notice, 'has_more': has_more,
++        'form': form if form is not None else CommitImportForm()}, status=status)
++
++
++@django_identity
++@require_http_methods(['GET'])
++def repository_detail(request, project_id, repository_id):
++    return _repository_page(request, owned_repository(request.user, project_id, repository_id))
++
++
++@sensitive_post_parameters()
++@django_identity
++@require_POST
++def repository_validate(request, project_id, repository_id):
++    repository = owned_repository(request.user, project_id, repository_id)
++    form = _form(request, RepositoryValidationForm)
++    if not form.is_valid():
++        return _repository_page(request, repository, notice='Formulaire de vérification refusé.', status=400)
++    try:
++        sha = validate_repository(request.user, project_id, repository_id)
++        repository.refresh_from_db()
++        return _repository_page(request, repository, notice='Lecture de la branche réussie. HEAD : ' + sha)
++    except PortalInputError as exc:
++        return _repository_page(request, repository, notice=str(exc), status=400)
++
++
++@sensitive_post_parameters()
++@django_identity
++@require_POST
++def repository_import(request, project_id, repository_id):
++    repository = owned_repository(request.user, project_id, repository_id)
++    form = _form(request, CommitImportForm)
++    if form.is_valid():
++        try:
++            result = import_repository_commits(request.user, project_id, repository_id,
++                limit=form.cleaned_data['limit'], sensitive_values=_sensitive_values(request))
++            repository.refresh_from_db()
++            return _repository_page(request, repository,
++                notice=f"{len(result['commit_ids'])} commit(s) lu(s) ; les SHA existants ne sont pas dupliqués.",
++                has_more=result['has_more'])
++        except PortalInputError as exc:
++            form.add_error(None, str(exc))
++    return _repository_page(request, repository, form=form, status=400)

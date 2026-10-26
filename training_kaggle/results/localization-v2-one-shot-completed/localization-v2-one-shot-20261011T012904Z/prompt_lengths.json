@@ -1,0 +1,98 @@
+[
+  {
+    "incident_id": "Compress-22",
+    "prompt_tokens": 2542
+  },
+  {
+    "incident_id": "Compress-25",
+    "prompt_tokens": 2508
+  },
+  {
+    "incident_id": "Compress-16",
+    "prompt_tokens": 2488
+  },
+  {
+    "incident_id": "Compress-15",
+    "prompt_tokens": 2492
+  },
+  {
+    "incident_id": "Compress-19",
+    "prompt_tokens": 2532
+  },
+  {
+    "incident_id": "Compress-13",
+    "prompt_tokens": 2528
+  },
+  {
+    "incident_id": "Compress-10",
+    "prompt_tokens": 2514
+  },
+  {
+    "incident_id": "Compress-37",
+    "prompt_tokens": 2507
+  },
+  {
+    "incident_id": "Jsoup-91",
+    "prompt_tokens": 2188
+  },
+  {
+    "incident_id": "Jsoup-85",
+    "prompt_tokens": 2425
+  },
+  {
+    "incident_id": "Jsoup-84",
+    "prompt_tokens": 2456
+  },
+  {
+    "incident_id": "Jsoup-53",
+    "prompt_tokens": 2433
+  },
+  {
+    "incident_id": "Jsoup-43",
+    "prompt_tokens": 2429
+  },
+  {
+    "incident_id": "Jsoup-46",
+    "prompt_tokens": 2431
+  },
+  {
+    "incident_id": "Jsoup-67",
+    "prompt_tokens": 2445
+  },
+  {
+    "incident_id": "Jsoup-17",
+    "prompt_tokens": 2419
+  },
+  {
+    "incident_id": "Time-22",
+    "prompt_tokens": 2430
+  },
+  {
+    "incident_id": "Time-23",
+    "prompt_tokens": 2450
+  },
+  {
+    "incident_id": "Time-27",
+    "prompt_tokens": 2454
+  },
+  {
+    "incident_id": "Time-15",
+    "prompt_tokens": 2438
+  },
+  {
+    "incident_id": "Time-16",
+    "prompt_tokens": 2491
+  },
+  {
+    "incident_id": "Time-25",
+    "prompt_tokens": 2480
+  },
+  {
+    "incident_id": "Time-19",
+    "prompt_tokens": 2441
+  },
+  {
+    "incident_id": "Time-24",
+    "prompt_tokens": 2469
+  }
+]

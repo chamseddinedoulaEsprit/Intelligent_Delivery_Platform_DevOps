@@ -1,0 +1,15 @@
+{
+  "id": "chamsdl/idp-profile107-gitbugs-gguf",
+  "title": "IDP Profile107 GitBugs GGUF",
+  "code_file": "conversion.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [
+    "chamsdl/idp-profile-1-07-qlora"
+  ]
+}

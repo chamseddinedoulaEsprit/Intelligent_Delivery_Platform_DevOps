@@ -1,0 +1,15 @@
+{
+  "scored_generations.jsonl": "bc6feef1141c91aae63c4d8ef664205f2b14a29139282471e52f143bfbaf813c",
+  "metrics.json": "f9208671b7062acad639ee59d76be5c842f739ba57b96039879aff802f7ac0dc",
+  "human_review_template.jsonl": "57dd37921c5e389f5f1de8f9545ba325ed8fb5b1409430a4e7e5de4d2c372533",
+  "synthetic_prompt_lengths.jsonl": "8ba9a25c072dc0584a05bf8ac44d7a36ccac00d6896769bd82be7adc2cc2d21f",
+  "raw_generations.jsonl": "082e54e2dbf122ab39fdb872e1937fd4085c584ff6968a13d1f569891061b841",
+  "manifest.json": "f8cfb1a5700246c132aa59ae159192c56605f23b5284d0c50c428c199c5a91c0",
+  "prompt_lengths.jsonl": "76a0eee82884bb1d59d0f25455f959916d3594fa2e7d72e158dd39da1f4c5a6a",
+  "run_config.json": "2f7a98802091ffb0e7b1690c7d826954a8874840dbe0241cf487319b44431e1a",
+  "validation-inputs.jsonl": "71b9db791af55811b06a9de8df725d84d2954bc1f6d312f032deda6b0e29b8f8",
+  "prompt_templates.json": "f73806283a64894e500279f9911b55d1915bd194f7ca8ae66509e94f97e10e70",
+  "baselines.json": "72f52d7b5a8e3fd793965448e7eb9b2a5d1d9fa7023dda70afd33f44f6d8d9c7",
+  "abstention_raw_generations.jsonl": "9bdc03f60bf9cb36c038cc6189edf802fab6a02d43e63971c57a8cbf74b43cb8",
+  "abstention_metrics.json": "102a0c68bba0fa7f7238371e0202f78582be9a2d0d98ca87dccfd80550058b08"
+}

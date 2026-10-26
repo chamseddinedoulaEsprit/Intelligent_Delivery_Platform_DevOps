@@ -1,0 +1,46 @@
+{
+  "planned_train_cases": 86,
+  "review_proposals": 74,
+  "statuses": {
+    "reproduced": 74,
+    "timeout": 12
+  },
+  "proposed_statuses": {
+    "candidate": 41,
+    "insufficient_evidence": 33
+  },
+  "candidate_generation": {
+    "enriched": 74
+  },
+  "train_projects": [
+    "Cli",
+    "Closure",
+    "Codec",
+    "Collections",
+    "Csv",
+    "Gson",
+    "JacksonCore",
+    "JacksonDatabind",
+    "JacksonXml",
+    "Lang",
+    "Math"
+  ],
+  "excluded_validation_test_projects": [
+    "Chart",
+    "Compress",
+    "Jsoup",
+    "JxPath",
+    "Mockito",
+    "Time"
+  ],
+  "approved_rows": 0,
+  "training_executed": false,
+  "expert_validated": false,
+  "annotation_queue_sha256": "95ff9abe7dc45e4e30857847c8579c644f5a6ecdc23e5966f89f089e7266c63e",
+  "limitations": [
+    "Patch labels are weak supervision, not causal explanations",
+    "Drafts are not admitted SFT samples",
+    "Candidate generation versions can differ",
+    "Proposals require review; no ranking ground truth is claimed"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "temperature": 0,
+  "seed": 42,
+  "num_ctx": 8192,
+  "num_predict": 512,
+  "timeout_s_per_request": 45,
+  "keep_alive": "5m",
+  "models": [
+    "llama3.1:8b",
+    "idp-qwen3-code-localization-base:q4_k_m"
+  ],
+  "test_opened": false,
+  "selection_rule": "Llama first; Qwen only if any Llama transport_error"
+}

@@ -1,0 +1,2076 @@
+{
+  "source": "https://github.com/Dongzhiyu0402/cfgdrift/tree/3a9345ec2f0d251b6eaaacbdd2976cd512452b06/benchmark/corpus-v1",
+  "revision": "3a9345ec2f0d251b6eaaacbdd2976cd512452b06",
+  "annotation_layer_license": "CC-BY-4.0",
+  "underlying_source_licenses": "MIT/Apache-2.0/BSD; BSL cases excluded",
+  "raw_instances_counted": 232,
+  "annotation_records_counted": 224,
+  "retained_instances": 174,
+  "excluded": [
+    {
+      "id": "docker-compose-7bdc31c-0",
+      "reason": "missing_or_scalar_semantic_tree_outside_adapter_scope"
+    },
+    {
+      "id": "docker-compose-5534be0-0",
+      "reason": "missing_or_scalar_semantic_tree_outside_adapter_scope"
+    },
+    {
+      "id": "nginxinc-docker-nginx-4527783-0",
+      "reason": "missing_or_scalar_semantic_tree_outside_adapter_scope"
+    },
+    {
+      "id": "nginxinc-docker-nginx-4527783-1",
+      "reason": "missing_or_scalar_semantic_tree_outside_adapter_scope"
+    },
+    {
+      "id": "nginxinc-docker-nginx-4527783-2",
+      "reason": "missing_or_scalar_semantic_tree_outside_adapter_scope"
+    },
+    {
+      "id": "nginxinc-docker-nginx-ddfb6ba-0",
+      "reason": "missing_or_scalar_semantic_tree_outside_adapter_scope"
+    },
+    {
+      "id": "nginxinc-docker-nginx-da92b32-0",
+      "reason": "missing_or_scalar_semantic_tree_outside_adapter_scope"
+    },
+    {
+      "id": "prometheus-alertmanager-a54872a-0",
+      "reason": "missing_or_scalar_semantic_tree_outside_adapter_scope"
+    },
+    {
+      "id": "prometheus-alertmanager-bb956c9-0",
+      "reason": "missing_or_scalar_semantic_tree_outside_adapter_scope"
+    },
+    {
+      "id": "containous-traefik-3f3466a-1",
+      "reason": "missing_or_scalar_semantic_tree_outside_adapter_scope"
+    },
+    {
+      "id": "containous-traefik-3f3466a-2",
+      "reason": "missing_or_scalar_semantic_tree_outside_adapter_scope"
+    },
+    {
+      "id": "containous-traefik-3f3466a-4",
+      "reason": "missing_or_scalar_semantic_tree_outside_adapter_scope"
+    },
+    {
+      "id": "containous-traefik-3f3466a-5",
+      "reason": "missing_or_scalar_semantic_tree_outside_adapter_scope"
+    },
+    {
+      "id": "containous-traefik-536d142-0",
+      "reason": "missing_or_scalar_semantic_tree_outside_adapter_scope"
+    },
+    {
+      "id": "hashicorp-terraform-26d3680-0",
+      "reason": "underlying_BSL_source_not_used_for_training"
+    },
+    {
+      "id": "hashicorp-terraform-26d3680-1",
+      "reason": "underlying_BSL_source_not_used_for_training"
+    },
+    {
+      "id": "hashicorp-terraform-26d3680-2",
+      "reason": "underlying_BSL_source_not_used_for_training"
+    },
+    {
+      "id": "hashicorp-terraform-26d3680-3",
+      "reason": "underlying_BSL_source_not_used_for_training"
+    },
+    {
+      "id": "hashicorp-terraform-26d3680-4",
+      "reason": "underlying_BSL_source_not_used_for_training"
+    },
+    {
+      "id": "hashicorp-terraform-26d3680-5",
+      "reason": "underlying_BSL_source_not_used_for_training"
+    },
+    {
+      "id": "hashicorp-terraform-26d3680-6",
+      "reason": "underlying_BSL_source_not_used_for_training"
+    },
+    {
+      "id": "hashicorp-terraform-26d3680-7",
+      "reason": "underlying_BSL_source_not_used_for_training"
+    },
+    {
+      "id": "hashicorp-terraform-0ea925e-0",
+      "reason": "underlying_BSL_source_not_used_for_training"
+    },
+    {
+      "id": "hashicorp-terraform-0ea925e-1",
+      "reason": "underlying_BSL_source_not_used_for_training"
+    },
+    {
+      "id": "hashicorp-terraform-0ea925e-2",
+      "reason": "underlying_BSL_source_not_used_for_training"
+    },
+    {
+      "id": "hashicorp-terraform-0ea925e-3",
+      "reason": "underlying_BSL_source_not_used_for_training"
+    },
+    {
+      "id": "hashicorp-terraform-0ea925e-4",
+      "reason": "underlying_BSL_source_not_used_for_training"
+    },
+    {
+      "id": "hashicorp-terraform-0ea925e-5",
+      "reason": "underlying_BSL_source_not_used_for_training"
+    },
+    {
+      "id": "hashicorp-terraform-d97ce2c-0",
+      "reason": "underlying_BSL_source_not_used_for_training"
+    },
+    {
+      "id": "hashicorp-terraform-92c3ab2-0",
+      "reason": "underlying_BSL_source_not_used_for_training"
+    },
+    {
+      "id": "hashicorp-terraform-12f1c19-0",
+      "reason": "underlying_BSL_source_not_used_for_training"
+    },
+    {
+      "id": "hashicorp-vault-ebadec2-0",
+      "reason": "underlying_BSL_source_not_used_for_training"
+    },
+    {
+      "id": "hashicorp-vault-0e7bf94-0",
+      "reason": "underlying_BSL_source_not_used_for_training"
+    },
+    {
+      "id": "hashicorp-vault-53f2047-0",
+      "reason": "underlying_BSL_source_not_used_for_training"
+    },
+    {
+      "id": "hashicorp-vault-5506cef-0",
+      "reason": "underlying_BSL_source_not_used_for_training"
+    },
+    {
+      "id": "hashicorp-vault-5506cef-1",
+      "reason": "underlying_BSL_source_not_used_for_training"
+    },
+    {
+      "id": "hashicorp-vault-75e9eaf-0",
+      "reason": "underlying_BSL_source_not_used_for_training"
+    },
+    {
+      "id": "hashicorp-vault-75e9eaf-1",
+      "reason": "underlying_BSL_source_not_used_for_training"
+    },
+    {
+      "id": "hashicorp-vault-c602b3d-0",
+      "reason": "underlying_BSL_source_not_used_for_training"
+    },
+    {
+      "id": "hashicorp-vault-75978e7-0",
+      "reason": "underlying_BSL_source_not_used_for_training"
+    },
+    {
+      "id": "hashicorp-vault-3aef369-0",
+      "reason": "underlying_BSL_source_not_used_for_training"
+    },
+    {
+      "id": "hashicorp-vault-f454fed-0",
+      "reason": "underlying_BSL_source_not_used_for_training"
+    },
+    {
+      "id": "hashicorp-vault-f454fed-1",
+      "reason": "underlying_BSL_source_not_used_for_training"
+    },
+    {
+      "id": "hashicorp-vault-f454fed-2",
+      "reason": "underlying_BSL_source_not_used_for_training"
+    },
+    {
+      "id": "hashicorp-vault-f454fed-3",
+      "reason": "underlying_BSL_source_not_used_for_training"
+    },
+    {
+      "id": "hashicorp-vault-f454fed-4",
+      "reason": "underlying_BSL_source_not_used_for_training"
+    },
+    {
+      "id": "hashicorp-vault-f454fed-5",
+      "reason": "underlying_BSL_source_not_used_for_training"
+    },
+    {
+      "id": "hashicorp-vault-f454fed-6",
+      "reason": "underlying_BSL_source_not_used_for_training"
+    },
+    {
+      "id": "hashicorp-vault-f454fed-7",
+      "reason": "underlying_BSL_source_not_used_for_training"
+    },
+    {
+      "id": "hashicorp-vault-f454fed-8",
+      "reason": "underlying_BSL_source_not_used_for_training"
+    },
+    {
+      "id": "hashicorp-vault-f454fed-9",
+      "reason": "underlying_BSL_source_not_used_for_training"
+    },
+    {
+      "id": "hashicorp-vault-f454fed-10",
+      "reason": "underlying_BSL_source_not_used_for_training"
+    },
+    {
+      "id": "hashicorp-vault-f454fed-11",
+      "reason": "underlying_BSL_source_not_used_for_training"
+    },
+    {
+      "id": "hashicorp-vault-f454fed-12",
+      "reason": "underlying_BSL_source_not_used_for_training"
+    },
+    {
+      "id": "hashicorp-vault-f454fed-13",
+      "reason": "underlying_BSL_source_not_used_for_training"
+    },
+    {
+      "id": "argoproj-argo-cd-816fcd0-0",
+      "reason": "missing_or_scalar_semantic_tree_outside_adapter_scope"
+    },
+    {
+      "id": "argoproj-argo-cd-816fcd0-1",
+      "reason": "missing_or_scalar_semantic_tree_outside_adapter_scope"
+    },
+    {
+      "id": "argoproj-argo-cd-816fcd0-2",
+      "reason": "missing_or_scalar_semantic_tree_outside_adapter_scope"
+    }
+  ],
+  "human_consensus_retained": 69,
+  "unambiguous_train_cap_before_split": 69,
+  "by_project": {
+    "docker/compose": 15,
+    "nginxinc/docker-nginx": 5,
+    "prometheus/alertmanager": 15,
+    "prometheus/prometheus": 24,
+    "containous/traefik": 12,
+    "kubernetes/ingress-nginx": 17,
+    "helm/helm": 17,
+    "go-gitea/gitea": 24,
+    "etcd-io/etcd": 24,
+    "argoproj/argo-cd": 21
+  },
+  "consensus_label_counts": {
+    "normal": 62,
+    "severe": 2,
+    "minor": 5
+  },
+  "ml_status": "not_trained_below_200_and_target_alignment_not_validated",
+  "independent_severity_metrics": null,
+  "reason": "normal/minor/severe annotations are not unauthorized-change ground truth; automatic severity non-independent",
+  "instances": [
+    {
+      "id": "docker-compose-7e20f3b-0",
+      "project": "docker/compose",
+      "source_commit": "7e20f3bb262801b58d4bae6cc1fd4959832aa31b",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [
+        "normal",
+        "normal"
+      ],
+      "human_consensus": true
+    },
+    {
+      "id": "docker-compose-e9a26b6-0",
+      "project": "docker/compose",
+      "source_commit": "e9a26b62b57b2d57e2dda37dc84539c215b326e0",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [
+        "normal",
+        "normal"
+      ],
+      "human_consensus": true
+    },
+    {
+      "id": "docker-compose-b7c346a-0",
+      "project": "docker/compose",
+      "source_commit": "b7c346a72ea4f71402a44c2f5aa232fc84bff40f",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [
+        "normal",
+        "normal"
+      ],
+      "human_consensus": true
+    },
+    {
+      "id": "docker-compose-ea82c55-0",
+      "project": "docker/compose",
+      "source_commit": "ea82c5522469677078e233a2de237dfefceb3d29",
+      "changes_detected": true,
+      "changes_count": 4,
+      "human_annotations": [
+        "severe",
+        "severe"
+      ],
+      "human_consensus": true
+    },
+    {
+      "id": "docker-compose-9846e27-0",
+      "project": "docker/compose",
+      "source_commit": "9846e27450b4322113db8f66f6ebe681716af343",
+      "changes_detected": true,
+      "changes_count": 2,
+      "human_annotations": [
+        "normal",
+        "normal"
+      ],
+      "human_consensus": true
+    },
+    {
+      "id": "docker-compose-9846e27-1",
+      "project": "docker/compose",
+      "source_commit": "9846e27450b4322113db8f66f6ebe681716af343",
+      "changes_detected": true,
+      "changes_count": 2,
+      "human_annotations": [
+        "normal",
+        "normal"
+      ],
+      "human_consensus": true
+    },
+    {
+      "id": "docker-compose-f2a6f94-0",
+      "project": "docker/compose",
+      "source_commit": "f2a6f94379840e077d83ff060e8d0a2bc828fa00",
+      "changes_detected": true,
+      "changes_count": 4,
+      "human_annotations": [
+        "normal",
+        "normal"
+      ],
+      "human_consensus": true
+    },
+    {
+      "id": "docker-compose-f2a6f94-1",
+      "project": "docker/compose",
+      "source_commit": "f2a6f94379840e077d83ff060e8d0a2bc828fa00",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [
+        "normal",
+        "normal"
+      ],
+      "human_consensus": true
+    },
+    {
+      "id": "docker-compose-f2a6f94-2",
+      "project": "docker/compose",
+      "source_commit": "f2a6f94379840e077d83ff060e8d0a2bc828fa00",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [
+        "normal",
+        "normal"
+      ],
+      "human_consensus": true
+    },
+    {
+      "id": "docker-compose-1c7930e-0",
+      "project": "docker/compose",
+      "source_commit": "1c7930e91a268509a7e60816cd89a458630be4b7",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [
+        "normal",
+        "normal"
+      ],
+      "human_consensus": true
+    },
+    {
+      "id": "docker-compose-6956882-0",
+      "project": "docker/compose",
+      "source_commit": "69568827a5191a3e309c334c3e9dd81924835079",
+      "changes_detected": true,
+      "changes_count": 2,
+      "human_annotations": [
+        "normal",
+        "normal"
+      ],
+      "human_consensus": true
+    },
+    {
+      "id": "docker-compose-358efaf-0",
+      "project": "docker/compose",
+      "source_commit": "358efafdf50c1787263da46cd436ba7b68c9a57e",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [
+        "normal",
+        "normal"
+      ],
+      "human_consensus": true
+    },
+    {
+      "id": "docker-compose-ec0189c-0",
+      "project": "docker/compose",
+      "source_commit": "ec0189c03ff018f85d9edd67e6dd3e9d5bb2205f",
+      "changes_detected": true,
+      "changes_count": 2,
+      "human_annotations": [
+        "normal",
+        "normal"
+      ],
+      "human_consensus": true
+    },
+    {
+      "id": "docker-compose-ec0189c-1",
+      "project": "docker/compose",
+      "source_commit": "ec0189c03ff018f85d9edd67e6dd3e9d5bb2205f",
+      "changes_detected": true,
+      "changes_count": 2,
+      "human_annotations": [
+        "normal",
+        "normal"
+      ],
+      "human_consensus": true
+    },
+    {
+      "id": "docker-compose-5bf5a21-0",
+      "project": "docker/compose",
+      "source_commit": "5bf5a21687107138629baa30be97f0bd9a0c55b2",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [
+        "normal",
+        "normal"
+      ],
+      "human_consensus": true
+    },
+    {
+      "id": "nginxinc-docker-nginx-4ba1d74-0",
+      "project": "nginxinc/docker-nginx",
+      "source_commit": "4ba1d741571582aef7dd351487f4f4103d9d2788",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [
+        "severe",
+        "severe"
+      ],
+      "human_consensus": true
+    },
+    {
+      "id": "nginxinc-docker-nginx-dfdd241-0",
+      "project": "nginxinc/docker-nginx",
+      "source_commit": "dfdd241af2855e6a6133c09f7c4dcf0e29b9924e",
+      "changes_detected": true,
+      "changes_count": 2,
+      "human_annotations": [
+        "normal",
+        "normal"
+      ],
+      "human_consensus": true
+    },
+    {
+      "id": "nginxinc-docker-nginx-62853d0-0",
+      "project": "nginxinc/docker-nginx",
+      "source_commit": "62853d0fbe066e0515230b4eeacc20ed40989212",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [
+        "minor",
+        "minor"
+      ],
+      "human_consensus": true
+    },
+    {
+      "id": "nginxinc-docker-nginx-d797950-0",
+      "project": "nginxinc/docker-nginx",
+      "source_commit": "d797950017665ebf75d77ace030deb2a021702d8",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [
+        "minor",
+        "minor"
+      ],
+      "human_consensus": true
+    },
+    {
+      "id": "nginxinc-docker-nginx-767c5b4-0",
+      "project": "nginxinc/docker-nginx",
+      "source_commit": "767c5b46e0e6e27f3af88da2b5d31c84c17dee59",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [
+        "normal",
+        "normal"
+      ],
+      "human_consensus": true
+    },
+    {
+      "id": "prometheus-alertmanager-a54872a-1",
+      "project": "prometheus/alertmanager",
+      "source_commit": "a54872a1f22fd1fa7ca33cc40c4007e4c56024c4",
+      "changes_detected": false,
+      "changes_count": 0,
+      "human_annotations": [
+        "normal",
+        "normal"
+      ],
+      "human_consensus": true
+    },
+    {
+      "id": "prometheus-alertmanager-a54872a-2",
+      "project": "prometheus/alertmanager",
+      "source_commit": "a54872a1f22fd1fa7ca33cc40c4007e4c56024c4",
+      "changes_detected": false,
+      "changes_count": 0,
+      "human_annotations": [
+        "normal",
+        "normal"
+      ],
+      "human_consensus": true
+    },
+    {
+      "id": "prometheus-alertmanager-a54872a-3",
+      "project": "prometheus/alertmanager",
+      "source_commit": "a54872a1f22fd1fa7ca33cc40c4007e4c56024c4",
+      "changes_detected": false,
+      "changes_count": 0,
+      "human_annotations": [
+        "normal",
+        "normal"
+      ],
+      "human_consensus": true
+    },
+    {
+      "id": "prometheus-alertmanager-963ed72-0",
+      "project": "prometheus/alertmanager",
+      "source_commit": "963ed72d5a5a1d14280839283483fd858a205528",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [
+        "normal",
+        "normal"
+      ],
+      "human_consensus": true
+    },
+    {
+      "id": "prometheus-alertmanager-963ed72-1",
+      "project": "prometheus/alertmanager",
+      "source_commit": "963ed72d5a5a1d14280839283483fd858a205528",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [
+        "normal",
+        "normal"
+      ],
+      "human_consensus": true
+    },
+    {
+      "id": "prometheus-alertmanager-aa174a5-0",
+      "project": "prometheus/alertmanager",
+      "source_commit": "aa174a5a2a72e8c39e4eb23037d1931c9187f956",
+      "changes_detected": true,
+      "changes_count": 3,
+      "human_annotations": [
+        "normal",
+        "normal"
+      ],
+      "human_consensus": true
+    },
+    {
+      "id": "prometheus-alertmanager-aa174a5-1",
+      "project": "prometheus/alertmanager",
+      "source_commit": "aa174a5a2a72e8c39e4eb23037d1931c9187f956",
+      "changes_detected": true,
+      "changes_count": 2,
+      "human_annotations": [
+        "normal",
+        "normal"
+      ],
+      "human_consensus": true
+    },
+    {
+      "id": "prometheus-alertmanager-aa174a5-2",
+      "project": "prometheus/alertmanager",
+      "source_commit": "aa174a5a2a72e8c39e4eb23037d1931c9187f956",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [
+        "normal",
+        "normal"
+      ],
+      "human_consensus": true
+    },
+    {
+      "id": "prometheus-alertmanager-aa174a5-3",
+      "project": "prometheus/alertmanager",
+      "source_commit": "aa174a5a2a72e8c39e4eb23037d1931c9187f956",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [
+        "normal",
+        "normal"
+      ],
+      "human_consensus": true
+    },
+    {
+      "id": "prometheus-alertmanager-aa174a5-4",
+      "project": "prometheus/alertmanager",
+      "source_commit": "aa174a5a2a72e8c39e4eb23037d1931c9187f956",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [
+        "normal",
+        "normal"
+      ],
+      "human_consensus": true
+    },
+    {
+      "id": "prometheus-alertmanager-7f97463-0",
+      "project": "prometheus/alertmanager",
+      "source_commit": "7f974634c6080fd810f1fe2814035d2fabdda066",
+      "changes_detected": true,
+      "changes_count": 2,
+      "human_annotations": [
+        "normal",
+        "normal"
+      ],
+      "human_consensus": true
+    },
+    {
+      "id": "prometheus-alertmanager-7f97463-1",
+      "project": "prometheus/alertmanager",
+      "source_commit": "7f974634c6080fd810f1fe2814035d2fabdda066",
+      "changes_detected": true,
+      "changes_count": 2,
+      "human_annotations": [
+        "normal",
+        "normal"
+      ],
+      "human_consensus": true
+    },
+    {
+      "id": "prometheus-alertmanager-7f97463-2",
+      "project": "prometheus/alertmanager",
+      "source_commit": "7f974634c6080fd810f1fe2814035d2fabdda066",
+      "changes_detected": true,
+      "changes_count": 2,
+      "human_annotations": [
+        "normal",
+        "normal"
+      ],
+      "human_consensus": true
+    },
+    {
+      "id": "prometheus-alertmanager-edcae41-0",
+      "project": "prometheus/alertmanager",
+      "source_commit": "edcae41a837f67d8bc7e2338ca6a8774f4e7fb54",
+      "changes_detected": true,
+      "changes_count": 45,
+      "human_annotations": [
+        "normal",
+        "normal"
+      ],
+      "human_consensus": true
+    },
+    {
+      "id": "prometheus-alertmanager-edcae41-1",
+      "project": "prometheus/alertmanager",
+      "source_commit": "edcae41a837f67d8bc7e2338ca6a8774f4e7fb54",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [
+        "normal",
+        "normal"
+      ],
+      "human_consensus": true
+    },
+    {
+      "id": "prometheus-prometheus-bc922b7-0",
+      "project": "prometheus/prometheus",
+      "source_commit": "bc922b7809a8083d3921fb6088aaa03f78c7a856",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "prometheus-prometheus-4b2fcf8-0",
+      "project": "prometheus/prometheus",
+      "source_commit": "4b2fcf863e1ccb64281a683e8b2eec399a552579",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "prometheus-prometheus-4b2fcf8-1",
+      "project": "prometheus/prometheus",
+      "source_commit": "4b2fcf863e1ccb64281a683e8b2eec399a552579",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "prometheus-prometheus-4b2fcf8-2",
+      "project": "prometheus/prometheus",
+      "source_commit": "4b2fcf863e1ccb64281a683e8b2eec399a552579",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "prometheus-prometheus-4b2fcf8-3",
+      "project": "prometheus/prometheus",
+      "source_commit": "4b2fcf863e1ccb64281a683e8b2eec399a552579",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "prometheus-prometheus-4b2fcf8-4",
+      "project": "prometheus/prometheus",
+      "source_commit": "4b2fcf863e1ccb64281a683e8b2eec399a552579",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "prometheus-prometheus-444ab00-0",
+      "project": "prometheus/prometheus",
+      "source_commit": "444ab006f7b18a6594ef025066005069c31dab84",
+      "changes_detected": true,
+      "changes_count": 27,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "prometheus-prometheus-444ab00-1",
+      "project": "prometheus/prometheus",
+      "source_commit": "444ab006f7b18a6594ef025066005069c31dab84",
+      "changes_detected": true,
+      "changes_count": 10,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "prometheus-prometheus-444ab00-2",
+      "project": "prometheus/prometheus",
+      "source_commit": "444ab006f7b18a6594ef025066005069c31dab84",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "prometheus-prometheus-444ab00-3",
+      "project": "prometheus/prometheus",
+      "source_commit": "444ab006f7b18a6594ef025066005069c31dab84",
+      "changes_detected": true,
+      "changes_count": 4,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "prometheus-prometheus-444ab00-4",
+      "project": "prometheus/prometheus",
+      "source_commit": "444ab006f7b18a6594ef025066005069c31dab84",
+      "changes_detected": true,
+      "changes_count": 1652,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "prometheus-prometheus-444ab00-5",
+      "project": "prometheus/prometheus",
+      "source_commit": "444ab006f7b18a6594ef025066005069c31dab84",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "prometheus-prometheus-444ab00-6",
+      "project": "prometheus/prometheus",
+      "source_commit": "444ab006f7b18a6594ef025066005069c31dab84",
+      "changes_detected": true,
+      "changes_count": 15,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "prometheus-prometheus-444ab00-7",
+      "project": "prometheus/prometheus",
+      "source_commit": "444ab006f7b18a6594ef025066005069c31dab84",
+      "changes_detected": true,
+      "changes_count": 497,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "prometheus-prometheus-4c352ff-0",
+      "project": "prometheus/prometheus",
+      "source_commit": "4c352ffb82a082310978147b14070d7969e9d5d4",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "prometheus-prometheus-3f5565d-0",
+      "project": "prometheus/prometheus",
+      "source_commit": "3f5565d7482037078ed839452cb2d3dbabfd7a0a",
+      "changes_detected": false,
+      "changes_count": 0,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "prometheus-prometheus-e3c15a1-0",
+      "project": "prometheus/prometheus",
+      "source_commit": "e3c15a1fbe1c284203755c477b02b53f81b4374a",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "prometheus-prometheus-091e3a9-0",
+      "project": "prometheus/prometheus",
+      "source_commit": "091e3a924361e2a4a8c194714c3432fad2afc561",
+      "changes_detected": true,
+      "changes_count": 2,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "prometheus-prometheus-091e3a9-1",
+      "project": "prometheus/prometheus",
+      "source_commit": "091e3a924361e2a4a8c194714c3432fad2afc561",
+      "changes_detected": true,
+      "changes_count": 2,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "prometheus-prometheus-c3e85b8-0",
+      "project": "prometheus/prometheus",
+      "source_commit": "c3e85b8884baf7afca91527e25885dccbe716e5b",
+      "changes_detected": false,
+      "changes_count": 0,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "prometheus-prometheus-c3e85b8-1",
+      "project": "prometheus/prometheus",
+      "source_commit": "c3e85b8884baf7afca91527e25885dccbe716e5b",
+      "changes_detected": false,
+      "changes_count": 0,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "prometheus-prometheus-c3e85b8-2",
+      "project": "prometheus/prometheus",
+      "source_commit": "c3e85b8884baf7afca91527e25885dccbe716e5b",
+      "changes_detected": false,
+      "changes_count": 0,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "prometheus-prometheus-c3e85b8-3",
+      "project": "prometheus/prometheus",
+      "source_commit": "c3e85b8884baf7afca91527e25885dccbe716e5b",
+      "changes_detected": false,
+      "changes_count": 0,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "prometheus-prometheus-c3e85b8-4",
+      "project": "prometheus/prometheus",
+      "source_commit": "c3e85b8884baf7afca91527e25885dccbe716e5b",
+      "changes_detected": false,
+      "changes_count": 0,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "containous-traefik-3f3466a-0",
+      "project": "containous/traefik",
+      "source_commit": "3f3466a3c4a5d48d7068635f084d0f403c7039d2",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [
+        "normal",
+        "normal"
+      ],
+      "human_consensus": true
+    },
+    {
+      "id": "containous-traefik-3f3466a-3",
+      "project": "containous/traefik",
+      "source_commit": "3f3466a3c4a5d48d7068635f084d0f403c7039d2",
+      "changes_detected": true,
+      "changes_count": 2,
+      "human_annotations": [
+        "severe",
+        "normal"
+      ],
+      "human_consensus": false
+    },
+    {
+      "id": "containous-traefik-536d142-1",
+      "project": "containous/traefik",
+      "source_commit": "536d14290bce75718bd335710c5d2ed70b49708f",
+      "changes_detected": true,
+      "changes_count": 10,
+      "human_annotations": [
+        "minor",
+        "normal"
+      ],
+      "human_consensus": false
+    },
+    {
+      "id": "containous-traefik-536d142-2",
+      "project": "containous/traefik",
+      "source_commit": "536d14290bce75718bd335710c5d2ed70b49708f",
+      "changes_detected": true,
+      "changes_count": 4,
+      "human_annotations": [
+        "minor",
+        "normal"
+      ],
+      "human_consensus": false
+    },
+    {
+      "id": "containous-traefik-536d142-3",
+      "project": "containous/traefik",
+      "source_commit": "536d14290bce75718bd335710c5d2ed70b49708f",
+      "changes_detected": true,
+      "changes_count": 2,
+      "human_annotations": [
+        "minor",
+        "normal"
+      ],
+      "human_consensus": false
+    },
+    {
+      "id": "containous-traefik-536d142-4",
+      "project": "containous/traefik",
+      "source_commit": "536d14290bce75718bd335710c5d2ed70b49708f",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [
+        "minor",
+        "minor"
+      ],
+      "human_consensus": true
+    },
+    {
+      "id": "containous-traefik-536d142-5",
+      "project": "containous/traefik",
+      "source_commit": "536d14290bce75718bd335710c5d2ed70b49708f",
+      "changes_detected": true,
+      "changes_count": 3,
+      "human_annotations": [
+        "minor",
+        "normal"
+      ],
+      "human_consensus": false
+    },
+    {
+      "id": "containous-traefik-536d142-6",
+      "project": "containous/traefik",
+      "source_commit": "536d14290bce75718bd335710c5d2ed70b49708f",
+      "changes_detected": true,
+      "changes_count": 5,
+      "human_annotations": [
+        "minor",
+        "normal"
+      ],
+      "human_consensus": false
+    },
+    {
+      "id": "containous-traefik-536d142-7",
+      "project": "containous/traefik",
+      "source_commit": "536d14290bce75718bd335710c5d2ed70b49708f",
+      "changes_detected": true,
+      "changes_count": 5,
+      "human_annotations": [
+        "minor",
+        "normal"
+      ],
+      "human_consensus": false
+    },
+    {
+      "id": "containous-traefik-536d142-8",
+      "project": "containous/traefik",
+      "source_commit": "536d14290bce75718bd335710c5d2ed70b49708f",
+      "changes_detected": true,
+      "changes_count": 4,
+      "human_annotations": [
+        "minor",
+        "minor"
+      ],
+      "human_consensus": true
+    },
+    {
+      "id": "containous-traefik-536d142-9",
+      "project": "containous/traefik",
+      "source_commit": "536d14290bce75718bd335710c5d2ed70b49708f",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [
+        "minor",
+        "normal"
+      ],
+      "human_consensus": false
+    },
+    {
+      "id": "containous-traefik-536d142-10",
+      "project": "containous/traefik",
+      "source_commit": "536d14290bce75718bd335710c5d2ed70b49708f",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [
+        "minor",
+        "normal"
+      ],
+      "human_consensus": false
+    },
+    {
+      "id": "kubernetes-ingress-nginx-dbb11b9-0",
+      "project": "kubernetes/ingress-nginx",
+      "source_commit": "dbb11b92ddb77bee9c35e462479129354c84f939",
+      "changes_detected": true,
+      "changes_count": 3,
+      "human_annotations": [
+        "normal",
+        "normal"
+      ],
+      "human_consensus": true
+    },
+    {
+      "id": "kubernetes-ingress-nginx-dbb11b9-1",
+      "project": "kubernetes/ingress-nginx",
+      "source_commit": "dbb11b92ddb77bee9c35e462479129354c84f939",
+      "changes_detected": true,
+      "changes_count": 3,
+      "human_annotations": [
+        "normal",
+        "minor"
+      ],
+      "human_consensus": false
+    },
+    {
+      "id": "kubernetes-ingress-nginx-e077c3f-0",
+      "project": "kubernetes/ingress-nginx",
+      "source_commit": "e077c3f6aa7c173c20e2360ceec783edb682c407",
+      "changes_detected": true,
+      "changes_count": 2,
+      "human_annotations": [
+        "normal",
+        "minor"
+      ],
+      "human_consensus": false
+    },
+    {
+      "id": "kubernetes-ingress-nginx-e077c3f-1",
+      "project": "kubernetes/ingress-nginx",
+      "source_commit": "e077c3f6aa7c173c20e2360ceec783edb682c407",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [
+        "normal",
+        "normal"
+      ],
+      "human_consensus": true
+    },
+    {
+      "id": "kubernetes-ingress-nginx-52f3f41-0",
+      "project": "kubernetes/ingress-nginx",
+      "source_commit": "52f3f412859e35d5a881be9b216f8fa24dfb5a2d",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [
+        "normal",
+        "normal"
+      ],
+      "human_consensus": true
+    },
+    {
+      "id": "kubernetes-ingress-nginx-6b74b11-0",
+      "project": "kubernetes/ingress-nginx",
+      "source_commit": "6b74b11670ec6db29b077f5a0e357b56b4f40697",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [
+        "normal",
+        "normal"
+      ],
+      "human_consensus": true
+    },
+    {
+      "id": "kubernetes-ingress-nginx-6b74b11-1",
+      "project": "kubernetes/ingress-nginx",
+      "source_commit": "6b74b11670ec6db29b077f5a0e357b56b4f40697",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [
+        "normal",
+        "normal"
+      ],
+      "human_consensus": true
+    },
+    {
+      "id": "kubernetes-ingress-nginx-5af1fe9-0",
+      "project": "kubernetes/ingress-nginx",
+      "source_commit": "5af1fe931cb9bf59ef36ef1e3a2f656c538f8aec",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [
+        "normal",
+        "normal"
+      ],
+      "human_consensus": true
+    },
+    {
+      "id": "kubernetes-ingress-nginx-5af1fe9-1",
+      "project": "kubernetes/ingress-nginx",
+      "source_commit": "5af1fe931cb9bf59ef36ef1e3a2f656c538f8aec",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [
+        "normal",
+        "normal"
+      ],
+      "human_consensus": true
+    },
+    {
+      "id": "kubernetes-ingress-nginx-5af1fe9-2",
+      "project": "kubernetes/ingress-nginx",
+      "source_commit": "5af1fe931cb9bf59ef36ef1e3a2f656c538f8aec",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [
+        "normal",
+        "normal"
+      ],
+      "human_consensus": true
+    },
+    {
+      "id": "kubernetes-ingress-nginx-5af1fe9-3",
+      "project": "kubernetes/ingress-nginx",
+      "source_commit": "5af1fe931cb9bf59ef36ef1e3a2f656c538f8aec",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [
+        "normal",
+        "normal"
+      ],
+      "human_consensus": true
+    },
+    {
+      "id": "kubernetes-ingress-nginx-e3b7b0e-0",
+      "project": "kubernetes/ingress-nginx",
+      "source_commit": "e3b7b0ec0f0ba7f1609e9f374a6bf68ae7bd27bb",
+      "changes_detected": true,
+      "changes_count": 3,
+      "human_annotations": [
+        "normal",
+        "normal"
+      ],
+      "human_consensus": true
+    },
+    {
+      "id": "kubernetes-ingress-nginx-e3b7b0e-1",
+      "project": "kubernetes/ingress-nginx",
+      "source_commit": "e3b7b0ec0f0ba7f1609e9f374a6bf68ae7bd27bb",
+      "changes_detected": true,
+      "changes_count": 3,
+      "human_annotations": [
+        "minor",
+        "minor"
+      ],
+      "human_consensus": true
+    },
+    {
+      "id": "kubernetes-ingress-nginx-f701b56-0",
+      "project": "kubernetes/ingress-nginx",
+      "source_commit": "f701b561f66cbbf73269b78693b57b850f6045bc",
+      "changes_detected": true,
+      "changes_count": 2,
+      "human_annotations": [
+        "normal",
+        "minor"
+      ],
+      "human_consensus": false
+    },
+    {
+      "id": "kubernetes-ingress-nginx-f701b56-1",
+      "project": "kubernetes/ingress-nginx",
+      "source_commit": "f701b561f66cbbf73269b78693b57b850f6045bc",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [
+        "normal",
+        "normal"
+      ],
+      "human_consensus": true
+    },
+    {
+      "id": "kubernetes-ingress-nginx-efa0fa8-0",
+      "project": "kubernetes/ingress-nginx",
+      "source_commit": "efa0fa8c11cd3116cb74b0257025a8d2d9aee22f",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [
+        "normal",
+        "normal"
+      ],
+      "human_consensus": true
+    },
+    {
+      "id": "kubernetes-ingress-nginx-efa0fa8-1",
+      "project": "kubernetes/ingress-nginx",
+      "source_commit": "efa0fa8c11cd3116cb74b0257025a8d2d9aee22f",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [
+        "normal",
+        "normal"
+      ],
+      "human_consensus": true
+    },
+    {
+      "id": "helm-helm-ae877c8-0",
+      "project": "helm/helm",
+      "source_commit": "ae877c8bfb943d2cc1aa10b34f0c4fada55e6f56",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [
+        "normal",
+        "normal"
+      ],
+      "human_consensus": true
+    },
+    {
+      "id": "helm-helm-ae877c8-1",
+      "project": "helm/helm",
+      "source_commit": "ae877c8bfb943d2cc1aa10b34f0c4fada55e6f56",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [
+        "normal",
+        "normal"
+      ],
+      "human_consensus": true
+    },
+    {
+      "id": "helm-helm-ac1c687-0",
+      "project": "helm/helm",
+      "source_commit": "ac1c68746f72e5bbbe5b7e5a052629aab7e5ab61",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [
+        "normal",
+        "normal"
+      ],
+      "human_consensus": true
+    },
+    {
+      "id": "helm-helm-24bbb46-0",
+      "project": "helm/helm",
+      "source_commit": "24bbb46c62a54000394ce77c4e3fda17d5566ffc",
+      "changes_detected": true,
+      "changes_count": 3,
+      "human_annotations": [
+        "normal",
+        "normal"
+      ],
+      "human_consensus": true
+    },
+    {
+      "id": "helm-helm-050d3e9-0",
+      "project": "helm/helm",
+      "source_commit": "050d3e99b9dc8796ced4b99cb272cba91c43055f",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [
+        "normal",
+        "normal"
+      ],
+      "human_consensus": true
+    },
+    {
+      "id": "helm-helm-ea7c838-0",
+      "project": "helm/helm",
+      "source_commit": "ea7c838e0875449a4b2fe141a961aa29f1435a5d",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [
+        "normal",
+        "normal"
+      ],
+      "human_consensus": true
+    },
+    {
+      "id": "helm-helm-ea7c838-1",
+      "project": "helm/helm",
+      "source_commit": "ea7c838e0875449a4b2fe141a961aa29f1435a5d",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [
+        "normal",
+        "normal"
+      ],
+      "human_consensus": true
+    },
+    {
+      "id": "helm-helm-ed246e2-0",
+      "project": "helm/helm",
+      "source_commit": "ed246e29f7940fffa4631aa67cfef66c5722d4a7",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [
+        "normal",
+        "normal"
+      ],
+      "human_consensus": true
+    },
+    {
+      "id": "helm-helm-5223cea-0",
+      "project": "helm/helm",
+      "source_commit": "5223ceacda672bdd72efe8995d4abd9327c6539c",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [
+        "normal",
+        "normal"
+      ],
+      "human_consensus": true
+    },
+    {
+      "id": "helm-helm-a0f954e-0",
+      "project": "helm/helm",
+      "source_commit": "a0f954e277702f87883d18760207b34ba3efbf80",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [
+        "normal",
+        "normal"
+      ],
+      "human_consensus": true
+    },
+    {
+      "id": "helm-helm-cdccef4-0",
+      "project": "helm/helm",
+      "source_commit": "cdccef4818c06e4d1ee9521cfb9bcadc30c282e9",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [
+        "normal",
+        "normal"
+      ],
+      "human_consensus": true
+    },
+    {
+      "id": "helm-helm-065d3a6-0",
+      "project": "helm/helm",
+      "source_commit": "065d3a6a3dcda016a9de88a9b32f0e9eedcf0876",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [
+        "normal",
+        "normal"
+      ],
+      "human_consensus": true
+    },
+    {
+      "id": "helm-helm-cd4c5d3-0",
+      "project": "helm/helm",
+      "source_commit": "cd4c5d3bfd7d19be9a3a01ba63a650cf044e1409",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [
+        "normal",
+        "normal"
+      ],
+      "human_consensus": true
+    },
+    {
+      "id": "helm-helm-8c7f3a1-0",
+      "project": "helm/helm",
+      "source_commit": "8c7f3a14d2cbde663847641b1f4274d266e6f0f3",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [
+        "normal",
+        "normal"
+      ],
+      "human_consensus": true
+    },
+    {
+      "id": "helm-helm-8c7f3a1-1",
+      "project": "helm/helm",
+      "source_commit": "8c7f3a14d2cbde663847641b1f4274d266e6f0f3",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [
+        "normal",
+        "normal"
+      ],
+      "human_consensus": true
+    },
+    {
+      "id": "helm-helm-8c7f3a1-2",
+      "project": "helm/helm",
+      "source_commit": "8c7f3a14d2cbde663847641b1f4274d266e6f0f3",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [
+        "normal",
+        "normal"
+      ],
+      "human_consensus": true
+    },
+    {
+      "id": "helm-helm-8c7f3a1-3",
+      "project": "helm/helm",
+      "source_commit": "8c7f3a14d2cbde663847641b1f4274d266e6f0f3",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [
+        "normal",
+        "normal"
+      ],
+      "human_consensus": true
+    },
+    {
+      "id": "go-gitea-gitea-deccd53-0",
+      "project": "go-gitea/gitea",
+      "source_commit": "deccd53c246ea4b031cf35c12f6bed039a577236",
+      "changes_detected": false,
+      "changes_count": 0,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "go-gitea-gitea-a954257-0",
+      "project": "go-gitea/gitea",
+      "source_commit": "a954257fb1aa6a96314904c6c7c7a1d2e41c541e",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "go-gitea-gitea-a954257-1",
+      "project": "go-gitea/gitea",
+      "source_commit": "a954257fb1aa6a96314904c6c7c7a1d2e41c541e",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "go-gitea-gitea-a954257-2",
+      "project": "go-gitea/gitea",
+      "source_commit": "a954257fb1aa6a96314904c6c7c7a1d2e41c541e",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "go-gitea-gitea-a954257-3",
+      "project": "go-gitea/gitea",
+      "source_commit": "a954257fb1aa6a96314904c6c7c7a1d2e41c541e",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "go-gitea-gitea-a954257-4",
+      "project": "go-gitea/gitea",
+      "source_commit": "a954257fb1aa6a96314904c6c7c7a1d2e41c541e",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "go-gitea-gitea-a954257-5",
+      "project": "go-gitea/gitea",
+      "source_commit": "a954257fb1aa6a96314904c6c7c7a1d2e41c541e",
+      "changes_detected": true,
+      "changes_count": 3,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "go-gitea-gitea-a954257-6",
+      "project": "go-gitea/gitea",
+      "source_commit": "a954257fb1aa6a96314904c6c7c7a1d2e41c541e",
+      "changes_detected": true,
+      "changes_count": 2,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "go-gitea-gitea-a954257-7",
+      "project": "go-gitea/gitea",
+      "source_commit": "a954257fb1aa6a96314904c6c7c7a1d2e41c541e",
+      "changes_detected": true,
+      "changes_count": 2,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "go-gitea-gitea-a954257-8",
+      "project": "go-gitea/gitea",
+      "source_commit": "a954257fb1aa6a96314904c6c7c7a1d2e41c541e",
+      "changes_detected": true,
+      "changes_count": 2,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "go-gitea-gitea-a954257-9",
+      "project": "go-gitea/gitea",
+      "source_commit": "a954257fb1aa6a96314904c6c7c7a1d2e41c541e",
+      "changes_detected": true,
+      "changes_count": 14,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "go-gitea-gitea-a954257-10",
+      "project": "go-gitea/gitea",
+      "source_commit": "a954257fb1aa6a96314904c6c7c7a1d2e41c541e",
+      "changes_detected": true,
+      "changes_count": 818,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "go-gitea-gitea-a954257-11",
+      "project": "go-gitea/gitea",
+      "source_commit": "a954257fb1aa6a96314904c6c7c7a1d2e41c541e",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "go-gitea-gitea-09f7c71-0",
+      "project": "go-gitea/gitea",
+      "source_commit": "09f7c71e3daad77d85c4495b5ea79acc3f763013",
+      "changes_detected": true,
+      "changes_count": 3,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "go-gitea-gitea-09f7c71-1",
+      "project": "go-gitea/gitea",
+      "source_commit": "09f7c71e3daad77d85c4495b5ea79acc3f763013",
+      "changes_detected": true,
+      "changes_count": 3,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "go-gitea-gitea-89dd456-0",
+      "project": "go-gitea/gitea",
+      "source_commit": "89dd456af8e9ac1797866def2e2589a50c61202a",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "go-gitea-gitea-89dd456-1",
+      "project": "go-gitea/gitea",
+      "source_commit": "89dd456af8e9ac1797866def2e2589a50c61202a",
+      "changes_detected": true,
+      "changes_count": 5,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "go-gitea-gitea-cb4c65f-0",
+      "project": "go-gitea/gitea",
+      "source_commit": "cb4c65f035ebab75eff537550f2df6e90d5f4846",
+      "changes_detected": true,
+      "changes_count": 2,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "go-gitea-gitea-b87fdd5-0",
+      "project": "go-gitea/gitea",
+      "source_commit": "b87fdd5da4b36adf6d09d600c103baaec00f3548",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "go-gitea-gitea-a65f422-0",
+      "project": "go-gitea/gitea",
+      "source_commit": "a65f422b89ca38fcbb85922b897aea4ece444415",
+      "changes_detected": true,
+      "changes_count": 45,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "go-gitea-gitea-a65f422-1",
+      "project": "go-gitea/gitea",
+      "source_commit": "a65f422b89ca38fcbb85922b897aea4ece444415",
+      "changes_detected": true,
+      "changes_count": 43,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "go-gitea-gitea-c5b6e04-0",
+      "project": "go-gitea/gitea",
+      "source_commit": "c5b6e044d7a0951b1d85badc674a6d14932e7243",
+      "changes_detected": true,
+      "changes_count": 4,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "go-gitea-gitea-c5b6e04-1",
+      "project": "go-gitea/gitea",
+      "source_commit": "c5b6e044d7a0951b1d85badc674a6d14932e7243",
+      "changes_detected": true,
+      "changes_count": 3,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "go-gitea-gitea-cb79bb3-0",
+      "project": "go-gitea/gitea",
+      "source_commit": "cb79bb367eefce1be233f3f7f86b3797d989efab",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "etcd-io-etcd-a89b1ad-0",
+      "project": "etcd-io/etcd",
+      "source_commit": "a89b1adaa29a567995fad1ca1ab5a7b319ca61ff",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "etcd-io-etcd-3faf759-0",
+      "project": "etcd-io/etcd",
+      "source_commit": "3faf75982fce68b5cbc4d8cee8d3549a63784439",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "etcd-io-etcd-1572ea6-0",
+      "project": "etcd-io/etcd",
+      "source_commit": "1572ea6c369a7ee927465dff55ae641a764d3a4e",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "etcd-io-etcd-18b042e-0",
+      "project": "etcd-io/etcd",
+      "source_commit": "18b042e99da311d4f0d2058ea6bd8474a4b16de4",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "etcd-io-etcd-18b042e-1",
+      "project": "etcd-io/etcd",
+      "source_commit": "18b042e99da311d4f0d2058ea6bd8474a4b16de4",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "etcd-io-etcd-fc5ee3b-0",
+      "project": "etcd-io/etcd",
+      "source_commit": "fc5ee3bea952674a80794c6e79b3f02118d1636b",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "etcd-io-etcd-31cd61f-0",
+      "project": "etcd-io/etcd",
+      "source_commit": "31cd61f4dfb877da7089b8575401941acb034e54",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "etcd-io-etcd-31cd61f-1",
+      "project": "etcd-io/etcd",
+      "source_commit": "31cd61f4dfb877da7089b8575401941acb034e54",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "etcd-io-etcd-b8477b4-0",
+      "project": "etcd-io/etcd",
+      "source_commit": "b8477b49a1d938362e49d7f4f954f9b141f10b2c",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "etcd-io-etcd-ca7a0bb-0",
+      "project": "etcd-io/etcd",
+      "source_commit": "ca7a0bbf43fef942024e962fc223976df897a332",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "etcd-io-etcd-895a3a1-0",
+      "project": "etcd-io/etcd",
+      "source_commit": "895a3a138325fdcae53acf6b353bf75f00e44c22",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "etcd-io-etcd-895a3a1-1",
+      "project": "etcd-io/etcd",
+      "source_commit": "895a3a138325fdcae53acf6b353bf75f00e44c22",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "etcd-io-etcd-895a3a1-2",
+      "project": "etcd-io/etcd",
+      "source_commit": "895a3a138325fdcae53acf6b353bf75f00e44c22",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "etcd-io-etcd-895a3a1-3",
+      "project": "etcd-io/etcd",
+      "source_commit": "895a3a138325fdcae53acf6b353bf75f00e44c22",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "etcd-io-etcd-895a3a1-4",
+      "project": "etcd-io/etcd",
+      "source_commit": "895a3a138325fdcae53acf6b353bf75f00e44c22",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "etcd-io-etcd-895a3a1-5",
+      "project": "etcd-io/etcd",
+      "source_commit": "895a3a138325fdcae53acf6b353bf75f00e44c22",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "etcd-io-etcd-91dda4d-0",
+      "project": "etcd-io/etcd",
+      "source_commit": "91dda4d10fa05f25f3ba7a60c6050ddfd98b3830",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "etcd-io-etcd-3f99fe7-0",
+      "project": "etcd-io/etcd",
+      "source_commit": "3f99fe7eb96b8bb1554920dcb0a945ae8fe48417",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "etcd-io-etcd-53882e2-0",
+      "project": "etcd-io/etcd",
+      "source_commit": "53882e293e51df1b1af98451b21ec96f002c92fa",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "etcd-io-etcd-e496fb1-0",
+      "project": "etcd-io/etcd",
+      "source_commit": "e496fb1d7bae44ad60c6303e88c7889169875bd4",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "etcd-io-etcd-c5a8a83-0",
+      "project": "etcd-io/etcd",
+      "source_commit": "c5a8a838851f33873b0c8014d6979eb917276800",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "etcd-io-etcd-dc57e25-0",
+      "project": "etcd-io/etcd",
+      "source_commit": "dc57e253d30debcca9934b5412731f86ac36f0d3",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "etcd-io-etcd-dc57e25-1",
+      "project": "etcd-io/etcd",
+      "source_commit": "dc57e253d30debcca9934b5412731f86ac36f0d3",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "etcd-io-etcd-b01f1ed-0",
+      "project": "etcd-io/etcd",
+      "source_commit": "b01f1ed2a5651242730439594b90cd4fdec9dafa",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "argoproj-argo-cd-33a82e7-0",
+      "project": "argoproj/argo-cd",
+      "source_commit": "33a82e7ed98f874db4cefe7bb978464c84c32ecb",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "argoproj-argo-cd-33a82e7-1",
+      "project": "argoproj/argo-cd",
+      "source_commit": "33a82e7ed98f874db4cefe7bb978464c84c32ecb",
+      "changes_detected": true,
+      "changes_count": 133,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "argoproj-argo-cd-e079d12-0",
+      "project": "argoproj/argo-cd",
+      "source_commit": "e079d120ac59e4fc2fb26969692dbcf624100802",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "argoproj-argo-cd-d4547c3-0",
+      "project": "argoproj/argo-cd",
+      "source_commit": "d4547c373897d75d19e39e908ccce2d8dd781bd2",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "argoproj-argo-cd-f261311-0",
+      "project": "argoproj/argo-cd",
+      "source_commit": "f2613118be95608568c1c0ad9d425cc348d63973",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "argoproj-argo-cd-62e447f-0",
+      "project": "argoproj/argo-cd",
+      "source_commit": "62e447f2637d0af6e1b7718843e212852aa055f2",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "argoproj-argo-cd-1ba3d1f-0",
+      "project": "argoproj/argo-cd",
+      "source_commit": "1ba3d1f2cfb14ab70af9d2ba1da8a0c69ed6441c",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "argoproj-argo-cd-661d4e2-0",
+      "project": "argoproj/argo-cd",
+      "source_commit": "661d4e2bbb0a42f1e5416a569aee9625bebb3d52",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "argoproj-argo-cd-b7f7acb-0",
+      "project": "argoproj/argo-cd",
+      "source_commit": "b7f7acb4cd82dec4e692f77aa6e2d73b01bf3037",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "argoproj-argo-cd-b7f7acb-1",
+      "project": "argoproj/argo-cd",
+      "source_commit": "b7f7acb4cd82dec4e692f77aa6e2d73b01bf3037",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "argoproj-argo-cd-0787370-0",
+      "project": "argoproj/argo-cd",
+      "source_commit": "078737042732e67ad1ffdbb9984f8fab4d88140c",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "argoproj-argo-cd-57c9433-0",
+      "project": "argoproj/argo-cd",
+      "source_commit": "57c9433cb1926459115bd8321549c90c9fa015a0",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "argoproj-argo-cd-57c9433-1",
+      "project": "argoproj/argo-cd",
+      "source_commit": "57c9433cb1926459115bd8321549c90c9fa015a0",
+      "changes_detected": true,
+      "changes_count": 2,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "argoproj-argo-cd-57c9433-2",
+      "project": "argoproj/argo-cd",
+      "source_commit": "57c9433cb1926459115bd8321549c90c9fa015a0",
+      "changes_detected": true,
+      "changes_count": 11,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "argoproj-argo-cd-67f6f0b-0",
+      "project": "argoproj/argo-cd",
+      "source_commit": "67f6f0b1ac43fe1a03efe721ac1a2cbdae48e6c6",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "argoproj-argo-cd-67f6f0b-1",
+      "project": "argoproj/argo-cd",
+      "source_commit": "67f6f0b1ac43fe1a03efe721ac1a2cbdae48e6c6",
+      "changes_detected": true,
+      "changes_count": 88,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "argoproj-argo-cd-1f66f41-0",
+      "project": "argoproj/argo-cd",
+      "source_commit": "1f66f4133c366609f199c8ca6738f45566d155cb",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "argoproj-argo-cd-b49e9c0-0",
+      "project": "argoproj/argo-cd",
+      "source_commit": "b49e9c08ff1f8cab7ea3d3b144622f08eb60133a",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "argoproj-argo-cd-b49e9c0-1",
+      "project": "argoproj/argo-cd",
+      "source_commit": "b49e9c08ff1f8cab7ea3d3b144622f08eb60133a",
+      "changes_detected": true,
+      "changes_count": 5,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "argoproj-argo-cd-06e934b-0",
+      "project": "argoproj/argo-cd",
+      "source_commit": "06e934b7182719c783e8fabb0486f06a77bfb62a",
+      "changes_detected": true,
+      "changes_count": 1,
+      "human_annotations": [],
+      "human_consensus": false
+    },
+    {
+      "id": "argoproj-argo-cd-06e934b-1",
+      "project": "argoproj/argo-cd",
+      "source_commit": "06e934b7182719c783e8fabb0486f06a77bfb62a",
+      "changes_detected": true,
+      "changes_count": 5,
+      "human_annotations": [],
+      "human_consensus": false
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<nav><a href="{% url 'workflow:project_list' %}">Mes projets</a><a href="{% url 'workflow:project_detail' project.id %}">{{ project.name }}</a></nav>
+<h1>{{ repository.name }}</h1>
+{% if notice %}<p class="warning" role="status">{{ notice }}</p>{% endif %}
+<section><h2>Informations enregistrées</h2>
+<dl><dt>Chemin canonique local</dt><dd><code>{{ repository.path }}</code></dd>
+<dt>Origine déclarée</dt><dd>{{ repository.kind }}</dd>
+<dt>Branche locale</dt><dd>{{ repository.branch }}</dd>
+<dt>Statut d’enregistrement</dt><dd>{{ repository.registration_status }}</dd>
+<dt>Dernière vérification réussie</dt><dd>{{ repository.last_scanned_at|default:'Pas de vérification enregistrée' }}</dd></dl>
+<p>Ces informations décrivent la dernière lecture réussie ; elles ne garantissent pas l’état actuel du dépôt. Les consultations de cette page ne lancent pas Git.</p>
+{% if not project.archived %}<form method="post" action="{% url 'workflow:repository_validate' project.id repository.id %}">{% csrf_token %}<button type="submit">Revérifier la branche</button></form>{% endif %}
+</section>
+{% if not project.archived %}<section><h2>Importer des observations de commits</h2>
+<p>Lecture seule de Git, écriture des métadonnées dans le portail. Aucun checkout, script, hook, test ou analyse n’est exécuté. Les imports portent sur les N commits les plus récents ; ils ne parcourent pas tout l’historique.</p>
+<form method="post" action="{% url 'workflow:repository_import' project.id repository.id %}">{% csrf_token %}{{ form.as_p }}<button type="submit">Importer les commits récents</button></form>
+{% if has_more %}<p class="warning">D’autres commits existent sur la branche. Seuls les commits demandés ont été lus ; la limite maximale reste 100 par import.</p>{% endif %}
+</section>{% endif %}
+<section><h2>Commits déjà importés</h2>
+<p>Tri par date de commit, puis SHA. Une pagination de la base locale ne déclenche aucune lecture Git.</p>
+<table><thead><tr><th>SHA</th><th>Message</th><th>Auteur</th><th>Date Git</th></tr></thead><tbody>
+{% for commit in commits %}<tr><td><code>{{ commit.sha }}</code><details><summary>Empreinte des métadonnées</summary><code>{{ commit.metadata_sha256 }}</code></details></td><td>{{ commit.subject }}</td><td>{{ commit.author }}</td><td>{{ commit.committed_at }}</td></tr>
+{% empty %}<tr><td colspan="4">Aucun commit importé. Utilisez l’import borné si le dépôt est accessible.</td></tr>{% endfor %}
+</tbody></table>{% include 'workflow/pagination.html' %}</section>
+{% endblock %}

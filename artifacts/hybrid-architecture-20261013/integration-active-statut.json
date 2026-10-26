@@ -1,0 +1,19 @@
+{
+  "date": "2026-10-13",
+  "integration_applied": true,
+  "application": "model_workflow.server",
+  "url": "http://127.0.0.1:8005",
+  "restarted_pid": 10383,
+  "live_page_references_new_component": true,
+  "live_script_hash_verified": true,
+  "four_routes_require_authentication": true,
+  "windows_tests": 77,
+  "ubuntu_tests": 77,
+  "ubuntu_tfidf_frozen_validation_spans_matched": 20,
+  "ubuntu_tfidf_frozen_validation_cases": 20,
+  "coverage_installed": false,
+  "browser_visual_test_completed": false,
+  "authenticated_real_api_task_completed": false,
+  "test_101_opened": false,
+  "status": "prototype"
+}

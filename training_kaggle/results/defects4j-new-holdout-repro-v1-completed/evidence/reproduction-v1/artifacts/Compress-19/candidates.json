@@ -1,0 +1,42 @@
+[
+  {
+    "file": "src/main/java/org/apache/commons/compress/archivers/zip/Zip64ExtendedInformationExtraField.java",
+    "method": "reparseCentralDirectoryData",
+    "line": 260,
+    "rank": 1,
+    "heuristic": "stack_frame_order",
+    "confidence": null,
+    "code_excerpt": "     * field are optional and must only be present if their corresponding\n     * entry inside the central directory contains the correct magic\n     * value.</p>\n     */\n    public void reparseCentralDirectoryData(boolean hasUncompressedSize,\n                                            boolean hasCompressedSize,\n                                            boolean hasRelativeHeaderOffset,\n                                            boolean hasDiskStart)\n        throws ZipException {\n        if (rawCentralDirectoryData != null) {\n            int expectedLength = (hasUncompressedSize ? DWORD : 0)\n                + (hasCompressedSize ? DWORD : 0)\n                + (hasRelativeHeaderOffset ? DWORD : 0)\n                + (hasDiskStart ? WORD : 0);\n            if (rawCentralDirectoryData.length != expectedLength) {\n                throw new ZipException(\"central directory zip64 extended\"\n                                       + \" information extra field's length\"\n                                       + \" doesn't match central directory\"\n                                       + \" data.  Expected length \"\n                                       + expectedLength + \" but is \"\n                                       + rawCentralDirectoryData.length);\n            }\n            int offset = 0;\n            if (hasUncompressedSize) {\n                size = new ZipEightByteInteger(rawCentralDirectoryData, offset);\n                offset += DWORD;\n            }\n            if (hasCompressedSize) {\n                compressedSize = new ZipEightByteInteger(rawCentralDirectoryData,\n                                                         offset);\n                offset += DWORD;",
+    "source_sha256": "13fc3fcfd2df01d67ba821899a9d2c4ca9b39555e20121aa2d904c4a70b337a3"
+  },
+  {
+    "file": "src/main/java/org/apache/commons/compress/archivers/zip/ZipFile.java",
+    "method": "setSizesAndOffsetFromZip64Extra",
+    "line": 619,
+    "rank": 2,
+    "heuristic": "stack_frame_order",
+    "confidence": null,
+    "code_excerpt": "     * even if they are never used - and here a field with only one\n     * size would be invalid.</p>\n     */\n    private void setSizesAndOffsetFromZip64Extra(ZipArchiveEntry ze,\n                                                 OffsetEntry offset,\n                                                 int diskStart)\n        throws IOException {\n        Zip64ExtendedInformationExtraField z64 =\n            (Zip64ExtendedInformationExtraField)\n            ze.getExtraField(Zip64ExtendedInformationExtraField.HEADER_ID);\n        if (z64 != null) {\n            boolean hasUncompressedSize = ze.getSize() == ZIP64_MAGIC;\n            boolean hasCompressedSize = ze.getCompressedSize() == ZIP64_MAGIC;\n            boolean hasRelativeHeaderOffset =\n                offset.headerOffset == ZIP64_MAGIC;\n            z64.reparseCentralDirectoryData(hasUncompressedSize,\n                                            hasCompressedSize,\n                                            hasRelativeHeaderOffset,\n                                            diskStart == ZIP64_MAGIC_SHORT);\n\n            if (hasUncompressedSize) {\n                ze.setSize(z64.getSize().getLongValue());\n            } else if (hasCompressedSize) {\n                z64.setSize(new ZipEightByteInteger(ze.getSize()));\n            }\n\n            if (hasCompressedSize) {\n                ze.setCompressedSize(z64.getCompressedSize().getLongValue());\n            } else if (hasUncompressedSize) {\n                z64.setCompressedSize(new ZipEightByteInteger(ze.getCompressedSize()));\n            }",
+    "source_sha256": "a56cb7450404bc8f7cb5318e109955057c877abf239f4f4628d891019803ac31"
+  },
+  {
+    "file": "src/main/java/org/apache/commons/compress/archivers/zip/ZipFile.java",
+    "method": "readCentralDirectoryEntry",
+    "line": 584,
+    "rank": 3,
+    "heuristic": "stack_frame_order",
+    "confidence": null,
+    "code_excerpt": "        off += WORD;\n\n        byte[] fileName = new byte[fileNameLen];\n        archive.readFully(fileName);\n        ze.setName(entryEncoding.decode(fileName), fileName);\n\n        // LFH offset,\n        offset.headerOffset = ZipLong.getValue(CFH_BUF, off);\n        // data offset will be filled later\n        entries.add(ze);\n\n        byte[] cdExtraData = new byte[extraLen];\n        archive.readFully(cdExtraData);\n        ze.setCentralDirectoryExtra(cdExtraData);\n\n        setSizesAndOffsetFromZip64Extra(ze, offset, diskStart);\n\n        byte[] comment = new byte[commentLen];\n        archive.readFully(comment);\n        ze.setComment(entryEncoding.decode(comment));\n\n        if (!hasUTF8Flag && useUnicodeExtraFields) {\n            noUTF8Flag.put(ze, new NameAndComment(fileName, comment));\n        }\n    }\n\n    /**\n     * If the entry holds a Zip64 extended information extra field,\n     * read sizes from there if the entry's sizes are set to\n     * 0xFFFFFFFFF, do the same for the offset of the local file\n     * header.",
+    "source_sha256": "a56cb7450404bc8f7cb5318e109955057c877abf239f4f4628d891019803ac31"
+  },
+  {
+    "file": "src/main/java/org/apache/commons/compress/archivers/zip/ZipFile.java",
+    "method": "populateFromCentralDirectory",
+    "line": 499,
+    "rank": 4,
+    "heuristic": "stack_frame_order",
+    "confidence": null,
+    "code_excerpt": "        throws IOException {\n        HashMap<ZipArchiveEntry, NameAndComment> noUTF8Flag =\n            new HashMap<ZipArchiveEntry, NameAndComment>();\n\n        positionAtCentralDirectory();\n\n        archive.readFully(WORD_BUF);\n        long sig = ZipLong.getValue(WORD_BUF);\n\n        if (sig != CFH_SIG && startsWithLocalFileHeader()) {\n            throw new IOException(\"central directory is empty, can't expand\"\n                                  + \" corrupt archive.\");\n        }\n\n        while (sig == CFH_SIG) {\n            readCentralDirectoryEntry(noUTF8Flag);\n            archive.readFully(WORD_BUF);\n            sig = ZipLong.getValue(WORD_BUF);\n        }\n        return noUTF8Flag;\n    }\n\n    /**\n     * Reads an individual entry of the central directory, creats an\n     * ZipArchiveEntry from it and adds it to the global maps.\n     *\n     * @param noUTF8Flag map used to collect entries that don't have\n     * their UTF-8 flag set and whose name will be set by data read\n     * from the local file header later.  The current entry may be\n     * added to this map.\n     */",
+    "source_sha256": "a56cb7450404bc8f7cb5318e109955057c877abf239f4f4628d891019803ac31"
+  }
+]

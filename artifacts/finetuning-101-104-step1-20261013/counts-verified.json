@@ -1,0 +1,5751 @@
+{
+  "logchunks": {
+    "logs_counted": 797,
+    "projects_counted": 80,
+    "languages_counted": 29,
+    "annotations_counted": 797,
+    "annotation_categories_counted": {
+      "0": 522,
+      "1": 179,
+      "2": 59,
+      "3": 17,
+      "4": 12,
+      "5": 4,
+      "6": 2,
+      "7": 2
+    },
+    "literal_match_check": {
+      "no_literal_match": 711,
+      "literal_match_unique": 80,
+      "literal_match_multiple": 6
+    },
+    "exact_duplicate_log_groups": 0,
+    "exact_duplicate_extra_logs": 0,
+    "annotation_audit": [
+      {
+        "log": "C++/electron@electron/failed/303140404.log",
+        "category": "0",
+        "chunk_chars": 640,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "C++/electron@electron/failed/303144317.log",
+        "category": "0",
+        "chunk_chars": 616,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "C++/electron@electron/failed/303153628.log",
+        "category": "0",
+        "chunk_chars": 616,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "C++/electron@electron/failed/303172126.log",
+        "category": "0",
+        "chunk_chars": 616,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "C++/electron@electron/failed/303174572.log",
+        "category": "0",
+        "chunk_chars": 616,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "C++/electron@electron/failed/303176966.log",
+        "category": "0",
+        "chunk_chars": 658,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "C++/electron@electron/failed/303184368.log",
+        "category": "0",
+        "chunk_chars": 616,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "C++/electron@electron/failed/303191669.log",
+        "category": "0",
+        "chunk_chars": 616,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "C++/electron@electron/failed/303192562.log",
+        "category": "0",
+        "chunk_chars": 616,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "C++/electron@electron/failed/303195467.log",
+        "category": "0",
+        "chunk_chars": 616,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "C++/bitcoin@bitcoin/failed/567118690.log",
+        "category": "0",
+        "chunk_chars": 284,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "C++/bitcoin@bitcoin/failed/567119401.log",
+        "category": "1",
+        "chunk_chars": 388,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "C++/bitcoin@bitcoin/failed/567143552.log",
+        "category": "1",
+        "chunk_chars": 225,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "C++/bitcoin@bitcoin/failed/567144565.log",
+        "category": "2",
+        "chunk_chars": 15212,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "C++/bitcoin@bitcoin/failed/567190249.log",
+        "category": "3",
+        "chunk_chars": 5315,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "C++/bitcoin@bitcoin/failed/567191495.log",
+        "category": "3",
+        "chunk_chars": 5252,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "C++/bitcoin@bitcoin/failed/567199364.log",
+        "category": "0",
+        "chunk_chars": 550,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "C++/bitcoin@bitcoin/failed/567200607.log",
+        "category": "0",
+        "chunk_chars": 550,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "C++/bitcoin@bitcoin/failed/567200724.log",
+        "category": "0",
+        "chunk_chars": 550,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "C++/bitcoin@bitcoin/failed/567204447.log",
+        "category": "3",
+        "chunk_chars": 1375,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "C++/BVLC@caffe/failed/214074807.log",
+        "category": "0",
+        "chunk_chars": 464,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "C++/BVLC@caffe/failed/214077363.log",
+        "category": "0",
+        "chunk_chars": 464,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "C++/BVLC@caffe/failed/214247336.log",
+        "category": "0",
+        "chunk_chars": 446,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "C++/BVLC@caffe/failed/214320399.log",
+        "category": "1",
+        "chunk_chars": 91,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "C++/BVLC@caffe/failed/214320609.log",
+        "category": "1",
+        "chunk_chars": 91,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "C++/BVLC@caffe/failed/214327990.log",
+        "category": "0",
+        "chunk_chars": 446,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "C++/BVLC@caffe/failed/214329485.log",
+        "category": "0",
+        "chunk_chars": 446,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "C++/BVLC@caffe/failed/221812641.log",
+        "category": "2",
+        "chunk_chars": 378,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "TeX/cplusplus@draft/failed/566217161.log",
+        "category": "0",
+        "chunk_chars": 139,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "TeX/cplusplus@draft/failed/566236411.log",
+        "category": "0",
+        "chunk_chars": 139,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "TeX/cplusplus@draft/failed/566259827.log",
+        "category": "0",
+        "chunk_chars": 68,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "TeX/cplusplus@draft/failed/566261609.log",
+        "category": "0",
+        "chunk_chars": 68,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "TeX/cplusplus@draft/failed/566741544.log",
+        "category": "0",
+        "chunk_chars": 68,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "TeX/cplusplus@draft/failed/568239097.log",
+        "category": "0",
+        "chunk_chars": 71,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "TeX/cplusplus@draft/failed/568376150.log",
+        "category": "0",
+        "chunk_chars": 138,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "TeX/cplusplus@draft/failed/568620326.log",
+        "category": "0",
+        "chunk_chars": 47,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "TeX/cplusplus@draft/failed/568621273.log",
+        "category": "0",
+        "chunk_chars": 47,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "TeX/cplusplus@draft/failed/568621492.log",
+        "category": "0",
+        "chunk_chars": 47,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "TeX/soulmachine@leetcode/failed/172062089.log",
+        "category": "0",
+        "chunk_chars": 91,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "TeX/soulmachine@leetcode/failed/224191374.log",
+        "category": "0",
+        "chunk_chars": 91,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "TeX/soulmachine@leetcode/failed/224191504.log",
+        "category": "0",
+        "chunk_chars": 91,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "TeX/soulmachine@leetcode/failed/224191617.log",
+        "category": "0",
+        "chunk_chars": 91,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "TeX/soulmachine@leetcode/failed/224192148.log",
+        "category": "0",
+        "chunk_chars": 91,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "TeX/soulmachine@leetcode/failed/245016628.log",
+        "category": "0",
+        "chunk_chars": 91,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "TeX/soulmachine@leetcode/failed/245420059.log",
+        "category": "0",
+        "chunk_chars": 91,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "TeX/soulmachine@leetcode/failed/250792311.log",
+        "category": "0",
+        "chunk_chars": 91,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "TeX/soulmachine@leetcode/failed/302364749.log",
+        "category": "0",
+        "chunk_chars": 91,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "TeX/soulmachine@leetcode/failed/306325878.log",
+        "category": "0",
+        "chunk_chars": 91,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "TeX/adambard@learnxinyminutes-docs/failed/448963603.log",
+        "category": "0",
+        "chunk_chars": 135,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "TeX/adambard@learnxinyminutes-docs/failed/487309865.log",
+        "category": "0",
+        "chunk_chars": 117,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "TeX/adambard@learnxinyminutes-docs/failed/491868630.log",
+        "category": "0",
+        "chunk_chars": 131,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "TeX/adambard@learnxinyminutes-docs/failed/559434441.log",
+        "category": "0",
+        "chunk_chars": 131,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "TeX/adambard@learnxinyminutes-docs/failed/559469687.log",
+        "category": "0",
+        "chunk_chars": 131,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "TeX/adambard@learnxinyminutes-docs/failed/559475600.log",
+        "category": "0",
+        "chunk_chars": 131,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "TeX/adambard@learnxinyminutes-docs/failed/559637917.log",
+        "category": "0",
+        "chunk_chars": 131,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "TeX/adambard@learnxinyminutes-docs/failed/559642811.log",
+        "category": "0",
+        "chunk_chars": 131,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "TeX/adambard@learnxinyminutes-docs/failed/559652409.log",
+        "category": "0",
+        "chunk_chars": 131,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "TeX/adambard@learnxinyminutes-docs/failed/572950271.log",
+        "category": "0",
+        "chunk_chars": 117,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "Lisp/syl20bnr@spacemacs/failed/401963443.log",
+        "category": "0",
+        "chunk_chars": 3473,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Lisp/syl20bnr@spacemacs/failed/406017855.log",
+        "category": "0",
+        "chunk_chars": 29754,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Lisp/syl20bnr@spacemacs/failed/407363615.log",
+        "category": "1",
+        "chunk_chars": 443,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Lisp/syl20bnr@spacemacs/failed/407365973.log",
+        "category": "2",
+        "chunk_chars": 336,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Lisp/syl20bnr@spacemacs/failed/408716954.log",
+        "category": "0",
+        "chunk_chars": 1647,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Lisp/syl20bnr@spacemacs/failed/414825827.log",
+        "category": "0",
+        "chunk_chars": 836,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Lisp/syl20bnr@spacemacs/failed/423196443.log",
+        "category": "0",
+        "chunk_chars": 609,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Lisp/syl20bnr@spacemacs/failed/423196972.log",
+        "category": "0",
+        "chunk_chars": 609,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Lisp/syl20bnr@spacemacs/failed/425035597.log",
+        "category": "0",
+        "chunk_chars": 659,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Lisp/syl20bnr@spacemacs/failed/425152084.log",
+        "category": "0",
+        "chunk_chars": 659,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Lisp/purcell@emacs.d/failed/495224858.log",
+        "category": "0",
+        "chunk_chars": 8404,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Lisp/purcell@emacs.d/failed/495247642.log",
+        "category": "0",
+        "chunk_chars": 8404,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Lisp/purcell@emacs.d/failed/495316554.log",
+        "category": "0",
+        "chunk_chars": 8404,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Lisp/purcell@emacs.d/failed/495429346.log",
+        "category": "0",
+        "chunk_chars": 8404,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Lisp/purcell@emacs.d/failed/515415388.log",
+        "category": "0",
+        "chunk_chars": 6358,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Lisp/purcell@emacs.d/failed/515415960.log",
+        "category": "0",
+        "chunk_chars": 6358,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Lisp/purcell@emacs.d/failed/515416520.log",
+        "category": "0",
+        "chunk_chars": 6358,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Lisp/purcell@emacs.d/failed/516445189.log",
+        "category": "0",
+        "chunk_chars": 9992,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Lisp/purcell@emacs.d/failed/533616131.log",
+        "category": "0",
+        "chunk_chars": 11005,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Lisp/purcell@emacs.d/failed/570347231.log",
+        "category": "1",
+        "chunk_chars": 146,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "Lisp/emacs-tw@awesome-emacs/failed/536981552.log",
+        "category": "0",
+        "chunk_chars": 459,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Lisp/emacs-tw@awesome-emacs/failed/537024011.log",
+        "category": "0",
+        "chunk_chars": 331,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Lisp/emacs-tw@awesome-emacs/failed/542563687.log",
+        "category": "0",
+        "chunk_chars": 448,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Lisp/emacs-tw@awesome-emacs/failed/543405275.log",
+        "category": "0",
+        "chunk_chars": 448,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Lisp/emacs-tw@awesome-emacs/failed/547360333.log",
+        "category": "1",
+        "chunk_chars": 134,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "Lisp/emacs-tw@awesome-emacs/failed/547364057.log",
+        "category": "1",
+        "chunk_chars": 134,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "Lisp/emacs-tw@awesome-emacs/failed/547370322.log",
+        "category": "1",
+        "chunk_chars": 134,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "Lisp/emacs-tw@awesome-emacs/failed/559751801.log",
+        "category": "0",
+        "chunk_chars": 197,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Lisp/emacs-tw@awesome-emacs/failed/565318712.log",
+        "category": "0",
+        "chunk_chars": 329,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Lisp/emacs-tw@awesome-emacs/failed/571137445.log",
+        "category": "0",
+        "chunk_chars": 569,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Go/ethereum@go-ethereum/failed/566009484.log",
+        "category": "0",
+        "chunk_chars": 131,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Go/ethereum@go-ethereum/failed/566352197.log",
+        "category": "1",
+        "chunk_chars": 163,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Go/ethereum@go-ethereum/failed/566363943.log",
+        "category": "0",
+        "chunk_chars": 213,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Go/ethereum@go-ethereum/failed/566442292.log",
+        "category": "2",
+        "chunk_chars": 379,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Go/ethereum@go-ethereum/failed/566644156.log",
+        "category": "0",
+        "chunk_chars": 213,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Go/ethereum@go-ethereum/failed/566757022.log",
+        "category": "2",
+        "chunk_chars": 379,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Go/ethereum@go-ethereum/failed/566824752.log",
+        "category": "1",
+        "chunk_chars": 163,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Go/ethereum@go-ethereum/failed/566991375.log",
+        "category": "0",
+        "chunk_chars": 88,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Go/ethereum@go-ethereum/failed/567003594.log",
+        "category": "0",
+        "chunk_chars": 91,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Go/ethereum@go-ethereum/failed/567288450.log",
+        "category": "1",
+        "chunk_chars": 163,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Go/avelino@awesome-go/failed/552235410.log",
+        "category": "0",
+        "chunk_chars": 186,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Go/avelino@awesome-go/failed/553491785.log",
+        "category": "0",
+        "chunk_chars": 4914,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Go/avelino@awesome-go/failed/554941726.log",
+        "category": "0",
+        "chunk_chars": 225,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Go/avelino@awesome-go/failed/556378971.log",
+        "category": "0",
+        "chunk_chars": 221,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Go/avelino@awesome-go/failed/556757260.log",
+        "category": "0",
+        "chunk_chars": 271,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Go/avelino@awesome-go/failed/560328897.log",
+        "category": "0",
+        "chunk_chars": 453,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Go/avelino@awesome-go/failed/560330322.log",
+        "category": "0",
+        "chunk_chars": 453,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Go/avelino@awesome-go/failed/566068072.log",
+        "category": "0",
+        "chunk_chars": 1397,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Go/avelino@awesome-go/failed/566530398.log",
+        "category": "0",
+        "chunk_chars": 240,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Go/avelino@awesome-go/failed/567188064.log",
+        "category": "0",
+        "chunk_chars": 257,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Go/getlantern@lantern/failed/519285064.log",
+        "category": "0",
+        "chunk_chars": 1678,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Go/getlantern@lantern/failed/523736302.log",
+        "category": "1",
+        "chunk_chars": 1115,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Go/getlantern@lantern/failed/523736319.log",
+        "category": "0",
+        "chunk_chars": 1675,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Go/getlantern@lantern/failed/525179932.log",
+        "category": "0",
+        "chunk_chars": 1675,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Go/getlantern@lantern/failed/525801901.log",
+        "category": "0",
+        "chunk_chars": 1675,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Go/getlantern@lantern/failed/533946484.log",
+        "category": "0",
+        "chunk_chars": 1675,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Go/getlantern@lantern/failed/540998534.log",
+        "category": "0",
+        "chunk_chars": 1675,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Go/getlantern@lantern/failed/545341186.log",
+        "category": "0",
+        "chunk_chars": 1675,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Go/getlantern@lantern/failed/547502360.log",
+        "category": "2",
+        "chunk_chars": 228,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Go/getlantern@lantern/failed/548427808.log",
+        "category": "0",
+        "chunk_chars": 1675,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Python/scikit-learn@scikit-learn/failed/562395304.log",
+        "category": "0",
+        "chunk_chars": 171,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Python/scikit-learn@scikit-learn/failed/562396459.log",
+        "category": "0",
+        "chunk_chars": 171,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Python/scikit-learn@scikit-learn/failed/562398767.log",
+        "category": "0",
+        "chunk_chars": 171,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Python/scikit-learn@scikit-learn/failed/562416451.log",
+        "category": "0",
+        "chunk_chars": 171,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Python/scikit-learn@scikit-learn/failed/562417178.log",
+        "category": "0",
+        "chunk_chars": 171,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Python/scikit-learn@scikit-learn/failed/562431016.log",
+        "category": "1",
+        "chunk_chars": 5436,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Python/scikit-learn@scikit-learn/failed/562431227.log",
+        "category": "1",
+        "chunk_chars": 5415,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Python/scikit-learn@scikit-learn/failed/562438953.log",
+        "category": "1",
+        "chunk_chars": 5415,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Python/scikit-learn@scikit-learn/failed/562444501.log",
+        "category": "1",
+        "chunk_chars": 4706,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Python/scikit-learn@scikit-learn/failed/562456534.log",
+        "category": "2",
+        "chunk_chars": 2439,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Python/vinta@awesome-python/failed/125301582.log",
+        "category": "0",
+        "chunk_chars": 187,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Python/vinta@awesome-python/failed/125333673.log",
+        "category": "0",
+        "chunk_chars": 187,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Python/vinta@awesome-python/failed/125491392.log",
+        "category": "0",
+        "chunk_chars": 131,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Python/vinta@awesome-python/failed/125541453.log",
+        "category": "0",
+        "chunk_chars": 131,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Python/vinta@awesome-python/failed/125721156.log",
+        "category": "0",
+        "chunk_chars": 384,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Python/vinta@awesome-python/failed/125752429.log",
+        "category": "0",
+        "chunk_chars": 131,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Python/vinta@awesome-python/failed/125769913.log",
+        "category": "0",
+        "chunk_chars": 131,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Python/vinta@awesome-python/failed/125934220.log",
+        "category": "0",
+        "chunk_chars": 366,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Python/vinta@awesome-python/failed/126281496.log",
+        "category": "0",
+        "chunk_chars": 4619,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Python/vinta@awesome-python/failed/126421712.log",
+        "category": "0",
+        "chunk_chars": 4638,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Python/nvbn@thefuck/failed/530361507.log",
+        "category": "0",
+        "chunk_chars": 1255,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Python/nvbn@thefuck/failed/534333188.log",
+        "category": "0",
+        "chunk_chars": 1172,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Python/nvbn@thefuck/failed/537373579.log",
+        "category": "0",
+        "chunk_chars": 393,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Python/nvbn@thefuck/failed/537374319.log",
+        "category": "0",
+        "chunk_chars": 393,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Python/nvbn@thefuck/failed/540933341.log",
+        "category": "0",
+        "chunk_chars": 10693,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Python/nvbn@thefuck/failed/540934200.log",
+        "category": "0",
+        "chunk_chars": 10693,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Python/nvbn@thefuck/failed/540939093.log",
+        "category": "0",
+        "chunk_chars": 10237,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Python/nvbn@thefuck/failed/540943480.log",
+        "category": "0",
+        "chunk_chars": 6115,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Python/nvbn@thefuck/failed/545320732.log",
+        "category": "1",
+        "chunk_chars": 188,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Python/nvbn@thefuck/failed/554824331.log",
+        "category": "0",
+        "chunk_chars": 1375,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "CSS/twbs@bootstrap/failed/565940461.log",
+        "category": "0",
+        "chunk_chars": 61,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "CSS/twbs@bootstrap/failed/565973566.log",
+        "category": "0",
+        "chunk_chars": 98,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "CSS/twbs@bootstrap/failed/566160487.log",
+        "category": "1",
+        "chunk_chars": 326,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "CSS/twbs@bootstrap/failed/566522647.log",
+        "category": "2",
+        "chunk_chars": 18642,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "CSS/twbs@bootstrap/failed/566773003.log",
+        "category": "1",
+        "chunk_chars": 334,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "CSS/twbs@bootstrap/failed/566876747.log",
+        "category": "2",
+        "chunk_chars": 18642,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "CSS/twbs@bootstrap/failed/566979072.log",
+        "category": "1",
+        "chunk_chars": 330,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "CSS/twbs@bootstrap/failed/567306350.log",
+        "category": "1",
+        "chunk_chars": 1066,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "CSS/twbs@bootstrap/failed/567309401.log",
+        "category": "3",
+        "chunk_chars": 39,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "CSS/twbs@bootstrap/failed/567309876.log",
+        "category": "3",
+        "chunk_chars": 39,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "CSS/jgthms@bulma/failed/373686035.log",
+        "category": "0",
+        "chunk_chars": 129,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "CSS/jgthms@bulma/failed/406362104.log",
+        "category": "1",
+        "chunk_chars": 96,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "CSS/jgthms@bulma/failed/437082455.log",
+        "category": "0",
+        "chunk_chars": 214,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "CSS/jgthms@bulma/failed/438531930.log",
+        "category": "0",
+        "chunk_chars": 193,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "CSS/jgthms@bulma/failed/513332094.log",
+        "category": "0",
+        "chunk_chars": 204,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "CSS/jgthms@bulma/failed/534204380.log",
+        "category": "0",
+        "chunk_chars": 250,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "CSS/jgthms@bulma/failed/534209066.log",
+        "category": "0",
+        "chunk_chars": 250,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "CSS/jgthms@bulma/failed/534210704.log",
+        "category": "0",
+        "chunk_chars": 250,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "CSS/jgthms@bulma/failed/534211385.log",
+        "category": "0",
+        "chunk_chars": 250,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "CSS/jgthms@bulma/failed/534214736.log",
+        "category": "0",
+        "chunk_chars": 250,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "CSS/google@material-design-icons/failed/92806560.log",
+        "category": "0",
+        "chunk_chars": 235,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "CSS/google@material-design-icons/failed/92807014.log",
+        "category": "0",
+        "chunk_chars": 235,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "CSS/google@material-design-icons/failed/92809009.log",
+        "category": "0",
+        "chunk_chars": 235,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "CSS/google@material-design-icons/failed/92809205.log",
+        "category": "0",
+        "chunk_chars": 235,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "CSS/google@material-design-icons/failed/92810143.log",
+        "category": "0",
+        "chunk_chars": 235,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "CSS/google@material-design-icons/failed/93320805.log",
+        "category": "0",
+        "chunk_chars": 235,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "CSS/google@material-design-icons/failed/96429687.log",
+        "category": "0",
+        "chunk_chars": 235,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "CSS/google@material-design-icons/failed/96448414.log",
+        "category": "0",
+        "chunk_chars": 235,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "CSS/google@material-design-icons/failed/97618287.log",
+        "category": "0",
+        "chunk_chars": 235,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "CSS/google@material-design-icons/failed/99516227.log",
+        "category": "0",
+        "chunk_chars": 235,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Clojure/technomancy@leiningen/failed/239201655.log",
+        "category": "0",
+        "chunk_chars": 1185,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Clojure/technomancy@leiningen/failed/239339113.log",
+        "category": "0",
+        "chunk_chars": 1185,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Clojure/technomancy@leiningen/failed/239388390.log",
+        "category": "0",
+        "chunk_chars": 1185,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Clojure/technomancy@leiningen/failed/239432824.log",
+        "category": "1",
+        "chunk_chars": 225,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Clojure/technomancy@leiningen/failed/240096317.log",
+        "category": "1",
+        "chunk_chars": 225,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Clojure/technomancy@leiningen/failed/242689049.log",
+        "category": "1",
+        "chunk_chars": 225,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Clojure/technomancy@leiningen/failed/242695567.log",
+        "category": "1",
+        "chunk_chars": 225,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Clojure/technomancy@leiningen/failed/243016828.log",
+        "category": "1",
+        "chunk_chars": 225,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Clojure/technomancy@leiningen/failed/243103322.log",
+        "category": "1",
+        "chunk_chars": 225,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Clojure/technomancy@leiningen/failed/243309632.log",
+        "category": "1",
+        "chunk_chars": 225,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Clojure/LightTable@LightTable/failed/557182503.log",
+        "category": "0",
+        "chunk_chars": 124,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "Clojure/LightTable@LightTable/failed/557182511.log",
+        "category": "0",
+        "chunk_chars": 124,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "Clojure/LightTable@LightTable/failed/557187552.log",
+        "category": "0",
+        "chunk_chars": 116,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "Clojure/LightTable@LightTable/failed/557187564.log",
+        "category": "0",
+        "chunk_chars": 116,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "Clojure/LightTable@LightTable/failed/557191599.log",
+        "category": "0",
+        "chunk_chars": 96,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "Clojure/LightTable@LightTable/failed/557191614.log",
+        "category": "0",
+        "chunk_chars": 96,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "Clojure/LightTable@LightTable/failed/557192585.log",
+        "category": "0",
+        "chunk_chars": 100,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "Clojure/LightTable@LightTable/failed/557192591.log",
+        "category": "0",
+        "chunk_chars": 100,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "Clojure/LightTable@LightTable/failed/557196001.log",
+        "category": "0",
+        "chunk_chars": 116,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "Clojure/LightTable@LightTable/failed/557196013.log",
+        "category": "0",
+        "chunk_chars": 116,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "Elixir/h4cc@awesome-elixir/failed/504854205.log",
+        "category": "0",
+        "chunk_chars": 329,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Elixir/h4cc@awesome-elixir/failed/506226859.log",
+        "category": "0",
+        "chunk_chars": 336,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Elixir/h4cc@awesome-elixir/failed/508448705.log",
+        "category": "0",
+        "chunk_chars": 340,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Elixir/h4cc@awesome-elixir/failed/513413329.log",
+        "category": "1",
+        "chunk_chars": 532,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Elixir/h4cc@awesome-elixir/failed/513586826.log",
+        "category": "1",
+        "chunk_chars": 502,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Elixir/h4cc@awesome-elixir/failed/549739957.log",
+        "category": "0",
+        "chunk_chars": 328,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Elixir/h4cc@awesome-elixir/failed/557164268.log",
+        "category": "0",
+        "chunk_chars": 341,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Elixir/h4cc@awesome-elixir/failed/566095816.log",
+        "category": "0",
+        "chunk_chars": 277,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Elixir/h4cc@awesome-elixir/failed/569345345.log",
+        "category": "1",
+        "chunk_chars": 493,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Elixir/h4cc@awesome-elixir/failed/569347444.log",
+        "category": "1",
+        "chunk_chars": 493,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Elixir/elixir-lang@elixir/failed/569217362.log",
+        "category": "0",
+        "chunk_chars": 602,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Elixir/elixir-lang@elixir/failed/570287145.log",
+        "category": "0",
+        "chunk_chars": 379,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Elixir/elixir-lang@elixir/failed/570288186.log",
+        "category": "0",
+        "chunk_chars": 513,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Elixir/elixir-lang@elixir/failed/571777147.log",
+        "category": "0",
+        "chunk_chars": 410,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Elixir/elixir-lang@elixir/failed/571935145.log",
+        "category": "0",
+        "chunk_chars": 410,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Elixir/elixir-lang@elixir/failed/572202401.log",
+        "category": "1",
+        "chunk_chars": 296,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Elixir/elixir-lang@elixir/failed/572202566.log",
+        "category": "1",
+        "chunk_chars": 296,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Elixir/elixir-lang@elixir/failed/574387148.log",
+        "category": "0",
+        "chunk_chars": 375,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Elixir/elixir-lang@elixir/failed/574602754.log",
+        "category": "2",
+        "chunk_chars": 148,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Elixir/elixir-lang@elixir/failed/574613709.log",
+        "category": "0",
+        "chunk_chars": 517,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Elixir/phoenixframework@phoenix/failed/565138076.log",
+        "category": "0",
+        "chunk_chars": 336,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Elixir/phoenixframework@phoenix/failed/565197107.log",
+        "category": "0",
+        "chunk_chars": 1077,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Elixir/phoenixframework@phoenix/failed/566184515.log",
+        "category": "0",
+        "chunk_chars": 1397,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Elixir/phoenixframework@phoenix/failed/566758567.log",
+        "category": "0",
+        "chunk_chars": 1048,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Elixir/phoenixframework@phoenix/failed/567963167.log",
+        "category": "0",
+        "chunk_chars": 47791,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Elixir/phoenixframework@phoenix/failed/568235687.log",
+        "category": "0",
+        "chunk_chars": 1048,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Elixir/phoenixframework@phoenix/failed/569223522.log",
+        "category": "0",
+        "chunk_chars": 1397,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Elixir/phoenixframework@phoenix/failed/569820075.log",
+        "category": "0",
+        "chunk_chars": 1397,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Elixir/phoenixframework@phoenix/failed/569825053.log",
+        "category": "0",
+        "chunk_chars": 1047,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Elixir/phoenixframework@phoenix/failed/571349384.log",
+        "category": "0",
+        "chunk_chars": 1044,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Shell/jwilder@nginx-proxy/failed/534527355.log",
+        "category": "0",
+        "chunk_chars": 1054,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Shell/jwilder@nginx-proxy/failed/549357727.log",
+        "category": "0",
+        "chunk_chars": 7414,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Shell/jwilder@nginx-proxy/failed/553283911.log",
+        "category": "0",
+        "chunk_chars": 1054,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Shell/jwilder@nginx-proxy/failed/561337553.log",
+        "category": "0",
+        "chunk_chars": 957,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Shell/jwilder@nginx-proxy/failed/565135948.log",
+        "category": "0",
+        "chunk_chars": 7414,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Shell/jwilder@nginx-proxy/failed/565138449.log",
+        "category": "0",
+        "chunk_chars": 7414,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Shell/jwilder@nginx-proxy/failed/565138602.log",
+        "category": "0",
+        "chunk_chars": 7414,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Shell/jwilder@nginx-proxy/failed/565146113.log",
+        "category": "0",
+        "chunk_chars": 7414,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Shell/jwilder@nginx-proxy/failed/565363151.log",
+        "category": "0",
+        "chunk_chars": 7414,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Shell/jwilder@nginx-proxy/failed/565363656.log",
+        "category": "0",
+        "chunk_chars": 7414,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Shell/tldr-pages@tldr/failed/563696877.log",
+        "category": "0",
+        "chunk_chars": 75,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "Shell/tldr-pages@tldr/failed/564862983.log",
+        "category": "0",
+        "chunk_chars": 484,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Shell/tldr-pages@tldr/failed/564864762.log",
+        "category": "0",
+        "chunk_chars": 396,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Shell/tldr-pages@tldr/failed/564866008.log",
+        "category": "0",
+        "chunk_chars": 224,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Shell/tldr-pages@tldr/failed/564867534.log",
+        "category": "0",
+        "chunk_chars": 224,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Shell/tldr-pages@tldr/failed/564868148.log",
+        "category": "0",
+        "chunk_chars": 377,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Shell/tldr-pages@tldr/failed/564869043.log",
+        "category": "0",
+        "chunk_chars": 301,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Shell/tldr-pages@tldr/failed/564870496.log",
+        "category": "0",
+        "chunk_chars": 129,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "Shell/tldr-pages@tldr/failed/566346797.log",
+        "category": "0",
+        "chunk_chars": 242,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Shell/tldr-pages@tldr/failed/566487257.log",
+        "category": "0",
+        "chunk_chars": 80,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "Shell/Tj@git-extras/failed/525540804.log",
+        "category": "0",
+        "chunk_chars": 156,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Shell/Tj@git-extras/failed/525541415.log",
+        "category": "0",
+        "chunk_chars": 156,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Shell/Tj@git-extras/failed/525870481.log",
+        "category": "0",
+        "chunk_chars": 156,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Shell/Tj@git-extras/failed/528375040.log",
+        "category": "0",
+        "chunk_chars": 156,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Shell/Tj@git-extras/failed/529154891.log",
+        "category": "0",
+        "chunk_chars": 156,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Shell/Tj@git-extras/failed/529606677.log",
+        "category": "0",
+        "chunk_chars": 136,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Shell/Tj@git-extras/failed/529608067.log",
+        "category": "0",
+        "chunk_chars": 126,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Shell/Tj@git-extras/failed/540384347.log",
+        "category": "0",
+        "chunk_chars": 157,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Shell/Tj@git-extras/failed/540384622.log",
+        "category": "0",
+        "chunk_chars": 157,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Shell/Tj@git-extras/failed/562612733.log",
+        "category": "0",
+        "chunk_chars": 118,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Perl/sjdy521@Mojo-Webqq/failed/332708478.log",
+        "category": "0",
+        "chunk_chars": 145,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Perl/sjdy521@Mojo-Webqq/failed/341246416.log",
+        "category": "0",
+        "chunk_chars": 145,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Perl/sjdy521@Mojo-Webqq/failed/345524470.log",
+        "category": "0",
+        "chunk_chars": 145,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Perl/sjdy521@Mojo-Webqq/failed/347585795.log",
+        "category": "0",
+        "chunk_chars": 145,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Perl/sjdy521@Mojo-Webqq/failed/367594701.log",
+        "category": "0",
+        "chunk_chars": 146,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Perl/sjdy521@Mojo-Webqq/failed/367594706.log",
+        "category": "0",
+        "chunk_chars": 146,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Perl/sjdy521@Mojo-Webqq/failed/368688524.log",
+        "category": "0",
+        "chunk_chars": 146,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Perl/sjdy521@Mojo-Webqq/failed/369927984.log",
+        "category": "0",
+        "chunk_chars": 146,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Perl/sjdy521@Mojo-Webqq/failed/369957693.log",
+        "category": "0",
+        "chunk_chars": 146,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Perl/sjdy521@Mojo-Webqq/failed/373752512.log",
+        "category": "0",
+        "chunk_chars": 146,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Perl/jlord@git-it-electron/failed/189032546.log",
+        "category": "0",
+        "chunk_chars": 7107,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Perl/jlord@git-it-electron/failed/189032849.log",
+        "category": "0",
+        "chunk_chars": 7107,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Perl/jlord@git-it-electron/failed/189033034.log",
+        "category": "0",
+        "chunk_chars": 7107,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Perl/jlord@git-it-electron/failed/189034096.log",
+        "category": "0",
+        "chunk_chars": 7107,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Perl/jlord@git-it-electron/failed/189034833.log",
+        "category": "0",
+        "chunk_chars": 7107,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Perl/jlord@git-it-electron/failed/295480897.log",
+        "category": "0",
+        "chunk_chars": 183,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Perl/jlord@git-it-electron/failed/356703873.log",
+        "category": "0",
+        "chunk_chars": 190,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Perl/jlord@git-it-electron/failed/376184199.log",
+        "category": "0",
+        "chunk_chars": 173,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Perl/jlord@git-it-electron/failed/496567160.log",
+        "category": "0",
+        "chunk_chars": 4312,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Perl/jlord@git-it-electron/failed/506436018.log",
+        "category": "0",
+        "chunk_chars": 168,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Perl/major@MySQLTuner-perl/failed/384377175.log",
+        "category": "0",
+        "chunk_chars": 239,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Perl/major@MySQLTuner-perl/failed/384620013.log",
+        "category": "0",
+        "chunk_chars": 239,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Perl/major@MySQLTuner-perl/failed/388254510.log",
+        "category": "0",
+        "chunk_chars": 443,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Perl/major@MySQLTuner-perl/failed/388281863.log",
+        "category": "0",
+        "chunk_chars": 443,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Perl/major@MySQLTuner-perl/failed/398179596.log",
+        "category": "0",
+        "chunk_chars": 443,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Perl/major@MySQLTuner-perl/failed/398216503.log",
+        "category": "0",
+        "chunk_chars": 443,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Perl/major@MySQLTuner-perl/failed/398217092.log",
+        "category": "0",
+        "chunk_chars": 443,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Perl/major@MySQLTuner-perl/failed/400483306.log",
+        "category": "0",
+        "chunk_chars": 443,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Perl/major@MySQLTuner-perl/failed/400750582.log",
+        "category": "0",
+        "chunk_chars": 443,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Perl/major@MySQLTuner-perl/failed/431782730.log",
+        "category": "0",
+        "chunk_chars": 42,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "TypeScript/Microsoft@TypeScript/failed/566234931.log",
+        "category": "0",
+        "chunk_chars": 1538,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "TypeScript/Microsoft@TypeScript/failed/566236265.log",
+        "category": "0",
+        "chunk_chars": 1538,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "TypeScript/Microsoft@TypeScript/failed/566547811.log",
+        "category": "0",
+        "chunk_chars": 1538,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "TypeScript/Microsoft@TypeScript/failed/566574811.log",
+        "category": "0",
+        "chunk_chars": 1812,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "TypeScript/Microsoft@TypeScript/failed/566591714.log",
+        "category": "0",
+        "chunk_chars": 2772,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "TypeScript/Microsoft@TypeScript/failed/566744351.log",
+        "category": "0",
+        "chunk_chars": 17390,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "TypeScript/Microsoft@TypeScript/failed/566745214.log",
+        "category": "0",
+        "chunk_chars": 3816,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "TypeScript/Microsoft@TypeScript/failed/567134594.log",
+        "category": "0",
+        "chunk_chars": 2185,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "TypeScript/Microsoft@TypeScript/failed/567323035.log",
+        "category": "0",
+        "chunk_chars": 885,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "TypeScript/Microsoft@TypeScript/failed/567573637.log",
+        "category": "1",
+        "chunk_chars": 315,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "TypeScript/Microsoft@vscode/failed/374142911.log",
+        "category": "0",
+        "chunk_chars": 990,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "TypeScript/Microsoft@vscode/failed/374149107.log",
+        "category": "0",
+        "chunk_chars": 1001,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "TypeScript/Microsoft@vscode/failed/374196125.log",
+        "category": "0",
+        "chunk_chars": 984,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "TypeScript/Microsoft@vscode/failed/374222868.log",
+        "category": "0",
+        "chunk_chars": 996,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "TypeScript/Microsoft@vscode/failed/374263682.log",
+        "category": "0",
+        "chunk_chars": 48336,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "TypeScript/Microsoft@vscode/failed/374267223.log",
+        "category": "0",
+        "chunk_chars": 48346,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "TypeScript/Microsoft@vscode/failed/374276530.log",
+        "category": "0",
+        "chunk_chars": 48348,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "TypeScript/Microsoft@vscode/failed/374277077.log",
+        "category": "0",
+        "chunk_chars": 993,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "TypeScript/Microsoft@vscode/failed/374281279.log",
+        "category": "0",
+        "chunk_chars": 909,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "TypeScript/Microsoft@vscode/failed/374286928.log",
+        "category": "0",
+        "chunk_chars": 48338,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "TypeScript/angular@angular/failed/476567056.log",
+        "category": "0",
+        "chunk_chars": 91,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "TypeScript/angular@angular/failed/476594458.log",
+        "category": "1",
+        "chunk_chars": 49033,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "TypeScript/angular@angular/failed/476598534.log",
+        "category": "1",
+        "chunk_chars": 1111,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "TypeScript/angular@angular/failed/499899891.log",
+        "category": "2",
+        "chunk_chars": 5093,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "TypeScript/angular@angular/failed/502325280.log",
+        "category": "3",
+        "chunk_chars": 287,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "TypeScript/angular@angular/failed/502325876.log",
+        "category": "3",
+        "chunk_chars": 287,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "TypeScript/angular@angular/failed/502664562.log",
+        "category": "2",
+        "chunk_chars": 5093,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "TypeScript/angular@angular/failed/502677197.log",
+        "category": "4",
+        "chunk_chars": 13783,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "TypeScript/angular@angular/failed/504754325.log",
+        "category": "0",
+        "chunk_chars": 91,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "TypeScript/angular@angular/failed/504763230.log",
+        "category": "0",
+        "chunk_chars": 91,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "C#/powershell@PowerShell/failed/535985298.log",
+        "category": "0",
+        "chunk_chars": 454,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "C#/powershell@PowerShell/failed/535986685.log",
+        "category": "0",
+        "chunk_chars": 448,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "C#/powershell@PowerShell/failed/535987243.log",
+        "category": "0",
+        "chunk_chars": 502,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "C#/powershell@PowerShell/failed/535987256.log",
+        "category": "0",
+        "chunk_chars": 502,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "C#/powershell@PowerShell/failed/536509309.log",
+        "category": "1",
+        "chunk_chars": 749,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "C#/powershell@PowerShell/failed/536509314.log",
+        "category": "1",
+        "chunk_chars": 749,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "C#/powershell@PowerShell/failed/536510132.log",
+        "category": "0",
+        "chunk_chars": 454,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "C#/powershell@PowerShell/failed/536510159.log",
+        "category": "0",
+        "chunk_chars": 454,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "C#/powershell@PowerShell/failed/547432425.log",
+        "category": "0",
+        "chunk_chars": 502,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "C#/powershell@PowerShell/failed/547432434.log",
+        "category": "0",
+        "chunk_chars": 502,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "C#/NancyFx@Nancy/failed/375658615.log",
+        "category": "0",
+        "chunk_chars": 39,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "C#/NancyFx@Nancy/failed/375800180.log",
+        "category": "1",
+        "chunk_chars": 1255,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "C#/NancyFx@Nancy/failed/377324945.log",
+        "category": "1",
+        "chunk_chars": 1240,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "C#/NancyFx@Nancy/failed/382556234.log",
+        "category": "1",
+        "chunk_chars": 1254,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "C#/NancyFx@Nancy/failed/386536177.log",
+        "category": "1",
+        "chunk_chars": 1254,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "C#/NancyFx@Nancy/failed/405164163.log",
+        "category": "1",
+        "chunk_chars": 1240,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "C#/NancyFx@Nancy/failed/421691530.log",
+        "category": "1",
+        "chunk_chars": 1255,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "C#/NancyFx@Nancy/failed/433641108.log",
+        "category": "2",
+        "chunk_chars": 722,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "C#/NancyFx@Nancy/failed/461393228.log",
+        "category": "3",
+        "chunk_chars": 845,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "C#/NancyFx@Nancy/failed/533080176.log",
+        "category": "1",
+        "chunk_chars": 1255,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Rust/BurntSushi@ripgrep/failed/524197508.log",
+        "category": "0",
+        "chunk_chars": 3442,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Rust/BurntSushi@ripgrep/failed/524343295.log",
+        "category": "0",
+        "chunk_chars": 3442,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Rust/BurntSushi@ripgrep/failed/524430085.log",
+        "category": "0",
+        "chunk_chars": 249,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Rust/BurntSushi@ripgrep/failed/524433448.log",
+        "category": "0",
+        "chunk_chars": 249,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Rust/BurntSushi@ripgrep/failed/524435666.log",
+        "category": "1",
+        "chunk_chars": 375,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Rust/BurntSushi@ripgrep/failed/524438701.log",
+        "category": "0",
+        "chunk_chars": 3441,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Rust/BurntSushi@ripgrep/failed/524440676.log",
+        "category": "1",
+        "chunk_chars": 375,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Rust/BurntSushi@ripgrep/failed/524443210.log",
+        "category": "0",
+        "chunk_chars": 249,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Rust/BurntSushi@ripgrep/failed/524445021.log",
+        "category": "0",
+        "chunk_chars": 249,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Rust/BurntSushi@ripgrep/failed/524447299.log",
+        "category": "0",
+        "chunk_chars": 1895,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Rust/redox-os@redox/failed/357884038.log",
+        "category": "0",
+        "chunk_chars": 248,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Rust/redox-os@redox/failed/360624245.log",
+        "category": "0",
+        "chunk_chars": 250,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Rust/redox-os@redox/failed/360652670.log",
+        "category": "0",
+        "chunk_chars": 250,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Rust/redox-os@redox/failed/371852012.log",
+        "category": "1",
+        "chunk_chars": 5080,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Rust/redox-os@redox/failed/372586589.log",
+        "category": "1",
+        "chunk_chars": 5080,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Rust/redox-os@redox/failed/387092985.log",
+        "category": "0",
+        "chunk_chars": 242,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Rust/redox-os@redox/failed/387097216.log",
+        "category": "0",
+        "chunk_chars": 242,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Rust/redox-os@redox/failed/387097804.log",
+        "category": "0",
+        "chunk_chars": 242,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Rust/redox-os@redox/failed/387174339.log",
+        "category": "0",
+        "chunk_chars": 242,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Rust/redox-os@redox/failed/391353410.log",
+        "category": "2",
+        "chunk_chars": 135,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Rust/jwilm@alacritty/failed/562114003.log",
+        "category": "0",
+        "chunk_chars": 425208,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Rust/jwilm@alacritty/failed/579346432.log",
+        "category": "0",
+        "chunk_chars": 270,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Rust/jwilm@alacritty/failed/563821312.log",
+        "category": "1",
+        "chunk_chars": 3609,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Rust/jwilm@alacritty/failed/564267025.log",
+        "category": "1",
+        "chunk_chars": 764,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Rust/jwilm@alacritty/failed/564272806.log",
+        "category": "1",
+        "chunk_chars": 335,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Rust/jwilm@alacritty/failed/564527447.log",
+        "category": "2",
+        "chunk_chars": 1141,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "Rust/jwilm@alacritty/failed/564632044.log",
+        "category": "3",
+        "chunk_chars": 98,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "Rust/jwilm@alacritty/failed/565672174.log",
+        "category": "1",
+        "chunk_chars": 404,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Rust/jwilm@alacritty/failed/566679217.log",
+        "category": "0",
+        "chunk_chars": 403296,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Rust/jwilm@alacritty/failed/567130646.log",
+        "category": "0",
+        "chunk_chars": 42901,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "VimL/mhinz@vim-galore/failed/374778890.log",
+        "category": "0",
+        "chunk_chars": 46,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "VimL/mhinz@vim-galore/failed/374779116.log",
+        "category": "0",
+        "chunk_chars": 46,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "VimL/mhinz@vim-galore/failed/374779422.log",
+        "category": "0",
+        "chunk_chars": 46,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "VimL/mhinz@vim-galore/failed/374779992.log",
+        "category": "0",
+        "chunk_chars": 46,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "VimL/mhinz@vim-galore/failed/374781325.log",
+        "category": "0",
+        "chunk_chars": 46,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "VimL/mhinz@vim-galore/failed/374803396.log",
+        "category": "0",
+        "chunk_chars": 46,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "VimL/mhinz@vim-galore/failed/403259414.log",
+        "category": "0",
+        "chunk_chars": 46,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "VimL/mhinz@vim-galore/failed/417699186.log",
+        "category": "0",
+        "chunk_chars": 46,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "VimL/mhinz@vim-galore/failed/430784580.log",
+        "category": "0",
+        "chunk_chars": 46,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "VimL/mhinz@vim-galore/failed/443978045.log",
+        "category": "0",
+        "chunk_chars": 46,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "VimL/neovim@neovim/failed/567614596.log",
+        "category": "0",
+        "chunk_chars": 49,
+        "literal_occurrences": 7,
+        "state": "literal_match_multiple"
+      },
+      {
+        "log": "VimL/neovim@neovim/failed/567659224.log",
+        "category": "1",
+        "chunk_chars": 8835,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "VimL/neovim@neovim/failed/567670361.log",
+        "category": "1",
+        "chunk_chars": 8835,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "VimL/neovim@neovim/failed/567681636.log",
+        "category": "1",
+        "chunk_chars": 8835,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "VimL/neovim@neovim/failed/567681970.log",
+        "category": "1",
+        "chunk_chars": 8835,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "VimL/neovim@neovim/failed/567682531.log",
+        "category": "1",
+        "chunk_chars": 8835,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "VimL/neovim@neovim/failed/567686448.log",
+        "category": "1",
+        "chunk_chars": 8835,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "VimL/neovim@neovim/failed/567689244.log",
+        "category": "1",
+        "chunk_chars": 8835,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "VimL/neovim@neovim/failed/567689318.log",
+        "category": "1",
+        "chunk_chars": 14313,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "VimL/neovim@neovim/failed/567711736.log",
+        "category": "1",
+        "chunk_chars": 8833,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "VimL/junegunn@vim-plug/failed/398587466.log",
+        "category": "0",
+        "chunk_chars": 39,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "VimL/junegunn@vim-plug/failed/413520039.log",
+        "category": "0",
+        "chunk_chars": 39,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "VimL/junegunn@vim-plug/failed/427001960.log",
+        "category": "0",
+        "chunk_chars": 39,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "VimL/junegunn@vim-plug/failed/427130117.log",
+        "category": "0",
+        "chunk_chars": 39,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "VimL/junegunn@vim-plug/failed/427130135.log",
+        "category": "0",
+        "chunk_chars": 39,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "VimL/junegunn@vim-plug/failed/445184806.log",
+        "category": "1",
+        "chunk_chars": 78,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "VimL/junegunn@vim-plug/failed/446003299.log",
+        "category": "0",
+        "chunk_chars": 39,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "VimL/junegunn@vim-plug/failed/499351600.log",
+        "category": "0",
+        "chunk_chars": 39,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "VimL/junegunn@vim-plug/failed/551582171.log",
+        "category": "0",
+        "chunk_chars": 39,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "VimL/junegunn@vim-plug/failed/567393250.log",
+        "category": "0",
+        "chunk_chars": 39,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "Erlang/rabbitmq@rabbitmq-server/failed/571552147.log",
+        "category": "0",
+        "chunk_chars": 103,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Erlang/rabbitmq@rabbitmq-server/failed/571748388.log",
+        "category": "1",
+        "chunk_chars": 376,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Erlang/rabbitmq@rabbitmq-server/failed/571753140.log",
+        "category": "1",
+        "chunk_chars": 376,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Erlang/rabbitmq@rabbitmq-server/failed/571806905.log",
+        "category": "1",
+        "chunk_chars": 376,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Erlang/rabbitmq@rabbitmq-server/failed/571824621.log",
+        "category": "0",
+        "chunk_chars": 103,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Erlang/rabbitmq@rabbitmq-server/failed/572222015.log",
+        "category": "1",
+        "chunk_chars": 376,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Erlang/rabbitmq@rabbitmq-server/failed/572773115.log",
+        "category": "0",
+        "chunk_chars": 121,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Erlang/rabbitmq@rabbitmq-server/failed/572773664.log",
+        "category": "0",
+        "chunk_chars": 121,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Erlang/rabbitmq@rabbitmq-server/failed/572967302.log",
+        "category": "0",
+        "chunk_chars": 121,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Erlang/rabbitmq@rabbitmq-server/failed/572968583.log",
+        "category": "0",
+        "chunk_chars": 121,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Erlang/erlang@otp/failed/546804521.log",
+        "category": "0",
+        "chunk_chars": 65168,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Erlang/erlang@otp/failed/546984181.log",
+        "category": "1",
+        "chunk_chars": 168,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "Erlang/erlang@otp/failed/546987224.log",
+        "category": "0",
+        "chunk_chars": 65168,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Erlang/erlang@otp/failed/550114180.log",
+        "category": "2",
+        "chunk_chars": 65,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Erlang/erlang@otp/failed/551677118.log",
+        "category": "2",
+        "chunk_chars": 66,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Erlang/erlang@otp/failed/552509993.log",
+        "category": "3",
+        "chunk_chars": 49,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "Erlang/erlang@otp/failed/553211512.log",
+        "category": "4",
+        "chunk_chars": 793,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Erlang/erlang@otp/failed/554431291.log",
+        "category": "0",
+        "chunk_chars": 65168,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Erlang/erlang@otp/failed/554692041.log",
+        "category": "0",
+        "chunk_chars": 65168,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Erlang/erlang@otp/failed/555761574.log",
+        "category": "0",
+        "chunk_chars": 65168,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Erlang/processone@ejabberd/failed/554568247.log",
+        "category": "0",
+        "chunk_chars": 617,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Erlang/processone@ejabberd/failed/555654050.log",
+        "category": "1",
+        "chunk_chars": 59,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Erlang/processone@ejabberd/failed/555699963.log",
+        "category": "1",
+        "chunk_chars": 59,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Erlang/processone@ejabberd/failed/555702367.log",
+        "category": "1",
+        "chunk_chars": 500,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Erlang/processone@ejabberd/failed/556990927.log",
+        "category": "1",
+        "chunk_chars": 62,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Erlang/processone@ejabberd/failed/557756393.log",
+        "category": "1",
+        "chunk_chars": 500,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Erlang/processone@ejabberd/failed/557787572.log",
+        "category": "2",
+        "chunk_chars": 71,
+        "literal_occurrences": 2,
+        "state": "literal_match_multiple"
+      },
+      {
+        "log": "Erlang/processone@ejabberd/failed/558529443.log",
+        "category": "1",
+        "chunk_chars": 59,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Erlang/processone@ejabberd/failed/566947386.log",
+        "category": "1",
+        "chunk_chars": 500,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Erlang/processone@ejabberd/failed/570754006.log",
+        "category": "1",
+        "chunk_chars": 500,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "R/twitter@AnomalyDetection/failed/45992929.log",
+        "category": "0",
+        "chunk_chars": 47,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "R/twitter@AnomalyDetection/failed/45994776.log",
+        "category": "1",
+        "chunk_chars": 573,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "R/twitter@AnomalyDetection/failed/46403875.log",
+        "category": "2",
+        "chunk_chars": 556,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "R/twitter@AnomalyDetection/failed/48330777.log",
+        "category": "3",
+        "chunk_chars": 121,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "R/twitter@AnomalyDetection/failed/56908634.log",
+        "category": "1",
+        "chunk_chars": 564,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "R/twitter@AnomalyDetection/failed/57198542.log",
+        "category": "1",
+        "chunk_chars": 564,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "R/twitter@AnomalyDetection/failed/57281902.log",
+        "category": "1",
+        "chunk_chars": 478,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "R/twitter@AnomalyDetection/failed/74461732.log",
+        "category": "1",
+        "chunk_chars": 714,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "R/twitter@AnomalyDetection/failed/74708143.log",
+        "category": "1",
+        "chunk_chars": 714,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "R/rstudio@shiny/failed/573996615.log",
+        "category": "0",
+        "chunk_chars": 286,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "R/rstudio@shiny/failed/574875945.log",
+        "category": "1",
+        "chunk_chars": 801,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "R/rstudio@shiny/failed/574887432.log",
+        "category": "1",
+        "chunk_chars": 600,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "R/rstudio@shiny/failed/574891057.log",
+        "category": "1",
+        "chunk_chars": 654,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "R/rstudio@shiny/failed/575046224.log",
+        "category": "1",
+        "chunk_chars": 802,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "R/rstudio@shiny/failed/575046237.log",
+        "category": "1",
+        "chunk_chars": 801,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "R/rstudio@shiny/failed/575510992.log",
+        "category": "1",
+        "chunk_chars": 592,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "R/rstudio@shiny/failed/575511001.log",
+        "category": "0",
+        "chunk_chars": 286,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "R/rstudio@shiny/failed/575521370.log",
+        "category": "0",
+        "chunk_chars": 286,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "R/rstudio@shiny/failed/575541227.log",
+        "category": "0",
+        "chunk_chars": 286,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Java/square@retrofit/failed/403602199.log",
+        "category": "0",
+        "chunk_chars": 5291,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Java/square@retrofit/failed/456148330.log",
+        "category": "1",
+        "chunk_chars": 1032,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Java/square@retrofit/failed/457858424.log",
+        "category": "0",
+        "chunk_chars": 5879,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Java/square@retrofit/failed/482509524.log",
+        "category": "0",
+        "chunk_chars": 40605,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Java/square@retrofit/failed/482520685.log",
+        "category": "0",
+        "chunk_chars": 37464,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Java/square@retrofit/failed/484944937.log",
+        "category": "0",
+        "chunk_chars": 29071,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Java/square@retrofit/failed/484991823.log",
+        "category": "0",
+        "chunk_chars": 29075,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Java/square@retrofit/failed/485715287.log",
+        "category": "0",
+        "chunk_chars": 29074,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Java/square@retrofit/failed/494086613.log",
+        "category": "0",
+        "chunk_chars": 2956,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Java/square@retrofit/failed/553410971.log",
+        "category": "0",
+        "chunk_chars": 2509,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Java/ReactiveX@RxJava/failed/561008032.log",
+        "category": "0",
+        "chunk_chars": 372,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Java/ReactiveX@RxJava/failed/561016934.log",
+        "category": "0",
+        "chunk_chars": 372,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Java/ReactiveX@RxJava/failed/562514757.log",
+        "category": "0",
+        "chunk_chars": 362,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Java/ReactiveX@RxJava/failed/563267830.log",
+        "category": "0",
+        "chunk_chars": 362,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Java/ReactiveX@RxJava/failed/564360281.log",
+        "category": "0",
+        "chunk_chars": 546,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Java/ReactiveX@RxJava/failed/564360351.log",
+        "category": "0",
+        "chunk_chars": 546,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Java/ReactiveX@RxJava/failed/565360975.log",
+        "category": "0",
+        "chunk_chars": 380,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Java/ReactiveX@RxJava/failed/565366738.log",
+        "category": "0",
+        "chunk_chars": 380,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Java/ReactiveX@RxJava/failed/565371172.log",
+        "category": "0",
+        "chunk_chars": 380,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Java/ReactiveX@RxJava/failed/565378954.log",
+        "category": "0",
+        "chunk_chars": 422,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Java/iluwatar@java-design-patterns/failed/544453998.log",
+        "category": "0",
+        "chunk_chars": 62,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "Java/iluwatar@java-design-patterns/failed/564609653.log",
+        "category": "1",
+        "chunk_chars": 3412,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Java/iluwatar@java-design-patterns/failed/564623643.log",
+        "category": "1",
+        "chunk_chars": 3411,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Java/iluwatar@java-design-patterns/failed/564633185.log",
+        "category": "1",
+        "chunk_chars": 3411,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Java/iluwatar@java-design-patterns/failed/565118220.log",
+        "category": "1",
+        "chunk_chars": 3411,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Java/iluwatar@java-design-patterns/failed/565203161.log",
+        "category": "1",
+        "chunk_chars": 4398,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Java/iluwatar@java-design-patterns/failed/565237143.log",
+        "category": "1",
+        "chunk_chars": 4398,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Java/iluwatar@java-design-patterns/failed/565283745.log",
+        "category": "1",
+        "chunk_chars": 4398,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Java/iluwatar@java-design-patterns/failed/565304449.log",
+        "category": "2",
+        "chunk_chars": 580,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Java/iluwatar@java-design-patterns/failed/565659321.log",
+        "category": "2",
+        "chunk_chars": 580,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "HTML/necolas@normalize.css/failed/123680531.log",
+        "category": "0",
+        "chunk_chars": 108,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "HTML/necolas@normalize.css/failed/140173233.log",
+        "category": "0",
+        "chunk_chars": 1032,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "HTML/necolas@normalize.css/failed/189952473.log",
+        "category": "0",
+        "chunk_chars": 433,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "HTML/necolas@normalize.css/failed/225771405.log",
+        "category": "0",
+        "chunk_chars": 159,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "HTML/necolas@normalize.css/failed/227807878.log",
+        "category": "0",
+        "chunk_chars": 1606,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "HTML/necolas@normalize.css/failed/227808098.log",
+        "category": "0",
+        "chunk_chars": 197,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "HTML/necolas@normalize.css/failed/227809620.log",
+        "category": "0",
+        "chunk_chars": 187,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "HTML/necolas@normalize.css/failed/235227190.log",
+        "category": "0",
+        "chunk_chars": 791,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "HTML/necolas@normalize.css/failed/443134971.log",
+        "category": "0",
+        "chunk_chars": 1668,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "HTML/necolas@normalize.css/failed/448205109.log",
+        "category": "0",
+        "chunk_chars": 155,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "HTML/google@web-starter-kit/failed/345084081.log",
+        "category": "0",
+        "chunk_chars": 116,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "HTML/google@web-starter-kit/failed/348091008.log",
+        "category": "1",
+        "chunk_chars": 708,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "HTML/google@web-starter-kit/failed/348092162.log",
+        "category": "1",
+        "chunk_chars": 634,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "HTML/google@web-starter-kit/failed/348096455.log",
+        "category": "2",
+        "chunk_chars": 623,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "HTML/google@web-starter-kit/failed/348097360.log",
+        "category": "3",
+        "chunk_chars": 451,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "HTML/google@web-starter-kit/failed/348293982.log",
+        "category": "2",
+        "chunk_chars": 623,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "HTML/google@web-starter-kit/failed/398798677.log",
+        "category": "4",
+        "chunk_chars": 47,
+        "literal_occurrences": 2,
+        "state": "literal_match_multiple"
+      },
+      {
+        "log": "HTML/google@web-starter-kit/failed/398800704.log",
+        "category": "4",
+        "chunk_chars": 47,
+        "literal_occurrences": 2,
+        "state": "literal_match_multiple"
+      },
+      {
+        "log": "HTML/google@web-starter-kit/failed/411570811.log",
+        "category": "4",
+        "chunk_chars": 47,
+        "literal_occurrences": 2,
+        "state": "literal_match_multiple"
+      },
+      {
+        "log": "HTML/google@web-starter-kit/failed/537108381.log",
+        "category": "4",
+        "chunk_chars": 47,
+        "literal_occurrences": 2,
+        "state": "literal_match_multiple"
+      },
+      {
+        "log": "Haskell/purescript@purescript/failed/549434310.log",
+        "category": "0",
+        "chunk_chars": 55,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "Haskell/purescript@purescript/failed/549447715.log",
+        "category": "1",
+        "chunk_chars": 64,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "Haskell/purescript@purescript/failed/549463948.log",
+        "category": "2",
+        "chunk_chars": 3627,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Haskell/purescript@purescript/failed/551305362.log",
+        "category": "0",
+        "chunk_chars": 55,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "Haskell/purescript@purescript/failed/569639746.log",
+        "category": "3",
+        "chunk_chars": 470,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Haskell/purescript@purescript/failed/573089600.log",
+        "category": "4",
+        "chunk_chars": 1073,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Haskell/purescript@purescript/failed/573124345.log",
+        "category": "5",
+        "chunk_chars": 352,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Haskell/purescript@purescript/failed/574008409.log",
+        "category": "4",
+        "chunk_chars": 491,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Haskell/purescript@purescript/failed/574246808.log",
+        "category": "4",
+        "chunk_chars": 522,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Haskell/purescript@purescript/failed/574278226.log",
+        "category": "4",
+        "chunk_chars": 1634,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Haskell/koalaman@shellcheck/failed/469308814.log",
+        "category": "0",
+        "chunk_chars": 459,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Haskell/koalaman@shellcheck/failed/471475140.log",
+        "category": "1",
+        "chunk_chars": 307,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Haskell/koalaman@shellcheck/failed/501296412.log",
+        "category": "2",
+        "chunk_chars": 90,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Haskell/koalaman@shellcheck/failed/501296929.log",
+        "category": "2",
+        "chunk_chars": 90,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Haskell/koalaman@shellcheck/failed/540421319.log",
+        "category": "3",
+        "chunk_chars": 146,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Haskell/koalaman@shellcheck/failed/540436118.log",
+        "category": "2",
+        "chunk_chars": 654,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Haskell/koalaman@shellcheck/failed/549543406.log",
+        "category": "1",
+        "chunk_chars": 307,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Haskell/koalaman@shellcheck/failed/553130518.log",
+        "category": "4",
+        "chunk_chars": 90,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Haskell/koalaman@shellcheck/failed/563353767.log",
+        "category": "5",
+        "chunk_chars": 273,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Haskell/koalaman@shellcheck/failed/563381753.log",
+        "category": "6",
+        "chunk_chars": 87,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Haskell/jgm@pandoc/failed/479981799.log",
+        "category": "0",
+        "chunk_chars": 149,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Haskell/jgm@pandoc/failed/479984913.log",
+        "category": "0",
+        "chunk_chars": 149,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Haskell/jgm@pandoc/failed/480080048.log",
+        "category": "0",
+        "chunk_chars": 149,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Haskell/jgm@pandoc/failed/480326509.log",
+        "category": "1",
+        "chunk_chars": 464,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Haskell/jgm@pandoc/failed/480334631.log",
+        "category": "1",
+        "chunk_chars": 464,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Haskell/jgm@pandoc/failed/480353000.log",
+        "category": "1",
+        "chunk_chars": 464,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Haskell/jgm@pandoc/failed/481351360.log",
+        "category": "1",
+        "chunk_chars": 527,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Haskell/jgm@pandoc/failed/483247329.log",
+        "category": "0",
+        "chunk_chars": 215,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Haskell/jgm@pandoc/failed/483377953.log",
+        "category": "0",
+        "chunk_chars": 215,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Haskell/jgm@pandoc/failed/483389926.log",
+        "category": "0",
+        "chunk_chars": 215,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "PHP/bcit-ci@CodeIgniter/failed/476896825.log",
+        "category": "0",
+        "chunk_chars": 298,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "PHP/bcit-ci@CodeIgniter/failed/496514022.log",
+        "category": "0",
+        "chunk_chars": 28299,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "PHP/bcit-ci@CodeIgniter/failed/496530269.log",
+        "category": "0",
+        "chunk_chars": 28299,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "PHP/bcit-ci@CodeIgniter/failed/507107253.log",
+        "category": "0",
+        "chunk_chars": 250,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "PHP/bcit-ci@CodeIgniter/failed/507195141.log",
+        "category": "0",
+        "chunk_chars": 250,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "PHP/bcit-ci@CodeIgniter/failed/507199842.log",
+        "category": "0",
+        "chunk_chars": 250,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "PHP/bcit-ci@CodeIgniter/failed/514356719.log",
+        "category": "0",
+        "chunk_chars": 250,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "PHP/bcit-ci@CodeIgniter/failed/523143840.log",
+        "category": "0",
+        "chunk_chars": 289,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "PHP/bcit-ci@CodeIgniter/failed/523684642.log",
+        "category": "0",
+        "chunk_chars": 289,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "PHP/bcit-ci@CodeIgniter/failed/532942148.log",
+        "category": "0",
+        "chunk_chars": 4017,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "PHP/composer@composer/failed/547576002.log",
+        "category": "0",
+        "chunk_chars": 515,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "PHP/composer@composer/failed/547593737.log",
+        "category": "0",
+        "chunk_chars": 2055,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "PHP/composer@composer/failed/547594407.log",
+        "category": "0",
+        "chunk_chars": 1131,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "PHP/composer@composer/failed/551282890.log",
+        "category": "0",
+        "chunk_chars": 3160,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "PHP/composer@composer/failed/558512461.log",
+        "category": "0",
+        "chunk_chars": 732,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "PHP/composer@composer/failed/566643668.log",
+        "category": "0",
+        "chunk_chars": 1685,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "PHP/composer@composer/failed/566904372.log",
+        "category": "1",
+        "chunk_chars": 246,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "PHP/composer@composer/failed/566982103.log",
+        "category": "1",
+        "chunk_chars": 343,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "PHP/composer@composer/failed/567101801.log",
+        "category": "2",
+        "chunk_chars": 149,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "PHP/composer@composer/failed/565348117.log",
+        "category": "2",
+        "chunk_chars": 120,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "PHP/symfony@symfony/failed/566997029.log",
+        "category": "0",
+        "chunk_chars": 2715,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "PHP/symfony@symfony/failed/567025178.log",
+        "category": "1",
+        "chunk_chars": 125,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "PHP/symfony@symfony/failed/567032141.log",
+        "category": "2",
+        "chunk_chars": 1030,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "PHP/symfony@symfony/failed/567049674.log",
+        "category": "1",
+        "chunk_chars": 125,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "PHP/symfony@symfony/failed/567128138.log",
+        "category": "1",
+        "chunk_chars": 125,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "PHP/symfony@symfony/failed/567139043.log",
+        "category": "1",
+        "chunk_chars": 125,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "PHP/symfony@symfony/failed/567140275.log",
+        "category": "1",
+        "chunk_chars": 125,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "PHP/symfony@symfony/failed/567235789.log",
+        "category": "2",
+        "chunk_chars": 11600,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "PHP/symfony@symfony/failed/567055431.log",
+        "category": "2",
+        "chunk_chars": 11600,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "PHP/symfony@symfony/failed/567128940.log",
+        "category": "2",
+        "chunk_chars": 11600,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Lua/luvit@luvit/failed/164750101.log",
+        "category": "0",
+        "chunk_chars": 878,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Lua/luvit@luvit/failed/232600361.log",
+        "category": "1",
+        "chunk_chars": 848,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Lua/luvit@luvit/failed/232600805.log",
+        "category": "1",
+        "chunk_chars": 845,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Lua/luvit@luvit/failed/232600827.log",
+        "category": "1",
+        "chunk_chars": 845,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Lua/luvit@luvit/failed/232608416.log",
+        "category": "1",
+        "chunk_chars": 845,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Lua/luvit@luvit/failed/232608427.log",
+        "category": "1",
+        "chunk_chars": 845,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Lua/luvit@luvit/failed/232608779.log",
+        "category": "1",
+        "chunk_chars": 845,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Lua/luvit@luvit/failed/232608784.log",
+        "category": "1",
+        "chunk_chars": 845,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Lua/luvit@luvit/failed/232671380.log",
+        "category": "1",
+        "chunk_chars": 845,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Lua/luvit@luvit/failed/243281814.log",
+        "category": "0",
+        "chunk_chars": 1058,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Lua/cmusatyalab@openface/failed/196472359.log",
+        "category": "0",
+        "chunk_chars": 4676,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Lua/cmusatyalab@openface/failed/199278645.log",
+        "category": "1",
+        "chunk_chars": 517,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Lua/cmusatyalab@openface/failed/199281591.log",
+        "category": "1",
+        "chunk_chars": 517,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Lua/cmusatyalab@openface/failed/199282796.log",
+        "category": "2",
+        "chunk_chars": 235,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Lua/cmusatyalab@openface/failed/199292219.log",
+        "category": "2",
+        "chunk_chars": 214,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Lua/cmusatyalab@openface/failed/204083712.log",
+        "category": "0",
+        "chunk_chars": 4676,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Lua/cmusatyalab@openface/failed/204084152.log",
+        "category": "0",
+        "chunk_chars": 4676,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Lua/cmusatyalab@openface/failed/204084833.log",
+        "category": "0",
+        "chunk_chars": 4676,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Lua/cmusatyalab@openface/failed/204085173.log",
+        "category": "0",
+        "chunk_chars": 4676,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Lua/cmusatyalab@openface/failed/225393266.log",
+        "category": "0",
+        "chunk_chars": 4676,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Lua/martanne@vis/failed/234575042.log",
+        "category": "0",
+        "chunk_chars": 2899,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Lua/martanne@vis/failed/243273341.log",
+        "category": "0",
+        "chunk_chars": 60,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Lua/martanne@vis/failed/243935654.log",
+        "category": "1",
+        "chunk_chars": 115,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Lua/martanne@vis/failed/250243946.log",
+        "category": "0",
+        "chunk_chars": 60,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Lua/martanne@vis/failed/326976847.log",
+        "category": "0",
+        "chunk_chars": 60,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Lua/martanne@vis/failed/341760702.log",
+        "category": "0",
+        "chunk_chars": 60,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Lua/martanne@vis/failed/346413726.log",
+        "category": "2",
+        "chunk_chars": 4642,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Lua/martanne@vis/failed/346425105.log",
+        "category": "2",
+        "chunk_chars": 4642,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Lua/martanne@vis/failed/352061292.log",
+        "category": "0",
+        "chunk_chars": 60,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Lua/martanne@vis/failed/496555781.log",
+        "category": "2",
+        "chunk_chars": 396,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "PowerShell/pester@Pester/failed/555251409.log",
+        "category": "0",
+        "chunk_chars": 937,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "PowerShell/pester@Pester/failed/555401304.log",
+        "category": "0",
+        "chunk_chars": 937,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "PowerShell/pester@Pester/failed/555401307.log",
+        "category": "0",
+        "chunk_chars": 937,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "PowerShell/pester@Pester/failed/555419018.log",
+        "category": "0",
+        "chunk_chars": 937,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "PowerShell/pester@Pester/failed/555419060.log",
+        "category": "0",
+        "chunk_chars": 937,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "PowerShell/pester@Pester/failed/562258202.log",
+        "category": "0",
+        "chunk_chars": 843,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "PowerShell/pester@Pester/failed/562381289.log",
+        "category": "0",
+        "chunk_chars": 4822,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "PowerShell/pester@Pester/failed/571685455.log",
+        "category": "0",
+        "chunk_chars": 3726,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "PowerShell/pester@Pester/failed/571956551.log",
+        "category": "0",
+        "chunk_chars": 3726,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "PowerShell/pester@Pester/failed/572257652.log",
+        "category": "0",
+        "chunk_chars": 1591,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Scala/scala@scala/failed/566675131.log",
+        "category": "0",
+        "chunk_chars": 217,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Scala/scala@scala/failed/566726054.log",
+        "category": "0",
+        "chunk_chars": 217,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Scala/scala@scala/failed/566805126.log",
+        "category": "1",
+        "chunk_chars": 1674,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Scala/scala@scala/failed/566852148.log",
+        "category": "1",
+        "chunk_chars": 820,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Scala/scala@scala/failed/566866822.log",
+        "category": "1",
+        "chunk_chars": 820,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Scala/scala@scala/failed/567060744.log",
+        "category": "1",
+        "chunk_chars": 2099,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Scala/scala@scala/failed/567103817.log",
+        "category": "1",
+        "chunk_chars": 6906,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Scala/scala@scala/failed/567119813.log",
+        "category": "1",
+        "chunk_chars": 571,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Scala/scala@scala/failed/567174876.log",
+        "category": "1",
+        "chunk_chars": 1630,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Scala/scala@scala/failed/567184269.log",
+        "category": "1",
+        "chunk_chars": 1674,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Scala/akka@akka/failed/560939223.log",
+        "category": "0",
+        "chunk_chars": 660,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Scala/akka@akka/failed/562463188.log",
+        "category": "0",
+        "chunk_chars": 2799,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Scala/akka@akka/failed/562556292.log",
+        "category": "0",
+        "chunk_chars": 1876,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Scala/akka@akka/failed/563433903.log",
+        "category": "0",
+        "chunk_chars": 4168,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Scala/akka@akka/failed/563894866.log",
+        "category": "0",
+        "chunk_chars": 4168,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Scala/akka@akka/failed/564856230.log",
+        "category": "0",
+        "chunk_chars": 1075,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Scala/akka@akka/failed/564946313.log",
+        "category": "0",
+        "chunk_chars": 4168,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Scala/akka@akka/failed/565243172.log",
+        "category": "0",
+        "chunk_chars": 504,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Scala/akka@akka/failed/565853641.log",
+        "category": "0",
+        "chunk_chars": 1115,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Scala/akka@akka/failed/566318733.log",
+        "category": "0",
+        "chunk_chars": 563,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Scala/twitter@finagle/failed/565063041.log",
+        "category": "0",
+        "chunk_chars": 949,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Scala/twitter@finagle/failed/572992106.log",
+        "category": "0",
+        "chunk_chars": 192,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Scala/twitter@finagle/failed/565192758.log",
+        "category": "1",
+        "chunk_chars": 1253,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Scala/twitter@finagle/failed/565242073.log",
+        "category": "0",
+        "chunk_chars": 249,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Scala/twitter@finagle/failed/565253029.log",
+        "category": "0",
+        "chunk_chars": 994,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Scala/twitter@finagle/failed/565592331.log",
+        "category": "0",
+        "chunk_chars": 1040,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Scala/twitter@finagle/failed/566247562.log",
+        "category": "0",
+        "chunk_chars": 192,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Scala/twitter@finagle/failed/566723155.log",
+        "category": "0",
+        "chunk_chars": 192,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Scala/twitter@finagle/failed/567152415.log",
+        "category": "0",
+        "chunk_chars": 1035,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Scala/twitter@finagle/failed/567176660.log",
+        "category": "0",
+        "chunk_chars": 159,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Swift/vsouza@awesome-ios/failed/557856885.log",
+        "category": "0",
+        "chunk_chars": 1312,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Swift/vsouza@awesome-ios/failed/557890661.log",
+        "category": "0",
+        "chunk_chars": 1224,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Swift/vsouza@awesome-ios/failed/557945079.log",
+        "category": "0",
+        "chunk_chars": 1168,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Swift/vsouza@awesome-ios/failed/558884711.log",
+        "category": "0",
+        "chunk_chars": 1168,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Swift/vsouza@awesome-ios/failed/560497551.log",
+        "category": "0",
+        "chunk_chars": 1358,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Swift/vsouza@awesome-ios/failed/561711374.log",
+        "category": "0",
+        "chunk_chars": 1358,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Swift/vsouza@awesome-ios/failed/565882693.log",
+        "category": "0",
+        "chunk_chars": 1622,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Swift/vsouza@awesome-ios/failed/566627090.log",
+        "category": "0",
+        "chunk_chars": 1622,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Swift/vsouza@awesome-ios/failed/566908885.log",
+        "category": "0",
+        "chunk_chars": 1806,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Swift/vsouza@awesome-ios/failed/566968587.log",
+        "category": "0",
+        "chunk_chars": 1970,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Swift/SwiftyJSON@SwiftyJSON/failed/347096816.log",
+        "category": "0",
+        "chunk_chars": 136,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "Swift/SwiftyJSON@SwiftyJSON/failed/364917910.log",
+        "category": "1",
+        "chunk_chars": 144,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Swift/SwiftyJSON@SwiftyJSON/failed/364918572.log",
+        "category": "1",
+        "chunk_chars": 144,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Swift/SwiftyJSON@SwiftyJSON/failed/431807215.log",
+        "category": "2",
+        "chunk_chars": 171,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Swift/SwiftyJSON@SwiftyJSON/failed/431807746.log",
+        "category": "2",
+        "chunk_chars": 171,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Swift/SwiftyJSON@SwiftyJSON/failed/431812608.log",
+        "category": "2",
+        "chunk_chars": 171,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Swift/SwiftyJSON@SwiftyJSON/failed/431817062.log",
+        "category": "2",
+        "chunk_chars": 171,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Swift/SwiftyJSON@SwiftyJSON/failed/431821442.log",
+        "category": "2",
+        "chunk_chars": 171,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Swift/SwiftyJSON@SwiftyJSON/failed/431826490.log",
+        "category": "2",
+        "chunk_chars": 171,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Swift/SwiftyJSON@SwiftyJSON/failed/512286699.log",
+        "category": "2",
+        "chunk_chars": 116,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Swift/Alamofire@Alamofire/failed/552510229.log",
+        "category": "0",
+        "chunk_chars": 3859,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Swift/Alamofire@Alamofire/failed/553190487.log",
+        "category": "0",
+        "chunk_chars": 3857,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Swift/Alamofire@Alamofire/failed/555938247.log",
+        "category": "0",
+        "chunk_chars": 1944,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Swift/Alamofire@Alamofire/failed/556020562.log",
+        "category": "1",
+        "chunk_chars": 1143,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Swift/Alamofire@Alamofire/failed/556112835.log",
+        "category": "0",
+        "chunk_chars": 671,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Swift/Alamofire@Alamofire/failed/559137810.log",
+        "category": "0",
+        "chunk_chars": 1257,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Swift/Alamofire@Alamofire/failed/562608867.log",
+        "category": "1",
+        "chunk_chars": 1126,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Swift/Alamofire@Alamofire/failed/566151224.log",
+        "category": "0",
+        "chunk_chars": 882,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Swift/Alamofire@Alamofire/failed/566230265.log",
+        "category": "0",
+        "chunk_chars": 727,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Swift/Alamofire@Alamofire/failed/566793591.log",
+        "category": "2",
+        "chunk_chars": 882,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "CoffeeScript/postcss@autoprefixer/failed/460085832.log",
+        "category": "0",
+        "chunk_chars": 5330,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "CoffeeScript/postcss@autoprefixer/failed/460092373.log",
+        "category": "0",
+        "chunk_chars": 5338,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "CoffeeScript/postcss@autoprefixer/failed/462651213.log",
+        "category": "1",
+        "chunk_chars": 165,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "CoffeeScript/postcss@autoprefixer/failed/468714887.log",
+        "category": "1",
+        "chunk_chars": 164,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "CoffeeScript/postcss@autoprefixer/failed/468796607.log",
+        "category": "1",
+        "chunk_chars": 164,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "CoffeeScript/postcss@autoprefixer/failed/474577649.log",
+        "category": "0",
+        "chunk_chars": 7238,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "CoffeeScript/postcss@autoprefixer/failed/502902139.log",
+        "category": "0",
+        "chunk_chars": 4237,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "CoffeeScript/postcss@autoprefixer/failed/524727137.log",
+        "category": "0",
+        "chunk_chars": 1371,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "CoffeeScript/postcss@autoprefixer/failed/547185725.log",
+        "category": "1",
+        "chunk_chars": 165,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "CoffeeScript/postcss@autoprefixer/failed/554480449.log",
+        "category": "1",
+        "chunk_chars": 163,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "CoffeeScript/Atom@atom/failed/529072794.log",
+        "category": "0",
+        "chunk_chars": 399,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "CoffeeScript/Atom@atom/failed/544693739.log",
+        "category": "0",
+        "chunk_chars": 274,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "CoffeeScript/Atom@atom/failed/544815664.log",
+        "category": "0",
+        "chunk_chars": 274,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "CoffeeScript/Atom@atom/failed/544909524.log",
+        "category": "0",
+        "chunk_chars": 185,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "CoffeeScript/Atom@atom/failed/544911466.log",
+        "category": "0",
+        "chunk_chars": 185,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "CoffeeScript/Atom@atom/failed/544911934.log",
+        "category": "0",
+        "chunk_chars": 185,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "CoffeeScript/Atom@atom/failed/544955015.log",
+        "category": "1",
+        "chunk_chars": 285,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "CoffeeScript/Atom@atom/failed/544967051.log",
+        "category": "1",
+        "chunk_chars": 16735,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "CoffeeScript/Atom@atom/failed/544967184.log",
+        "category": "1",
+        "chunk_chars": 3113,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "CoffeeScript/Atom@atom/failed/544975039.log",
+        "category": "1",
+        "chunk_chars": 58,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "CoffeeScript/jashkenas@coffeescript/failed/393178870.log",
+        "category": "0",
+        "chunk_chars": 1080,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "CoffeeScript/jashkenas@coffeescript/failed/420204574.log",
+        "category": "1",
+        "chunk_chars": 3434,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "CoffeeScript/jashkenas@coffeescript/failed/424049621.log",
+        "category": "1",
+        "chunk_chars": 128,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "CoffeeScript/jashkenas@coffeescript/failed/429651194.log",
+        "category": "1",
+        "chunk_chars": 208180,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "CoffeeScript/jashkenas@coffeescript/failed/450920846.log",
+        "category": "2",
+        "chunk_chars": 873,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "CoffeeScript/jashkenas@coffeescript/failed/460615864.log",
+        "category": "1",
+        "chunk_chars": 76215,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "CoffeeScript/jashkenas@coffeescript/failed/461415014.log",
+        "category": "1",
+        "chunk_chars": 135969,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "CoffeeScript/jashkenas@coffeescript/failed/507400442.log",
+        "category": "1",
+        "chunk_chars": 25068,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "CoffeeScript/jashkenas@coffeescript/failed/530674905.log",
+        "category": "1",
+        "chunk_chars": 1181,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "CoffeeScript/jashkenas@coffeescript/failed/534448088.log",
+        "category": "1",
+        "chunk_chars": 2832,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "JavaScript/FreeCodeCamp@freecodecamp/failed/566612949.log",
+        "category": "0",
+        "chunk_chars": 115,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "JavaScript/FreeCodeCamp@freecodecamp/failed/566340236.log",
+        "category": "1",
+        "chunk_chars": 567,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "JavaScript/FreeCodeCamp@freecodecamp/failed/566340191.log",
+        "category": "1",
+        "chunk_chars": 567,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "JavaScript/FreeCodeCamp@freecodecamp/failed/566312689.log",
+        "category": "1",
+        "chunk_chars": 417,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "JavaScript/FreeCodeCamp@freecodecamp/failed/566207163.log",
+        "category": "1",
+        "chunk_chars": 329,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "JavaScript/FreeCodeCamp@freecodecamp/failed/566117171.log",
+        "category": "1",
+        "chunk_chars": 209,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "JavaScript/FreeCodeCamp@freecodecamp/failed/566116668.log",
+        "category": "1",
+        "chunk_chars": 209,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "JavaScript/FreeCodeCamp@freecodecamp/failed/565987238.log",
+        "category": "0",
+        "chunk_chars": 395,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "JavaScript/FreeCodeCamp@freecodecamp/failed/564792682.log",
+        "category": "2",
+        "chunk_chars": 1271,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "JavaScript/FreeCodeCamp@freecodecamp/failed/564664934.log",
+        "category": "0",
+        "chunk_chars": 283,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "JavaScript/airbnb@javascript/failed/563286141.log",
+        "category": "0",
+        "chunk_chars": 1557,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "JavaScript/airbnb@javascript/failed/563282619.log",
+        "category": "0",
+        "chunk_chars": 1557,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "JavaScript/airbnb@javascript/failed/563272067.log",
+        "category": "0",
+        "chunk_chars": 1557,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "JavaScript/airbnb@javascript/failed/563268407.log",
+        "category": "0",
+        "chunk_chars": 1557,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "JavaScript/airbnb@javascript/failed/562099876.log",
+        "category": "1",
+        "chunk_chars": 1149,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "JavaScript/airbnb@javascript/failed/556132210.log",
+        "category": "2",
+        "chunk_chars": 919,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "JavaScript/airbnb@javascript/failed/556129904.log",
+        "category": "2",
+        "chunk_chars": 919,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "JavaScript/airbnb@javascript/failed/556126724.log",
+        "category": "2",
+        "chunk_chars": 815,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "JavaScript/airbnb@javascript/failed/556125301.log",
+        "category": "2",
+        "chunk_chars": 815,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "JavaScript/airbnb@javascript/failed/543923279.log",
+        "category": "0",
+        "chunk_chars": 1557,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "C/git@git/failed/564416725.log",
+        "category": "0",
+        "chunk_chars": 213,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "C/git@git/failed/564815538.log",
+        "category": "0",
+        "chunk_chars": 213,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "C/git@git/failed/565119978.log",
+        "category": "0",
+        "chunk_chars": 212,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "C/git@git/failed/565692415.log",
+        "category": "0",
+        "chunk_chars": 213,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "C/git@git/failed/565709337.log",
+        "category": "0",
+        "chunk_chars": 213,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "C/git@git/failed/565956904.log",
+        "category": "1",
+        "chunk_chars": 128,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "C/git@git/failed/565962321.log",
+        "category": "1",
+        "chunk_chars": 128,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "C/git@git/failed/565980859.log",
+        "category": "1",
+        "chunk_chars": 128,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "C/git@git/failed/566150972.log",
+        "category": "0",
+        "chunk_chars": 213,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "C/git@git/failed/566701284.log",
+        "category": "1",
+        "chunk_chars": 117,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "C/vim@vim/failed/555378073.log",
+        "category": "0",
+        "chunk_chars": 985,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "C/vim@vim/failed/555392625.log",
+        "category": "0",
+        "chunk_chars": 422,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "C/vim@vim/failed/555423918.log",
+        "category": "0",
+        "chunk_chars": 422,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "C/vim@vim/failed/556831164.log",
+        "category": "0",
+        "chunk_chars": 57977,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "C/vim@vim/failed/557005417.log",
+        "category": "0",
+        "chunk_chars": 57977,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "C/vim@vim/failed/557328684.log",
+        "category": "0",
+        "chunk_chars": 222,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "C/vim@vim/failed/557413766.log",
+        "category": "0",
+        "chunk_chars": 573,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "C/vim@vim/failed/557480996.log",
+        "category": "0",
+        "chunk_chars": 3638,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "C/vim@vim/failed/557500309.log",
+        "category": "0",
+        "chunk_chars": 2238,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "C/vim@vim/failed/557785733.log",
+        "category": "0",
+        "chunk_chars": 13,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "C/php@php-src/failed/529279089.log",
+        "category": "0",
+        "chunk_chars": 202,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "C/php@php-src/failed/529330924.log",
+        "category": "0",
+        "chunk_chars": 332,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "C/php@php-src/failed/529942305.log",
+        "category": "1",
+        "chunk_chars": 2346,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "C/php@php-src/failed/530444639.log",
+        "category": "2",
+        "chunk_chars": 29,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "C/php@php-src/failed/530446443.log",
+        "category": "0",
+        "chunk_chars": 197,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "C/php@php-src/failed/530453165.log",
+        "category": "0",
+        "chunk_chars": 197,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "C/php@php-src/failed/530655545.log",
+        "category": "1",
+        "chunk_chars": 1356,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "C/php@php-src/failed/531062743.log",
+        "category": "1",
+        "chunk_chars": 1210,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "C/php@php-src/failed/531216112.log",
+        "category": "0",
+        "chunk_chars": 159,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "C/php@php-src/failed/531576999.log",
+        "category": "0",
+        "chunk_chars": 159,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Objective-C/dkhamsing@open-source-ios-apps/failed/555180400.log",
+        "category": "0",
+        "chunk_chars": 152,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Objective-C/dkhamsing@open-source-ios-apps/failed/560605858.log",
+        "category": "0",
+        "chunk_chars": 195,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Objective-C/dkhamsing@open-source-ios-apps/failed/561971122.log",
+        "category": "0",
+        "chunk_chars": 2538,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Objective-C/dkhamsing@open-source-ios-apps/failed/562351363.log",
+        "category": "0",
+        "chunk_chars": 2444,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Objective-C/dkhamsing@open-source-ios-apps/failed/562459124.log",
+        "category": "0",
+        "chunk_chars": 2361,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Objective-C/dkhamsing@open-source-ios-apps/failed/562459179.log",
+        "category": "0",
+        "chunk_chars": 2361,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Objective-C/dkhamsing@open-source-ios-apps/failed/562461418.log",
+        "category": "0",
+        "chunk_chars": 195,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Objective-C/dkhamsing@open-source-ios-apps/failed/562461458.log",
+        "category": "0",
+        "chunk_chars": 195,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Objective-C/dkhamsing@open-source-ios-apps/failed/562475166.log",
+        "category": "0",
+        "chunk_chars": 2361,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Objective-C/dkhamsing@open-source-ios-apps/failed/562475335.log",
+        "category": "0",
+        "chunk_chars": 113,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Objective-C/Realm@realm-cocoa/failed/527416812.log",
+        "category": "0",
+        "chunk_chars": 1667,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Objective-C/Realm@realm-cocoa/failed/538275604.log",
+        "category": "1",
+        "chunk_chars": 370,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Objective-C/Realm@realm-cocoa/failed/545920250.log",
+        "category": "2",
+        "chunk_chars": 253,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "Objective-C/Realm@realm-cocoa/failed/550555722.log",
+        "category": "1",
+        "chunk_chars": 648,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Objective-C/Realm@realm-cocoa/failed/550968986.log",
+        "category": "1",
+        "chunk_chars": 648,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Objective-C/Realm@realm-cocoa/failed/551400027.log",
+        "category": "0",
+        "chunk_chars": 391,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Objective-C/Realm@realm-cocoa/failed/552057535.log",
+        "category": "2",
+        "chunk_chars": 2582,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Objective-C/Realm@realm-cocoa/failed/552059876.log",
+        "category": "2",
+        "chunk_chars": 486,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Objective-C/Realm@realm-cocoa/failed/552207105.log",
+        "category": "2",
+        "chunk_chars": 486,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Objective-C/Realm@realm-cocoa/failed/557018463.log",
+        "category": "0",
+        "chunk_chars": 1963,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Objective-C/ReactiveCocoa@ReactiveCocoa/failed/522129648.log",
+        "category": "0",
+        "chunk_chars": 712,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Objective-C/ReactiveCocoa@ReactiveCocoa/failed/522133183.log",
+        "category": "1",
+        "chunk_chars": 454,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Objective-C/ReactiveCocoa@ReactiveCocoa/failed/522357694.log",
+        "category": "0",
+        "chunk_chars": 712,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Objective-C/ReactiveCocoa@ReactiveCocoa/failed/525349639.log",
+        "category": "1",
+        "chunk_chars": 817,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Objective-C/ReactiveCocoa@ReactiveCocoa/failed/530618863.log",
+        "category": "0",
+        "chunk_chars": 1400,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Objective-C/ReactiveCocoa@ReactiveCocoa/failed/546036140.log",
+        "category": "2",
+        "chunk_chars": 165,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Objective-C/ReactiveCocoa@ReactiveCocoa/failed/551975915.log",
+        "category": "1",
+        "chunk_chars": 2488,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Objective-C/ReactiveCocoa@ReactiveCocoa/failed/567078470.log",
+        "category": "3",
+        "chunk_chars": 581,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Objective-C/ReactiveCocoa@ReactiveCocoa/failed/567078868.log",
+        "category": "3",
+        "chunk_chars": 581,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Objective-C/ReactiveCocoa@ReactiveCocoa/failed/567093056.log",
+        "category": "0",
+        "chunk_chars": 712,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Ruby/rails@rails/failed/517022106.log",
+        "category": "0",
+        "chunk_chars": 5882,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Ruby/rails@rails/failed/517085282.log",
+        "category": "0",
+        "chunk_chars": 575,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Ruby/rails@rails/failed/517100249.log",
+        "category": "0",
+        "chunk_chars": 260,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Ruby/rails@rails/failed/517209604.log",
+        "category": "0",
+        "chunk_chars": 7866,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Ruby/rails@rails/failed/517220648.log",
+        "category": "0",
+        "chunk_chars": 1064,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Ruby/rails@rails/failed/517221606.log",
+        "category": "0",
+        "chunk_chars": 980,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Ruby/rails@rails/failed/517286749.log",
+        "category": "0",
+        "chunk_chars": 211,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Ruby/rails@rails/failed/517367844.log",
+        "category": "0",
+        "chunk_chars": 188,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Ruby/rails@rails/failed/517367909.log",
+        "category": "0",
+        "chunk_chars": 462,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Ruby/rails@rails/failed/517368002.log",
+        "category": "0",
+        "chunk_chars": 189,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Ruby/jekyll@jekyll/failed/557871100.log",
+        "category": "0",
+        "chunk_chars": 241,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Ruby/jekyll@jekyll/failed/558414447.log",
+        "category": "0",
+        "chunk_chars": 241,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Ruby/jekyll@jekyll/failed/558541567.log",
+        "category": "0",
+        "chunk_chars": 241,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Ruby/jekyll@jekyll/failed/558544016.log",
+        "category": "0",
+        "chunk_chars": 241,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Ruby/jekyll@jekyll/failed/558598688.log",
+        "category": "0",
+        "chunk_chars": 241,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Ruby/jekyll@jekyll/failed/562218280.log",
+        "category": "0",
+        "chunk_chars": 241,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Ruby/jekyll@jekyll/failed/565960060.log",
+        "category": "1",
+        "chunk_chars": 642,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Ruby/jekyll@jekyll/failed/566659348.log",
+        "category": "0",
+        "chunk_chars": 241,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Ruby/jekyll@jekyll/failed/567184725.log",
+        "category": "1",
+        "chunk_chars": 747,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Ruby/jekyll@jekyll/failed/567204630.log",
+        "category": "0",
+        "chunk_chars": 241,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Ruby/discourse@discourse/failed/565586706.log",
+        "category": "0",
+        "chunk_chars": 52,
+        "literal_occurrences": 1,
+        "state": "literal_match_unique"
+      },
+      {
+        "log": "Ruby/discourse@discourse/failed/565656484.log",
+        "category": "1",
+        "chunk_chars": 1103,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Ruby/discourse@discourse/failed/565888088.log",
+        "category": "2",
+        "chunk_chars": 243,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Ruby/discourse@discourse/failed/565999589.log",
+        "category": "3",
+        "chunk_chars": 29,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Ruby/discourse@discourse/failed/566028969.log",
+        "category": "4",
+        "chunk_chars": 290,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Ruby/discourse@discourse/failed/566299833.log",
+        "category": "5",
+        "chunk_chars": 4382,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Ruby/discourse@discourse/failed/566325071.log",
+        "category": "5",
+        "chunk_chars": 4382,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Ruby/discourse@discourse/failed/566356317.log",
+        "category": "6",
+        "chunk_chars": 308,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Ruby/discourse@discourse/failed/566815121.log",
+        "category": "7",
+        "chunk_chars": 265,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      },
+      {
+        "log": "Ruby/discourse@discourse/failed/566876907.log",
+        "category": "7",
+        "chunk_chars": 1578,
+        "literal_occurrences": 0,
+        "state": "no_literal_match"
+      }
+    ],
+    "csv_headers": {
+      "LogChunks/developer-crossvalidation.csv": [
+        "valid - override",
+        "extraction valid",
+        "URL Variable: extractioncorrect",
+        "output",
+        "build_num",
+        "repository_owner",
+        "repository_name",
+        "build_id",
+        "Was our extraction from the buildlog correct?",
+        "Would you go to the whole build log, scroll to the part describing the actual reason the build failed and copy-paste that part back here? Alternatively you could also describe the actual failure reason with your own words.",
+        "If you want, please tell us why our extraction was wrong / this one is correct",
+        ""
+      ]
+    },
+    "small_metadata_files": [
+      "LogChunks/developer-crossvalidation.csv",
+      "LogChunks/repositories.txt"
+    ]
+  },
+  "flakeflagger_zenodo": {
+    "test_results.csv": {
+      "rows_counted": 26765,
+      "columns": [
+        "Project",
+        "Test",
+        "IsFlaky",
+        "NumFailingRuns",
+        "NumPassingRuns",
+        "FirstFailingRunID",
+        "FirstPassingRunID",
+        "UniqueFailingExceptionTypes"
+      ],
+      "projects_counted": 28,
+      "label_counts": {
+        "0": 25937,
+        "1": 828
+      },
+      "projects": [
+        "Alluxio-alluxio",
+        "activiti-activiti",
+        "apache-ambari",
+        "apache-commons-exec",
+        "apache-hbase",
+        "apache-httpcore",
+        "apache-incubator-dubbo",
+        "apache-jackrabbit-oak",
+        "apache-oozie",
+        "doanduyhai-Achilles",
+        "dropwizard-dropwizard",
+        "elasticjob-elastic-job-lite",
+        "google-jimfs",
+        "hector-client-hector",
+        "jknack-handlebars.java",
+        "joel-costigliola-assertj-core",
+        "kevinsawicki-http-request",
+        "ninjaframework-ninja",
+        "orbit-orbit",
+        "qos-ch-logback",
+        "spring-projects-spring-boot",
+        "square-okhttp",
+        "togglz-togglz",
+        "tootallnate-java-websocket",
+        "undertow-io-undertow",
+        "wildfly-wildfly",
+        "wro4j-wro4j",
+        "zxing-zxing"
+      ]
+    },
+    "Project_Info.csv": {
+      "rows_counted": 24,
+      "columns": [
+        "URL",
+        "SHA"
+      ],
+      "full_sha40": 18,
+      "shortened_shas": [
+        {
+          "URL": "https://github.com/activiti/activiti",
+          "SHA": "b11f757a"
+        },
+        {
+          "URL": "https://github.com/apache/incubator-dubbo",
+          "SHA": "737f7a7e"
+        },
+        {
+          "URL": "https://github.com/elasticjob/elastic-job-lite",
+          "SHA": "b022898e"
+        },
+        {
+          "URL": "https://github.com/kevinsawicki/http-request",
+          "SHA": "2d62a3e9"
+        },
+        {
+          "URL": "https://github.com/tootallnate/java-websocket",
+          "SHA": "fa3909c3"
+        },
+        {
+          "URL": "https://github.com/wildfly/wildfly",
+          "SHA": "b19048b7"
+        }
+      ]
+    }
+  },
+  "flakycat": {
+    "original_files_counted": 451,
+    "filename_label_counts_raw": {
+      "Async Wait": 12,
+      "Resource leak": 4,
+      "Unordered collections": 14,
+      "async wait ": 16,
+      "Async wait": 51,
+      "unordered collections": 37,
+      "async wait": 45,
+      "concurrency": 21,
+      "Concurrency": 27,
+      "Platform Dependency": 1,
+      "test order dependency": 71,
+      "Time": 11,
+      "I_O": 2,
+      "randomness": 11,
+      "time": 31,
+      "network": 25,
+      "test order dependency ": 3,
+      "Test Case Timeout": 4,
+      "Too Restrictive Range": 1,
+      "Resource Leak": 3,
+      "Network": 6,
+      "Randomness": 6,
+      "Test order dependency": 28,
+      "too restrictive range": 2,
+      "resource leak": 3,
+      "test case timeout ": 3,
+      "test case timeout": 7,
+      "async Wait": 1,
+      "Floating Point Operations": 2,
+      "platform dependency": 1,
+      "Floating point operations": 1,
+      "Test Order Dependency": 1
+    },
+    "project_count": "not certified: filename prefixes are not canonical repository URLs",
+    "filtered_train": "not measured"
+  },
+  "no_train_val_test_partitions_created": true,
+  "no_llm_used": true
+}

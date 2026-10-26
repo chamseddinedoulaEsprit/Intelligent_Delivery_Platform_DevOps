@@ -1,0 +1,49 @@
+{
+  "profile_id": "3.03",
+  "name": "Dependency Vulnerability Gating",
+  "specialist_method": "scanner_policy",
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "seed": 42,
+  "max_length": 2048,
+  "max_new_tokens": 512,
+  "rank": 8,
+  "alpha": 16,
+  "epochs": 2,
+  "learning_rate": 0.0001,
+  "smoke_steps": 2,
+  "quantization": "NF4 double quantization",
+  "compute_dtype": "float16",
+  "source_candidates": [
+    "OSV",
+    "NVD",
+    "dated SBOM/scanner reports"
+  ],
+  "status": "prepared_not_submitted",
+  "expert_validated": false,
+  "training_role": "French evidence-grounded advisory response; specialist calculation remains external",
+  "allowed_decisions": [
+    "needs_data",
+    "blocked",
+    "unknown",
+    "no_policy_violation"
+  ],
+  "replacement_for": null,
+  "replacement_reason": null,
+  "tool_distillation": true,
+  "supervision": "synthetic_contract_curriculum_not_domain_training",
+  "independent_real_test": false,
+  "related_templates_across_splits": true,
+  "data_sha256": {
+    "train": "0d2d503783d8e172183a365bcfc90f5961280091f5bed70d486695ab7a03ff3c",
+    "validation": "882fd6d173d11e653f2029e64307bc0c1c6488faa8d1e04ffc56df7385328eba",
+    "test": "4feadabbeef453b2cf43791a0c76c5f7cb4f8019828db2931e628bec418b5d7d"
+  },
+  "rows": {
+    "train": 32,
+    "validation": 8,
+    "test": 8
+  },
+  "training_executed": false,
+  "notebook_sha256": "8904bc8b8b327a4676723a774d484cd5d35c513b6a09afd13903efbd3df6c046"
+}

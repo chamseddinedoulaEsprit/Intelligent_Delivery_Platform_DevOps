@@ -1,0 +1,940 @@
+{
+  "train": {
+    "total": 112,
+    "eligible": 63,
+    "completion_over_512": 14,
+    "rows": [
+      {
+        "id": "004344300976b0de7e0d7655f865a1c301e81782c9f9f56d334fc27a55254d48",
+        "project": "rails/rails",
+        "prompt_tokens": 5079,
+        "completion_tokens": 162,
+        "eligible": true
+      },
+      {
+        "id": "01f03379f2f8d4c124909097483390c55be3617eadd9d9fba6c50bc45f4f14fd",
+        "project": "soulmachine/leetcode",
+        "prompt_tokens": 7926,
+        "completion_tokens": 53,
+        "eligible": false
+      },
+      {
+        "id": "028dd63066a9ee331523b6423b69e91b4d552242a8859c2f473baecfe99b664f",
+        "project": "junegunn/vim-plug",
+        "prompt_tokens": 5472,
+        "completion_tokens": 35,
+        "eligible": true
+      },
+      {
+        "id": "03ece5d218959211c474ec0f057a5608f1b9a55e2320a407c44e612e02b933b3",
+        "project": "mhinz/vim-galore",
+        "prompt_tokens": 8103,
+        "completion_tokens": 39,
+        "eligible": false
+      },
+      {
+        "id": "076e3f6594136ada9f1dd4e52cdccb53a57b1f7fcfff215bb46d25706df05343",
+        "project": "neovim/neovim",
+        "prompt_tokens": 6241,
+        "completion_tokens": 3893,
+        "eligible": false
+      },
+      {
+        "id": "09ee8e79d2488d4513cf0600d3eeaa51666ead0c7afa13e4b2783a57edce1b98",
+        "project": "cplusplus/draft",
+        "prompt_tokens": 8715,
+        "completion_tokens": 55,
+        "eligible": false
+      },
+      {
+        "id": "0ee8db38d4be2c50ede1638b22fae2b71553ca5bd99f47499f2bad209f397970",
+        "project": "soulmachine/leetcode",
+        "prompt_tokens": 7934,
+        "completion_tokens": 53,
+        "eligible": false
+      },
+      {
+        "id": "119e489bb47d73fbcdc7f7e2dabba52268de0bed12773eb8193539b0a21ae04f",
+        "project": "vsouza/awesome-ios",
+        "prompt_tokens": 7571,
+        "completion_tokens": 578,
+        "eligible": false
+      },
+      {
+        "id": "145a65a04e7e89e3eda720bffdebd9eb9770f6b0f0fcb8701daf52679de52cb0",
+        "project": "jgm/pandoc",
+        "prompt_tokens": 5124,
+        "completion_tokens": 73,
+        "eligible": true
+      },
+      {
+        "id": "15d63b0a296d2c66dce0eec2e8aefab1f110354b3969729c8fb0b86ed4233f31",
+        "project": "processone/ejabberd",
+        "prompt_tokens": 6938,
+        "completion_tokens": 41,
+        "eligible": true
+      },
+      {
+        "id": "15e2e901ef5e8b1566b7f1daabadbd87032081f950a5ff8deacb1638443c26a3",
+        "project": "mhinz/vim-galore",
+        "prompt_tokens": 8106,
+        "completion_tokens": 39,
+        "eligible": false
+      },
+      {
+        "id": "162a4fea4b97b3bebc6dd670fd1b3bca482f1e060671697ac5ed77f278e708ed",
+        "project": "processone/ejabberd",
+        "prompt_tokens": 6276,
+        "completion_tokens": 149,
+        "eligible": true
+      },
+      {
+        "id": "18fa57e88b719952dcac220ac08b3bdbb88fb37a5ce829518150f5f959ed03a0",
+        "project": "LightTable/LightTable",
+        "prompt_tokens": 6949,
+        "completion_tokens": 52,
+        "eligible": true
+      },
+      {
+        "id": "1cc4928a1daeb89eb23b31ece76c205e0e4456e15c8f06c772ba5e5f9a1ec3c9",
+        "project": "Atom/atom",
+        "prompt_tokens": 6749,
+        "completion_tokens": 1113,
+        "eligible": false
+      },
+      {
+        "id": "1d22b52af3f23c58d9c8c09ec60bcc164dcb7b9ffd7607987661a41cfdf457d5",
+        "project": "jgm/pandoc",
+        "prompt_tokens": 5356,
+        "completion_tokens": 82,
+        "eligible": true
+      },
+      {
+        "id": "213837f7ac6835f979a12385779167b0f05a82edb6af18944b53da0ea60c8292",
+        "project": "LightTable/LightTable",
+        "prompt_tokens": 7013,
+        "completion_tokens": 56,
+        "eligible": true
+      },
+      {
+        "id": "2196799f2be53890cef14be95885ff7112a09332b22dd584949ec258286030fa",
+        "project": "cplusplus/draft",
+        "prompt_tokens": 7900,
+        "completion_tokens": 32,
+        "eligible": false
+      },
+      {
+        "id": "22212ea36628493f7ca1e0b34b25d751dcdb27e18ffed1b7edc4fd81144e6fe3",
+        "project": "jgm/pandoc",
+        "prompt_tokens": 3553,
+        "completion_tokens": 197,
+        "eligible": true
+      },
+      {
+        "id": "242dfdf3bad85c8a2dabb7fac35064d6d4bb948c54365536039b2254e26e7b1b",
+        "project": "rstudio/shiny",
+        "prompt_tokens": 5935,
+        "completion_tokens": 290,
+        "eligible": true
+      },
+      {
+        "id": "26ea2672c2c062f4c4b3cc696a3acbbbce5bf8ff05ef19f50dabe74a32193ccb",
+        "project": "rabbitmq/rabbitmq-server",
+        "prompt_tokens": 4799,
+        "completion_tokens": 65,
+        "eligible": true
+      },
+      {
+        "id": "29054a9b4c603ceb9737a6998c30489fc09375a40b074886d6832836421864bb",
+        "project": "purcell/emacs.d",
+        "prompt_tokens": 3862,
+        "completion_tokens": 2860,
+        "eligible": false
+      },
+      {
+        "id": "2c9959a4c016e35f76826b8b9a01acf8e84da75209985a417ea1886bf6bbee56",
+        "project": "rabbitmq/rabbitmq-server",
+        "prompt_tokens": 4888,
+        "completion_tokens": 65,
+        "eligible": true
+      },
+      {
+        "id": "334dd24ffa04cb0db99d982c0d188dc7eaa1c5da529b56395e21727fbb4dbac3",
+        "project": "rstudio/shiny",
+        "prompt_tokens": 8262,
+        "completion_tokens": 81,
+        "eligible": false
+      },
+      {
+        "id": "37c6a20fa9cb097adedc3109411b95cee96fd24106575561664c6e871fd64a82",
+        "project": "Atom/atom",
+        "prompt_tokens": 7045,
+        "completion_tokens": 126,
+        "eligible": true
+      },
+      {
+        "id": "38c5fe4ebf798f3b11804bf62ba415d4b919b54b074a71af835f181f83a24719",
+        "project": "junegunn/vim-plug",
+        "prompt_tokens": 5501,
+        "completion_tokens": 35,
+        "eligible": true
+      },
+      {
+        "id": "403a94db0db38782e16941b2921bd6c5d595fad4c26bb0bf1ac980c6d290b89f",
+        "project": "technomancy/leiningen",
+        "prompt_tokens": 8242,
+        "completion_tokens": 111,
+        "eligible": false
+      },
+      {
+        "id": "425a95c111daadac4b6f189d0b71904edfd9a355e2ca08c185ef3bf3db6d2bb6",
+        "project": "processone/ejabberd",
+        "prompt_tokens": 6287,
+        "completion_tokens": 149,
+        "eligible": true
+      },
+      {
+        "id": "455a99ff011cb5260c75bdd64e8f5443348c8c9f5c277ac42072cdf602b6c198",
+        "project": "emacs-tw/awesome-emacs",
+        "prompt_tokens": 7417,
+        "completion_tokens": 157,
+        "eligible": true
+      },
+      {
+        "id": "4d43bdd9f9c8820b84c1ed9ff254610b2440d66c6a77ff73879b9da64760afdb",
+        "project": "koalaman/shellcheck",
+        "prompt_tokens": 6925,
+        "completion_tokens": 219,
+        "eligible": true
+      },
+      {
+        "id": "4f2c1c1507eed7f57bf40efca16915ac52aae80b71f70cccac3f989b2bef57b8",
+        "project": "Atom/atom",
+        "prompt_tokens": 4093,
+        "completion_tokens": 67,
+        "eligible": true
+      },
+      {
+        "id": "4f4fee42f7a3c3402464fc339653d27c7bae42cf73bb7ed546b73142eca9d7d9",
+        "project": "rails/rails",
+        "prompt_tokens": 5014,
+        "completion_tokens": 74,
+        "eligible": true
+      },
+      {
+        "id": "50f3caa1824c570fb85e08c996003c0b075481e49b0af142d4eeeb05d0117909",
+        "project": "neovim/neovim",
+        "prompt_tokens": 6239,
+        "completion_tokens": 3897,
+        "eligible": false
+      },
+      {
+        "id": "515a66dfba32eeaa4dcece43c08ce4756bc1e452af11e95ef9dfae24965682bb",
+        "project": "pester/Pester",
+        "prompt_tokens": 9600,
+        "completion_tokens": 360,
+        "eligible": false
+      },
+      {
+        "id": "52452152bc95fe089d9dfefe2872fece3acd421f47dbee76870589dc2f1b563f",
+        "project": "dkhamsing/open-source-ios-apps",
+        "prompt_tokens": 7601,
+        "completion_tokens": 114,
+        "eligible": true
+      },
+      {
+        "id": "532eedae285ef689d16ce2e1531e8150c470ca584235fde56515d886767ffa95",
+        "project": "LightTable/LightTable",
+        "prompt_tokens": 6976,
+        "completion_tokens": 53,
+        "eligible": true
+      },
+      {
+        "id": "54da317d51de85d584a8c2fcdb2509a3be3daf2524126229c1becd7560d9e6ac",
+        "project": "dkhamsing/open-source-ios-apps",
+        "prompt_tokens": 7551,
+        "completion_tokens": 121,
+        "eligible": true
+      },
+      {
+        "id": "56e33b5e67bd21b0cb4864795f16c36cb71a4644b2a7c7cb36b0d24cb7fea83f",
+        "project": "ethereum/go-ethereum",
+        "prompt_tokens": 4985,
+        "completion_tokens": 101,
+        "eligible": true
+      },
+      {
+        "id": "58a74918b8f391ede845112e652996a5e6eec7d8faf6107caa000e852eb756ef",
+        "project": "mhinz/vim-galore",
+        "prompt_tokens": 8105,
+        "completion_tokens": 39,
+        "eligible": false
+      },
+      {
+        "id": "5a2d234e9ed4b149d0d7c86dfe4597c0f27aa5094757238c1492bd945147a15d",
+        "project": "jlord/git-it-electron",
+        "prompt_tokens": 8506,
+        "completion_tokens": 74,
+        "eligible": false
+      },
+      {
+        "id": "5b5293c6b66e762e9a9560a54da4e382b7b30e31139a737542539315ab01f996",
+        "project": "purcell/emacs.d",
+        "prompt_tokens": 4737,
+        "completion_tokens": 1747,
+        "eligible": false
+      },
+      {
+        "id": "5e160e422d0f4017e276f12ef73701c29e29bde80234989c912ff7df303e8442",
+        "project": "processone/ejabberd",
+        "prompt_tokens": 6377,
+        "completion_tokens": 149,
+        "eligible": true
+      },
+      {
+        "id": "60b2274ec8e7459b76845aa2e8aab415af78550d34178e27ae703d228832a183",
+        "project": "powershell/PowerShell",
+        "prompt_tokens": 6994,
+        "completion_tokens": 251,
+        "eligible": true
+      },
+      {
+        "id": "6671d0b8ec1f52690e7bfb5d45b6f79631bdc74b5fdea8a78f69ecac3f52f5a9",
+        "project": "twitter/AnomalyDetection",
+        "prompt_tokens": 5363,
+        "completion_tokens": 36,
+        "eligible": true
+      },
+      {
+        "id": "6af9611e50a06617d06d47a8b0b494e2c9e12651e5c2426b05589a19e7ca00d5",
+        "project": "rstudio/shiny",
+        "prompt_tokens": 6614,
+        "completion_tokens": 289,
+        "eligible": true
+      },
+      {
+        "id": "6b2edce3792244a9804afd5a87addfe770dcdc1b11b315dc2ed943ad6c451d36",
+        "project": "cplusplus/draft",
+        "prompt_tokens": 10214,
+        "completion_tokens": 89,
+        "eligible": false
+      },
+      {
+        "id": "705ce576e5b13a28c769bf331356b52bc15a4bdb473bfac8da8449b138195b9d",
+        "project": "soulmachine/leetcode",
+        "prompt_tokens": 7921,
+        "completion_tokens": 53,
+        "eligible": false
+      },
+      {
+        "id": "728e872c8334ff7a67243297883618c2459c1d8a19c886762a4cdbdbf92d21bd",
+        "project": "twitter/finagle",
+        "prompt_tokens": 4103,
+        "completion_tokens": 322,
+        "eligible": true
+      },
+      {
+        "id": "7458d82db89a9506323a91afb2404ccd48b79cd3183e3ce98eaff2de88f510a9",
+        "project": "purcell/emacs.d",
+        "prompt_tokens": 4736,
+        "completion_tokens": 1747,
+        "eligible": false
+      },
+      {
+        "id": "77cead1724cbce268ab98f70cbabc2b36fcff2dc0a7be2a4caec4e3318dcb646",
+        "project": "purescript/purescript",
+        "prompt_tokens": 5951,
+        "completion_tokens": 34,
+        "eligible": true
+      },
+      {
+        "id": "7abfe9beba339e19fc7a21d61105151b591515af5d16b24899dfe64eec218863",
+        "project": "mhinz/vim-galore",
+        "prompt_tokens": 8144,
+        "completion_tokens": 39,
+        "eligible": false
+      },
+      {
+        "id": "7c23297b01a8baa5bbc3995621a1ff21d63daab802cfbfc8754ef583659d9f1f",
+        "project": "mhinz/vim-galore",
+        "prompt_tokens": 8134,
+        "completion_tokens": 39,
+        "eligible": false
+      },
+      {
+        "id": "828c11240818a4efd1c473a0afe281d357005e9c67532d4a23b024ddc199b0c7",
+        "project": "soulmachine/leetcode",
+        "prompt_tokens": 7953,
+        "completion_tokens": 53,
+        "eligible": false
+      },
+      {
+        "id": "83ccf6bb0d228ba77175e38e55e1e48b2ad4992c2c73bc0ef152e126d723080f",
+        "project": "ethereum/go-ethereum",
+        "prompt_tokens": 6964,
+        "completion_tokens": 77,
+        "eligible": true
+      },
+      {
+        "id": "859e25cac0f6c5efccff437132ab1f3db48f450376526e3d7808f787a29afb9c",
+        "project": "dkhamsing/open-source-ios-apps",
+        "prompt_tokens": 7746,
+        "completion_tokens": 114,
+        "eligible": false
+      },
+      {
+        "id": "878a34653e486bac3758300a0e399fb1f4677efe43098ad68152490e0e1a691d",
+        "project": "emacs-tw/awesome-emacs",
+        "prompt_tokens": 7954,
+        "completion_tokens": 202,
+        "eligible": false
+      },
+      {
+        "id": "8eaffa6a7c92ee478f63fa6d919b5fba8861c35c52878855d425f9305dd24275",
+        "project": "Atom/atom",
+        "prompt_tokens": 4710,
+        "completion_tokens": 125,
+        "eligible": true
+      },
+      {
+        "id": "9209b775e96fefb7ccaa8bc68c167b5defb54fb23cdfe97083c2ac3b3e83516f",
+        "project": "rstudio/shiny",
+        "prompt_tokens": 5581,
+        "completion_tokens": 261,
+        "eligible": true
+      },
+      {
+        "id": "921c1c10fb47c067d011236a47de0be53495a79c33bc4191a6a885e8bce441c9",
+        "project": "cplusplus/draft",
+        "prompt_tokens": 7347,
+        "completion_tokens": 32,
+        "eligible": true
+      },
+      {
+        "id": "92bef4a4d04eba9d8ad2ce21481d9a9755a3c4db3158be02aae96010ae1c4f49",
+        "project": "purescript/purescript",
+        "prompt_tokens": 5242,
+        "completion_tokens": 43,
+        "eligible": true
+      },
+      {
+        "id": "96a6252b2ca932145c31ae2079497a8a0fcf82c91783380e7817c8cee58ac2b8",
+        "project": "iluwatar/java-design-patterns",
+        "prompt_tokens": 6300,
+        "completion_tokens": 211,
+        "eligible": true
+      },
+      {
+        "id": "98852d749578f945bbaa2faa99fb2c37db0682031bcd85ccfa6aaab3c8256834",
+        "project": "iluwatar/java-design-patterns",
+        "prompt_tokens": 6414,
+        "completion_tokens": 211,
+        "eligible": true
+      },
+      {
+        "id": "9b35d34e5463b3ec74a487140cc679e6231a013418e8b438a11df3c7c5843d18",
+        "project": "rstudio/shiny",
+        "prompt_tokens": 8274,
+        "completion_tokens": 81,
+        "eligible": false
+      },
+      {
+        "id": "9c05438d3ae5ebc51ecb4ac2ca8be29f3fa7d317d72a3291c21d1a34f4ed2525",
+        "project": "twitter/finagle",
+        "prompt_tokens": 4432,
+        "completion_tokens": 303,
+        "eligible": true
+      },
+      {
+        "id": "9fd0b10c756ef44d9411a3b3d946dabd530376fae878a85efbf54120077bef4a",
+        "project": "purcell/emacs.d",
+        "prompt_tokens": 4736,
+        "completion_tokens": 1747,
+        "eligible": false
+      },
+      {
+        "id": "a05c0709aa9a5ff2ac393500d289bef5bbe25b9e7becdb7679bbfcb9447cc9ff",
+        "project": "twitter/finagle",
+        "prompt_tokens": 4940,
+        "completion_tokens": 74,
+        "eligible": true
+      },
+      {
+        "id": "a0d906d48ef9c4e8e6e95f2c2e0e2fd006781ffe2fb6792c8550387f76d4ddea",
+        "project": "dkhamsing/open-source-ios-apps",
+        "prompt_tokens": 7364,
+        "completion_tokens": 879,
+        "eligible": false
+      },
+      {
+        "id": "a57daff91898e2a2ac49dd33cfb6e85fabc50ec63d2bb8268c1e233a71f026a2",
+        "project": "LightTable/LightTable",
+        "prompt_tokens": 6989,
+        "completion_tokens": 59,
+        "eligible": true
+      },
+      {
+        "id": "a5bea9710ea5cfae624d3f554c49bab1aa683ff443c654f42b506c07f2defde7",
+        "project": "rstudio/shiny",
+        "prompt_tokens": 8205,
+        "completion_tokens": 81,
+        "eligible": false
+      },
+      {
+        "id": "a5fadb5e5a3c4aa2b4eb08ba7e79c98319006db1d1b5c5c81cdc739a905569aa",
+        "project": "jgm/pandoc",
+        "prompt_tokens": 5286,
+        "completion_tokens": 73,
+        "eligible": true
+      },
+      {
+        "id": "a96cbb5823dbfd2f077aea85bff6d11bcce2111118fce06e96a973f4bc5567eb",
+        "project": "cplusplus/draft",
+        "prompt_tokens": 7392,
+        "completion_tokens": 55,
+        "eligible": true
+      },
+      {
+        "id": "aa835980747616b6c17902feb25ed78ca1f413bd803a26b838d483dff7b4ab70",
+        "project": "koalaman/shellcheck",
+        "prompt_tokens": 7693,
+        "completion_tokens": 54,
+        "eligible": false
+      },
+      {
+        "id": "ab4d202f493eb6e351316286284658de85bd7d226591cfb22a6e79c873d44f14",
+        "project": "twitter/AnomalyDetection",
+        "prompt_tokens": 5352,
+        "completion_tokens": 184,
+        "eligible": true
+      },
+      {
+        "id": "ba406df03f660acd2301abcbd459ff30f3c18f3e30d13da238e03aaa435a17ec",
+        "project": "jgm/pandoc",
+        "prompt_tokens": 5189,
+        "completion_tokens": 73,
+        "eligible": true
+      },
+      {
+        "id": "bb31e2ff8da23e38a16de949bbd646e00ad08820a439fffde56d7c951fdeec66",
+        "project": "technomancy/leiningen",
+        "prompt_tokens": 5147,
+        "completion_tokens": 334,
+        "eligible": true
+      },
+      {
+        "id": "bbf16172703ea34fcf7b89a81ca72779733fb5283648023903a6d4b99a1d5983",
+        "project": "technomancy/leiningen",
+        "prompt_tokens": 8212,
+        "completion_tokens": 111,
+        "eligible": false
+      },
+      {
+        "id": "bca74031edd8627067acd3122edcb331490d6d882e322922807731b82a6ecaaf",
+        "project": "technomancy/leiningen",
+        "prompt_tokens": 8247,
+        "completion_tokens": 111,
+        "eligible": false
+      },
+      {
+        "id": "be916f01437abc91b6a575b30d2817729122070bbc8775e1fa996d95ef96e2ba",
+        "project": "composer/composer",
+        "prompt_tokens": 6794,
+        "completion_tokens": 65,
+        "eligible": true
+      },
+      {
+        "id": "bfa4758531a29e76837f40c38d405fc12169b75e6906c8e5fd51f3ab03934169",
+        "project": "mhinz/vim-galore",
+        "prompt_tokens": 8101,
+        "completion_tokens": 39,
+        "eligible": false
+      },
+      {
+        "id": "c30b530feca91135428bb8bd7aee2f3e1fa1437abc649ac5707ce5792032d60f",
+        "project": "powershell/PowerShell",
+        "prompt_tokens": 5852,
+        "completion_tokens": 151,
+        "eligible": true
+      },
+      {
+        "id": "c3f308ba76251c5b6adec33d48992fb1b301c93c4e0e8ce1c208a1dbe83a1016",
+        "project": "Atom/atom",
+        "prompt_tokens": 3766,
+        "completion_tokens": 67,
+        "eligible": true
+      },
+      {
+        "id": "c4b29a62f7d0f08424545ec052be933f1723a0aeb61e381016ec4046e5b71eee",
+        "project": "koalaman/shellcheck",
+        "prompt_tokens": 7671,
+        "completion_tokens": 94,
+        "eligible": true
+      },
+      {
+        "id": "c5d8b560c19a60553101c1ba9fa54365ed5c38f7e6f470f41ccc3bc5468c3ad3",
+        "project": "emacs-tw/awesome-emacs",
+        "prompt_tokens": 7993,
+        "completion_tokens": 213,
+        "eligible": false
+      },
+      {
+        "id": "c8b80d084eb12fe686ce238849eb222872682a8e85861284df3daa1f505be72c",
+        "project": "composer/composer",
+        "prompt_tokens": 12349,
+        "completion_tokens": 58,
+        "eligible": false
+      },
+      {
+        "id": "cb0c454e15f3d78d14f54cc00b14f50fa26803c9fc1fd41a8dbbe15cc8f899c4",
+        "project": "ethereum/go-ethereum",
+        "prompt_tokens": 6480,
+        "completion_tokens": 77,
+        "eligible": true
+      },
+      {
+        "id": "cb801a8f397f1d2c13714ce53bcc9461e4366347901b30a3ef77fdc44904b2a0",
+        "project": "koalaman/shellcheck",
+        "prompt_tokens": 7076,
+        "completion_tokens": 54,
+        "eligible": true
+      },
+      {
+        "id": "d2d954048d97c9b01ae5fbc94f6c1042944decf42e8f97f2312426874608d98d",
+        "project": "ReactiveX/RxJava",
+        "prompt_tokens": 4355,
+        "completion_tokens": 126,
+        "eligible": true
+      },
+      {
+        "id": "d368839cb5056a953d87dadbe8cb85da09f731e41ce20d3a9381e37a4951fefb",
+        "project": "pester/Pester",
+        "prompt_tokens": 9622,
+        "completion_tokens": 360,
+        "eligible": false
+      },
+      {
+        "id": "d4213cec933218b2d3c5f8255ae48f05b7d37b557ba87540a5bb538b75c03668",
+        "project": "purescript/purescript",
+        "prompt_tokens": 2168,
+        "completion_tokens": 43,
+        "eligible": true
+      },
+      {
+        "id": "d4512e3285990601ec65d6e18d0a160e6180fad8e4c21b64bbd691f8280419d9",
+        "project": "soulmachine/leetcode",
+        "prompt_tokens": 7914,
+        "completion_tokens": 53,
+        "eligible": false
+      },
+      {
+        "id": "d871100b96742be2a694404d2f8c257331b69aed92bab8c10cbe5f9c4f1f7e8c",
+        "project": "dkhamsing/open-source-ios-apps",
+        "prompt_tokens": 7768,
+        "completion_tokens": 80,
+        "eligible": false
+      },
+      {
+        "id": "d92692c327eed0dbca9a08477e785ed47c3556e8f03d7104df4b2a23e01b0a55",
+        "project": "rails/rails",
+        "prompt_tokens": 3306,
+        "completion_tokens": 94,
+        "eligible": true
+      },
+      {
+        "id": "da4fca2a6e4b7a3c7cd3380822eab7548b6ac61d9402039cc2f3171f60fc7d4b",
+        "project": "powershell/PowerShell",
+        "prompt_tokens": 4695,
+        "completion_tokens": 159,
+        "eligible": true
+      },
+      {
+        "id": "db022286e31a5cf5688bf7197b4a89bc38d614abc9539e02c4cd428e9e466d2a",
+        "project": "Atom/atom",
+        "prompt_tokens": 7023,
+        "completion_tokens": 45,
+        "eligible": true
+      },
+      {
+        "id": "db6f31823baa60d47faf10db23d5fab48ae9b9562e82b22cb01e3b3f4844a44b",
+        "project": "jgthms/bulma",
+        "prompt_tokens": 8046,
+        "completion_tokens": 88,
+        "eligible": false
+      },
+      {
+        "id": "ddbee23d338ca1a0b91b50170d4efdc4cbf2153a0b546364ab8e76cd794f813b",
+        "project": "purcell/emacs.d",
+        "prompt_tokens": 8341,
+        "completion_tokens": 64,
+        "eligible": false
+      },
+      {
+        "id": "dde9a9c316f305e5dbcb9ce6ceeecf5d697ff49a45112fc834a46d187c49c413",
+        "project": "cplusplus/draft",
+        "prompt_tokens": 8459,
+        "completion_tokens": 89,
+        "eligible": false
+      },
+      {
+        "id": "def785a459d637d71b3e8bf62d227551582618c77b47b5c708d776df7395524c",
+        "project": "rstudio/shiny",
+        "prompt_tokens": 5734,
+        "completion_tokens": 294,
+        "eligible": true
+      },
+      {
+        "id": "e2952947408c31c642929babb7f60ff5e85e840811515eecc6d91d8548b2ef4a",
+        "project": "square/retrofit",
+        "prompt_tokens": 5066,
+        "completion_tokens": 1482,
+        "eligible": false
+      },
+      {
+        "id": "e36440d1cf1bfd614f547763c0d869ee0036d01f50668f597f22299be89819a9",
+        "project": "powershell/PowerShell",
+        "prompt_tokens": 5634,
+        "completion_tokens": 159,
+        "eligible": true
+      },
+      {
+        "id": "e3b08e4d79bdaedeb89bedb04ac69fb567603e554165b7b5cbf908041633db83",
+        "project": "ethereum/go-ethereum",
+        "prompt_tokens": 9161,
+        "completion_tokens": 77,
+        "eligible": false
+      },
+      {
+        "id": "e4f482919c4d2c55add49d07dc391c9e92f423cf4eb88af9774ed80921e00b7b",
+        "project": "major/MySQLTuner-perl",
+        "prompt_tokens": 7070,
+        "completion_tokens": 36,
+        "eligible": true
+      },
+      {
+        "id": "ea33aa9211892e631cf12189b60a5a2da1ee5cbaadaf081cc2b570fe7c858f5a",
+        "project": "koalaman/shellcheck",
+        "prompt_tokens": 7652,
+        "completion_tokens": 45,
+        "eligible": true
+      },
+      {
+        "id": "ec080fc0d6095279da3ab177457ebecd6fdbc9cc1f9ee6568c294b82ba24324c",
+        "project": "purcell/emacs.d",
+        "prompt_tokens": 4984,
+        "completion_tokens": 2491,
+        "eligible": false
+      },
+      {
+        "id": "f192be48a23b6c8b17f7be92b3b6dd3a6850295cc1c30ba16c2fe7ec517f782a",
+        "project": "vinta/awesome-python",
+        "prompt_tokens": 6384,
+        "completion_tokens": 1639,
+        "eligible": false
+      },
+      {
+        "id": "f32873c46385775a0bc6c494a6b075fb6c606d4e152bd5a317acd0512821886f",
+        "project": "cplusplus/draft",
+        "prompt_tokens": 8508,
+        "completion_tokens": 55,
+        "eligible": false
+      },
+      {
+        "id": "f7bf4c62ab273e4fd6797c330cde5bf0e4eb53f0e561bd975c1731e6d8c7a186",
+        "project": "purcell/emacs.d",
+        "prompt_tokens": 4997,
+        "completion_tokens": 2491,
+        "eligible": false
+      },
+      {
+        "id": "fbff859d41714fb8aecaac6ef12b41a31724302cad5e8d41317407624ad58506",
+        "project": "soulmachine/leetcode",
+        "prompt_tokens": 8008,
+        "completion_tokens": 53,
+        "eligible": false
+      },
+      {
+        "id": "fc2e792b8fc5c15e85271da02ce14a52cf767c93c90aa7a4a3afadf9e45f223b",
+        "project": "composer/composer",
+        "prompt_tokens": 6784,
+        "completion_tokens": 53,
+        "eligible": true
+      },
+      {
+        "id": "fc78e83cbfe76331ed845337baa6790abf9ebae0fda519912c2edbe17dba2ef2",
+        "project": "junegunn/vim-plug",
+        "prompt_tokens": 5509,
+        "completion_tokens": 35,
+        "eligible": true
+      },
+      {
+        "id": "fd1ea71e971e9aea9e35cd114b4e09ab4f33f6acf7f5cb5d36823616754f31eb",
+        "project": "twitter/AnomalyDetection",
+        "prompt_tokens": 5286,
+        "completion_tokens": 186,
+        "eligible": true
+      },
+      {
+        "id": "fe70d4cd14ca153a259e90f56cd0c1b2f120687000a34e8deed7b20ba10d95a2",
+        "project": "neovim/neovim",
+        "prompt_tokens": 6240,
+        "completion_tokens": 3897,
+        "eligible": false
+      },
+      {
+        "id": "feec396d880623792dc9806324ad885e9bfce0e3e2223d22c6f8ae4b864343a5",
+        "project": "processone/ejabberd",
+        "prompt_tokens": 4409,
+        "completion_tokens": 149,
+        "eligible": true
+      }
+    ]
+  },
+  "val": {
+    "total": 20,
+    "eligible": 18,
+    "completion_over_512": 0,
+    "rows": [
+      {
+        "id": "02904c48d989f99676af466634da2538cfcf45777c818f1e6aead4479d112cdc",
+        "project": "redox-os/redox",
+        "prompt_tokens": 7012,
+        "completion_tokens": 101,
+        "eligible": true
+      },
+      {
+        "id": "0550086fcbfdb54528c26f87aaa6ff80e08dc044fe534f5ca29e451bf2b35eee",
+        "project": "redox-os/redox",
+        "prompt_tokens": 6744,
+        "completion_tokens": 102,
+        "eligible": true
+      },
+      {
+        "id": "1b7775d56c7298b60844810577c25844addaa186f929900d380822778723381a",
+        "project": "sjdy521/Mojo-Webqq",
+        "prompt_tokens": 5639,
+        "completion_tokens": 60,
+        "eligible": true
+      },
+      {
+        "id": "31af08e4815cf0f604cf92ec08d85876723b878651635c9e7848c4a3802d419a",
+        "project": "sjdy521/Mojo-Webqq",
+        "prompt_tokens": 5607,
+        "completion_tokens": 61,
+        "eligible": true
+      },
+      {
+        "id": "31dbc13a3f533cd7d4aca3acbc461b4d3b7b0293542a612a6f52d90eaa51ba1d",
+        "project": "FreeCodeCamp/freecodecamp",
+        "prompt_tokens": 6516,
+        "completion_tokens": 197,
+        "eligible": true
+      },
+      {
+        "id": "376bf99c6fe6f1c83f1d15e3d4e8f44812a93a300993349e4041884925435443",
+        "project": "FreeCodeCamp/freecodecamp",
+        "prompt_tokens": 6367,
+        "completion_tokens": 66,
+        "eligible": true
+      },
+      {
+        "id": "430dcfb14f35ab9b6c7e9fcf8a025c301c08dfc89c8883cbd5db2a6c6057b266",
+        "project": "SwiftyJSON/SwiftyJSON",
+        "prompt_tokens": 8417,
+        "completion_tokens": 53,
+        "eligible": false
+      },
+      {
+        "id": "484e7e854645dca54a6526b296f1431899e7375abd546159e26e36c50c156cdc",
+        "project": "sjdy521/Mojo-Webqq",
+        "prompt_tokens": 5690,
+        "completion_tokens": 61,
+        "eligible": true
+      },
+      {
+        "id": "4f7a58a35ad4ca6d3d0e2aa004a661a283cf237a7707b55439ca46151e076f97",
+        "project": "redox-os/redox",
+        "prompt_tokens": 8736,
+        "completion_tokens": 60,
+        "eligible": false
+      },
+      {
+        "id": "58bd0f93aa92bdd2b72d6640c7d3f27971181d863d5ce2e46f322187c9cbadfb",
+        "project": "sjdy521/Mojo-Webqq",
+        "prompt_tokens": 5658,
+        "completion_tokens": 60,
+        "eligible": true
+      },
+      {
+        "id": "641ca1cddd2c1d5ce9bdd8f339026f3ae16ba759414f3102cee6126009d70345",
+        "project": "redox-os/redox",
+        "prompt_tokens": 6808,
+        "completion_tokens": 102,
+        "eligible": true
+      },
+      {
+        "id": "6e5142177ae9265fb5c2cda7eb57dcd4c2d9fafab0265c1ef404e6077215686a",
+        "project": "vim/vim",
+        "prompt_tokens": 6718,
+        "completion_tokens": 161,
+        "eligible": true
+      },
+      {
+        "id": "8bd192d2ce93d50cbac9d41e7359c408a7a635e6674a8b131168c1a3e8504a32",
+        "project": "sjdy521/Mojo-Webqq",
+        "prompt_tokens": 5644,
+        "completion_tokens": 61,
+        "eligible": true
+      },
+      {
+        "id": "9011a12b5de67f891041d3aab69a090c4be6b7bb1bb4008d3b094fe9c2d6e188",
+        "project": "sjdy521/Mojo-Webqq",
+        "prompt_tokens": 5640,
+        "completion_tokens": 61,
+        "eligible": true
+      },
+      {
+        "id": "984c033efe69bdf2753f7108ee7e2f7ccd97e1cc9f08c5696b667f97366eb497",
+        "project": "vim/vim",
+        "prompt_tokens": 6256,
+        "completion_tokens": 349,
+        "eligible": true
+      },
+      {
+        "id": "9ca5adeea329aa3cb44c73c50a1ce5194a336e21049a617971605f71f9f6890a",
+        "project": "vim/vim",
+        "prompt_tokens": 6612,
+        "completion_tokens": 161,
+        "eligible": true
+      },
+      {
+        "id": "c9cba39a03db9f2dccb0c67ec17c7a1d3fb6181a15be5014ce4e19888d56596c",
+        "project": "php/php-src",
+        "prompt_tokens": 4724,
+        "completion_tokens": 507,
+        "eligible": true
+      },
+      {
+        "id": "d0f3bedda78a063d6f64af1bc7003fec689705894b00cec95d9e7b3d6c0540b8",
+        "project": "php/php-src",
+        "prompt_tokens": 4940,
+        "completion_tokens": 79,
+        "eligible": true
+      },
+      {
+        "id": "d4ab62a808d3e6ae23c1a27f7a93688f22efb20330185645e31714bead05bf58",
+        "project": "php/php-src",
+        "prompt_tokens": 5263,
+        "completion_tokens": 79,
+        "eligible": true
+      },
+      {
+        "id": "f8798ac6e9aaab5cda36f490033b3cd07b2d68d135e2a99a57a3216f6861ab19",
+        "project": "sjdy521/Mojo-Webqq",
+        "prompt_tokens": 5670,
+        "completion_tokens": 60,
+        "eligible": true
+      }
+    ]
+  }
+}

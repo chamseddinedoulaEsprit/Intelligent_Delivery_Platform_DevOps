@@ -1,0 +1,12 @@
+{
+  "discovered": 60,
+  "seconds": 13.998,
+  "skipped": 1,
+  "passed": 59,
+  "failed": 0,
+  "applied_to_application": false,
+  "application_sources_unchanged": true,
+  "application_workflow_migrations": [
+    "0001_initial"
+  ]
+}

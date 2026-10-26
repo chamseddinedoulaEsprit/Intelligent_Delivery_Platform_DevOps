@@ -1,0 +1,380 @@
+{
+  "schema": "localization-ranking-run-inputs-v1",
+  "model_input_sha256": "7e2491fc712e523f724a4cd62b5fd4bd692004de9ca5d2b1c14b133907f1c350",
+  "source_input_sha256": "690be1f903024325e2376632bc0e6f80d244e896f8b22ac3d64ecb755febad3f",
+  "rows": 18,
+  "seed": 20261010,
+  "candidate_order": "seeded shuffle after removing rank, heuristic, retrieval_rank, and source hashes",
+  "code_evidence_order": "seeded shuffle after local reproduction traces, with uniform buggy-source evidence source label",
+  "candidate_fields_exposed": [
+    "file",
+    "method",
+    "line",
+    "evidence_id",
+    "code_excerpt"
+  ],
+  "path_name_and_excerpt_lengths_remain_task_content": true,
+  "explicit_oracle_fields_found": false,
+  "reference_files_opened": false,
+  "candidate_count_distribution": {
+    "3": 7,
+    "4": 4,
+    "5": 4,
+    "6": 2,
+    "7": 1
+  },
+  "structural_target_association": "not auditable before sealed references are opened after generation freeze",
+  "audit": [
+    {
+      "incident_id": "Compress-1",
+      "candidate_count": 6,
+      "candidate_file_order_before": [
+        "src/main/java/org/apache/commons/compress/archivers/cpio/CpioArchiveInputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveInputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveOutputStream.java",
+        "src/main/java/org/apache/commons/compress/utils/IOUtils.java",
+        "src/main/java/org/apache/commons/compress/archivers/cpio/CpioArchiveOutputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveStreamFactory.java"
+      ],
+      "candidate_file_order_after": [
+        "src/main/java/org/apache/commons/compress/utils/IOUtils.java",
+        "src/main/java/org/apache/commons/compress/archivers/cpio/CpioArchiveOutputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveStreamFactory.java",
+        "src/main/java/org/apache/commons/compress/archivers/cpio/CpioArchiveInputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveInputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveOutputStream.java"
+      ],
+      "candidate_order_changed": true,
+      "candidate_order_seed": 20261010,
+      "evidence_code_order_seed": 20261010
+    },
+    {
+      "incident_id": "Compress-2",
+      "candidate_count": 6,
+      "candidate_file_order_before": [
+        "src/main/java/org/apache/commons/compress/utils/IOUtils.java",
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveOutputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/ar/ArArchiveEntry.java",
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveInputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveStreamFactory.java",
+        "src/main/java/org/apache/commons/compress/changes/ChangeSet.java"
+      ],
+      "candidate_file_order_after": [
+        "src/main/java/org/apache/commons/compress/utils/IOUtils.java",
+        "src/main/java/org/apache/commons/compress/archivers/ar/ArArchiveEntry.java",
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveInputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveStreamFactory.java",
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveOutputStream.java",
+        "src/main/java/org/apache/commons/compress/changes/ChangeSet.java"
+      ],
+      "candidate_order_changed": true,
+      "candidate_order_seed": 20261010,
+      "evidence_code_order_seed": 20261010
+    },
+    {
+      "incident_id": "Compress-3",
+      "candidate_count": 3,
+      "candidate_file_order_before": [
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveOutputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/tar/TarArchiveOutputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/cpio/CpioArchiveOutputStream.java"
+      ],
+      "candidate_file_order_after": [
+        "src/main/java/org/apache/commons/compress/archivers/tar/TarArchiveOutputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveOutputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/cpio/CpioArchiveOutputStream.java"
+      ],
+      "candidate_order_changed": true,
+      "candidate_order_seed": 20261010,
+      "evidence_code_order_seed": 20261010
+    },
+    {
+      "incident_id": "Compress-4",
+      "candidate_count": 4,
+      "candidate_file_order_before": [
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipFile.java",
+        "src/main/java/org/apache/commons/compress/archivers/jar/JarArchiveOutputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveOutputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveInputStream.java"
+      ],
+      "candidate_file_order_after": [
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveInputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipFile.java",
+        "src/main/java/org/apache/commons/compress/archivers/jar/JarArchiveOutputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveOutputStream.java"
+      ],
+      "candidate_order_changed": true,
+      "candidate_order_seed": 20261010,
+      "evidence_code_order_seed": 20261010
+    },
+    {
+      "incident_id": "Compress-5",
+      "candidate_count": 4,
+      "candidate_file_order_before": [
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveInputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveEntry.java",
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveStreamFactory.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipFile.java"
+      ],
+      "candidate_file_order_after": [
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipFile.java",
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveStreamFactory.java",
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveEntry.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveInputStream.java"
+      ],
+      "candidate_order_changed": true,
+      "candidate_order_seed": 20261010,
+      "evidence_code_order_seed": 20261010
+    },
+    {
+      "incident_id": "Compress-6",
+      "candidate_count": 3,
+      "candidate_file_order_before": [
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveEntry.java",
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveStreamFactory.java",
+        "src/main/java/org/apache/commons/compress/archivers/jar/JarArchiveEntry.java"
+      ],
+      "candidate_file_order_after": [
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveEntry.java",
+        "src/main/java/org/apache/commons/compress/archivers/jar/JarArchiveEntry.java",
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveStreamFactory.java"
+      ],
+      "candidate_order_changed": true,
+      "candidate_order_seed": 20261010,
+      "evidence_code_order_seed": 20261010
+    },
+    {
+      "incident_id": "Compress-7",
+      "candidate_count": 3,
+      "candidate_file_order_before": [
+        "src/main/java/org/apache/commons/compress/archivers/tar/TarUtils.java",
+        "src/main/java/org/apache/commons/compress/archivers/tar/TarArchiveEntry.java",
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveStreamFactory.java"
+      ],
+      "candidate_file_order_after": [
+        "src/main/java/org/apache/commons/compress/archivers/tar/TarArchiveEntry.java",
+        "src/main/java/org/apache/commons/compress/archivers/tar/TarUtils.java",
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveStreamFactory.java"
+      ],
+      "candidate_order_changed": true,
+      "candidate_order_seed": 20261010,
+      "evidence_code_order_seed": 20261010
+    },
+    {
+      "incident_id": "Compress-8",
+      "candidate_count": 3,
+      "candidate_file_order_before": [
+        "src/main/java/org/apache/commons/compress/archivers/tar/TarUtils.java",
+        "src/main/java/org/apache/commons/compress/archivers/tar/TarArchiveEntry.java",
+        "src/main/java/org/apache/commons/compress/archivers/cpio/CpioArchiveEntry.java"
+      ],
+      "candidate_file_order_after": [
+        "src/main/java/org/apache/commons/compress/archivers/tar/TarArchiveEntry.java",
+        "src/main/java/org/apache/commons/compress/archivers/cpio/CpioArchiveEntry.java",
+        "src/main/java/org/apache/commons/compress/archivers/tar/TarUtils.java"
+      ],
+      "candidate_order_changed": true,
+      "candidate_order_seed": 20261010,
+      "evidence_code_order_seed": 20261010
+    },
+    {
+      "incident_id": "Jsoup-1",
+      "candidate_count": 4,
+      "candidate_file_order_before": [
+        "src/main/java/org/jsoup/nodes/Document.java",
+        "src/main/java/org/jsoup/Jsoup.java",
+        "src/main/java/org/jsoup/safety/Cleaner.java",
+        "src/main/java/org/jsoup/parser/Parser.java"
+      ],
+      "candidate_file_order_after": [
+        "src/main/java/org/jsoup/nodes/Document.java",
+        "src/main/java/org/jsoup/Jsoup.java",
+        "src/main/java/org/jsoup/parser/Parser.java",
+        "src/main/java/org/jsoup/safety/Cleaner.java"
+      ],
+      "candidate_order_changed": true,
+      "candidate_order_seed": 20261010,
+      "evidence_code_order_seed": 20261010
+    },
+    {
+      "incident_id": "Jsoup-2",
+      "candidate_count": 3,
+      "candidate_file_order_before": [
+        "src/main/java/org/jsoup/Jsoup.java",
+        "src/main/java/org/jsoup/parser/Parser.java",
+        "src/main/java/org/jsoup/parser/Tag.java"
+      ],
+      "candidate_file_order_after": [
+        "src/main/java/org/jsoup/parser/Tag.java",
+        "src/main/java/org/jsoup/Jsoup.java",
+        "src/main/java/org/jsoup/parser/Parser.java"
+      ],
+      "candidate_order_changed": true,
+      "candidate_order_seed": 20261010,
+      "evidence_code_order_seed": 20261010
+    },
+    {
+      "incident_id": "Jsoup-3",
+      "candidate_count": 5,
+      "candidate_file_order_before": [
+        "src/main/java/org/jsoup/nodes/Document.java",
+        "src/main/java/org/jsoup/nodes/Element.java",
+        "src/main/java/org/jsoup/Jsoup.java",
+        "src/main/java/org/jsoup/parser/Parser.java",
+        "src/main/java/org/jsoup/select/Selector.java"
+      ],
+      "candidate_file_order_after": [
+        "src/main/java/org/jsoup/nodes/Document.java",
+        "src/main/java/org/jsoup/nodes/Element.java",
+        "src/main/java/org/jsoup/Jsoup.java",
+        "src/main/java/org/jsoup/select/Selector.java",
+        "src/main/java/org/jsoup/parser/Parser.java"
+      ],
+      "candidate_order_changed": true,
+      "candidate_order_seed": 20261010,
+      "evidence_code_order_seed": 20261010
+    },
+    {
+      "incident_id": "Jsoup-4",
+      "candidate_count": 3,
+      "candidate_file_order_before": [
+        "src/main/java/org/jsoup/parser/TokenQueue.java",
+        "src/main/java/org/jsoup/nodes/Attribute.java",
+        "src/main/java/org/jsoup/nodes/Entities.java"
+      ],
+      "candidate_file_order_after": [
+        "src/main/java/org/jsoup/nodes/Entities.java",
+        "src/main/java/org/jsoup/parser/TokenQueue.java",
+        "src/main/java/org/jsoup/nodes/Attribute.java"
+      ],
+      "candidate_order_changed": true,
+      "candidate_order_seed": 20261010,
+      "evidence_code_order_seed": 20261010
+    },
+    {
+      "incident_id": "Jsoup-5",
+      "candidate_count": 5,
+      "candidate_file_order_before": [
+        "src/main/java/org/jsoup/parser/TokenQueue.java",
+        "src/main/java/org/jsoup/parser/Parser.java",
+        "src/main/java/org/jsoup/Jsoup.java",
+        "src/main/java/org/jsoup/select/Selector.java",
+        "src/main/java/org/jsoup/nodes/Node.java"
+      ],
+      "candidate_file_order_after": [
+        "src/main/java/org/jsoup/parser/Parser.java",
+        "src/main/java/org/jsoup/parser/TokenQueue.java",
+        "src/main/java/org/jsoup/nodes/Node.java",
+        "src/main/java/org/jsoup/Jsoup.java",
+        "src/main/java/org/jsoup/select/Selector.java"
+      ],
+      "candidate_order_changed": true,
+      "candidate_order_seed": 20261010,
+      "evidence_code_order_seed": 20261010
+    },
+    {
+      "incident_id": "Jsoup-6",
+      "candidate_count": 7,
+      "candidate_file_order_before": [
+        "src/main/java/org/jsoup/nodes/Entities.java",
+        "src/main/java/org/jsoup/nodes/TextNode.java",
+        "src/main/java/org/jsoup/parser/Parser.java",
+        "src/main/java/org/jsoup/Jsoup.java",
+        "src/main/java/org/jsoup/helper/DataUtil.java",
+        "src/main/java/org/jsoup/nodes/Element.java",
+        "src/main/java/org/jsoup/helper/HttpConnection.java"
+      ],
+      "candidate_file_order_after": [
+        "src/main/java/org/jsoup/helper/DataUtil.java",
+        "src/main/java/org/jsoup/Jsoup.java",
+        "src/main/java/org/jsoup/nodes/Element.java",
+        "src/main/java/org/jsoup/helper/HttpConnection.java",
+        "src/main/java/org/jsoup/nodes/Entities.java",
+        "src/main/java/org/jsoup/nodes/TextNode.java",
+        "src/main/java/org/jsoup/parser/Parser.java"
+      ],
+      "candidate_order_changed": true,
+      "candidate_order_seed": 20261010,
+      "evidence_code_order_seed": 20261010
+    },
+    {
+      "incident_id": "Jsoup-7",
+      "candidate_count": 3,
+      "candidate_file_order_before": [
+        "src/main/java/org/jsoup/Jsoup.java",
+        "src/main/java/org/jsoup/parser/Tag.java",
+        "src/main/java/org/jsoup/parser/Parser.java"
+      ],
+      "candidate_file_order_after": [
+        "src/main/java/org/jsoup/parser/Tag.java",
+        "src/main/java/org/jsoup/Jsoup.java",
+        "src/main/java/org/jsoup/parser/Parser.java"
+      ],
+      "candidate_order_changed": true,
+      "candidate_order_seed": 20261010,
+      "evidence_code_order_seed": 20261010
+    },
+    {
+      "incident_id": "Jsoup-8",
+      "candidate_count": 5,
+      "candidate_file_order_before": [
+        "src/main/java/org/jsoup/nodes/Node.java",
+        "src/main/java/org/jsoup/nodes/Element.java",
+        "src/main/java/org/jsoup/Jsoup.java",
+        "src/main/java/org/jsoup/nodes/TextNode.java",
+        "src/main/java/org/jsoup/nodes/Document.java"
+      ],
+      "candidate_file_order_after": [
+        "src/main/java/org/jsoup/nodes/Document.java",
+        "src/main/java/org/jsoup/nodes/TextNode.java",
+        "src/main/java/org/jsoup/Jsoup.java",
+        "src/main/java/org/jsoup/nodes/Node.java",
+        "src/main/java/org/jsoup/nodes/Element.java"
+      ],
+      "candidate_order_changed": true,
+      "candidate_order_seed": 20261010,
+      "evidence_code_order_seed": 20261010
+    },
+    {
+      "incident_id": "Time-3",
+      "candidate_count": 5,
+      "candidate_file_order_before": [
+        "src/main/java/org/joda/time/MutableDateTime.java",
+        "src/main/java/org/joda/time/DateTimeZone.java",
+        "src/main/java/org/joda/time/DurationFieldType.java",
+        "src/main/java/org/joda/time/base/AbstractInterval.java",
+        "src/main/java/org/joda/time/ReadableInterval.java"
+      ],
+      "candidate_file_order_after": [
+        "src/main/java/org/joda/time/base/AbstractInterval.java",
+        "src/main/java/org/joda/time/MutableDateTime.java",
+        "src/main/java/org/joda/time/DurationFieldType.java",
+        "src/main/java/org/joda/time/ReadableInterval.java",
+        "src/main/java/org/joda/time/DateTimeZone.java"
+      ],
+      "candidate_order_changed": true,
+      "candidate_order_seed": 20261010,
+      "evidence_code_order_seed": 20261010
+    },
+    {
+      "incident_id": "Time-4",
+      "candidate_count": 4,
+      "candidate_file_order_before": [
+        "src/main/java/org/joda/time/DateTimeFieldType.java",
+        "src/main/java/org/joda/time/Partial.java",
+        "src/main/java/org/joda/time/format/ISODateTimeFormat.java",
+        "src/main/java/org/joda/time/DurationFieldType.java"
+      ],
+      "candidate_file_order_after": [
+        "src/main/java/org/joda/time/Partial.java",
+        "src/main/java/org/joda/time/DateTimeFieldType.java",
+        "src/main/java/org/joda/time/format/ISODateTimeFormat.java",
+        "src/main/java/org/joda/time/DurationFieldType.java"
+      ],
+      "candidate_order_changed": true,
+      "candidate_order_seed": 20261010,
+      "evidence_code_order_seed": 20261010
+    }
+  ],
+  "status": "one_shot_model_inputs_frozen"
+}

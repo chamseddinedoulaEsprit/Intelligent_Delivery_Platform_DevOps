@@ -1,0 +1,20 @@
+{
+  "rows": {
+    "train": 18,
+    "validation": 13,
+    "test": 2
+  },
+  "profile_id": "3.05",
+  "supervision": "public_source_tool_interpretation",
+  "expert_validated": false,
+  "synthetic_observations": true,
+  "license_scope": "Published upstream license retained; API metadata restricted to public runs.",
+  "protocol_sha256": "44e57f85e4287cfd1eceea591c78447de5fc11814004b95c43eeb8cc2c98d686",
+  "limitations": [
+    "Authored Checkov fixtures are not real incidents.",
+    "One repository per CI partition; narrow domain.",
+    "IaC split by fixture family, not independent repositories.",
+    "Possible pretraining contamination.",
+    "No historical ingestion timestamps; no causal or production-performance claim."
+  ]
+}

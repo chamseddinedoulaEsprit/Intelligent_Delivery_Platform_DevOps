@@ -1,0 +1,56 @@
+{
+  "repository": "logpai/loghub",
+  "revision": "dd61d0952749ee7963bde24220d1be5ede023033",
+  "files": [
+    {
+      "path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/logpai/loghub/dd61d0952749ee7963bde24220d1be5ede023033/LICENSE",
+      "sha256": "9ffa6ae259833cdc6e7ed8a0219fec72ef6455fb457b3c44096cb1ac1f0696d4",
+      "bytes": 553
+    },
+    {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/logpai/loghub/dd61d0952749ee7963bde24220d1be5ede023033/README.md",
+      "sha256": "b9819b1e12d959a0c046a9a4213b4e4d7bd0647fe474dba0137af5770bc004fd",
+      "bytes": 6954
+    },
+    {
+      "path": "BGL/BGL_2k.log",
+      "url": "https://raw.githubusercontent.com/logpai/loghub/dd61d0952749ee7963bde24220d1be5ede023033/BGL/BGL_2k.log",
+      "sha256": "2a819ea540909db682005c9cf948387a40729b5c2e9f19d430e29ce704825496",
+      "bytes": 317150
+    },
+    {
+      "path": "BGL/BGL_2k.log_structured.csv",
+      "url": "https://raw.githubusercontent.com/logpai/loghub/dd61d0952749ee7963bde24220d1be5ede023033/BGL/BGL_2k.log_structured.csv",
+      "sha256": "3fe74103c0b02a28514534e2a47257a3f770135ca61afd425bbd3b9d6a31fe26",
+      "bytes": 425129
+    },
+    {
+      "path": "BGL/README.md",
+      "url": "https://raw.githubusercontent.com/logpai/loghub/dd61d0952749ee7963bde24220d1be5ede023033/BGL/README.md",
+      "sha256": "4ec19cee4f8b4086ab511cae2fe901a9e298475f4d678f8c9e84e484691031ef",
+      "bytes": 1340
+    },
+    {
+      "path": "HDFS/HDFS_2k.log",
+      "url": "https://raw.githubusercontent.com/logpai/loghub/dd61d0952749ee7963bde24220d1be5ede023033/HDFS/HDFS_2k.log",
+      "sha256": "7c967000980c086ed55fa6544ba4f05fe66d44622795e890c68caf8bbb635035",
+      "bytes": 287848
+    },
+    {
+      "path": "HDFS/HDFS_2k.log_structured.csv",
+      "url": "https://raw.githubusercontent.com/logpai/loghub/dd61d0952749ee7963bde24220d1be5ede023033/HDFS/HDFS_2k.log_structured.csv",
+      "sha256": "729df59774e3dde934044028546d2a55d5e3d4370b9d12fcebbe4c087b2bf7b4",
+      "bytes": 414635
+    },
+    {
+      "path": "HDFS/README.md",
+      "url": "https://raw.githubusercontent.com/logpai/loghub/dd61d0952749ee7963bde24220d1be5ede023033/HDFS/README.md",
+      "sha256": "764b9d9d4ffc02c939afa01c3048e9fcaba1300f0ffed7de7f0412415c4da71c",
+      "bytes": 4515
+    }
+  ],
+  "training_approved": false,
+  "license_scope": "Repository notice does not automatically cover all upstream artifacts"
+}

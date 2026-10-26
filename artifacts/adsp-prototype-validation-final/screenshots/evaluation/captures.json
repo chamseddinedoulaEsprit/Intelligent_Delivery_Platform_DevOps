@@ -1,0 +1,149 @@
+[
+  {
+    "name": "00-agent-dashboard",
+    "path": "/validation/",
+    "file": "screenshots/evaluation/00-agent-dashboard.png",
+    "height": 2823,
+    "source": "real headless browser rendering of running Django localhost:8010"
+  },
+  {
+    "name": "01-models",
+    "path": "/validation/models/",
+    "file": "screenshots/evaluation/01-models.png",
+    "height": 1619,
+    "source": "real headless browser rendering of running Django localhost:8010"
+  },
+  {
+    "name": "02-memory",
+    "path": "/validation/memory/",
+    "file": "screenshots/evaluation/02-memory.png",
+    "height": 3046,
+    "source": "real headless browser rendering of running Django localhost:8010"
+  },
+  {
+    "name": "03-architecture",
+    "path": "/validation/architecture/",
+    "file": "screenshots/evaluation/03-architecture.png",
+    "height": 1100,
+    "source": "real headless browser rendering of running Django localhost:8010"
+  },
+  {
+    "name": "10-real-httpx-pipeline",
+    "path": "/workspace/pipelines/37d8091e-dd87-4ab8-a2d8-86cf9196c6f1/",
+    "file": "screenshots/evaluation/10-real-httpx-pipeline.png",
+    "height": 12000,
+    "source": "real headless browser rendering of running Django localhost:8010"
+  },
+  {
+    "name": "20-trace-1-01",
+    "path": "/validation/trace/0b0dcf57-7462-4828-b28c-f8bb791daad5/",
+    "file": "screenshots/evaluation/20-trace-1-01.png",
+    "height": 1950,
+    "source": "real headless browser rendering of running Django localhost:8010"
+  },
+  {
+    "name": "20-trace-1-02",
+    "path": "/validation/trace/4b571160-c243-4b50-b979-432f33f26c17/",
+    "file": "screenshots/evaluation/20-trace-1-02.png",
+    "height": 1950,
+    "source": "real headless browser rendering of running Django localhost:8010"
+  },
+  {
+    "name": "20-trace-1-04",
+    "path": "/validation/trace/dd2629ab-42b5-4924-a6af-a0400bd0f19a/",
+    "file": "screenshots/evaluation/20-trace-1-04.png",
+    "height": 1950,
+    "source": "real headless browser rendering of running Django localhost:8010"
+  },
+  {
+    "name": "20-trace-1-07",
+    "path": "/validation/trace/47fc954f-9edd-43d8-8a3e-67e5f4604c39/",
+    "file": "screenshots/evaluation/20-trace-1-07.png",
+    "height": 1889,
+    "source": "real headless browser rendering of running Django localhost:8010"
+  },
+  {
+    "name": "20-trace-2-01",
+    "path": "/validation/trace/546030cf-029c-4189-a981-840133795fc8/",
+    "file": "screenshots/evaluation/20-trace-2-01.png",
+    "height": 1975,
+    "source": "real headless browser rendering of running Django localhost:8010"
+  },
+  {
+    "name": "20-trace-2-02",
+    "path": "/validation/trace/dfacdb2c-c931-47d3-a860-722364cf635a/",
+    "file": "screenshots/evaluation/20-trace-2-02.png",
+    "height": 1950,
+    "source": "real headless browser rendering of running Django localhost:8010"
+  },
+  {
+    "name": "20-trace-2-03",
+    "path": "/validation/trace/9a2fe0b1-0ba7-4b90-abb9-cbaea2ae5e91/",
+    "file": "screenshots/evaluation/20-trace-2-03.png",
+    "height": 1914,
+    "source": "real headless browser rendering of running Django localhost:8010"
+  },
+  {
+    "name": "20-trace-2-08",
+    "path": "/validation/trace/0b7eab32-4f6c-4557-832a-204786b46dbb/",
+    "file": "screenshots/evaluation/20-trace-2-08.png",
+    "height": 1975,
+    "source": "real headless browser rendering of running Django localhost:8010"
+  },
+  {
+    "name": "20-trace-3-03",
+    "path": "/validation/trace/3f00a5a9-b804-42a7-98fd-1648144efcda/",
+    "file": "screenshots/evaluation/20-trace-3-03.png",
+    "height": 2025,
+    "source": "real headless browser rendering of running Django localhost:8010"
+  },
+  {
+    "name": "20-trace-3-04",
+    "path": "/validation/trace/c0f9e045-9e24-4f27-8ce0-9ebce4ded691/",
+    "file": "screenshots/evaluation/20-trace-3-04.png",
+    "height": 1975,
+    "source": "real headless browser rendering of running Django localhost:8010"
+  },
+  {
+    "name": "20-trace-3-05",
+    "path": "/validation/trace/3f2765a5-ee2a-4089-be30-3443d69e5823/",
+    "file": "screenshots/evaluation/20-trace-3-05.png",
+    "height": 1889,
+    "source": "real headless browser rendering of running Django localhost:8010"
+  },
+  {
+    "name": "20-trace-3-06",
+    "path": "/validation/trace/6fc503e2-d055-4cca-b6cd-931eeacd811e/",
+    "file": "screenshots/evaluation/20-trace-3-06.png",
+    "height": 1889,
+    "source": "real headless browser rendering of running Django localhost:8010"
+  },
+  {
+    "name": "20-trace-4-02",
+    "path": "/validation/trace/f8ea3e04-082e-4f19-a7c6-86cf0399dab2/",
+    "file": "screenshots/evaluation/20-trace-4-02.png",
+    "height": 1975,
+    "source": "real headless browser rendering of running Django localhost:8010"
+  },
+  {
+    "name": "20-trace-4-03",
+    "path": "/validation/trace/fc9817f7-17a4-4867-9b22-3b09decb6353/",
+    "file": "screenshots/evaluation/20-trace-4-03.png",
+    "height": 1889,
+    "source": "real headless browser rendering of running Django localhost:8010"
+  },
+  {
+    "name": "20-trace-4-04",
+    "path": "/validation/trace/a5854e67-0914-4514-88c4-178a3ed4874c/",
+    "file": "screenshots/evaluation/20-trace-4-04.png",
+    "height": 1889,
+    "source": "real headless browser rendering of running Django localhost:8010"
+  },
+  {
+    "name": "20-trace-4-09",
+    "path": "/validation/trace/7ac63046-77a5-424d-8357-c98304ceecf1/",
+    "file": "screenshots/evaluation/20-trace-4-09.png",
+    "height": 1914,
+    "source": "real headless browser rendering of running Django localhost:8010"
+  }
+]

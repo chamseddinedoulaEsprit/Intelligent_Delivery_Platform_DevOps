@@ -1,0 +1,24 @@
+{
+  "backup": "devops_portal\\runtime\\backups\\before-delivery-20261017T235726448719Z.sqlite3",
+  "backup_integrity": "ok",
+  "backup_sha256": "984e5ddf6f3019b808bd3ab4562d68032cd0a7a9dd9d5501fcd8e03bed4167f2",
+  "checks": [
+    {
+      "log": "migration-workflow.log",
+      "exit_code": 0
+    },
+    {
+      "log": "migration-delivery.log",
+      "exit_code": 0
+    },
+    {
+      "log": "tests-applied.log",
+      "exit_code": 0
+    },
+    {
+      "log": "drift-applied.log",
+      "exit_code": 0
+    }
+  ],
+  "activated": true
+}

@@ -1,0 +1,27 @@
+{
+  "schema": "localization-synthetic-abstention-v1",
+  "results": {
+    "base": {
+      "synthetic_cases": 24,
+      "unique_parent_incidents": 8,
+      "raw_schema_abstention_attempts": 24,
+      "correct_abstentions": 8,
+      "correct_abstention_rate": 0.3333333333333333,
+      "guard_acceptance_rate": 0.3333333333333333,
+      "rejected_by_guard": 16,
+      "limitation": "synthetic perturbations of only eight parent cases; correlated, not 24 independent observations"
+    },
+    "adapter": {
+      "synthetic_cases": 24,
+      "unique_parent_incidents": 8,
+      "raw_schema_abstention_attempts": 24,
+      "correct_abstentions": 1,
+      "correct_abstention_rate": 0.041666666666666664,
+      "guard_acceptance_rate": 0.041666666666666664,
+      "rejected_by_guard": 23,
+      "limitation": "synthetic perturbations of only eight parent cases; correlated, not 24 independent observations"
+    }
+  },
+  "synthetic_labels": true,
+  "expert_validated": false
+}

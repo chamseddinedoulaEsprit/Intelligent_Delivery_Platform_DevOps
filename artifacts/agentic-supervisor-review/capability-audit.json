@@ -1,0 +1,316 @@
+[
+  {
+    "analyzer": "1.01",
+    "role": "developer",
+    "event": "job_failed",
+    "artifacts": [
+      "JOB_LOG"
+    ],
+    "configured_engine": "TF-IDF / règles",
+    "event_candidates": 3,
+    "evidence_admissible": 3,
+    "historical_states": {
+      "READY": 2,
+      "SUCCEEDED": 1
+    },
+    "availability": "runtime_not_verified",
+    "reason_codes": [],
+    "limitation": "Suggestion de passage · F1 val 0,507 / CV 0,250."
+  },
+  {
+    "analyzer": "1.02",
+    "role": "developer",
+    "event": "commit_created",
+    "artifacts": [
+      "GIT_DIFF_STATS"
+    ],
+    "configured_engine": "Modèle classique",
+    "event_candidates": 9,
+    "evidence_admissible": 0,
+    "historical_states": {
+      "WAITING_DATA": 9
+    },
+    "availability": "runtime_not_verified",
+    "reason_codes": [
+      "LEGACY_UNDOCUMENTED",
+      "MISSING",
+      "PREDICTION_CLOSED"
+    ],
+    "limitation": "Exploratoire · AP 0,524 contre 0,730 pour l’historique."
+  },
+  {
+    "analyzer": "1.04",
+    "role": "developer",
+    "event": "tests_completed",
+    "artifacts": [
+      "TEST_EXECUTIONS"
+    ],
+    "configured_engine": "Règles de reruns",
+    "event_candidates": 8,
+    "evidence_admissible": 0,
+    "historical_states": {
+      "WAITING_DATA": 8
+    },
+    "availability": "runtime_not_verified",
+    "reason_codes": [
+      "MISSING"
+    ],
+    "limitation": "Trois reruns comparables minimum ; causes non confirmées."
+  },
+  {
+    "analyzer": "1.07",
+    "role": "developer",
+    "event": "job_failed",
+    "artifacts": [
+      "JOB_LOG",
+      "INCIDENT_HISTORY"
+    ],
+    "configured_engine": "Recherche / profil configuré",
+    "event_candidates": 3,
+    "evidence_admissible": 0,
+    "historical_states": {
+      "WAITING_DATA": 3
+    },
+    "availability": "runtime_not_verified",
+    "reason_codes": [
+      "MISSING"
+    ],
+    "limitation": "Similarité ≠ applicabilité d’une résolution."
+  },
+  {
+    "analyzer": "2.01",
+    "role": "investigation",
+    "event": "intervention_proposed",
+    "artifacts": [
+      "ACTION_PROPOSAL"
+    ],
+    "configured_engine": "Politique",
+    "event_candidates": 0,
+    "evidence_admissible": 0,
+    "historical_states": {},
+    "availability": "runtime_not_verified",
+    "reason_codes": [],
+    "limitation": "Admissibilité consultative ; aucune exécution."
+  },
+  {
+    "analyzer": "2.02",
+    "role": "investigation",
+    "event": "job_failed",
+    "artifacts": [
+      "OBSERVATIONS"
+    ],
+    "configured_engine": "Faits + explication",
+    "event_candidates": 3,
+    "evidence_admissible": 0,
+    "historical_states": {
+      "WAITING_DATA": 2,
+      "SUCCEEDED": 1
+    },
+    "availability": "runtime_not_verified",
+    "reason_codes": [
+      "LEGACY_UNDOCUMENTED"
+    ],
+    "limitation": "Hypothèses uniquement, avec preuves."
+  },
+  {
+    "analyzer": "2.03",
+    "role": "investigation",
+    "event": "job_failed",
+    "artifacts": [
+      "JOB_LOG",
+      "COMPONENT_MAP"
+    ],
+    "configured_engine": "Signatures / profil configuré",
+    "event_candidates": 3,
+    "evidence_admissible": 0,
+    "historical_states": {
+      "WAITING_DATA": 3
+    },
+    "availability": "runtime_not_verified",
+    "reason_codes": [
+      "MISSING"
+    ],
+    "limitation": "Localisation proposée, causalité non établie."
+  },
+  {
+    "analyzer": "2.08",
+    "role": "investigation",
+    "event": "intervention_proposed",
+    "artifacts": [
+      "ACTION_PROPOSAL",
+      "ACTION_POLICY"
+    ],
+    "configured_engine": "Politique / classement",
+    "event_candidates": 0,
+    "evidence_admissible": 0,
+    "historical_states": {},
+    "availability": "runtime_not_verified",
+    "reason_codes": [],
+    "limitation": "Efficacité des actions non démontrée."
+  },
+  {
+    "analyzer": "3.03",
+    "role": "security",
+    "event": "commit_created",
+    "artifacts": [
+      "DEPENDENCY_MANIFEST"
+    ],
+    "configured_engine": "OSV / règles",
+    "event_candidates": 9,
+    "evidence_admissible": 0,
+    "historical_states": {
+      "WAITING_DATA": 9
+    },
+    "availability": "runtime_not_verified",
+    "reason_codes": [
+      "MISSING"
+    ],
+    "limitation": "Scan partiel possible ; aucun résultat ≠ sécurité garantie."
+  },
+  {
+    "analyzer": "3.04",
+    "role": "security",
+    "event": "release_requested",
+    "artifacts": [
+      "EXPECTED_CONFIG",
+      "OBSERVED_CONFIG"
+    ],
+    "configured_engine": "Diff structuré",
+    "event_candidates": 8,
+    "evidence_admissible": 0,
+    "historical_states": {
+      "WAITING_DATA": 8
+    },
+    "availability": "runtime_not_verified",
+    "reason_codes": [
+      "MISSING"
+    ],
+    "limitation": "Un écart ne prouve pas une violation."
+  },
+  {
+    "analyzer": "3.05",
+    "role": "security",
+    "event": "commit_created",
+    "artifacts": [
+      "IAC_RESOURCES"
+    ],
+    "configured_engine": "Règles / profil configuré",
+    "event_candidates": 9,
+    "evidence_admissible": 0,
+    "historical_states": {
+      "WAITING_DATA": 9
+    },
+    "availability": "runtime_not_verified",
+    "reason_codes": [
+      "MISSING"
+    ],
+    "limitation": "Périmètre des types de ressources explicite."
+  },
+  {
+    "analyzer": "3.06",
+    "role": "security",
+    "event": "tests_completed",
+    "artifacts": [
+      "GIT_DIFF",
+      "COVERAGE_REPORT"
+    ],
+    "configured_engine": "Diff + couverture",
+    "event_candidates": 8,
+    "evidence_admissible": 0,
+    "historical_states": {
+      "WAITING_DATA": 8
+    },
+    "availability": "connector_unavailable",
+    "reason_codes": [
+      "CAPABILITY_UNAVAILABLE",
+      "LEGACY_UNDOCUMENTED",
+      "MISSING"
+    ],
+    "limitation": "Connecteur sécurisé de couverture vers 8005 à valider ; aucun chemin client transmis."
+  },
+  {
+    "analyzer": "4.02",
+    "role": "delivery",
+    "event": "pipeline_completed",
+    "artifacts": [
+      "PIPELINE_STATES"
+    ],
+    "configured_engine": "Graphe",
+    "event_candidates": 8,
+    "evidence_admissible": 0,
+    "historical_states": {
+      "WAITING_DATA": 8
+    },
+    "availability": "runtime_not_verified",
+    "reason_codes": [
+      "MISSING"
+    ],
+    "limitation": "Atteignabilité ≠ probabilité d’échec."
+  },
+  {
+    "analyzer": "4.03",
+    "role": "delivery",
+    "event": "pipeline_completed",
+    "artifacts": [
+      "METRIC_SERIES"
+    ],
+    "configured_engine": "Statistiques / profil configuré",
+    "event_candidates": 8,
+    "evidence_admissible": 0,
+    "historical_states": {
+      "WAITING_DATA": 5,
+      "FAILED": 1,
+      "SUCCEEDED": 1,
+      "QUEUED": 1
+    },
+    "availability": "runtime_not_verified",
+    "reason_codes": [
+      "LEGACY_UNDOCUMENTED",
+      "MISSING"
+    ],
+    "limitation": "Anomalie ≠ incident confirmé."
+  },
+  {
+    "analyzer": "4.04",
+    "role": "delivery",
+    "event": "pipeline_completed",
+    "artifacts": [
+      "PIPELINE_HISTORY"
+    ],
+    "configured_engine": "Agrégations / profil configuré",
+    "event_candidates": 8,
+    "evidence_admissible": 0,
+    "historical_states": {
+      "WAITING_DATA": 6,
+      "FAILED": 1,
+      "SUCCEEDED": 1
+    },
+    "availability": "runtime_not_verified",
+    "reason_codes": [
+      "LEGACY_UNDOCUMENTED"
+    ],
+    "limitation": "Statistiques descriptives ; annulations séparées."
+  },
+  {
+    "analyzer": "4.09",
+    "role": "delivery",
+    "event": "pipeline_completed",
+    "artifacts": [
+      "WORKFLOW_DEFINITION",
+      "JOB_TIMINGS"
+    ],
+    "configured_engine": "DAG + explication",
+    "event_candidates": 8,
+    "evidence_admissible": 5,
+    "historical_states": {
+      "READY": 4,
+      "WAITING_DATA": 3,
+      "FAILED": 1
+    },
+    "availability": "runtime_not_verified",
+    "reason_codes": [
+      "MISSING"
+    ],
+    "limitation": "Durées mesurées ; parallélisme théorique, gains hypothétiques."
+  }
+]

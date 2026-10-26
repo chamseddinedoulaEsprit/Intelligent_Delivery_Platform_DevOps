@@ -1,0 +1,20 @@
+{
+  "analyzer": "4.09",
+  "status": "needs_data",
+  "facts": {},
+  "analysis": {
+    "message": "required_data_missing",
+    "error_type": "NeedsData"
+  },
+  "validation": {
+    "source": "rules",
+    "schema_ok": false,
+    "references_ok": false,
+    "numbers_ok": false,
+    "attempts": 0,
+    "transport_attempts": 0
+  },
+  "evidence_ids": [],
+  "status_label": "prototype",
+  "authorizes_execution": false
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "path": "devops_portal/console/services.py",
+    "before_sha256": "81d07700cf28de7cee7c7dbb28304ce62e7fd582c5b70ba34549ecfb91acb07b",
+    "after_sha256": "b3b1af0e7c8719d4beaeb6e6e0578429edab099d0e29269970e9edf12d6f887e",
+    "bytes": 6233
+  },
+  {
+    "path": "devops_portal/console/tests.py",
+    "before_sha256": "41a7bf93315ef5c00d7f27903972523d3a6b219c113f87dd6498eceba1b40a0b",
+    "after_sha256": "0a2b4197cf8226a816a9711d29aae5fd923a93bf27875e80ce62496190ba6221",
+    "bytes": 7018
+  },
+  {
+    "path": "devops_portal/portal/settings.py",
+    "before_sha256": "3cde9f473c0757493c58fb187c91aecdb87832b0c82f9bd323627ba65c84a883",
+    "after_sha256": "09b5daf60a6717b10abf242d24c280dad0881d54349ecd10f8c78d6a54f13140",
+    "bytes": 3034
+  },
+  {
+    "path": "devops_portal/supervisor/advisor.py",
+    "before_sha256": "5e78bd6a8e7a2356fbb0030918a74fb3f5e56dfdd87b4f43fe74c79bbfcec05a",
+    "after_sha256": "a8480634ffd69e73a02d6bda7582600aab7f550626ab76cd3ec380f2c121020c",
+    "bytes": 8136
+  },
+  {
+    "path": "devops_portal/supervisor/model_routing.py",
+    "before_sha256": null,
+    "after_sha256": "732a838c33793b470f34a84eca6ad7a277d2fc2c95d1368186a8865713a9b688",
+    "bytes": 2275
+  },
+  {
+    "path": "devops_portal/supervisor/templates/supervisor/detail.html",
+    "before_sha256": "cc23fd5f88d895623ab7490392820caa5125a6935c14c79ae2e349fa93e145a1",
+    "after_sha256": "a52d13bab35bcbfc05628a5179c0d58729f5d031fdb1d790f0aee39a16fc129e",
+    "bytes": 4582
+  },
+  {
+    "path": "devops_portal/supervisor/test_advisor.py",
+    "before_sha256": "aa18af47c189a5aa07032abad8e1b08acd3b8974dfa9cd02f418f9cdc6508530",
+    "after_sha256": "3109e63054ad692d6310aeda664ca8b7170ae9f37c2e06039826fec030a75704",
+    "bytes": 3675
+  },
+  {
+    "path": "devops_portal/supervisor/tests.py",
+    "before_sha256": "a1a42665e77a72d98b469942c32ae990975833c35ffc70c03978e248acc6e498",
+    "after_sha256": "af8041d0166ed1852bab0c28bc8ffe72cf662f4a0f0eb350024f6ca617a6a4dc",
+    "bytes": 19277
+  }
+]

@@ -1,0 +1,36 @@
+ .gitignore                                         |   1 +
+ devops_portal/console/services.py                  |  40 ++++++---
+ devops_portal/console/tests.py                     |  19 +++-
+ devops_portal/delivery/idea_explanations.py        |  61 +++++++++++++
+ .../delivery/templates/delivery/pipeline.html      |   4 +-
+ devops_portal/delivery/views.py                    |   2 +
+ devops_portal/portal/demo_settings.py              |  18 ++++
+ devops_portal/portal/demo_urls.py                  |   3 +
+ devops_portal/portal/settings.py                   |   6 ++
+ devops_portal/prototype_lab/__init__.py            |   1 +
+ devops_portal/prototype_lab/adapters.py            |  72 +++++++++++++++
+ devops_portal/prototype_lab/catalog.py             |  51 +++++++++++
+ devops_portal/prototype_lab/fixture_worker.py      |  18 ++++
+ devops_portal/prototype_lab/llm_probe.py           |  46 ++++++++++
+ .../prototype_lab/migrations/0001_initial.py       |  67 ++++++++++++++
+ devops_portal/prototype_lab/migrations/__init__.py |   0
+ devops_portal/prototype_lab/models.py              |  32 +++++++
+ devops_portal/prototype_lab/services.py            |  50 +++++++++++
+ .../templates/prototype_lab/architecture.html      |   1 +
+ .../templates/prototype_lab/base.html              |   6 ++
+ .../templates/prototype_lab/dashboard.html         |   2 +
+ .../templates/prototype_lab/idea.html              |   9 ++
+ .../templates/prototype_lab/memory.html            |   1 +
+ .../templates/prototype_lab/models.html            |   1 +
+ .../templates/prototype_lab/real.html              |   1 +
+ .../templates/prototype_lab/trace.html             |   1 +
+ devops_portal/prototype_lab/test_settings.py       |   7 ++
+ devops_portal/prototype_lab/tests.py               | 100 +++++++++++++++++++++
+ devops_portal/prototype_lab/urls.py                |   7 ++
+ devops_portal/prototype_lab/views.py               |  96 ++++++++++++++++++++
+ devops_portal/supervisor/advisor.py                |  52 ++++++++---
+ devops_portal/supervisor/model_routing.py          |  54 +++++++++++
+ .../supervisor/templates/supervisor/detail.html    |   1 +
+ devops_portal/supervisor/test_advisor.py           |  30 ++++++-
+ devops_portal/supervisor/tests.py                  |   7 +-
+ 35 files changed, 841 insertions(+), 26 deletions(-)

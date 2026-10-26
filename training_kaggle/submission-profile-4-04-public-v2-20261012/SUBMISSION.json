@@ -1,0 +1,19 @@
+{
+  "submitted_at": "2026-10-12T19:23:09.681505+00:00",
+  "kernel_id": "chamsdl/idp-profile-4-04-qlora",
+  "command": [
+    "kaggle",
+    "kernels",
+    "push",
+    "-p",
+    "training_kaggle\\submission-profile-4-04-public-v2-20261012",
+    "--accelerator",
+    "NvidiaTeslaT4"
+  ],
+  "status": "push_failed_inspect_before_retry",
+  "training_executed": "unknown",
+  "expert_validated": false,
+  "returncode": 1,
+  "stdout": "Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.1), please consider upgrading to the latest version (2.2.2)\n400 Client Error: Bad Request for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel\n",
+  "stderr": ""
+}

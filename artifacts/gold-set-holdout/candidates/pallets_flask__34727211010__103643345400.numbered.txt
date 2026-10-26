@@ -1,0 +1,312 @@
+     1 | ﻿2026-09-13T00:08:43.4245917Z Current runner version: '2.337.0'
+     2 | 2026-09-13T00:08:43.4272001Z ##[group]Runner Image Provisioner
+     3 | 2026-09-13T00:08:43.4273588Z Hosted Compute Agent
+     4 | 2026-09-13T00:08:43.4274201Z Version: 20260828.587
+     5 | 2026-09-13T00:08:43.4274874Z Commit: abac92662cab4cc7352de4f9f9d2e2419aad9c29
+     6 | 2026-09-13T00:08:43.4275648Z Build Date: 2026-08-28T16:44:25Z
+     7 | 2026-09-13T00:08:43.4276396Z Worker ID: {cd78a656-6ad5-4ef9-9a44-0be6db8b5640}
+     8 | 2026-09-13T00:08:43.4277162Z Azure Region: westus
+     9 | 2026-09-13T00:08:43.4277727Z ##[endgroup]
+    10 | 2026-09-13T00:08:43.4279772Z ##[group]Operating System
+    11 | 2026-09-13T00:08:43.4280522Z Ubuntu
+    12 | 2026-09-13T00:08:43.4281123Z 24.04.5
+    13 | 2026-09-13T00:08:43.4281717Z LTS
+    14 | 2026-09-13T00:08:43.4282465Z ##[endgroup]
+    15 | 2026-09-13T00:08:43.4283044Z ##[group]Runner Image
+    16 | 2026-09-13T00:08:43.4283813Z Image: ubuntu-24.04
+    17 | 2026-09-13T00:08:43.4284396Z Version: 20260907.300.1
+    18 | 2026-09-13T00:08:43.4285702Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20260907.300/images/ubuntu/Ubuntu2404-Readme.md
+    19 | 2026-09-13T00:08:43.4287265Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20260907.300
+    20 | 2026-09-13T00:08:43.4288384Z ##[endgroup]
+    21 | 2026-09-13T00:08:43.4289375Z ##[group]GITHUB_TOKEN Permissions
+    22 | 2026-09-13T00:08:43.4291598Z Metadata: read
+    23 | 2026-09-13T00:08:43.4292378Z ##[endgroup]
+    24 | 2026-09-13T00:08:43.4294583Z Secret source: None
+    25 | 2026-09-13T00:08:43.4295623Z Cache mode: write
+    26 | 2026-09-13T00:08:43.4296622Z Prepare workflow directory
+    27 | 2026-09-13T00:08:43.4632107Z Prepare all required actions
+    28 | 2026-09-13T00:08:43.4705370Z Getting action download info
+    29 | 2026-09-13T00:08:43.8450811Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+    30 | 2026-09-13T00:08:43.9653960Z Download action repository 'astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9' (SHA:c771a70e6277c0a99b617c7a806ffedaca235ff9)
+    31 | 2026-09-13T00:08:44.4167987Z Download action repository 'actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97' (SHA:5fda3b95a4ea91299a34e894583c3862153e4b97)
+    32 | 2026-09-13T00:08:44.6282847Z Complete job name: Development Versions
+    33 | 2026-09-13T00:08:44.7059607Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+    34 | 2026-09-13T00:08:44.7060678Z with:
+    35 | 2026-09-13T00:08:44.7061133Z   persist-credentials: false
+    36 | 2026-09-13T00:08:44.7061660Z   repository: pallets/flask
+    37 | 2026-09-13T00:08:44.7065953Z   token: ***
+    38 | 2026-09-13T00:08:44.7066392Z   ssh-strict: true
+    39 | 2026-09-13T00:08:44.7066835Z   ssh-user: git
+    40 | 2026-09-13T00:08:44.7067255Z   clean: true
+    41 | 2026-09-13T00:08:44.7067700Z   sparse-checkout-cone-mode: true
+    42 | 2026-09-13T00:08:44.7068224Z   fetch-depth: 1
+    43 | 2026-09-13T00:08:44.7068649Z   fetch-tags: false
+    44 | 2026-09-13T00:08:44.7069103Z   show-progress: true
+    45 | 2026-09-13T00:08:44.7069539Z   lfs: false
+    46 | 2026-09-13T00:08:44.7069951Z   submodules: false
+    47 | 2026-09-13T00:08:44.7070441Z   set-safe-directory: true
+    48 | 2026-09-13T00:08:44.7070942Z   allow-unsafe-pr-checkout: false
+    49 | 2026-09-13T00:08:44.7071738Z ##[endgroup]
+    50 | 2026-09-13T00:08:44.8034353Z Syncing repository: pallets/flask
+    51 | 2026-09-13T00:08:44.8036390Z ##[group]Getting Git version info
+    52 | 2026-09-13T00:08:44.8037412Z Working directory is '/home/runner/work/flask/flask'
+    53 | 2026-09-13T00:08:44.8038642Z [command]/usr/bin/git version
+    54 | 2026-09-13T00:08:44.8106351Z git version 2.55.0
+    55 | 2026-09-13T00:08:44.8126378Z ##[endgroup]
+    56 | 2026-09-13T00:08:44.8136673Z Temporarily overriding HOME='/home/runner/work/_temp/ad492a2e-dde5-4109-addb-bf8fbff1ba8a' before making global git config changes
+    57 | 2026-09-13T00:08:44.8138209Z Adding repository directory to the temporary git global config as a safe directory
+    58 | 2026-09-13T00:08:44.8142414Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/flask/flask
+    59 | 2026-09-13T00:08:44.8186504Z Deleting the contents of '/home/runner/work/flask/flask'
+    60 | 2026-09-13T00:08:44.8190344Z ##[group]Determining repository object format
+    61 | 2026-09-13T00:08:44.8191888Z ##[endgroup]
+    62 | 2026-09-13T00:08:44.8193127Z ##[group]Initializing the repository
+    63 | 2026-09-13T00:08:44.8195894Z [command]/usr/bin/git init /home/runner/work/flask/flask
+    64 | 2026-09-13T00:08:44.8304518Z hint: Using 'master' as the name for the initial branch. This default branch name
+    65 | 2026-09-13T00:08:44.8305943Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+    66 | 2026-09-13T00:08:44.8307173Z hint: to use in all of your new repositories, which will suppress this warning,
+    67 | 2026-09-13T00:08:44.8308680Z hint: call:
+    68 | 2026-09-13T00:08:44.8309295Z hint:
+    69 | 2026-09-13T00:08:44.8310591Z hint: 	git config --global init.defaultBranch <name>
+    70 | 2026-09-13T00:08:44.8311968Z hint:
+    71 | 2026-09-13T00:08:44.8313688Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+    72 | 2026-09-13T00:08:44.8315730Z hint: 'development'. The just-created branch can be renamed via this command:
+    73 | 2026-09-13T00:08:44.8317236Z hint:
+    74 | 2026-09-13T00:08:44.8318279Z hint: 	git branch -m <name>
+    75 | 2026-09-13T00:08:44.8319475Z hint:
+    76 | 2026-09-13T00:08:44.8321068Z hint: Disable this message with "git config set advice.defaultBranchName false"
+    77 | 2026-09-13T00:08:44.8323462Z Initialized empty Git repository in /home/runner/work/flask/flask/.git/
+    78 | 2026-09-13T00:08:44.8326419Z [command]/usr/bin/git remote add origin https://github.com/pallets/flask
+    79 | 2026-09-13T00:08:44.8367076Z ##[endgroup]
+    80 | 2026-09-13T00:08:44.8368717Z ##[group]Disabling automatic garbage collection
+    81 | 2026-09-13T00:08:44.8370534Z [command]/usr/bin/git config --local gc.auto 0
+    82 | 2026-09-13T00:08:44.8399887Z ##[endgroup]
+    83 | 2026-09-13T00:08:44.8401622Z ##[group]Setting up auth
+    84 | 2026-09-13T00:08:44.8403185Z Removing SSH command configuration
+    85 | 2026-09-13T00:08:44.8406511Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+    86 | 2026-09-13T00:08:44.8437576Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+    87 | 2026-09-13T00:08:44.8761630Z Removing HTTP extra header
+    88 | 2026-09-13T00:08:44.8766786Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+    89 | 2026-09-13T00:08:44.8796631Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+    90 | 2026-09-13T00:08:44.9008955Z Removing includeIf entries pointing to credentials config files
+    91 | 2026-09-13T00:08:44.9014542Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+    92 | 2026-09-13T00:08:44.9053398Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+    93 | 2026-09-13T00:08:44.9271269Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-16b4750c-74fe-4898-80cc-43f293a96a2b.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+    94 | 2026-09-13T00:08:44.9306906Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/flask/flask/.git.path /home/runner/work/_temp/git-credentials-16b4750c-74fe-4898-80cc-43f293a96a2b.config
+    95 | 2026-09-13T00:08:44.9337817Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/flask/flask/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-16b4750c-74fe-4898-80cc-43f293a96a2b.config
+    96 | 2026-09-13T00:08:44.9370786Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-16b4750c-74fe-4898-80cc-43f293a96a2b.config
+    97 | 2026-09-13T00:08:44.9401717Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-16b4750c-74fe-4898-80cc-43f293a96a2b.config
+    98 | 2026-09-13T00:08:44.9428258Z ##[endgroup]
+    99 | 2026-09-13T00:08:44.9430082Z ##[group]Fetching the repository
+   100 | 2026-09-13T00:08:44.9436513Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +cfb71a548383ed5d6bdc8ed726f040a5fe9c7e44:refs/remotes/pull/6162/merge
+   101 | 2026-09-13T00:08:45.4865973Z From https://github.com/pallets/flask
+   102 | 2026-09-13T00:08:45.4868102Z  * [new ref]         cfb71a548383ed5d6bdc8ed726f040a5fe9c7e44 -> pull/6162/merge
+   103 | 2026-09-13T00:08:45.4873566Z ##[endgroup]
+   104 | 2026-09-13T00:08:45.4875414Z ##[group]Determining the checkout info
+   105 | 2026-09-13T00:08:45.4877493Z ##[endgroup]
+   106 | 2026-09-13T00:08:45.4878928Z [command]/usr/bin/git sparse-checkout disable
+   107 | 2026-09-13T00:08:45.4928186Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+   108 | 2026-09-13T00:08:45.4958033Z ##[group]Checking out the ref
+   109 | 2026-09-13T00:08:45.4960911Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/6162/merge
+   110 | 2026-09-13T00:08:45.5176486Z Note: switching to 'refs/remotes/pull/6162/merge'.
+   111 | 2026-09-13T00:08:45.5178132Z 
+   112 | 2026-09-13T00:08:45.5179548Z You are in 'detached HEAD' state. You can look around, make experimental
+   113 | 2026-09-13T00:08:45.5183561Z changes and commit them, and you can discard any commits you make in this
+   114 | 2026-09-13T00:08:45.5187119Z state without impacting any branches by switching back to a branch.
+   115 | 2026-09-13T00:08:45.5189824Z 
+   116 | 2026-09-13T00:08:45.5191630Z If you want to create a new branch to retain commits you create, you may
+   117 | 2026-09-13T00:08:45.5195820Z do so (now or later) by using -c with the switch command. Example:
+   118 | 2026-09-13T00:08:45.5198423Z 
+   119 | 2026-09-13T00:08:45.5199579Z   git switch -c <new-branch-name>
+   120 | 2026-09-13T00:08:45.5201153Z 
+   121 | 2026-09-13T00:08:45.5202085Z Or undo this operation with:
+   122 | 2026-09-13T00:08:45.5203749Z 
+   123 | 2026-09-13T00:08:45.5204660Z   git switch -
+   124 | 2026-09-13T00:08:45.5206139Z 
+   125 | 2026-09-13T00:08:45.5208881Z Turn off this advice by setting config variable advice.detachedHead to false
+   126 | 2026-09-13T00:08:45.5211549Z 
+   127 | 2026-09-13T00:08:45.5215116Z HEAD is now at cfb71a5 Merge afe8961b7cb16262aec39d141452918147ec3af7 into d73fa1cdcbd8b1465c151db8924ba58b1dd14e35
+   128 | 2026-09-13T00:08:45.5224567Z ##[endgroup]
+   129 | 2026-09-13T00:08:45.5236126Z [command]/usr/bin/git log -1 --format=%H
+   130 | 2026-09-13T00:08:45.5261042Z cfb71a548383ed5d6bdc8ed726f040a5fe9c7e44
+   131 | 2026-09-13T00:08:45.5271613Z ##[group]Removing auth
+   132 | 2026-09-13T00:08:45.5364070Z Removing SSH command configuration
+   133 | 2026-09-13T00:08:45.5367503Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+   134 | 2026-09-13T00:08:45.5373491Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+   135 | 2026-09-13T00:08:45.5548099Z Removing HTTP extra header
+   136 | 2026-09-13T00:08:45.5554192Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+   137 | 2026-09-13T00:08:45.5596374Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+   138 | 2026-09-13T00:08:45.5824301Z Removing includeIf entries pointing to credentials config files
+   139 | 2026-09-13T00:08:45.5827145Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+   140 | 2026-09-13T00:08:45.5852016Z includeif.gitdir:/home/runner/work/flask/flask/.git.path
+   141 | 2026-09-13T00:08:45.5854534Z includeif.gitdir:/home/runner/work/flask/flask/.git/worktrees/*.path
+   142 | 2026-09-13T00:08:45.5856691Z includeif.gitdir:/github/workspace/.git.path
+   143 | 2026-09-13T00:08:45.5858308Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+   144 | 2026-09-13T00:08:45.5864285Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/flask/flask/.git.path
+   145 | 2026-09-13T00:08:45.5885492Z /home/runner/work/_temp/git-credentials-16b4750c-74fe-4898-80cc-43f293a96a2b.config
+   146 | 2026-09-13T00:08:45.5899506Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/flask/flask/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-16b4750c\-74fe\-4898\-80cc\-43f293a96a2b\.config
+   147 | 2026-09-13T00:08:45.5931227Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/flask/flask/.git/worktrees/*.path
+   148 | 2026-09-13T00:08:45.5955801Z /home/runner/work/_temp/git-credentials-16b4750c-74fe-4898-80cc-43f293a96a2b.config
+   149 | 2026-09-13T00:08:45.5969945Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/flask/flask/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-16b4750c\-74fe\-4898\-80cc\-43f293a96a2b\.config
+   150 | 2026-09-13T00:08:45.6004609Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+   151 | 2026-09-13T00:08:45.6026472Z /github/runner_temp/git-credentials-16b4750c-74fe-4898-80cc-43f293a96a2b.config
+   152 | 2026-09-13T00:08:45.6036365Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-16b4750c\-74fe\-4898\-80cc\-43f293a96a2b\.config
+   153 | 2026-09-13T00:08:45.6074969Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+   154 | 2026-09-13T00:08:45.6096578Z /github/runner_temp/git-credentials-16b4750c-74fe-4898-80cc-43f293a96a2b.config
+   155 | 2026-09-13T00:08:45.6110566Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-16b4750c\-74fe\-4898\-80cc\-43f293a96a2b\.config
+   156 | 2026-09-13T00:08:45.6141871Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+   157 | 2026-09-13T00:08:45.6354644Z Removing credentials config '/home/runner/work/_temp/git-credentials-16b4750c-74fe-4898-80cc-43f293a96a2b.config'
+   158 | 2026-09-13T00:08:45.6361783Z ##[endgroup]
+   159 | 2026-09-13T00:08:45.6777844Z ##[group]Run astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9
+   160 | 2026-09-13T00:08:45.6779407Z with:
+   161 | 2026-09-13T00:08:45.6780201Z   enable-cache: true
+   162 | 2026-09-13T00:08:45.6781096Z   prune-cache: false
+   163 | 2026-09-13T00:08:45.6782056Z   activate-environment: false
+   164 | 2026-09-13T00:08:45.6783225Z   no-project: false
+   165 | 2026-09-13T00:08:45.6784234Z   working-directory: /home/runner/work/flask/flask
+   166 | 2026-09-13T00:08:45.6794929Z   github-token: ***
+   167 | 2026-09-13T00:08:45.6797159Z   cache-dependency-glob: **/*requirements*.txt
+   168 | **/*requirements*.in
+   169 | **/*constraints*.txt
+   170 | **/*constraints*.in
+   171 | **/pyproject.toml
+   172 | **/uv.lock
+   173 | **/*.py.lock
+   174 | 
+   175 | 2026-09-13T00:08:45.6799554Z   restore-cache: true
+   176 | 2026-09-13T00:08:45.6800426Z   save-cache: true
+   177 | 2026-09-13T00:08:45.6801276Z   cache-python: false
+   178 | 2026-09-13T00:08:45.6802315Z   ignore-nothing-to-cache: false
+   179 | 2026-09-13T00:08:45.6803403Z   ignore-empty-workdir: false
+   180 | 2026-09-13T00:08:45.6804470Z   download-from-astral-mirror: true
+   181 | 2026-09-13T00:08:45.6805622Z   add-problem-matchers: true
+   182 | 2026-09-13T00:08:45.6806617Z   quiet: false
+   183 | 2026-09-13T00:08:45.6807506Z   resolution-strategy: highest
+   184 | 2026-09-13T00:08:45.6808472Z ##[endgroup]
+   185 | 2026-09-13T00:08:45.8645569Z Trying to find version for uv in: /home/runner/work/flask/flask/uv.toml
+   186 | 2026-09-13T00:08:45.8648499Z Could not find file: /home/runner/work/flask/flask/uv.toml
+   187 | 2026-09-13T00:08:45.8651431Z Trying to find version for uv in: /home/runner/work/flask/flask/pyproject.toml
+   188 | 2026-09-13T00:08:45.8658049Z Could not determine uv version from uv.toml or pyproject.toml. Falling back to latest.
+   189 | 2026-09-13T00:08:45.8663783Z Fetching manifest data from https://raw.githubusercontent.com/astral-sh/versions/main/v1/uv.ndjson ...
+   190 | 2026-09-13T00:08:45.9222004Z Downloading uv from "https://releases.astral.sh/github/uv/releases/download/0.12.13/uv-x86_64-unknown-linux-gnu.tar.gz" ...
+   191 | 2026-09-13T00:08:46.0867901Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/01869d3a-a1ec-4d29-8b31-c763a4509437 -f /home/runner/work/_temp/4caa3591-51df-42d2-970a-16689ea4528b
+   192 | 2026-09-13T00:08:46.4457998Z Added /home/runner/.local/bin to the path
+   193 | 2026-09-13T00:08:46.4462030Z Added /opt/hostedtoolcache/uv/0.12.13/x86_64 to the path
+   194 | 2026-09-13T00:08:46.4464014Z Set UV_PYTHON_INSTALL_DIR to /home/runner/work/_temp/uv-python-dir
+   195 | 2026-09-13T00:08:46.4465244Z Added /home/runner/work/_temp/uv-python-dir to the path
+   196 | 2026-09-13T00:08:46.4492677Z Set UV_CACHE_DIR to /home/runner/work/_temp/setup-uv-cache
+   197 | 2026-09-13T00:08:46.4493991Z Successfully installed uv version 0.12.13
+   198 | 2026-09-13T00:08:46.5060104Z Searching files using cache dependency glob: /home/runner/work/flask/flask/**/*requirements*.txt,/home/runner/work/flask/flask/**/*requirements*.in,/home/runner/work/flask/flask/**/*constraints*.txt,/home/runner/work/flask/flask/**/*constraints*.in,/home/runner/work/flask/flask/**/pyproject.toml,/home/runner/work/flask/flask/**/uv.lock,/home/runner/work/flask/flask/**/*.py.lock
+   199 | 2026-09-13T00:08:46.5325999Z /home/runner/work/flask/flask/examples/celery/pyproject.toml
+   200 | 2026-09-13T00:08:46.5344276Z /home/runner/work/flask/flask/examples/celery/requirements.txt
+   201 | 2026-09-13T00:08:46.5389272Z /home/runner/work/flask/flask/examples/javascript/pyproject.toml
+   202 | 2026-09-13T00:08:46.5435559Z /home/runner/work/flask/flask/examples/tutorial/pyproject.toml
+   203 | 2026-09-13T00:08:46.5451204Z /home/runner/work/flask/flask/pyproject.toml
+   204 | 2026-09-13T00:08:46.5604987Z /home/runner/work/flask/flask/uv.lock
+   205 | 2026-09-13T00:08:46.5616297Z Found 6 files to hash.
+   206 | 2026-09-13T00:08:46.5679197Z Trying to restore cache from GitHub Actions cache with key: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-24.04-3.12.3-d58c2332f44e96e8c53f57e4d5195329edc2a97af7596c0e22ee1913996e9507
+   207 | 2026-09-13T00:08:46.7941967Z Cache hit for: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-24.04-3.12.3-d58c2332f44e96e8c53f57e4d5195329edc2a97af7596c0e22ee1913996e9507
+   208 | 2026-09-13T00:08:48.0898052Z Received 0 of 37783671 (0.0%), 0.0 MBs/sec
+   209 | 2026-09-13T00:08:48.4615095Z Received 37783671 of 37783671 (100.0%), 26.3 MBs/sec
+   210 | 2026-09-13T00:08:48.4615966Z Cache Size: ~36 MB (37783671 B)
+   211 | 2026-09-13T00:08:48.4727516Z [command]/usr/bin/tar -xf /home/runner/work/_temp/8e572388-c5b6-4fc2-9485-16592d2902c7/cache.tzst -P -C /home/runner/work/flask/flask --use-compress-program unzstd
+   212 | 2026-09-13T00:08:48.6747803Z Cache restored successfully
+   213 | 2026-09-13T00:08:48.6769413Z cache restored from GitHub Actions cache with key: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-24.04-3.12.3-d58c2332f44e96e8c53f57e4d5195329edc2a97af7596c0e22ee1913996e9507
+   214 | 2026-09-13T00:08:48.7982773Z ##[group]Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+   215 | 2026-09-13T00:08:48.7983226Z with:
+   216 | 2026-09-13T00:08:48.7983439Z   python-version: 3.10
+   217 | 2026-09-13T00:08:48.7983691Z   allow-prereleases: true
+   218 | 2026-09-13T00:08:48.7983945Z   check-latest: false
+   219 | 2026-09-13T00:08:48.7986597Z   token: ***
+   220 | 2026-09-13T00:08:48.7986831Z   update-environment: true
+   221 | 2026-09-13T00:08:48.7987096Z   freethreaded: false
+   222 | 2026-09-13T00:08:48.7987318Z env:
+   223 | 2026-09-13T00:08:48.7987585Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+   224 | 2026-09-13T00:08:48.7987977Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+   225 | 2026-09-13T00:08:48.7988293Z ##[endgroup]
+   226 | 2026-09-13T00:08:48.9125108Z ##[group]Installed versions
+   227 | 2026-09-13T00:08:48.9209453Z Successfully set up CPython (3.10.21)
+   228 | 2026-09-13T00:08:48.9210287Z ##[endgroup]
+   229 | 2026-09-13T00:08:48.9328201Z ##[group]Run uv run --locked --no-default-groups --group dev tox run
+   230 | 2026-09-13T00:08:48.9328819Z [36;1muv run --locked --no-default-groups --group dev tox run[0m
+   231 | 2026-09-13T00:08:48.9426864Z shell: /usr/bin/bash -e {0}
+   232 | 2026-09-13T00:08:48.9427158Z env:
+   233 | 2026-09-13T00:08:48.9427449Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+   234 | 2026-09-13T00:08:48.9427865Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+   235 | 2026-09-13T00:08:48.9428257Z   pythonLocation: /opt/hostedtoolcache/Python/3.10.21/x64
+   236 | 2026-09-13T00:08:48.9428743Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.10.21/x64/lib/pkgconfig
+   237 | 2026-09-13T00:08:48.9429221Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.21/x64
+   238 | 2026-09-13T00:08:48.9429612Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.21/x64
+   239 | 2026-09-13T00:08:48.9430010Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.21/x64
+   240 | 2026-09-13T00:08:48.9430413Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.10.21/x64/lib
+   241 | 2026-09-13T00:08:48.9430793Z   TOX_ENV: tests-dev
+   242 | 2026-09-13T00:08:48.9431012Z ##[endgroup]
+   243 | 2026-09-13T00:08:49.8615701Z Using CPython 3.10.21 interpreter at: /opt/hostedtoolcache/Python/3.10.21/x64/bin/python3
+   244 | 2026-09-13T00:08:49.8617159Z Creating virtual environment at: .venv
+   245 | 2026-09-13T00:08:49.8681508Z    Building flask @ file:///home/runner/work/flask/flask
+   246 | 2026-09-13T00:08:50.3746448Z       Built flask @ file:///home/runner/work/flask/flask
+   247 | 2026-09-13T00:08:50.3889680Z Installed 25 packages in 13ms
+   248 | 2026-09-13T00:08:51.4703624Z tests-dev: venv> .venv/bin/uv venv -p cpython3.10 --allow-existing '--prompt=flask[tests-dev]' --python-preference system /home/runner/work/flask/flask/.tox/tests-dev
+   249 | 2026-09-13T00:08:51.7252920Z tests-dev: uv-sync> .venv/bin/uv sync --locked --python-preference system --no-default-groups --no-editable --reinstall-package Flask --group tests -p cpython3.10
+   250 | 2026-09-13T00:08:52.0570970Z tests-dev: freeze> .venv/bin/uv --color never pip freeze
+   251 | 2026-09-13T00:08:52.0703622Z tests-dev: asgiref==3.12.1,blinker==1.9.0,click==8.4.2,exceptiongroup==1.3.1,flask @ file:///home/runner/work/flask/flask,iniconfig==2.3.0,itsdangerous==2.2.0,jinja2==3.1.6,markupsafe==3.0.3,packaging==26.2,pluggy==1.6.0,pygments==2.20.0,pytest==9.1.1,python-dotenv==1.2.2,tomli==2.4.1,typing-extensions==4.16.0,werkzeug==3.1.8
+   252 | 2026-09-13T00:08:52.0714308Z tests-dev: commands[0]> uv pip install https://github.com/pallets-eco/blinker/archive/refs/heads/main.tar.gz https://github.com/pallets/click/archive/refs/heads/main.tar.gz https://github.com/pallets/itsdangerous/archive/refs/heads/main.tar.gz https://github.com/pallets/jinja/archive/refs/heads/main.tar.gz https://github.com/pallets/markupsafe/archive/refs/heads/main.tar.gz https://github.com/pallets/werkzeug/archive/refs/heads/main.tar.gz
+   253 | 2026-09-13T00:08:52.0819929Z Using Python 3.10.21 environment at: .tox/tests-dev
+   254 | 2026-09-13T00:08:52.6000115Z Resolved 6 packages in 516ms
+   255 | 2026-09-13T00:08:52.6868047Z    Building itsdangerous @ https://github.com/pallets/itsdangerous/archive/refs/heads/main.tar.gz
+   256 | 2026-09-13T00:08:52.6886669Z    Building markupsafe @ https://github.com/pallets/markupsafe/archive/refs/heads/main.tar.gz
+   257 | 2026-09-13T00:08:52.7201128Z    Building werkzeug @ https://github.com/pallets/werkzeug/archive/refs/heads/main.tar.gz
+   258 | 2026-09-13T00:08:52.7228100Z    Building jinja2 @ https://github.com/pallets/jinja/archive/refs/heads/main.tar.gz
+   259 | 2026-09-13T00:08:52.7263952Z    Building blinker @ https://github.com/pallets-eco/blinker/archive/refs/heads/main.tar.gz
+   260 | 2026-09-13T00:08:52.8683579Z    Building click @ https://github.com/pallets/click/archive/refs/heads/main.tar.gz
+   261 | 2026-09-13T00:08:52.9653927Z       Built itsdangerous @ https://github.com/pallets/itsdangerous/archive/refs/heads/main.tar.gz
+   262 | 2026-09-13T00:08:53.0413650Z       Built jinja2 @ https://github.com/pallets/jinja/archive/refs/heads/main.tar.gz
+   263 | 2026-09-13T00:08:53.0553480Z       Built blinker @ https://github.com/pallets-eco/blinker/archive/refs/heads/main.tar.gz
+   264 | 2026-09-13T00:08:53.0962110Z       Built werkzeug @ https://github.com/pallets/werkzeug/archive/refs/heads/main.tar.gz
+   265 | 2026-09-13T00:08:53.1566159Z       Built click @ https://github.com/pallets/click/archive/refs/heads/main.tar.gz
+   266 | 2026-09-13T00:08:55.2563785Z       Built markupsafe @ https://github.com/pallets/markupsafe/archive/refs/heads/main.tar.gz
+   267 | 2026-09-13T00:08:55.2575567Z Prepared 6 packages in 2.65s
+   268 | 2026-09-13T00:08:55.2613095Z Uninstalled 6 packages in 3ms
+   269 | 2026-09-13T00:08:55.2638683Z Installed 6 packages in 2ms
+   270 | 2026-09-13T00:08:55.2640800Z  - blinker==1.9.0
+   271 | 2026-09-13T00:08:55.2641590Z  + blinker==1.10.0.dev0 (from https://github.com/pallets-eco/blinker/archive/refs/heads/main.tar.gz)
+   272 | 2026-09-13T00:08:55.2642100Z  - click==8.4.2
+   273 | 2026-09-13T00:08:55.2643085Z  + click==8.5.1.dev0 (from https://github.com/pallets/click/archive/refs/heads/main.tar.gz)
+   274 | 2026-09-13T00:08:55.2643861Z  - itsdangerous==2.2.0
+   275 | 2026-09-13T00:08:55.2644706Z  + itsdangerous==2.3.0.dev0 (from https://github.com/pallets/itsdangerous/archive/refs/heads/main.tar.gz)
+   276 | 2026-09-13T00:08:55.2645599Z  - jinja2==3.1.6
+   277 | 2026-09-13T00:08:55.2646249Z  + jinja2==3.2.0.dev0 (from https://github.com/pallets/jinja/archive/refs/heads/main.tar.gz)
+   278 | 2026-09-13T00:08:55.2647300Z  - markupsafe==3.0.3
+   279 | 2026-09-13T00:08:55.2648025Z  + markupsafe==3.1.0.dev0 (from https://github.com/pallets/markupsafe/archive/refs/heads/main.tar.gz)
+   280 | 2026-09-13T00:08:55.2648839Z  - werkzeug==3.1.8
+   281 | 2026-09-13T00:08:55.2649526Z  + werkzeug==3.2.0.dev0 (from https://github.com/pallets/werkzeug/archive/refs/heads/main.tar.gz)
+   282 | 2026-09-13T00:08:55.2828135Z tests-dev: commands[1]> pytest -v --tb=short --basetemp=/home/runner/work/flask/flask/.tox/tmp/tests-dev
+   283 | 2026-09-13T00:08:56.0685594Z ImportError while loading conftest '/home/runner/work/flask/flask/tests/conftest.py'.
+   284 | 2026-09-13T00:08:56.1157520Z tests/conftest.py:6: in <module>
+   285 | 2026-09-13T00:08:56.1158161Z     from flask import Flask
+   286 | 2026-09-13T00:08:56.1159013Z .tox/tests-dev/lib/python3.10/site-packages/flask/__init__.py:2: in <module>
+   287 | 2026-09-13T00:08:56.1160017Z     from .app import Flask as Flask
+   288 | 2026-09-13T00:08:56.1160891Z .tox/tests-dev/lib/python3.10/site-packages/flask/app.py:19: in <module>
+   289 | 2026-09-13T00:08:56.1161700Z     from werkzeug.datastructures import ImmutableDict
+   290 | 2026-09-13T00:08:56.1163163Z .tox/tests-dev/lib/python3.10/site-packages/werkzeug/datastructures/__init__.py:63: in __getattr__
+   291 | 2026-09-13T00:08:56.1164166Z     warnings.warn(
+   292 | 2026-09-13T00:08:56.1164935Z E   DeprecationWarning: The 'ImmutableDict' class is deprecated and will be removed in Werkzeug 3.3. Use 'collections.abc.Mapping' instead.
+   293 | 2026-09-13T00:08:56.1428752Z tests-dev: exit 4 (0.86 seconds) /home/runner/work/flask/flask> pytest -v --tb=short --basetemp=/home/runner/work/flask/flask/.tox/tmp/tests-dev pid=2513
+   294 | 2026-09-13T00:08:56.1433084Z   tests-dev: FAIL code 4 (4.68=setup[0.61]+cmd[3.21,0.86] seconds)
+   295 | 2026-09-13T00:08:56.1433765Z   evaluation failed :( (4.77 seconds)
+   296 | 2026-09-13T00:08:56.1772105Z ##[error]Process completed with exit code 4.
+   297 | 2026-09-13T00:08:56.1913722Z Post job cleanup.
+   298 | 2026-09-13T00:08:56.2728883Z [command]/usr/bin/git version
+   299 | 2026-09-13T00:08:56.2766659Z git version 2.55.0
+   300 | 2026-09-13T00:08:56.2803780Z Temporarily overriding HOME='/home/runner/work/_temp/a64aa827-df95-4f20-9410-ce32df25b775' before making global git config changes
+   301 | 2026-09-13T00:08:56.2805196Z Adding repository directory to the temporary git global config as a safe directory
+   302 | 2026-09-13T00:08:56.2809912Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/flask/flask
+   303 | 2026-09-13T00:08:56.2839294Z Removing SSH command configuration
+   304 | 2026-09-13T00:08:56.2846968Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+   305 | 2026-09-13T00:08:56.2880099Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+   306 | 2026-09-13T00:08:56.3097709Z Removing HTTP extra header
+   307 | 2026-09-13T00:08:56.3102517Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+   308 | 2026-09-13T00:08:56.3134612Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+   309 | 2026-09-13T00:08:56.3353544Z Removing includeIf entries pointing to credentials config files
+   310 | 2026-09-13T00:08:56.3360179Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+   311 | 2026-09-13T00:08:56.3395666Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+   312 | 2026-09-13T00:08:56.3750309Z Cleaning up orphan processes

@@ -1,0 +1,44 @@
+﻿[
+    {
+        "pid":  15620,
+        "parent_pid":  8340,
+        "role":  "portal",
+        "executable":  "C:\\Users\\chams\\OneDrive\\Bureau\\projetPIDEV\\Intelligent_Delivery_Platform_DevOps\\devops_portal\\.venv\\Scripts\\python.exe",
+        "created":  "2026-10-19T10:28:59.0274470+01:00"
+    },
+    {
+        "pid":  26504,
+        "parent_pid":  8340,
+        "role":  "analysis_worker",
+        "executable":  "C:\\Users\\chams\\OneDrive\\Bureau\\projetPIDEV\\Intelligent_Delivery_Platform_DevOps\\devops_portal\\.venv\\Scripts\\python.exe",
+        "created":  "2026-10-19T10:28:59.0372060+01:00"
+    },
+    {
+        "pid":  32784,
+        "parent_pid":  8340,
+        "role":  "simulation_worker",
+        "executable":  "C:\\Users\\chams\\OneDrive\\Bureau\\projetPIDEV\\Intelligent_Delivery_Platform_DevOps\\devops_portal\\.venv\\Scripts\\python.exe",
+        "created":  "2026-10-19T10:28:59.0480110+01:00"
+    },
+    {
+        "pid":  11600,
+        "parent_pid":  15620,
+        "role":  "portal",
+        "executable":  "C:\\Users\\chams\\anaconda3\\python.exe",
+        "created":  "2026-10-19T10:28:59.0681410+01:00"
+    },
+    {
+        "pid":  23924,
+        "parent_pid":  26504,
+        "role":  "analysis_worker",
+        "executable":  "C:\\Users\\chams\\anaconda3\\python.exe",
+        "created":  "2026-10-19T10:28:59.0792990+01:00"
+    },
+    {
+        "pid":  13304,
+        "parent_pid":  32784,
+        "role":  "simulation_worker",
+        "executable":  "C:\\Users\\chams\\anaconda3\\python.exe",
+        "created":  "2026-10-19T10:28:59.0964760+01:00"
+    }
+]

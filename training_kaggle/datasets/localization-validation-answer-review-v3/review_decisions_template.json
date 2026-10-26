@@ -1,0 +1,203 @@
+{
+  "source_packets_sha256": "f245924822096677e76aad34daec1cec78820a639e3bbb3587b068e397e184fb",
+  "decisions": [
+    {
+      "sample_id": "defects4j-Chart-1",
+      "input_sha256": "c56bc812e3d1962e837328aea996ac0d6f98ed8f9d171cb1c2d2a8c5f09c8ae1",
+      "status": "pending",
+      "response": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "justification": null,
+      "license_review": "pending",
+      "privacy_review": "pending"
+    },
+    {
+      "sample_id": "defects4j-Chart-2",
+      "input_sha256": "93c74a4b4c4e44253ea1bf74aa56a3a468e4f4952b7c38ac25aa2b63a57c3939",
+      "status": "pending",
+      "response": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "justification": null,
+      "license_review": "pending",
+      "privacy_review": "pending"
+    },
+    {
+      "sample_id": "defects4j-Chart-3",
+      "input_sha256": "4494356ee33efa912ebbbc8e00d135589b35a2bac599c86c31c076f45251c4c6",
+      "status": "pending",
+      "response": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "justification": null,
+      "license_review": "pending",
+      "privacy_review": "pending"
+    },
+    {
+      "sample_id": "defects4j-Chart-4",
+      "input_sha256": "6f7c0d6ceef17ba73c8da2ad9ba4d8965d0b02188b12466281029801f5122885",
+      "status": "pending",
+      "response": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "justification": null,
+      "license_review": "pending",
+      "privacy_review": "pending"
+    },
+    {
+      "sample_id": "defects4j-Chart-5",
+      "input_sha256": "4ef2fa291c0ac4006fdcf8a94dddaa6b38b2fd47ee38dce8292e80ac270bb62c",
+      "status": "pending",
+      "response": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "justification": null,
+      "license_review": "pending",
+      "privacy_review": "pending"
+    },
+    {
+      "sample_id": "defects4j-Chart-6",
+      "input_sha256": "7fda7ceca2f1f4d47db85115d1c71ccaa909c783e69355a6bae40dc0ec57fb60",
+      "status": "pending",
+      "response": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "justification": null,
+      "license_review": "pending",
+      "privacy_review": "pending"
+    },
+    {
+      "sample_id": "defects4j-Chart-7",
+      "input_sha256": "1cddfd6a4d086aa7659ecb796466e82df11196deb06d928c1d0c8f7642e53452",
+      "status": "pending",
+      "response": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "justification": null,
+      "license_review": "pending",
+      "privacy_review": "pending"
+    },
+    {
+      "sample_id": "defects4j-Chart-8",
+      "input_sha256": "66e9ec35b196f984b58e78dce10aa90a91bed6659fddf2631df5862f59b992fb",
+      "status": "pending",
+      "response": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "justification": null,
+      "license_review": "pending",
+      "privacy_review": "pending"
+    },
+    {
+      "sample_id": "defects4j-JxPath-1",
+      "input_sha256": "341ee62b46a53178f8cc4cd32f8509035902d3d27e3f6c9f3facf0efff1dfe4b",
+      "status": "pending",
+      "response": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "justification": null,
+      "license_review": "pending",
+      "privacy_review": "pending"
+    },
+    {
+      "sample_id": "defects4j-JxPath-2",
+      "input_sha256": "e44d4ba00d04e4d9b70fec2add3627214bcb1858c857d6ff512acb65b0b216d7",
+      "status": "pending",
+      "response": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "justification": null,
+      "license_review": "pending",
+      "privacy_review": "pending"
+    },
+    {
+      "sample_id": "defects4j-JxPath-3",
+      "input_sha256": "3f041f2823150c27c63a15d1c1bc6586b625f33a91e73a889cca50c20ffb1f4c",
+      "status": "pending",
+      "response": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "justification": null,
+      "license_review": "pending",
+      "privacy_review": "pending"
+    },
+    {
+      "sample_id": "defects4j-JxPath-4",
+      "input_sha256": "51e2ee7d5d4be564b7cee0b63889dafc12cf775075d1c4c6a824b248de91af38",
+      "status": "pending",
+      "response": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "justification": null,
+      "license_review": "pending",
+      "privacy_review": "pending"
+    },
+    {
+      "sample_id": "defects4j-JxPath-5",
+      "input_sha256": "227c98e4387e5956f4799abeee9eab773a029fda594e572a3a42fc6c10e58433",
+      "status": "pending",
+      "response": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "justification": null,
+      "license_review": "pending",
+      "privacy_review": "pending"
+    },
+    {
+      "sample_id": "defects4j-JxPath-6",
+      "input_sha256": "0f83894857415c3a4235fad45e461c24dedd407370f3dff55efc9e3a823bd997",
+      "status": "pending",
+      "response": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "justification": null,
+      "license_review": "pending",
+      "privacy_review": "pending"
+    },
+    {
+      "sample_id": "defects4j-JxPath-7",
+      "input_sha256": "43c83564d816543acf42c79b3421c697cc0a50c8932721067564f81e910953cf",
+      "status": "pending",
+      "response": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "justification": null,
+      "license_review": "pending",
+      "privacy_review": "pending"
+    },
+    {
+      "sample_id": "defects4j-JxPath-8",
+      "input_sha256": "08efd9bcb8ac910178fb1047bb9c6db5a0bfc30ee6c4112980f586d911a914b1",
+      "status": "pending",
+      "response": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "justification": null,
+      "license_review": "pending",
+      "privacy_review": "pending"
+    },
+    {
+      "sample_id": "defects4j-Mockito-2",
+      "input_sha256": "1191c4db1c0fa3ffc42dbd4d2d28dc6b57cdd64de92356c61ac9b0be87831f1f",
+      "status": "pending",
+      "response": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "justification": null,
+      "license_review": "pending",
+      "privacy_review": "pending"
+    },
+    {
+      "sample_id": "defects4j-Mockito-7",
+      "input_sha256": "702f35ccd013e22b6bee5c145e8df581cb194ddc2d15f7ee179974e2dbd67972",
+      "status": "pending",
+      "response": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "justification": null,
+      "license_review": "pending",
+      "privacy_review": "pending"
+    }
+  ]
+}

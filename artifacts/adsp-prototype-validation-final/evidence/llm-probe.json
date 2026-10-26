@@ -1,0 +1,136 @@
+{
+  "checked_at": "2026-10-21T04:41:51.432780+00:00",
+  "model": "idp-qwen3-code-localization-base:q4_k_m",
+  "profiles": {
+    "developer": {
+      "status": "PASS",
+      "actual_inference": true,
+      "output": {
+        "evidence_ids": [
+          "DEMO-E1"
+        ],
+        "order": [
+          "1.01",
+          "1.02",
+          "1.03",
+          "1.04"
+        ]
+      },
+      "raw_sha256": "f6fe21b85e3ec0d398f28877f0fc59479dcfd206fbaca59ea88df70271b6aff8",
+      "latency_s": 18.407,
+      "eval_count": 54,
+      "eval_duration": 2525897000
+    },
+    "investigation": {
+      "status": "PASS",
+      "actual_inference": true,
+      "output": {
+        "evidence_ids": [
+          "DEMO-E1"
+        ],
+        "order": [
+          "2.01",
+          "2.02",
+          "2.03",
+          "2.08"
+        ]
+      },
+      "raw_sha256": "aa31ad74daf7ae16275905dcddc0ea5fc4973599ad70c0e539bef4b1fb7dc879",
+      "latency_s": 2.203,
+      "eval_count": 54,
+      "eval_duration": 2000479000
+    },
+    "security": {
+      "status": "PASS",
+      "actual_inference": true,
+      "output": {
+        "evidence_ids": [
+          "DEMO-E1"
+        ],
+        "order": [
+          "3.01",
+          "3.02",
+          "3.03",
+          "3.04"
+        ]
+      },
+      "raw_sha256": "06116e13cecee1c1b093e780a07c1fafbaeb8e8c2e10d806b5c8fb7812c07ba2",
+      "latency_s": 2.14,
+      "eval_count": 54,
+      "eval_duration": 1982183000
+    },
+    "delivery": {
+      "status": "PASS",
+      "actual_inference": true,
+      "output": {
+        "evidence_ids": [
+          "DEMO-E1"
+        ],
+        "order": [
+          "4.01",
+          "4.02",
+          "4.03",
+          "4.04"
+        ]
+      },
+      "raw_sha256": "003f31d6b78a7dc60693ca22d6cfa6518c2f19ddf54ed167aea3993067362535",
+      "latency_s": 1.516,
+      "eval_count": 39,
+      "eval_duration": 1348971000
+    }
+  },
+  "inference_scope": "synthetic capability ordering, not task accuracy",
+  "qlora_loaded": "not verified; base GGUF target only",
+  "installed": true,
+  "metadata": {
+    "name": "idp-qwen3-code-localization-base:q4_k_m",
+    "model": "idp-qwen3-code-localization-base:q4_k_m",
+    "modified_at": "2026-10-13T02:22:51.873271677+01:00",
+    "size": 2497279183,
+    "digest": "7d7065e8df3f81ac345cdaf143c700447882b2a14af79ce4aca1014ba640d112",
+    "details": {
+      "parent_model": "qwen3-4b-instruct-2507-bf16-q4_k_m.gguf",
+      "format": "gguf",
+      "family": "qwen3",
+      "families": [
+        "qwen3"
+      ],
+      "parameter_size": "4.0B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 262144,
+      "embedding_length": 2560,
+      "runner": "llamacpp"
+    },
+    "capabilities": [
+      "tools",
+      "completion"
+    ]
+  },
+  "loaded_before": {
+    "models": []
+  },
+  "loaded_after": {
+    "models": [
+      {
+        "name": "idp-qwen3-code-localization-base:q4_k_m",
+        "model": "idp-qwen3-code-localization-base:q4_k_m",
+        "size": 3216129391,
+        "digest": "7d7065e8df3f81ac345cdaf143c700447882b2a14af79ce4aca1014ba640d112",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen3",
+          "families": [
+            "qwen3"
+          ],
+          "parameter_size": "4.0B",
+          "quantization_level": "Q4_K_M"
+        },
+        "expires_at": "2026-10-21T05:47:16.296251727+01:00",
+        "size_vram": 2326936944,
+        "context_length": 2048,
+        "runner": "llamacpp"
+      }
+    ]
+  }
+}

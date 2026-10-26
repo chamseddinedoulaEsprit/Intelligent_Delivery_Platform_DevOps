@@ -1,0 +1,12 @@
+{
+  "application-receipt.json": "ef5542b31be486979454b836599371c52bee5dd10bfd2b076ea50b5f4e20f8d5",
+  "tests-applied.log": "417c9f62ec12f140eb57617eff56cbb6e4ce885ca09e9dd1ddf3d0129147dfd6",
+  "migration-check-applied.log": "93e6e2d5be3c054add80c0f19101608803f7ca8a7df1fa41f76bbb9a1f570f4a",
+  "django-check-applied.log": "f87ceb15410bde28ff826ce26228e0576558258fa64d145847921a593a61ee63",
+  "migration-state-applied.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "activation-result.json": "12f6e2c288cb895221fb787dabab5bddfd65088462781a43b8c25fb8eb284334",
+  "activation.md": "5e8cf7aacf6fd4cbc37811e2a9ee0ee524963866162a94f4ff193ba99770d1ed",
+  "processes-after-start.json": "9bfa76acd1f977f455e24f7c0f11327a2270300bf586feccbbd71f533b2aea0e",
+  "startup-log-check.json": "225b8dc39513205df69059217b27013ccb5c6a4b21b4237dca5a942a1d3513a1",
+  "stored-results-display-check.json": "a03cfa84b77b7a7769efa6af5c7553f43136a438b1b3da744b7815a92dff39ee"
+}

@@ -1,0 +1,21 @@
+[
+  {
+    "log": "migration-proposal.log",
+    "args": [
+      "makemigrations",
+      "supervisor",
+      "--settings=supervisor.schema_settings"
+    ],
+    "exit_code": 0
+  },
+  {
+    "log": "migration-check.log",
+    "args": [
+      "makemigrations",
+      "--check",
+      "--dry-run",
+      "--settings=supervisor.schema_settings"
+    ],
+    "exit_code": 0
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "rows": 18,
+  "candidate_proposals": 12,
+  "abstention_proposals": 6,
+  "previous_answers_with_schema_errors": 0,
+  "approved_rows": 0,
+  "source_queue_sha256": "dad1451a2b954cfeae95ca00a78d8b9868c9172883290c769ea8106ecb4732b9",
+  "review_packets_sha256": "0a2e3255390680907bf4b84c5538ecad5bc123a78161b432d25c541a8342083e",
+  "training_executed": false
+}

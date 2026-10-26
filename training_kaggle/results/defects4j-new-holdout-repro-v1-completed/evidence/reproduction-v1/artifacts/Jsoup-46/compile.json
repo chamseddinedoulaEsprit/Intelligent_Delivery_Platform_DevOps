@@ -1,0 +1,11 @@
+{
+  "command": [
+    "/kaggle/working/new-holdout-reproduction/defects4j/framework/bin/defects4j",
+    "compile",
+    "-w",
+    "/kaggle/working/new-holdout-reproduction/reproduction-v1/artifacts/Jsoup-46/worktree"
+  ],
+  "exit_code": 0,
+  "timeout": false,
+  "elapsed_seconds": 4.33
+}

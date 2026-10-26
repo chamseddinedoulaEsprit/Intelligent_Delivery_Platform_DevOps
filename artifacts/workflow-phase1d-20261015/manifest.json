@@ -1,0 +1,30 @@
+{
+  "phase": "1D",
+  "applied": false,
+  "hash_algorithm": "SHA256",
+  "files": {
+    "audit-architecture.md": "ffc1142384a3a2209f420a80b8d3ec8066c67f816f819a44e9ccc3dbc6dae0aa",
+    "examples/pipeline-v1.json": "5af65d4c0742c9784f0aefc1a13ae596b190215914a97a51eac4c3c86f6255d9",
+    "integration-proposee.diff": "65912501d0d298e179a16da4ea7177fd06a8d9315d5fed663403a298e5b12135",
+    "migration-drift.log": "93e6e2d5be3c054add80c0f19101608803f7ca8a7df1fa41f76bbb9a1f570f4a",
+    "migration-generation.log": "1ab21c69bbc37a50e5b2360fa9d1bb51190a4d7c3de81310d5df4fb2f9f92b4e",
+    "prepare_review.py": "86d20a230b688d5a0f7778b8bac63db2cbad9c87c149e407bc23ae93243e15ab",
+    "proposed/devops_portal/workflow/migrations/0002_pipeline_runs.py": "675de952b7eb727b9c8d7e4b06739b77bbe817dceb0db856d5098338ef4b3fd4",
+    "proposed/devops_portal/workflow/models.py": "314adc00d113a0d1ee5f3751f1e2c46887ea9ace7fe5eaf7b27f14c56f033c83",
+    "proposed/devops_portal/workflow/pipeline_models.py": "54ad22586f3a6fa63a437e533809cebcb9fb6605cb275af6ae6471ccd311f44d",
+    "proposed/devops_portal/workflow/services/pipeline_commands.py": "cfdbf9bdc25e0e2b815cee9dc2928a291148e4f94cc3a28608cd4ca0c5e01734",
+    "proposed/devops_portal/workflow/services/pipeline_manifest.py": "eaf15e2c083728c4e11abf4d25f2f966b2bd00229904319d8f25a2814f39bfba",
+    "proposed/devops_portal/workflow/services/pipeline_process.py": "c6a4ac00e0fea4c63395e3689cd72db55f3cf595836eca207eb363407dd7e59f",
+    "proposed/devops_portal/workflow/services/pipeline_worker.py": "ffcd3f1ff553974a5d2f56e39013a68c94b70ede505853f491a5e6318d0b514a",
+    "proposed/devops_portal/workflow/services/pipelines.py": "e524931a2cc65d99ca86827998774d14c554a02e2bc1ed05039409a55e93073e",
+    "proposed/devops_portal/workflow/tests/test_pipelines.py": "74597572f4d1904fbc1d53ffb2bddd702551ebec7469e603e71547b2b85849ed",
+    "rapport-revue.md": "8e4690deb5763399e39cce45da02afd66b2a08baf1b186b3bbdb01a5a89e8529",
+    "review-interruptions.json": "9e35c943e82047539b981f6af7cf1a6934ec6c11a5ed12d17153ee1eda8cf204",
+    "source-hashes.json": "68c645ef7821b1a3750dc7d21a4a6b12a572158ca6b1e27179cd6a49c6c43c22",
+    "tests-focused-first.log": "85cca0d5090ed7b3a9ac0c9d82a1066d24da801a3eab455c0c24939740c4642e",
+    "tests-focused.log": "f801996b223503a411f74bc45c2b22bb1f8c3ea3fee18d8397df7ab387818a55",
+    "tests-proposition.log": "22f6302dc7def5229452a1f00c11bf06f69dd72e4d04908f1b2707a37bebd7d5",
+    "verification.json": "8497029494f3ffc63aa3b5bc3724bb90160065a110bae1925d53aee8de78f5ed",
+    "verify_proposal.py": "8016e5f2eed13ef252e33a95593c874299c724c8542b7f073de836b6a65df7c9"
+  }
+}

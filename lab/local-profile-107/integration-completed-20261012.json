@@ -1,0 +1,22 @@
+{
+  "profile_id": "1.07",
+  "status": "prototype",
+  "application_branch": "activated_and_real_ollama_smoke_verified",
+  "model": "idp-qwen3-incident-retrieval-107:gitbugs-v3-q4_k_m",
+  "model_digest": "ec86ff38b2712211247a96954c7088c9b782b39c56bfb85dda1e31145a8f8312",
+  "gguf_sha256": "6416a8b17de616dc9eeff9b2716dfe551fa84039020340de82fbd7fa6d69475c",
+  "application_http_status": 200,
+  "application_smoke": {
+    "artifact": "application-smoke-20261012T185907121190Z.json",
+    "model_called": true,
+    "execution_kind": "real_ollama",
+    "generated_tokens": 98,
+    "stop_reason": "stop",
+    "rejected_by_guard": false,
+    "model_abstained": false,
+    "status": "review_required"
+  },
+  "expert_validated": false,
+  "production_accuracy_validated": false,
+  "authorizes_execution": false
+}

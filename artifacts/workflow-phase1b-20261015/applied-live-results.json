@@ -1,0 +1,199 @@
+{
+  "scope": "applied Django TestClient/worker + actual HTTP 8005; no browser test",
+  "application_database_modified": false,
+  "llm_tested": false,
+  "planner_tested": false,
+  "checks": [
+    {
+      "name": "ownership_isolation_relogin",
+      "passed": true,
+      "project_service": true,
+      "django_views": true,
+      "phase1C_screens": false
+    },
+    {
+      "name": "real_viewer_403_operator_202_exact_sessions",
+      "passed": true,
+      "viewer": "completed_with_errors",
+      "operator": "completed",
+      "advisory_payload": "expected_needs_data"
+    },
+    {
+      "name": "worker_expiration_901_seconds_no_fallback",
+      "passed": true,
+      "backend_requests_after_expiry": 0
+    },
+    {
+      "name": "old_generation_and_issuer_identity_refused",
+      "passed": true,
+      "session_changes": "test DB only"
+    },
+    {
+      "name": "real_8005_invalid_credential_401_projects_accessible",
+      "passed": true,
+      "genuinely_revoked_credential_tested": false
+    },
+    {
+      "name": "local_disconnect_revokes_only_issuer_grants",
+      "passed": true,
+      "backend_token_revoked": false
+    }
+  ],
+  "http": [
+    {
+      "method": "GET",
+      "path": "/api/agents",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/agents",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/agents",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/agents",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/agents",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/agents",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/agents",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/agents",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/analysis/flaky-test",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "path": "/api/agents",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/agents",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/analysis/flaky-test",
+      "status": 202
+    },
+    {
+      "method": "GET",
+      "path": "/api/jobs/dd4575bfd97840ba868639de3b9d2346",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/agents",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/agents",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/agents",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/agents",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/agents",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/agents",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/agents",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/agents",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/agents",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/agents",
+      "status": 401
+    },
+    {
+      "method": "GET",
+      "path": "/api/agents",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/agents",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/agents",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/agents",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/agents",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/agents",
+      "status": 200
+    }
+  ],
+  "limits": [
+    "No backend revocation/expiry endpoint: never-issued credential != revoked credential.",
+    "15-minute expiration is checked by advancing the test clock, not waiting 15 minutes.",
+    "The real advisory job has missing observations by design; no analyzer quality claim."
+  ],
+  "tests_run": 6,
+  "failures": 0,
+  "errors": 0,
+  "passed": true,
+  "recorded_at": "2026-10-15T18:20:42.700417+00:00"
+}

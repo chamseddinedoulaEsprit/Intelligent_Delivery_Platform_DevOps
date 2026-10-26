@@ -1,0 +1,8 @@
+{
+  "gguf_sha256_verified": "6416a8b17de616dc9eeff9b2716dfe551fa84039020340de82fbd7fa6d69475c",
+  "bytes_verified": 2497278816,
+  "adapter_fingerprints_match": true,
+  "base_revision_match": true,
+  "ollama_installed": false,
+  "profile_activated": false
+}

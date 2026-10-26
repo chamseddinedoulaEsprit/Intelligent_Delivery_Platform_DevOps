@@ -15,4 +15,4 @@ async function update(){try{latest=await api('/api/jobs/'+job);$('progress').tex
 async function start(suite){try{clearTimeout(poll);const response=await api('/api/agent-run',{id:$('agent').value,data:JSON.parse($('data').value),mode:$('mode').value,suite});job=response.job_id;$('error').textContent='';await update()}catch(e){error(e)}}
 $('run').onclick=()=>start(false);$('suite').onclick=()=>start(true);$('cancel').onclick=async()=>{if(job){try{await api('/api/jobs/'+job+'/cancel',{})}catch(e){error(e)}}};
 $('export').onclick=()=>{if(!latest)return;const url=URL.createObjectURL(new Blob([JSON.stringify(latest,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='hardened-job-'+job+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
-</script></html>
+</script><script src="/analysis/assets/hybrid-dashboard.js" defer></script></html>

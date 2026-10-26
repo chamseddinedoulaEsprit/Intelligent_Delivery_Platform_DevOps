@@ -1,0 +1,48 @@
+{
+  "schema_version": "localization-weak-patch-v1",
+  "source_dataset": "Defects4J",
+  "source_revision": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+  "counts": {
+    "train": {
+      "input_rows": 74,
+      "admitted_weak_rows": 38
+    },
+    "validation": {
+      "input_rows": 18,
+      "admitted_weak_rows": 2
+    }
+  },
+  "train_projects": [
+    "Cli",
+    "Codec",
+    "Collections",
+    "Csv",
+    "Gson",
+    "JacksonCore",
+    "JacksonXml",
+    "Lang",
+    "Math"
+  ],
+  "validation_projects": [
+    "JxPath",
+    "Mockito"
+  ],
+  "excluded_rows": 52,
+  "excluded_reasons": {
+    "no_unique_patch_overlap": 44,
+    "no_detected_apache_project_terms": 8
+  },
+  "selection_rule": "exactly one distinct patched file intersects supplied candidates; no negative labels from absent overlaps",
+  "ranking_semantics": "single weak patch-overlap target; not causal ground truth or a human relevance judgment",
+  "ambiguous_reproductions_excluded": [
+    "JacksonCore-1",
+    "Lang-8",
+    "Math-2"
+  ],
+  "expert_validated": false,
+  "causal_validated": false,
+  "training_approved": false,
+  "human_reviewed": false,
+  "train_sha256": "9fd7e319f1ed62843bc6f6ed4e82f94c0bd079f1e72f0acf7b236eaf96a2f65a",
+  "validation_sha256": "5eb974cd4439ece6f2470992e1a0665bf614fc0aa6e2816dab6526ceed978f05"
+}

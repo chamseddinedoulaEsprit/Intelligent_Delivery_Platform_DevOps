@@ -1,0 +1,58 @@
+--- a/model_workflow/selected_dashboard.js
++++ b/model_workflow/selected_dashboard.js
+@@ -27,12 +27,33 @@
+     $('engine').textContent = row.presentation_engine === 'profile' ? 'Profil Ollama : ' + row.alias : 'Le code calcule, l’explication est vérifiée ; gabarit/règles si nécessaire.';
+     changeScenario();
+   }
++  function statusText(data) {
++    if (data.status !== 'needs_data') return ({ok: 'Analyse disponible', error: 'Analyse interrompue'})[data.status] || data.status;
++    const facts = data.facts || {};
++    const partial = (data.evidence_ids || []).length > 0 || facts.policy?.status === 'computed' || facts.policy_ranking?.status === 'computed' || facts.deterministic_propagation?.status === 'computed';
++    return partial ? 'Analyse partielle — informations à compléter' : 'Informations à compléter avant analyse';
++  }
++  function completionHelp(idea) {
++    return {
++      '1.01': 'Ajoutez le log CI du job à analyser.',
++      '1.02': 'Renseignez les caractéristiques observées du pipeline avant son exécution.',
++      '1.04': 'Fournissez au moins trois essais du même test avec les mêmes conditions déclarées, leurs résultats et leurs logs.',
++      '2.01': 'Les règles peuvent être consultées. Une probabilité fiable demande un historique de résultats d’actions comparables et un modèle évalué ; aucun champ saisi ne remplace cette validation.',
++      '2.02': 'Ajoutez des observations horodatées avec leurs identifiants et les services concernés.',
++      '2.08': 'Le classement par politique reste consultable. La qualité d’un classement appris nécessite des résultats réels de remédiations comparables.',
++      '3.03': 'Fournissez les versions exactes et un graphe de dépendances résolues pour compléter le scan ; les résultats partiels restent visibles.',
++      '3.06': 'Fournissez un vrai rapport de couverture du dépôt analysé et des révisions Git valides. Aucun rapport n’est créé artificiellement.',
++      '4.02': 'La propagation du graphe reste consultable. Les probabilités de panne nécessitent des observations historiques des pipelines liés.',
++      '4.09': 'Vérifiez le dépôt, le workflow et l’accès GitHub ; les runs doivent fournir des jobs comparables avec leurs durées.'
++    }[idea] || 'Complétez les observations nécessaires à cette analyse.';
++  }
+   function render(data) {
+     latest = data; const target = $('result'); target.replaceChildren();
+     target.append(node('p', 'Prototype consultatif · revue humaine · aucune autorisation d’exécution'));
+     if (data.validation) {
+       target.append(node('strong', data.validation.source === 'llm' ? 'Explication IA' : 'Règles / calcul / modèle classique'));
+-      target.append(node('p', 'Statut : ' + data.status));
++      target.append(node('p', 'État : ' + statusText(data)));
++      if (data.status === 'needs_data') target.append(node('p', completionHelp(data.analyzer)));
+       if (data.analyzer === '2.01') {
+         const policy = data.facts?.policy, checks = policy?.data?.checks || {};
+         const tiers = {bounded: 'Risque encadré selon les règles', high: 'Risque élevé selon les règles', unknown: 'Risque indéterminé : contrôles incomplets'};
+@@ -51,9 +72,9 @@
+       if (data.analyzer === '1.01') target.append(node('p', 'Suggestion de passage uniquement · F1 val 0,507 / CV par projet 0,250.'));
+       if (data.analyzer === '1.02') target.append(node('p', 'Modèle exploratoire : AP test 0,524 contre 0,730 pour l’historique ; score non validé sur votre projet.'));
+       if (data.analyzer === '1.04' || data.analyzer === '2.02') target.append(node('p', 'Causes possibles non confirmées.'));
+-      if (data.analysis?.summary || data.analysis?.explanation || data.analysis?.message) target.append(node('p', data.analysis.summary || data.analysis.explanation || data.analysis.message));
++      if (data.status !== 'needs_data' && (data.analysis?.summary || data.analysis?.explanation || data.analysis?.message)) target.append(node('p', data.analysis.summary || data.analysis.explanation || data.analysis.message));
+       const missing = [...new Set([...(data.analysis?.missing || []), ...(data.facts?.missing || [])])];
+-      if (missing.length) target.append(node('p', 'Données ou validations manquantes : ' + missing.join(', ')));
++      if (missing.length && data.status !== 'needs_data') target.append(node('p', 'Données ou validations manquantes : ' + missing.join(', ')));
+       if (data.analyzer === '2.08') target.append(node('h3', 'Classement selon la politique fourni ; efficacité des remédiations non évaluée'), node('pre', JSON.stringify(data.facts.policy_ranking || {}, null, 2)));
+       if (data.analyzer === '4.02') target.append(node('h3', 'Propagation calculée ; probabilités de panne aval indisponibles'), node('pre', JSON.stringify(data.facts.deterministic_propagation || {}, null, 2)));
+       if (data.analyzer === '3.03') {
+@@ -74,7 +95,7 @@
+         if (row.proposal) target.append(node('p', row.proposal.reason), node('p', row.proposal.next_check || ''));
+       }
+     }
+-    const details = node('details'); details.open = true; details.append(node('summary', 'Faits, preuves et réponse complète'), node('pre', JSON.stringify(data, null, 2))); target.append(details);
++    const details = node('details'); details.open = false; details.append(node('summary', 'Détails techniques : faits, preuves et réponse complète'), node('pre', JSON.stringify(data, null, 2))); target.append(details);
+     $('export').disabled = false;
+   }
+   $('connect').onclick = async () => {

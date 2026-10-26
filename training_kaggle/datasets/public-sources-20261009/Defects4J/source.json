@@ -1,0 +1,1730 @@
+{
+  "repository": "rjust/defects4j",
+  "revision": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+  "files": [
+    {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/README.md",
+      "sha256": "5f1a7e3511880715a75a4623f291200aa8d9de1ab57d217ed119a6a0af27c804",
+      "bytes": 21737
+    },
+    {
+      "path": "license.txt",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/license.txt",
+      "sha256": "4a1f097e4ad6697404786561d37884cd69671a967798ad05daf589dfb02a9be8",
+      "bytes": 1307
+    },
+    {
+      "path": "framework/projects/Chart/active-bugs.csv",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Chart/active-bugs.csv",
+      "sha256": "6710b4b26bce8f53bb5494b8deda1ef6638fbc2b17bd6f68b3656e3651cea1a8",
+      "bytes": 1054
+    },
+    {
+      "path": "framework/projects/Chart/patches/1.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Chart/patches/1.src.patch",
+      "sha256": "7404b4964e447d3044b73cb3a60da7fe1069844993e619825fdde2accdbc2684",
+      "bytes": 740
+    },
+    {
+      "path": "framework/projects/Chart/trigger_tests/1",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Chart/trigger_tests/1",
+      "sha256": "a994b45bae8f47d2e6ccd35a55685967b1f980e34bdeafa80f974dbd4ccc6422",
+      "bytes": 2981
+    },
+    {
+      "path": "framework/projects/Chart/patches/2.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Chart/patches/2.src.patch",
+      "sha256": "4cc00a991ac07542993d20c56377d3ab50c45d702667c5414d1ed388ac9936cd",
+      "bytes": 2461
+    },
+    {
+      "path": "framework/projects/Chart/trigger_tests/2",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Chart/trigger_tests/2",
+      "sha256": "35e47f13e2f4bcddff4ebdfd1ad7f2f1b4e7f6111dd3cc0c78ee05688ed8b81c",
+      "bytes": 5130
+    },
+    {
+      "path": "framework/projects/Chart/patches/3.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Chart/patches/3.src.patch",
+      "sha256": "c6e95639899fb372ab12465c285ddab5d943884e3fb68110c435d28dfe8472d9",
+      "bytes": 689
+    },
+    {
+      "path": "framework/projects/Chart/trigger_tests/3",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Chart/trigger_tests/3",
+      "sha256": "a7ed95f72d5a934edc466cea379d8f85295c5add2e133f9464d27fe32876a3c1",
+      "bytes": 2859
+    },
+    {
+      "path": "framework/projects/Chart/patches/4.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Chart/patches/4.src.patch",
+      "sha256": "2a66e22b03da7608c45527e5a1491c8353b10e53123828904aeda5aae3f67f2c",
+      "bytes": 808
+    },
+    {
+      "path": "framework/projects/Chart/trigger_tests/4",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Chart/trigger_tests/4",
+      "sha256": "156c52f91bd57a10c198422239a732475ad3156cfc90828d1abdaded9dcae3d2",
+      "bytes": 60466
+    },
+    {
+      "path": "framework/projects/Chart/patches/5.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Chart/patches/5.src.patch",
+      "sha256": "115d7f6e90fa61ca6a55ecc8e9a213fcc74dd650e8d4a02319e3cee8e80f7d53",
+      "bytes": 929
+    },
+    {
+      "path": "framework/projects/Chart/trigger_tests/5",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Chart/trigger_tests/5",
+      "sha256": "e775b0dba5817ab4ffee463560dfff48100f88cae140edc8dde61646321390df",
+      "bytes": 2784
+    },
+    {
+      "path": "framework/projects/Chart/patches/6.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Chart/patches/6.src.patch",
+      "sha256": "5914928d5411f572227f5402f3221c329a6d342da4a098aed4fbea138a5f41a5",
+      "bytes": 706
+    },
+    {
+      "path": "framework/projects/Chart/trigger_tests/6",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Chart/trigger_tests/6",
+      "sha256": "cd5d1992e3f69d53957b08e615e2d536bd3949e7d8d7edb7f46eb6f4dfba8b4a",
+      "bytes": 5675
+    },
+    {
+      "path": "framework/projects/Chart/patches/7.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Chart/patches/7.src.patch",
+      "sha256": "18dcae847349c5cb045c491cb784942f3540ccd07d97c9a7526007b504bda2cf",
+      "bytes": 807
+    },
+    {
+      "path": "framework/projects/Chart/trigger_tests/7",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Chart/trigger_tests/7",
+      "sha256": "adf68cca8a0d1d14cb325dc1a4ec55094622610ea316a34b2b3f8d09de8675d1",
+      "bytes": 2937
+    },
+    {
+      "path": "framework/projects/Chart/patches/8.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Chart/patches/8.src.patch",
+      "sha256": "d1966253eb0921d1f3283243f7ba512799c51a823d2d1a8449b2b6bed96b41fd",
+      "bytes": 541
+    },
+    {
+      "path": "framework/projects/Chart/trigger_tests/8",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Chart/trigger_tests/8",
+      "sha256": "943413acdf03602fab37d156759c0e443e7f5dbd9a775962477ef1542158022f",
+      "bytes": 2891
+    },
+    {
+      "path": "framework/projects/Cli/active-bugs.csv",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Cli/active-bugs.csv",
+      "sha256": "0f3d51162349d43e048f129007136df042bb52f4ee6897d62915e71b76fd3a54",
+      "bytes": 5451
+    },
+    {
+      "path": "framework/projects/Cli/patches/1.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Cli/patches/1.src.patch",
+      "sha256": "5c696e0edc34cfca26a1b5c4cef8cf8e760941f4d717235952670da821dd55a1",
+      "bytes": 4073
+    },
+    {
+      "path": "framework/projects/Cli/trigger_tests/1",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Cli/trigger_tests/1",
+      "sha256": "e1067eff4c1f9f082c53299670fd05f3f33b85c2739f211dc091b31a13e11251",
+      "bytes": 2739
+    },
+    {
+      "path": "framework/projects/Cli/patches/2.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Cli/patches/2.src.patch",
+      "sha256": "d3eb143bb47666c68e419a650ad4b29c5e11101656fc20625701471f7cdbad77",
+      "bytes": 529
+    },
+    {
+      "path": "framework/projects/Cli/trigger_tests/2",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Cli/trigger_tests/2",
+      "sha256": "ad39287b4b18b2b6c1427d07834093545c01f9d98a202f2dc025fa175a76d717",
+      "bytes": 2731
+    },
+    {
+      "path": "framework/projects/Cli/patches/3.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Cli/patches/3.src.patch",
+      "sha256": "c3530512279c985331acbbdd78a9279e1baf4328d586fe0cc177b3866e83828e",
+      "bytes": 778
+    },
+    {
+      "path": "framework/projects/Cli/trigger_tests/3",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Cli/trigger_tests/3",
+      "sha256": "2a50ad531af2e4d3594c1b26f04879bba0badd18078c0952404787a413fbd1a5",
+      "bytes": 2835
+    },
+    {
+      "path": "framework/projects/Cli/patches/4.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Cli/patches/4.src.patch",
+      "sha256": "95730ea3bd02e5a1c3f47b4f6d6aac40619d86bbb1a3a9c704e642ed7a365f5f",
+      "bytes": 705
+    },
+    {
+      "path": "framework/projects/Cli/trigger_tests/4",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Cli/trigger_tests/4",
+      "sha256": "cf67f64172cedb4513ebe4beb2ef2ea05b1d2b38cf60fb74772af5d41ff75022",
+      "bytes": 5555
+    },
+    {
+      "path": "framework/projects/Cli/patches/5.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Cli/patches/5.src.patch",
+      "sha256": "40f2a1e3b627d074d57fe2df97c5a723c28024ae1a156126bb4bebe0636b5e15",
+      "bytes": 486
+    },
+    {
+      "path": "framework/projects/Cli/trigger_tests/5",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Cli/trigger_tests/5",
+      "sha256": "52d6534e960a78d29af98e41725a0b190608037bd0bfd124516839a131ab0175",
+      "bytes": 5324
+    },
+    {
+      "path": "framework/projects/Cli/patches/7.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Cli/patches/7.src.patch",
+      "sha256": "8b58da1a25565f5e3396bb1d9654fa66e1f28f23023db957b7121561dd40d1a7",
+      "bytes": 767
+    },
+    {
+      "path": "framework/projects/Cli/trigger_tests/7",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Cli/trigger_tests/7",
+      "sha256": "5a6042579663883d43814689c5995467597adeaf658ee8a6ddd08427fe2595a1",
+      "bytes": 2758
+    },
+    {
+      "path": "framework/projects/Cli/patches/8.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Cli/patches/8.src.patch",
+      "sha256": "823731470ff78516a2cfad033d5529a066bcce64ae362df7afeebf36a7e5f7eb",
+      "bytes": 556
+    },
+    {
+      "path": "framework/projects/Cli/trigger_tests/8",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Cli/trigger_tests/8",
+      "sha256": "4e0d524664877988f6fdfbd961fdefe11632cd1ec1f4842533aa7429631414c4",
+      "bytes": 2830
+    },
+    {
+      "path": "framework/projects/Cli/patches/9.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Cli/patches/9.src.patch",
+      "sha256": "c96de242d546644e0d75b8cee7e08baf0bbd41b8cda011ee3f91d0d9712b700e",
+      "bytes": 630
+    },
+    {
+      "path": "framework/projects/Cli/trigger_tests/9",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Cli/trigger_tests/9",
+      "sha256": "c08ab06a9f0fd04fb1b4d553825a88d11fea5384a1dcbbd0a5871a8828d8dbe0",
+      "bytes": 5587
+    },
+    {
+      "path": "framework/projects/Closure/active-bugs.csv",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Closure/active-bugs.csv",
+      "sha256": "7b25d539024a20ad3a02f609a95a2555133964fa45dfd39b17922eecf89ea49f",
+      "bytes": 34618
+    },
+    {
+      "path": "framework/projects/Closure/patches/1.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Closure/patches/1.src.patch",
+      "sha256": "daf25abaad9460e704e2e00201ec46664a8ace7274d3cf56b9fbd6f6fd58594f",
+      "bytes": 574
+    },
+    {
+      "path": "framework/projects/Closure/trigger_tests/1",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Closure/trigger_tests/1",
+      "sha256": "0bf47ea29e90fda592dc324543de8aa9db9940dfc0df4695b8a0dfa0b05f04a8",
+      "bytes": 41761
+    },
+    {
+      "path": "framework/projects/Closure/patches/2.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Closure/patches/2.src.patch",
+      "sha256": "39878a29faa39983f5b36c4e7c9895a4fcf1c093603aabfb284a7c727873bcd3",
+      "bytes": 931
+    },
+    {
+      "path": "framework/projects/Closure/trigger_tests/2",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Closure/trigger_tests/2",
+      "sha256": "43c5726675f815e721e2ef070820c2d6a31a6b51f58c5e5bf3546ce24f369438",
+      "bytes": 3406
+    },
+    {
+      "path": "framework/projects/Closure/patches/3.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Closure/patches/3.src.patch",
+      "sha256": "e9e9d97f36eabbec33c09d0933f886a8954f8076c32821c3012f5d6d7691a7bb",
+      "bytes": 1576
+    },
+    {
+      "path": "framework/projects/Closure/trigger_tests/3",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Closure/trigger_tests/3",
+      "sha256": "3a9ae4d1046a958332825d7c06d7052e9792486a56206bed43be31751430f708",
+      "bytes": 21203
+    },
+    {
+      "path": "framework/projects/Closure/patches/4.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Closure/patches/4.src.patch",
+      "sha256": "33ce54691cc05783ae9e3c61e65d591bae7a170451b1f9ed4e67ebc8e6b6cd78",
+      "bytes": 893
+    },
+    {
+      "path": "framework/projects/Closure/trigger_tests/4",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Closure/trigger_tests/4",
+      "sha256": "671fbc42785aac11779b3cd0312553d47a0c45a7f9c8ce507e0ca18d3b66d639",
+      "bytes": 107747
+    },
+    {
+      "path": "framework/projects/Closure/patches/5.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Closure/patches/5.src.patch",
+      "sha256": "69581752824cad28d291af8c7237cc2f4c2daa2c94c258b9894956720ed91158",
+      "bytes": 743
+    },
+    {
+      "path": "framework/projects/Closure/trigger_tests/5",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Closure/trigger_tests/5",
+      "sha256": "b7f76109a51077d12d8581db36a0793ac961073e904cbf814ab076fb25989ab6",
+      "bytes": 5937
+    },
+    {
+      "path": "framework/projects/Closure/patches/6.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Closure/patches/6.src.patch",
+      "sha256": "85eeee7582b1e677885a559eccfbbd099c06fa709c98810ad48656094cf9c5a7",
+      "bytes": 1583
+    },
+    {
+      "path": "framework/projects/Closure/trigger_tests/6",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Closure/trigger_tests/6",
+      "sha256": "6faece5a1b31c4d44bb9b8fbd46ce131501e406ec4babe5f2d5d2cd88c9876e1",
+      "bytes": 9181
+    },
+    {
+      "path": "framework/projects/Closure/patches/7.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Closure/patches/7.src.patch",
+      "sha256": "b8abe76ca22e4d255e05d2364de29d62262076f5f591267d1d13945bd9b428a0",
+      "bytes": 1060
+    },
+    {
+      "path": "framework/projects/Closure/trigger_tests/7",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Closure/trigger_tests/7",
+      "sha256": "6aec807fee73439a8117e9998adceaca75bcc9a5b805b751c0f2d2b9b6be1a26",
+      "bytes": 6296
+    },
+    {
+      "path": "framework/projects/Closure/patches/8.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Closure/patches/8.src.patch",
+      "sha256": "9dd8793c734b81907ecee8cfcd1d29a22e3fb49ab505caa13222ff9d18df5761",
+      "bytes": 784
+    },
+    {
+      "path": "framework/projects/Closure/trigger_tests/8",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Closure/trigger_tests/8",
+      "sha256": "4ee9d0508bb5627e5f1f693f6e8764aef8a30d73fcfd81c31e4f27e9e1023ce7",
+      "bytes": 5701
+    },
+    {
+      "path": "framework/projects/Codec/active-bugs.csv",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Codec/active-bugs.csv",
+      "sha256": "9f9739ebfa0a3aa08772d49d19fb5cc27528212f9db883855521cfaff1499850",
+      "bytes": 2617
+    },
+    {
+      "path": "framework/projects/Codec/patches/1.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Codec/patches/1.src.patch",
+      "sha256": "45c4414a7ad251cb7c2cf373daa144152dbe2e83057549bc24de75149b7e5166",
+      "bytes": 1844
+    },
+    {
+      "path": "framework/projects/Codec/trigger_tests/1",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Codec/trigger_tests/1",
+      "sha256": "be1f0c60186d1ec8529b33166873bd94c4c571afacb2e33fffc169450a7dd80d",
+      "bytes": 13638
+    },
+    {
+      "path": "framework/projects/Codec/patches/2.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Codec/patches/2.src.patch",
+      "sha256": "d78708e0478eed956019d347387c7356d1cfcf1d75aa5e771e187a1494d72c7e",
+      "bytes": 646
+    },
+    {
+      "path": "framework/projects/Codec/trigger_tests/2",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Codec/trigger_tests/2",
+      "sha256": "d5eb7466f9b596ec73fb3c1796d5206395548b5b8936462582ac742b52a974bf",
+      "bytes": 5905
+    },
+    {
+      "path": "framework/projects/Codec/patches/3.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Codec/patches/3.src.patch",
+      "sha256": "6dcc8ad3b3b5f765e89881ec8e446cf196ffb4b5147a01c4760f600983737dca",
+      "bytes": 832
+    },
+    {
+      "path": "framework/projects/Codec/trigger_tests/3",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Codec/trigger_tests/3",
+      "sha256": "2b8f3cebbe71420e49bab3a818cec53540867d11b4cc09358a86a9217174bc09",
+      "bytes": 2768
+    },
+    {
+      "path": "framework/projects/Codec/patches/4.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Codec/patches/4.src.patch",
+      "sha256": "2f7053e7704e7f2dc411042b5d05186c7103130eaf3cb60fce9f95c44be3f9b0",
+      "bytes": 456
+    },
+    {
+      "path": "framework/projects/Codec/trigger_tests/4",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Codec/trigger_tests/4",
+      "sha256": "c2485db2adf66d72d3d895f041b5b2a1bc6c6a71cfb48f28e3ee3a90973e4e92",
+      "bytes": 5480
+    },
+    {
+      "path": "framework/projects/Codec/patches/5.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Codec/patches/5.src.patch",
+      "sha256": "5e51ccf5f4069f211ca0a37e0fc33b08ff907aa622c2a314dc822e1bfa355126",
+      "bytes": 735
+    },
+    {
+      "path": "framework/projects/Codec/trigger_tests/5",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Codec/trigger_tests/5",
+      "sha256": "75ac5e598176bbcae3140e0b0be0992e6b86b57d5854d724f59ca755095db50d",
+      "bytes": 5615
+    },
+    {
+      "path": "framework/projects/Codec/patches/6.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Codec/patches/6.src.patch",
+      "sha256": "ede61988d4e686cbbcb988a6cfd1da2f864685326e247da1a69074a58d6769f0",
+      "bytes": 1292
+    },
+    {
+      "path": "framework/projects/Codec/trigger_tests/6",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Codec/trigger_tests/6",
+      "sha256": "f6ac26c71b117dd328c5afe0968662ebcf85aea73648dd3ac6a5d7fc1ebd0ce9",
+      "bytes": 2767
+    },
+    {
+      "path": "framework/projects/Codec/patches/7.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Codec/patches/7.src.patch",
+      "sha256": "abad762aedd4e8b6fe94e6554c590a1ce04874e07f138c56cf96ceedb28993f5",
+      "bytes": 624
+    },
+    {
+      "path": "framework/projects/Codec/trigger_tests/7",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Codec/trigger_tests/7",
+      "sha256": "45c8385c140c0638768956e9cb22c93e8f7b7570037037cdcdea89b0388f01dc",
+      "bytes": 5546
+    },
+    {
+      "path": "framework/projects/Codec/patches/8.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Codec/patches/8.src.patch",
+      "sha256": "21292b69fbd2c5c71b0fc8780a0aa5e1d45952e7b6cfecc8705fa5cade1f4133",
+      "bytes": 1566
+    },
+    {
+      "path": "framework/projects/Codec/trigger_tests/8",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Codec/trigger_tests/8",
+      "sha256": "59a7a06480a4651a819ea1bf7e5d93646c7f7c32601da452c6dd80c852dfcfa4",
+      "bytes": 2815
+    },
+    {
+      "path": "framework/projects/Collections/active-bugs.csv",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Collections/active-bugs.csv",
+      "sha256": "df6de352a657f3023e2044bf467e53e20a9e7f845cc7bcfeb1aa953082c6c895",
+      "bytes": 4395
+    },
+    {
+      "path": "framework/projects/Collections/patches/1.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Collections/patches/1.src.patch",
+      "sha256": "e4d4033db1555c6528818a638b0c2154cd7975af12e9c646b1f12e50b1bab0e5",
+      "bytes": 1233
+    },
+    {
+      "path": "framework/projects/Collections/trigger_tests/1",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Collections/trigger_tests/1",
+      "sha256": "a7834ae0ef916f59e157e9ff39128d1893c0882fd85383974081593e08b275c0",
+      "bytes": 11544
+    },
+    {
+      "path": "framework/projects/Collections/patches/2.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Collections/patches/2.src.patch",
+      "sha256": "ab850697fc73308409b9d714e10e766e86e12e2f604c13df37c527ba319c6986",
+      "bytes": 2222
+    },
+    {
+      "path": "framework/projects/Collections/trigger_tests/2",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Collections/trigger_tests/2",
+      "sha256": "8174523b636fd1f1f8de8687d600050689db79f06265d311cb8ce367f96fe3de",
+      "bytes": 2780
+    },
+    {
+      "path": "framework/projects/Collections/patches/3.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Collections/patches/3.src.patch",
+      "sha256": "0d96813d89ebbcac26ddc67382fd16a962031929e927b7fc6cf3a64186fcef79",
+      "bytes": 740
+    },
+    {
+      "path": "framework/projects/Collections/trigger_tests/3",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Collections/trigger_tests/3",
+      "sha256": "b0e0364f05dfafdd20e291e758508de361e3f5ca15f9f00d18cc11dcbd86e7b0",
+      "bytes": 2926
+    },
+    {
+      "path": "framework/projects/Collections/patches/4.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Collections/patches/4.src.patch",
+      "sha256": "bfad796884134dc7b3f41716172a61a39269c271c2a31c1d436fdf75958e33a3",
+      "bytes": 1867
+    },
+    {
+      "path": "framework/projects/Collections/trigger_tests/4",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Collections/trigger_tests/4",
+      "sha256": "6ee212a15827dde4916c253acda854a77bf86868300c73785b39783c96f035f1",
+      "bytes": 8706
+    },
+    {
+      "path": "framework/projects/Collections/patches/5.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Collections/patches/5.src.patch",
+      "sha256": "175532f61faa7cf8772d9ed14b8e4425a0995b4335a40f6edc2b954e76ab5b0e",
+      "bytes": 843
+    },
+    {
+      "path": "framework/projects/Collections/trigger_tests/5",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Collections/trigger_tests/5",
+      "sha256": "ca2d259a4aa07a9de8f1b06dcc56f5a287d544dc27ad9623734600c48a58c4b8",
+      "bytes": 2874
+    },
+    {
+      "path": "framework/projects/Collections/patches/6.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Collections/patches/6.src.patch",
+      "sha256": "36eb452e9a2bb61ece58b384a80aec2af2a988c302f2be125ad791407ef674ea",
+      "bytes": 2892
+    },
+    {
+      "path": "framework/projects/Collections/trigger_tests/6",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Collections/trigger_tests/6",
+      "sha256": "7418abf9945d766f337b18eb03c7863125315c8aa7ad8ec1f50f36245054c063",
+      "bytes": 2864
+    },
+    {
+      "path": "framework/projects/Collections/patches/7.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Collections/patches/7.src.patch",
+      "sha256": "e35bdc05bbab11ac44f7d9a54aa9bd74feeb1a9179a6f1cd3c42a65674a4e410",
+      "bytes": 5476
+    },
+    {
+      "path": "framework/projects/Collections/trigger_tests/7",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Collections/trigger_tests/7",
+      "sha256": "e3349d06f08b279b9bbed0fd2a45333c4718999e832385afd4baa06197128c74",
+      "bytes": 8001
+    },
+    {
+      "path": "framework/projects/Collections/patches/8.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Collections/patches/8.src.patch",
+      "sha256": "e9d5cdc1f8d1896844a723a9c0b608556e8d6b1e986cc3464ed92df742cbc66a",
+      "bytes": 1209
+    },
+    {
+      "path": "framework/projects/Collections/trigger_tests/8",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Collections/trigger_tests/8",
+      "sha256": "5beda2b7d02700c7ea938d6116d69c276190c3d9e901a3dacf9ba61403c32026",
+      "bytes": 2961
+    },
+    {
+      "path": "framework/projects/Compress/active-bugs.csv",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Compress/active-bugs.csv",
+      "sha256": "8cc08cd6b828501e1b18af6be293053bd5740df988d02b58e75e4a4bc4f2391c",
+      "bytes": 7046
+    },
+    {
+      "path": "framework/projects/Compress/patches/1.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Compress/patches/1.src.patch",
+      "sha256": "f1f3442aaa3fdb93cb26f36dbc0334399848d77f7456d710199f49d10a8b0bbe",
+      "bytes": 683
+    },
+    {
+      "path": "framework/projects/Compress/trigger_tests/1",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Compress/trigger_tests/1",
+      "sha256": "be8c226a065811aee469be99eaaebe3b6c45c0c656005cbfd731a5c234be43d1",
+      "bytes": 2895
+    },
+    {
+      "path": "framework/projects/Compress/patches/2.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Compress/patches/2.src.patch",
+      "sha256": "4a054956bd397b7ff83cef13431bc0443e809ca7e9647433e8314b7403d71a60",
+      "bytes": 3755
+    },
+    {
+      "path": "framework/projects/Compress/trigger_tests/2",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Compress/trigger_tests/2",
+      "sha256": "df5322e8ae7134e3af9f246892c3e8da7f71d6f3d07bb1ef3a32e810043d4c66",
+      "bytes": 2910
+    },
+    {
+      "path": "framework/projects/Compress/patches/3.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Compress/patches/3.src.patch",
+      "sha256": "fc85cf8f0126faeb98c3d314c6937b88070ec88e67acaa033ce53c0956982a50",
+      "bytes": 1587
+    },
+    {
+      "path": "framework/projects/Compress/trigger_tests/3",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Compress/trigger_tests/3",
+      "sha256": "987c28f7d3a8cdebd1645a7ebf799a8e2baf9308afbc8348fc3efbdc5871c5f7",
+      "bytes": 2727
+    },
+    {
+      "path": "framework/projects/Compress/patches/4.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Compress/patches/4.src.patch",
+      "sha256": "065aa4bfb5ebad8877856c74f53cc38ac879d59eb0dc99a12c24afcf80ec6410",
+      "bytes": 2590
+    },
+    {
+      "path": "framework/projects/Compress/trigger_tests/4",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Compress/trigger_tests/4",
+      "sha256": "2a7c82324b6921fc91f4d137900c72e25306453e14751c6e4bcf6f3a55b72793",
+      "bytes": 30341
+    },
+    {
+      "path": "framework/projects/Compress/patches/5.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Compress/patches/5.src.patch",
+      "sha256": "b81cc60b3a96e3f551cec9ebf603e4cd187421d0cfc167a8d8115ba9fd15f2b6",
+      "bytes": 998
+    },
+    {
+      "path": "framework/projects/Compress/trigger_tests/5",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Compress/trigger_tests/5",
+      "sha256": "23830536e15ebaa35a1fdf81ae734c8f265ec0c5324af532620785ada7b57a22",
+      "bytes": 2796
+    },
+    {
+      "path": "framework/projects/Compress/patches/6.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Compress/patches/6.src.patch",
+      "sha256": "c7cfe698a357d8186e928bbdd1a7f0d56223ec782359305a95fbaa05cc5eec45",
+      "bytes": 1158
+    },
+    {
+      "path": "framework/projects/Compress/trigger_tests/6",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Compress/trigger_tests/6",
+      "sha256": "e34a64ab0e6235fcdd47598eb2fe5d79c282b409448056ca32f9b07077a37c08",
+      "bytes": 2856
+    },
+    {
+      "path": "framework/projects/Compress/patches/7.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Compress/patches/7.src.patch",
+      "sha256": "372a66c857c8e9cc4ed0e769e44d050be235c170329003adf29e6504e7f1031f",
+      "bytes": 796
+    },
+    {
+      "path": "framework/projects/Compress/trigger_tests/7",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Compress/trigger_tests/7",
+      "sha256": "b696aa7817bd37c482380a76e093549f992ed6bd8ebe33cf64da129abb5b34dc",
+      "bytes": 3076
+    },
+    {
+      "path": "framework/projects/Compress/patches/8.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Compress/patches/8.src.patch",
+      "sha256": "145b9535c202ffff0d63bebfd87058cca3e0ad547b4dbbe9dce15570565cb741",
+      "bytes": 2281
+    },
+    {
+      "path": "framework/projects/Compress/trigger_tests/8",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Compress/trigger_tests/8",
+      "sha256": "18e507f50f8c88427caba5305d15d6498bde8b53dfc965d421503b1e3e9ab385",
+      "bytes": 2748
+    },
+    {
+      "path": "framework/projects/Csv/active-bugs.csv",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Csv/active-bugs.csv",
+      "sha256": "7cbf1ddba64beb2cb05d3bb8ee961d7ab2b98570eef47450a4384ae87a41233c",
+      "bytes": 2273
+    },
+    {
+      "path": "framework/projects/Csv/patches/1.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Csv/patches/1.src.patch",
+      "sha256": "7e88015efc5e7403e460739c5507d8afd4a6410676e2e841f7cca1fe87637f22",
+      "bytes": 658
+    },
+    {
+      "path": "framework/projects/Csv/trigger_tests/1",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Csv/trigger_tests/1",
+      "sha256": "9e27753922114914e01ca1765397df256e1d11b1d611a7f9bd1276d235695ec8",
+      "bytes": 3420
+    },
+    {
+      "path": "framework/projects/Csv/patches/2.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Csv/patches/2.src.patch",
+      "sha256": "c8eb6d40aa8718319989f19ba656e7e1a9fdda2c310ef76a18bd42f7f0ad603b",
+      "bytes": 930
+    },
+    {
+      "path": "framework/projects/Csv/trigger_tests/2",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Csv/trigger_tests/2",
+      "sha256": "e9ef748c7ae9b9b3021e04cb6c1809fdab1d011aac24e72d64ae0197627dccc5",
+      "bytes": 3657
+    },
+    {
+      "path": "framework/projects/Csv/patches/3.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Csv/patches/3.src.patch",
+      "sha256": "68621166b615b76117e08f2821175467da7bcd2e0a71f6a7e4f69cc222d489d7",
+      "bytes": 695
+    },
+    {
+      "path": "framework/projects/Csv/trigger_tests/3",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Csv/trigger_tests/3",
+      "sha256": "10dcbc07aa9a2e4d1fd3f9f594dc95f510e6ad1f3c7fbe1968ac80864da79e90",
+      "bytes": 10538
+    },
+    {
+      "path": "framework/projects/Csv/patches/4.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Csv/patches/4.src.patch",
+      "sha256": "dde441d9cd7c2c585a26286e562a5f1c97d97e84b197ee4c4deef0eadbc5aed4",
+      "bytes": 675
+    },
+    {
+      "path": "framework/projects/Csv/trigger_tests/4",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Csv/trigger_tests/4",
+      "sha256": "7da301608e023ee3cc658a9f887c971812d89dacbba0d21e02aafd6bbdebf7e9",
+      "bytes": 3308
+    },
+    {
+      "path": "framework/projects/Csv/patches/5.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Csv/patches/5.src.patch",
+      "sha256": "0c7e87ff01984f42244520420dd349b8bb3195a7520acecda924b6d960b2cf4e",
+      "bytes": 608
+    },
+    {
+      "path": "framework/projects/Csv/trigger_tests/5",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Csv/trigger_tests/5",
+      "sha256": "09e8b55df174e6395fe864af7df9e674b0652bb221e39ade2cf1b33476b8e0a2",
+      "bytes": 3347
+    },
+    {
+      "path": "framework/projects/Csv/patches/6.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Csv/patches/6.src.patch",
+      "sha256": "6ad2706e7c2c8ed307453829d45e627d1b5c1b490fb3ae664930a3a57c2ede36",
+      "bytes": 698
+    },
+    {
+      "path": "framework/projects/Csv/trigger_tests/6",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Csv/trigger_tests/6",
+      "sha256": "1fc4af95e0f68ded67c560d2f94c48a39744786c0c52112d02edb880a4610837",
+      "bytes": 3364
+    },
+    {
+      "path": "framework/projects/Csv/patches/7.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Csv/patches/7.src.patch",
+      "sha256": "d64e07ff925baf4c7d52abb985b81626e4d91cd507cd58893bd1b903d66e51d6",
+      "bytes": 1054
+    },
+    {
+      "path": "framework/projects/Csv/trigger_tests/7",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Csv/trigger_tests/7",
+      "sha256": "9d9c55bd6858b203eb7b7deaaaa59cb1fff601385632f096072d73fef43c0f6e",
+      "bytes": 2567
+    },
+    {
+      "path": "framework/projects/Csv/patches/8.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Csv/patches/8.src.patch",
+      "sha256": "cb69aabfe40f22ae660018a20e7321c7325f0a2af369045a29b60e4a361fc170",
+      "bytes": 1372
+    },
+    {
+      "path": "framework/projects/Csv/trigger_tests/8",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Csv/trigger_tests/8",
+      "sha256": "6a94fcabcb77d0c3bb8599916780027fedf26638082c65bd5906e98bf17221aa",
+      "bytes": 3597
+    },
+    {
+      "path": "framework/projects/Gson/active-bugs.csv",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Gson/active-bugs.csv",
+      "sha256": "6b8b8ea3aaf8dfeed96a5f1cc8f0b6b15c69106d03c80f6f43b396946f090958",
+      "bytes": 2411
+    },
+    {
+      "path": "framework/projects/Gson/patches/1.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Gson/patches/1.src.patch",
+      "sha256": "8419946669053c346fa3320c94314c308b308136de7b5b5b7bc6198c369cd08f",
+      "bytes": 2827
+    },
+    {
+      "path": "framework/projects/Gson/trigger_tests/1",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Gson/trigger_tests/1",
+      "sha256": "79ee7d46ede6bc5722a961bc665ddf42845fffb5c30b411cfe0868174ce1f7c6",
+      "bytes": 3326
+    },
+    {
+      "path": "framework/projects/Gson/patches/2.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Gson/patches/2.src.patch",
+      "sha256": "26b29d48cf9fac61afd26c1e99c2c2507f8bd38d6667633906d8e737bd49762d",
+      "bytes": 1278
+    },
+    {
+      "path": "framework/projects/Gson/trigger_tests/2",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Gson/trigger_tests/2",
+      "sha256": "3fcd1b3aca86038a491d664c0a418eaeceebc81c4c0059959b2c860f353ef80f",
+      "bytes": 2750
+    },
+    {
+      "path": "framework/projects/Gson/patches/3.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Gson/patches/3.src.patch",
+      "sha256": "f28731f910e078c4d6e3c08caa299ec4506d01d41596f8dcbedb0d82e6abd2f5",
+      "bytes": 1641
+    },
+    {
+      "path": "framework/projects/Gson/trigger_tests/3",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Gson/trigger_tests/3",
+      "sha256": "1cf75de7117d532c2576ce9a0d4558d270d9d9b1597a31c39d6cf732d129a1e1",
+      "bytes": 5213
+    },
+    {
+      "path": "framework/projects/Gson/patches/4.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Gson/patches/4.src.patch",
+      "sha256": "a29a979fd1c16ac73d53e3b0836fbb8fc09e1c961dbf6e064fc7719dabf6e03e",
+      "bytes": 4118
+    },
+    {
+      "path": "framework/projects/Gson/trigger_tests/4",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Gson/trigger_tests/4",
+      "sha256": "88606e2f93b5300ea14f21e472c619b0b9232e89434c0011fcd38d4f9c1febfc",
+      "bytes": 8597
+    },
+    {
+      "path": "framework/projects/Gson/patches/5.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Gson/patches/5.src.patch",
+      "sha256": "63d9ce60b6d2e05b85e8559903acf97e2f0465e3d6b7801ffd1740f08132b401",
+      "bytes": 839
+    },
+    {
+      "path": "framework/projects/Gson/trigger_tests/5",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Gson/trigger_tests/5",
+      "sha256": "b82585297d3eb0c83c08715a1baf9ffffd8c2e6945190e6b82f348d74dad1239",
+      "bytes": 3442
+    },
+    {
+      "path": "framework/projects/Gson/patches/6.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Gson/patches/6.src.patch",
+      "sha256": "84f4e29262cc4711d8b70e0f80bdf0d474916f36e85e6d94e8879d06f5b6cf10",
+      "bytes": 788
+    },
+    {
+      "path": "framework/projects/Gson/trigger_tests/6",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Gson/trigger_tests/6",
+      "sha256": "23651f14ca2f217b36b496b97dc6f93b664aaf8e91b594167fde64c511e9f2fe",
+      "bytes": 7084
+    },
+    {
+      "path": "framework/projects/Gson/patches/7.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Gson/patches/7.src.patch",
+      "sha256": "c7cbe15dd8911bc3c65acc2643dfcbff3fa2a31b943d52f14da13557807b431e",
+      "bytes": 1600
+    },
+    {
+      "path": "framework/projects/Gson/trigger_tests/7",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Gson/trigger_tests/7",
+      "sha256": "be77334c58a78eef9f7311ea3e76e62d809fc566292364dd559302d1beffe7a8",
+      "bytes": 9751
+    },
+    {
+      "path": "framework/projects/Gson/patches/8.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Gson/patches/8.src.patch",
+      "sha256": "6bfd575d9cfa24c9b17f1787a7c994bb19e35665169daa88bcd80b43ace1dbaf",
+      "bytes": 2111
+    },
+    {
+      "path": "framework/projects/Gson/trigger_tests/8",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Gson/trigger_tests/8",
+      "sha256": "0bf0d9e8a5d706e04ad24bd9d3ba87237d4359d4d24137cc22024354af826034",
+      "bytes": 6030
+    },
+    {
+      "path": "framework/projects/JacksonCore/active-bugs.csv",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/JacksonCore/active-bugs.csv",
+      "sha256": "5103fbb7b8a20dfb09976c3bb6533bf0707f57e57b14ab5806a2ce494ea8e1d7",
+      "bytes": 3739
+    },
+    {
+      "path": "framework/projects/JacksonCore/patches/1.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/JacksonCore/patches/1.src.patch",
+      "sha256": "42cdd20e093d95c2ff6917801a1e91268ace5b7e6b2b9515d96fba65bbf63971",
+      "bytes": 2246
+    },
+    {
+      "path": "framework/projects/JacksonCore/trigger_tests/1",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/JacksonCore/trigger_tests/1",
+      "sha256": "9f7359fb85aac181401c357fcb31ecb0a8b373f8a1d0a170d4c80dad0457d971",
+      "bytes": 2963
+    },
+    {
+      "path": "framework/projects/JacksonCore/patches/2.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/JacksonCore/patches/2.src.patch",
+      "sha256": "580f925c0765ae47f9f2ab120bb7b8e578413b0d14ae739a256c0b10dc7f5e2c",
+      "bytes": 4686
+    },
+    {
+      "path": "framework/projects/JacksonCore/trigger_tests/2",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/JacksonCore/trigger_tests/2",
+      "sha256": "3177cf5d233189c1fc4fe2d4a7735fb8a5acc4d734cb68c48eeacafeb95f9fea",
+      "bytes": 5758
+    },
+    {
+      "path": "framework/projects/JacksonCore/patches/3.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/JacksonCore/patches/3.src.patch",
+      "sha256": "4f18e43c2162a75319c6efc16d9926b471c7265c11bf176b48056d037aa679c5",
+      "bytes": 695
+    },
+    {
+      "path": "framework/projects/JacksonCore/trigger_tests/3",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/JacksonCore/trigger_tests/3",
+      "sha256": "b3bb42b6ad59689e4d71b117293d5723994b19fe59e17d2187782ece63e739c2",
+      "bytes": 2929
+    },
+    {
+      "path": "framework/projects/JacksonCore/patches/4.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/JacksonCore/patches/4.src.patch",
+      "sha256": "24aa692b2752afa7e087e3f48878c544953f4b34d5e764c3f891e99cd44915f8",
+      "bytes": 869
+    },
+    {
+      "path": "framework/projects/JacksonCore/trigger_tests/4",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/JacksonCore/trigger_tests/4",
+      "sha256": "79966092ff20291e17b6e0e715aa1094f841606bc6883fdf1283bb37df238a78",
+      "bytes": 2708
+    },
+    {
+      "path": "framework/projects/JacksonCore/patches/5.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/JacksonCore/patches/5.src.patch",
+      "sha256": "de31c0f03a50aca658f6d8b3c68e8c9559ddd90c40cdf730d258ec50ac600b71",
+      "bytes": 570
+    },
+    {
+      "path": "framework/projects/JacksonCore/trigger_tests/5",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/JacksonCore/trigger_tests/5",
+      "sha256": "25d108902120f390ad7c70eb35d9bce16bc3e8e788a250d77dc2099b11eec9d9",
+      "bytes": 3123
+    },
+    {
+      "path": "framework/projects/JacksonCore/patches/6.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/JacksonCore/patches/6.src.patch",
+      "sha256": "677507e646fd32e7c44a05d4cbe7757c40dd126123b39547c0a29ad7a79a54c8",
+      "bytes": 836
+    },
+    {
+      "path": "framework/projects/JacksonCore/trigger_tests/6",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/JacksonCore/trigger_tests/6",
+      "sha256": "46d91c0344252bb4b80c5adf153c8e1c291a0d421dfaf9996b5c52a9687815f2",
+      "bytes": 2907
+    },
+    {
+      "path": "framework/projects/JacksonCore/patches/7.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/JacksonCore/patches/7.src.patch",
+      "sha256": "f4215ff894713fd5786427b2c1c9dbeea86b840e041fc4f36b4ec263ef3deff2",
+      "bytes": 694
+    },
+    {
+      "path": "framework/projects/JacksonCore/trigger_tests/7",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/JacksonCore/trigger_tests/7",
+      "sha256": "3adfea328670b9a71c3285353c19629aa6df136507c854bce82fccd2aca0f981",
+      "bytes": 5947
+    },
+    {
+      "path": "framework/projects/JacksonCore/patches/8.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/JacksonCore/patches/8.src.patch",
+      "sha256": "86a8e93e961e7e9be80e79642278f5dc057a509f4a9f4ec0530d4caafd63b302",
+      "bytes": 738
+    },
+    {
+      "path": "framework/projects/JacksonCore/trigger_tests/8",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/JacksonCore/trigger_tests/8",
+      "sha256": "5fd6db0fdf96af9976c0b83eb1cea1fed0ee0a6c262b792e9a41165bf5447fae",
+      "bytes": 2534
+    },
+    {
+      "path": "framework/projects/JacksonDatabind/active-bugs.csv",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/JacksonDatabind/active-bugs.csv",
+      "sha256": "237ef50887fe69377330bded24811b008f245cf82c2860b06a755830e694e002",
+      "bytes": 16270
+    },
+    {
+      "path": "framework/projects/JacksonDatabind/patches/1.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/JacksonDatabind/patches/1.src.patch",
+      "sha256": "3e3640885f4a80a217e68f8c464a83adbbce6da644a3ab35eaec6f0d51e70148",
+      "bytes": 651
+    },
+    {
+      "path": "framework/projects/JacksonDatabind/trigger_tests/1",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/JacksonDatabind/trigger_tests/1",
+      "sha256": "a37aff61b393d9edf31135b86c74f71fe35ad94f310a73431dc02f07959558d2",
+      "bytes": 2795
+    },
+    {
+      "path": "framework/projects/JacksonDatabind/patches/2.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/JacksonDatabind/patches/2.src.patch",
+      "sha256": "8bf0bde64d1318c6807ef878877dca9962199393fba6462b8b9b013300894ab7",
+      "bytes": 1644
+    },
+    {
+      "path": "framework/projects/JacksonDatabind/trigger_tests/2",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/JacksonDatabind/trigger_tests/2",
+      "sha256": "720893613f725055d722f7149ac3a4acb8e527266c002ca110ca3c749d34a1a6",
+      "bytes": 2764
+    },
+    {
+      "path": "framework/projects/JacksonDatabind/patches/3.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/JacksonDatabind/patches/3.src.patch",
+      "sha256": "806b0a576f87f002525d617aef1703cfe017754e3e40d6b94f000ae0352b4501",
+      "bytes": 1386
+    },
+    {
+      "path": "framework/projects/JacksonDatabind/trigger_tests/3",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/JacksonDatabind/trigger_tests/3",
+      "sha256": "613e7baf419acb28e38680063433c2324a0983c2cf6ed96f019c97b99a46e459",
+      "bytes": 2986
+    },
+    {
+      "path": "framework/projects/JacksonDatabind/patches/4.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/JacksonDatabind/patches/4.src.patch",
+      "sha256": "df7d03b1e672ba8bda75382f2b1bee679a02e1429b431911c79d698192d42aff",
+      "bytes": 2077
+    },
+    {
+      "path": "framework/projects/JacksonDatabind/trigger_tests/4",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/JacksonDatabind/trigger_tests/4",
+      "sha256": "a5fca8ad174d981dbaacc1f828f0a4c4c60732ae639e0b2d64dacc6036ebe025",
+      "bytes": 2995
+    },
+    {
+      "path": "framework/projects/JacksonDatabind/patches/5.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/JacksonDatabind/patches/5.src.patch",
+      "sha256": "3350ce670862d51c8ddbea2ccc8a914945f7e958c36b8b7f9366d60055c7e217",
+      "bytes": 844
+    },
+    {
+      "path": "framework/projects/JacksonDatabind/trigger_tests/5",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/JacksonDatabind/trigger_tests/5",
+      "sha256": "a1e585e9f3abe24ae563839662955ef2f1398678e7aacb4960d9701e1056b5b8",
+      "bytes": 3342
+    },
+    {
+      "path": "framework/projects/JacksonDatabind/patches/6.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/JacksonDatabind/patches/6.src.patch",
+      "sha256": "bf91ca237c51706cea7a42c949dc824e39d751b2e99e22ac5fa918efac766996",
+      "bytes": 2637
+    },
+    {
+      "path": "framework/projects/JacksonDatabind/trigger_tests/6",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/JacksonDatabind/trigger_tests/6",
+      "sha256": "144679ea70691d7a9d6515a6e010ee9580f4672fa1ecacbb12e9fbba37e8435e",
+      "bytes": 7850
+    },
+    {
+      "path": "framework/projects/JacksonDatabind/patches/7.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/JacksonDatabind/patches/7.src.patch",
+      "sha256": "df3f5c01c3642184f8bef15467d063f26d3fd1837392fa0e28da2c936f7ee7e0",
+      "bytes": 1286
+    },
+    {
+      "path": "framework/projects/JacksonDatabind/trigger_tests/7",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/JacksonDatabind/trigger_tests/7",
+      "sha256": "83b03886d6b24d5ac2e10eadf118c2a4e2ba53f73bb2f26f1f0578a5a9b9045b",
+      "bytes": 2844
+    },
+    {
+      "path": "framework/projects/JacksonDatabind/patches/8.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/JacksonDatabind/patches/8.src.patch",
+      "sha256": "8980181b83155d930d663701ebb16edfdcee65fb6e800295ffc61d59fed14c10",
+      "bytes": 2035
+    },
+    {
+      "path": "framework/projects/JacksonDatabind/trigger_tests/8",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/JacksonDatabind/trigger_tests/8",
+      "sha256": "77a72443431fb617a4e8639c664d7c02e3b39b1656d0d783e50ec1eef313bb4b",
+      "bytes": 5043
+    },
+    {
+      "path": "framework/projects/JacksonXml/active-bugs.csv",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/JacksonXml/active-bugs.csv",
+      "sha256": "90f89937149a374396ccaa173440f8be3473a8d6ac1cf7aaead7f1ae6a847631",
+      "bytes": 970
+    },
+    {
+      "path": "framework/projects/JacksonXml/patches/1.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/JacksonXml/patches/1.src.patch",
+      "sha256": "abb3dbce4239e70e3fe48e42e9dcbf76d059ddac1810e08f73483ad298ebd3c4",
+      "bytes": 2011
+    },
+    {
+      "path": "framework/projects/JacksonXml/trigger_tests/1",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/JacksonXml/trigger_tests/1",
+      "sha256": "078c440ca572476a7b02ec08a66cbcf992df63f83089b065e549606a9cba7440",
+      "bytes": 8871
+    },
+    {
+      "path": "framework/projects/JacksonXml/patches/2.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/JacksonXml/patches/2.src.patch",
+      "sha256": "c6b7bc5c645598e21d4f3456b83977802d2d52ac45775b358742e5fce074b615",
+      "bytes": 2538
+    },
+    {
+      "path": "framework/projects/JacksonXml/trigger_tests/2",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/JacksonXml/trigger_tests/2",
+      "sha256": "8b0028a233b0dcdeeb7680c6b9b98d60b98d914ba0278808b2e8cd8b513783c8",
+      "bytes": 2929
+    },
+    {
+      "path": "framework/projects/JacksonXml/patches/3.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/JacksonXml/patches/3.src.patch",
+      "sha256": "9309ca3688448e4b6117136b5a8d8a7bc75c6757dd0c16979f4424ae646b9a02",
+      "bytes": 783
+    },
+    {
+      "path": "framework/projects/JacksonXml/trigger_tests/3",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/JacksonXml/trigger_tests/3",
+      "sha256": "6863f7b714e6a8a7eb3732af9ea3e3c53278341b3a3fdff9d8fa88b6d7d1f12a",
+      "bytes": 2833
+    },
+    {
+      "path": "framework/projects/JacksonXml/patches/4.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/JacksonXml/patches/4.src.patch",
+      "sha256": "530e963320a379d40c8a29f865d2442eaafd0e0d852e811af00b2a58cc85f751",
+      "bytes": 989
+    },
+    {
+      "path": "framework/projects/JacksonXml/trigger_tests/4",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/JacksonXml/trigger_tests/4",
+      "sha256": "4c17072e3bef3992c7a8a12d637ffd490e452e440d12d458cd3458e50f28aba1",
+      "bytes": 2788
+    },
+    {
+      "path": "framework/projects/JacksonXml/patches/5.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/JacksonXml/patches/5.src.patch",
+      "sha256": "fa322bd97e0b96bafcda6c76fd1c92a0bcffee6237417bad56fe289043bbe4e3",
+      "bytes": 778
+    },
+    {
+      "path": "framework/projects/JacksonXml/trigger_tests/5",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/JacksonXml/trigger_tests/5",
+      "sha256": "dfca5dd19542127dabc9c093292fa11c89f3ddd6fff465e04e60536ce0df5c2e",
+      "bytes": 2755
+    },
+    {
+      "path": "framework/projects/JacksonXml/patches/6.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/JacksonXml/patches/6.src.patch",
+      "sha256": "2a45d31527fb354e26004d698f0311e1d99a585eb88c54573620109f51d999bb",
+      "bytes": 3458
+    },
+    {
+      "path": "framework/projects/JacksonXml/trigger_tests/6",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/JacksonXml/trigger_tests/6",
+      "sha256": "09d0c6dad2f95ba94d5e8657247cbaa8b644d3a7112c83786f4a162daf1a66bf",
+      "bytes": 22663
+    },
+    {
+      "path": "framework/projects/Jsoup/active-bugs.csv",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Jsoup/active-bugs.csv",
+      "sha256": "38941070de58a082a4fb7384a35932ad6811f4d9fc12fddd88dd7591a41646eb",
+      "bytes": 12050
+    },
+    {
+      "path": "framework/projects/Jsoup/patches/1.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Jsoup/patches/1.src.patch",
+      "sha256": "c7d88388b7f5ea0dc1795dcaa0c72e6b345ccce22942990a3aa3894aeccc2fef",
+      "bytes": 582
+    },
+    {
+      "path": "framework/projects/Jsoup/trigger_tests/1",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Jsoup/trigger_tests/1",
+      "sha256": "fd15fca307ca12286140abff45ea53304a9067e8da9839615dc888bc7923a9fc",
+      "bytes": 3294
+    },
+    {
+      "path": "framework/projects/Jsoup/patches/2.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Jsoup/patches/2.src.patch",
+      "sha256": "0a711c8380bd3e29ad985e9da208fb0376ad2f6c3636988e1f8afa8e67007cf1",
+      "bytes": 602
+    },
+    {
+      "path": "framework/projects/Jsoup/trigger_tests/2",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Jsoup/trigger_tests/2",
+      "sha256": "39ef826319e28c456ae98c689103dee833ddb390608388d16363c81fb656d008",
+      "bytes": 3350
+    },
+    {
+      "path": "framework/projects/Jsoup/patches/3.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Jsoup/patches/3.src.patch",
+      "sha256": "41d44e61e7db9da7b45034c3552b54f19dd6e08f5272b8ee4833b44f85bf8dd4",
+      "bytes": 8590
+    },
+    {
+      "path": "framework/projects/Jsoup/trigger_tests/3",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Jsoup/trigger_tests/3",
+      "sha256": "f5431a36e0837e56e6b59c77dbe81784dd3b42538d4a71761aaea3d4dd6c95f5",
+      "bytes": 10173
+    },
+    {
+      "path": "framework/projects/Jsoup/patches/4.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Jsoup/patches/4.src.patch",
+      "sha256": "5d726fa67b69f5d1bc34a88e6b9ae9debbfa763947915e789d3e7118146188f9",
+      "bytes": 1215
+    },
+    {
+      "path": "framework/projects/Jsoup/trigger_tests/4",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Jsoup/trigger_tests/4",
+      "sha256": "5da887a5ebefbe641248196d5424e8c28ad8c7ea39f3ec28c9db8c83fc04774d",
+      "bytes": 6608
+    },
+    {
+      "path": "framework/projects/Jsoup/patches/5.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Jsoup/patches/5.src.patch",
+      "sha256": "c33b7b67aef37e84203230d7be6f414f74424c221168a48daf18ee74a446a245",
+      "bytes": 594
+    },
+    {
+      "path": "framework/projects/Jsoup/trigger_tests/5",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Jsoup/trigger_tests/5",
+      "sha256": "e8e8f42ebbf6cefd5039414bcfd192b945069a37a314de553f1370b1ea6086f6",
+      "bytes": 3533
+    },
+    {
+      "path": "framework/projects/Jsoup/patches/6.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Jsoup/patches/6.src.patch",
+      "sha256": "abfb2bf8a663eaae45876ad16b8b6d5583dd1a487ba75df92b3fe5328945be02",
+      "bytes": 783
+    },
+    {
+      "path": "framework/projects/Jsoup/trigger_tests/6",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Jsoup/trigger_tests/6",
+      "sha256": "34208ad81cf1da279b2a6dff675d18d9882f4b4075d26de3f25a4c33f06caf75",
+      "bytes": 7031
+    },
+    {
+      "path": "framework/projects/Jsoup/patches/7.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Jsoup/patches/7.src.patch",
+      "sha256": "4ef463c5559fc32b35dff4969824cd092821c8b23ee99dfafb25eabb2c126e41",
+      "bytes": 1924
+    },
+    {
+      "path": "framework/projects/Jsoup/trigger_tests/7",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Jsoup/trigger_tests/7",
+      "sha256": "d1e81e29475b04878a3f69666cdff0168703361acc2e62388d1208a27fab09d2",
+      "bytes": 3436
+    },
+    {
+      "path": "framework/projects/Jsoup/patches/8.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Jsoup/patches/8.src.patch",
+      "sha256": "03c3729a91230d4e9b983f7b0509770be36f9292b95965a7e91383b9590fdda0",
+      "bytes": 855
+    },
+    {
+      "path": "framework/projects/Jsoup/trigger_tests/8",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Jsoup/trigger_tests/8",
+      "sha256": "2ff031517d9e5452241e2c8eda21f082fc76786918c5f25ab821e206bf109a73",
+      "bytes": 3267
+    },
+    {
+      "path": "framework/projects/JxPath/active-bugs.csv",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/JxPath/active-bugs.csv",
+      "sha256": "ba09754df82de0e466ecc179ef7cbe5fde2aa72b2192408f906124af31cb7bd9",
+      "bytes": 3219
+    },
+    {
+      "path": "framework/projects/JxPath/patches/1.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/JxPath/patches/1.src.patch",
+      "sha256": "ed87c98815e40ecb1bf11811934edbdefd86a5e093d849cd883ad9019e30683b",
+      "bytes": 1786
+    },
+    {
+      "path": "framework/projects/JxPath/trigger_tests/1",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/JxPath/trigger_tests/1",
+      "sha256": "1828f0979c548d3db792f04b0c0b342c9c19b858c06ad44cc5bda1eea6ae7a76",
+      "bytes": 5277
+    },
+    {
+      "path": "framework/projects/JxPath/patches/2.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/JxPath/patches/2.src.patch",
+      "sha256": "1da2aec4d0fe7cd7aaa1b65a451fe487bf1063ac5d7795a7ef9b49e118e2c52f",
+      "bytes": 1707
+    },
+    {
+      "path": "framework/projects/JxPath/trigger_tests/2",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/JxPath/trigger_tests/2",
+      "sha256": "eaf19c404a54833425ac304c9e6dfde97239cd42f3ccbba0135d8de8af889adb",
+      "bytes": 3031
+    },
+    {
+      "path": "framework/projects/JxPath/patches/3.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/JxPath/patches/3.src.patch",
+      "sha256": "fd96d8ae39036fe993a0cd2bf84e968ae38f0a8c92fb3b6525961513eace7068",
+      "bytes": 2226
+    },
+    {
+      "path": "framework/projects/JxPath/trigger_tests/3",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/JxPath/trigger_tests/3",
+      "sha256": "b5ea6f68175e8374fb44827abbd1e9a524c936dc84c2c11b37277db6ccac6b71",
+      "bytes": 2850
+    },
+    {
+      "path": "framework/projects/JxPath/patches/4.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/JxPath/patches/4.src.patch",
+      "sha256": "386e86c38f6c183f8a71f9e6e6cfa7395b21fd5a277955c57b808bbb9af5ddf6",
+      "bytes": 5908
+    },
+    {
+      "path": "framework/projects/JxPath/trigger_tests/4",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/JxPath/trigger_tests/4",
+      "sha256": "ad7628e134ec71f23e95442d3f8fc4a5b7b2fd7bc9236ec1c14dfd81d8352b6e",
+      "bytes": 17816
+    },
+    {
+      "path": "framework/projects/JxPath/patches/5.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/JxPath/patches/5.src.patch",
+      "sha256": "d2031df8395e4ff0c160b0d898806bb9ae03cba231fe6791931686f0a85a42b2",
+      "bytes": 743
+    },
+    {
+      "path": "framework/projects/JxPath/trigger_tests/5",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/JxPath/trigger_tests/5",
+      "sha256": "969dc37884ed4775a8f2bd4ed04a1df3cb116d5fdba6ca41d984323996c36d0b",
+      "bytes": 3525
+    },
+    {
+      "path": "framework/projects/JxPath/patches/6.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/JxPath/patches/6.src.patch",
+      "sha256": "2a884e47a4998dfaa542b3af36c928b9e0ead71ce7e23c882cf35bee372034b6",
+      "bytes": 1134
+    },
+    {
+      "path": "framework/projects/JxPath/trigger_tests/6",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/JxPath/trigger_tests/6",
+      "sha256": "6ec2bc257edf36546945c3bc23d95e105f98247ca7c568afd8f53f29663f642a",
+      "bytes": 2931
+    },
+    {
+      "path": "framework/projects/JxPath/patches/7.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/JxPath/patches/7.src.patch",
+      "sha256": "71803dd144f47199af18a68901c42fd83c3f19353cc0381497b78a209bd6df4e",
+      "bytes": 7321
+    },
+    {
+      "path": "framework/projects/JxPath/trigger_tests/7",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/JxPath/trigger_tests/7",
+      "sha256": "960107d0484cbda419aa63f7e71299b2469ce64a80e19d0833b95d1663fe3783",
+      "bytes": 2952
+    },
+    {
+      "path": "framework/projects/JxPath/patches/8.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/JxPath/patches/8.src.patch",
+      "sha256": "4a7a87e8ca24a2a5045b1782408a9542258e53860f59888fbe3bf2a85f3f68f4",
+      "bytes": 892
+    },
+    {
+      "path": "framework/projects/JxPath/trigger_tests/8",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/JxPath/trigger_tests/8",
+      "sha256": "b0bc363d1313cf2e09d035ed3d22eef02b062f8c80e5cc5ff1369b300e1972e7",
+      "bytes": 2925
+    },
+    {
+      "path": "framework/projects/Lang/active-bugs.csv",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Lang/active-bugs.csv",
+      "sha256": "cb68d0b470c72142e77ee3b07398b4761218f0f00b2ef61bec0ff55fe0e0762a",
+      "bytes": 8655
+    },
+    {
+      "path": "framework/projects/Lang/patches/1.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Lang/patches/1.src.patch",
+      "sha256": "a0c88e6d5f969a94b565e001533d893caca20d8bf45c3a4c0f101389370c7319",
+      "bytes": 1311
+    },
+    {
+      "path": "framework/projects/Lang/trigger_tests/1",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Lang/trigger_tests/1",
+      "sha256": "81aec28487b7356604abc3c5ef85f6b016667bc3531dd114f97315490aaa7177",
+      "bytes": 3558
+    },
+    {
+      "path": "framework/projects/Lang/patches/3.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Lang/patches/3.src.patch",
+      "sha256": "1f0bfc886bc37656c2af1bf1cf5b7fc0dda0839d18bca83056e40c69e057143d",
+      "bytes": 1355
+    },
+    {
+      "path": "framework/projects/Lang/trigger_tests/3",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Lang/trigger_tests/3",
+      "sha256": "fcab7cb2c6c4978640980eb61deb90ca4abc42eea1c31222061b9c90acde7d2c",
+      "bytes": 3345
+    },
+    {
+      "path": "framework/projects/Lang/patches/4.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Lang/patches/4.src.patch",
+      "sha256": "4e1338f4167ba29c8204b114df2af719c45d68efdbb5c0169bb1732c1deee1bc",
+      "bytes": 1913
+    },
+    {
+      "path": "framework/projects/Lang/trigger_tests/4",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Lang/trigger_tests/4",
+      "sha256": "e016a7171c5dec5a20db9263d1a99569309381e8cd1bd864359d2a76f0e2168b",
+      "bytes": 3431
+    },
+    {
+      "path": "framework/projects/Lang/patches/5.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Lang/patches/5.src.patch",
+      "sha256": "4742c0b5972295de0c0eb45d5c0f405c3606c9e35e633b445ffa068859670f17",
+      "bytes": 1905
+    },
+    {
+      "path": "framework/projects/Lang/trigger_tests/5",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Lang/trigger_tests/5",
+      "sha256": "4f58345460b4708754e130966f2d31f637f5c60d3999df0241cef7017a7eecfd",
+      "bytes": 3403
+    },
+    {
+      "path": "framework/projects/Lang/patches/6.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Lang/patches/6.src.patch",
+      "sha256": "3af46d22f5c1d17a7d57f26ff4bc80257cd9f19cf0cbc858b5868421b7c229ed",
+      "bytes": 841
+    },
+    {
+      "path": "framework/projects/Lang/trigger_tests/6",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Lang/trigger_tests/6",
+      "sha256": "0adb6b9aa6233674126d3afffdbf84a7b601de5dc6d630313b80352298f7243f",
+      "bytes": 3600
+    },
+    {
+      "path": "framework/projects/Lang/patches/7.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Lang/patches/7.src.patch",
+      "sha256": "00c7b1a1ac155973dcb00bd05a3e9ccf00249f331aa60f0ae0867962c7ca68a9",
+      "bytes": 1399
+    },
+    {
+      "path": "framework/projects/Lang/trigger_tests/7",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Lang/trigger_tests/7",
+      "sha256": "44b54dd5b1e0bf8a7f90a36804dbca634c0c200c407b047fb9d3849bdaa0cad8",
+      "bytes": 3227
+    },
+    {
+      "path": "framework/projects/Lang/patches/8.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Lang/patches/8.src.patch",
+      "sha256": "7b9d925eb73a36a371295403aeadba218b6fae4462ae7abca94ab1ec15d76b43",
+      "bytes": 1518
+    },
+    {
+      "path": "framework/projects/Lang/trigger_tests/8",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Lang/trigger_tests/8",
+      "sha256": "207ecd53ff8ef259ad2aacfd25da90bfe6f2de30329b858b3e081caf9be70797",
+      "bytes": 6689
+    },
+    {
+      "path": "framework/projects/Lang/patches/9.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Lang/patches/9.src.patch",
+      "sha256": "c6550c3bad7e4b55452da688531821a45f2f838148fc1d5d9a1200b27ef60b51",
+      "bytes": 832
+    },
+    {
+      "path": "framework/projects/Lang/trigger_tests/9",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Lang/trigger_tests/9",
+      "sha256": "a1f9d7a0f053c81d514eced6d97f7847c1c3a0a26692e403fdf1bd150b82fcfb",
+      "bytes": 6880
+    },
+    {
+      "path": "framework/projects/Math/active-bugs.csv",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Math/active-bugs.csv",
+      "sha256": "b97c27418923cde4c6ecffb928c260dcd916345bee7329aa34660359dea99cde",
+      "bytes": 15008
+    },
+    {
+      "path": "framework/projects/Math/patches/1.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Math/patches/1.src.patch",
+      "sha256": "e7bf8d306f79634aaa8750878ea835d4f56f4df6cf470a60dd9fa7882a3b5d2a",
+      "bytes": 1655
+    },
+    {
+      "path": "framework/projects/Math/trigger_tests/1",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Math/trigger_tests/1",
+      "sha256": "c165606876c4071574ba7ef6d5bdf62ceba83f00d478de8589b7be91e041f6a1",
+      "bytes": 6881
+    },
+    {
+      "path": "framework/projects/Math/patches/2.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Math/patches/2.src.patch",
+      "sha256": "5cef17aa676d53118db139ff6a15bfa301effb3dbd4bbe499f1bb8652096d7e8",
+      "bytes": 804
+    },
+    {
+      "path": "framework/projects/Math/trigger_tests/2",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Math/trigger_tests/2",
+      "sha256": "67f3b261c85649b8fd274310b8bb41f7aed4946530b9e26127cc5fe178960388",
+      "bytes": 3470
+    },
+    {
+      "path": "framework/projects/Math/patches/3.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Math/patches/3.src.patch",
+      "sha256": "1f49e976e505b2c0d4d2d1d8158d6cd2e7c94ac3190b669a9ecbd4542e973842",
+      "bytes": 627
+    },
+    {
+      "path": "framework/projects/Math/trigger_tests/3",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Math/trigger_tests/3",
+      "sha256": "885f69381cf87b068bbc6ed83b663ab8cc3cc655c22d406a7cd412f058fdcab9",
+      "bytes": 3295
+    },
+    {
+      "path": "framework/projects/Math/patches/4.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Math/patches/4.src.patch",
+      "sha256": "ea02644d99618e86d5714ea07f17025230b3ba1e08920a232075cee4d6a260cd",
+      "bytes": 1516
+    },
+    {
+      "path": "framework/projects/Math/trigger_tests/4",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Math/trigger_tests/4",
+      "sha256": "562b291806d3ddb55e25aa60b2ad5cdaa493c1a77ed06269ece5240a68184dd5",
+      "bytes": 6839
+    },
+    {
+      "path": "framework/projects/Math/patches/5.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Math/patches/5.src.patch",
+      "sha256": "344d1f7bfe0622e82a2866aa6ba6276119fa6592abce16585c0ffb925db4b073",
+      "bytes": 539
+    },
+    {
+      "path": "framework/projects/Math/trigger_tests/5",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Math/trigger_tests/5",
+      "sha256": "e83295481f372c42a84f18fdffec5033da9a1277a18d2ad0534b11c5ae087655",
+      "bytes": 3401
+    },
+    {
+      "path": "framework/projects/Math/patches/6.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Math/patches/6.src.patch",
+      "sha256": "9744bb2aa58774fcb1e6e89e4c80a0002abae0af542a6ce458650f79659ab26e",
+      "bytes": 8145
+    },
+    {
+      "path": "framework/projects/Math/trigger_tests/6",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Math/trigger_tests/6",
+      "sha256": "c2be1289204597246c0703a20d2382491ac20926d0f6c82381335926a32b3019",
+      "bytes": 97351
+    },
+    {
+      "path": "framework/projects/Math/patches/7.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Math/patches/7.src.patch",
+      "sha256": "1abbe0506601e920221f8132af0be254ab969376270cae28696fe572e27ea2ed",
+      "bytes": 2339
+    },
+    {
+      "path": "framework/projects/Math/trigger_tests/7",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Math/trigger_tests/7",
+      "sha256": "57fe985d2f805665d937627fbc1cda440c67c785addef38fb79211770fa01419",
+      "bytes": 3882
+    },
+    {
+      "path": "framework/projects/Math/patches/8.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Math/patches/8.src.patch",
+      "sha256": "808cddb6eb8096d67b8392b0387d88e19b518bf6ea97f472fe25f16c879a47b7",
+      "bytes": 1102
+    },
+    {
+      "path": "framework/projects/Math/trigger_tests/8",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Math/trigger_tests/8",
+      "sha256": "00d4437024bdc65402816cd3b7c895f1a8169678aeabde4ad2a14b07886c8ecb",
+      "bytes": 3364
+    },
+    {
+      "path": "framework/projects/Mockito/active-bugs.csv",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Mockito/active-bugs.csv",
+      "sha256": "849a147d4bf27805edef278ced365f3051557f535dfadeb0a71bd22173572fca",
+      "bytes": 5334
+    },
+    {
+      "path": "framework/projects/Mockito/patches/1.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Mockito/patches/1.src.patch",
+      "sha256": "28c84660e632aea64b9861836035bac9c9483bad04d36bff8604ffce854f124d",
+      "bytes": 1409
+    },
+    {
+      "path": "framework/projects/Mockito/trigger_tests/1",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Mockito/trigger_tests/1",
+      "sha256": "5757dacd39120ddeb166f29adbf3f7ddd80fb66a43e09c734cc32aede66d0b74",
+      "bytes": 108595
+    },
+    {
+      "path": "framework/projects/Mockito/patches/2.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Mockito/patches/2.src.patch",
+      "sha256": "d2c70a964946f3768d10fa87a1941cacdbf1e83099db1ab88de65504d4beef15",
+      "bytes": 847
+    },
+    {
+      "path": "framework/projects/Mockito/trigger_tests/2",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Mockito/trigger_tests/2",
+      "sha256": "696010e134e3bc69aec09a0d3283748aa992a3ceb12cc3e6eafecd6e17b1d8e9",
+      "bytes": 9965
+    },
+    {
+      "path": "framework/projects/Mockito/patches/3.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Mockito/patches/3.src.patch",
+      "sha256": "9ec9c0738083334de80921d58eaa73c71a1f6b02ef7e74706b9eeb729a5f4e1c",
+      "bytes": 2038
+    },
+    {
+      "path": "framework/projects/Mockito/trigger_tests/3",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Mockito/trigger_tests/3",
+      "sha256": "31893c59786cc981a0cd9b8ca4abfb8c6c071fa9a7938b1826730a2c4e0ebf2b",
+      "bytes": 37584
+    },
+    {
+      "path": "framework/projects/Mockito/patches/4.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Mockito/patches/4.src.patch",
+      "sha256": "d960d24d5def6151465822ad4c0e9d867213a0d9b199f53df10568035a528630",
+      "bytes": 1384
+    },
+    {
+      "path": "framework/projects/Mockito/trigger_tests/4",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Mockito/trigger_tests/4",
+      "sha256": "3b82e1affcd424882c672606367aec786e8d629860bc11dafc7026aae9bee6af",
+      "bytes": 16129
+    },
+    {
+      "path": "framework/projects/Mockito/patches/5.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Mockito/patches/5.src.patch",
+      "sha256": "354a8032a47d01d2f6f0259fd76207b76e522a86ac11f337baa2ac11d5a64de8",
+      "bytes": 736
+    },
+    {
+      "path": "framework/projects/Mockito/trigger_tests/5",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Mockito/trigger_tests/5",
+      "sha256": "83969f353b43252780de7a3a28e92a6347652e50f824523208744dcba10e1de4",
+      "bytes": 4678
+    },
+    {
+      "path": "framework/projects/Mockito/patches/6.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Mockito/patches/6.src.patch",
+      "sha256": "b1f1787ff6efd4bd3d05e34bd062f3c590f8486376059b0bcc6f8a7e03f3f579",
+      "bytes": 5673
+    },
+    {
+      "path": "framework/projects/Mockito/trigger_tests/6",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Mockito/trigger_tests/6",
+      "sha256": "b29098f7caf7dc9fcafa5377812a116fd14b23cf205886594ad3d9cea4435a05",
+      "bytes": 23721
+    },
+    {
+      "path": "framework/projects/Mockito/patches/7.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Mockito/patches/7.src.patch",
+      "sha256": "418a90a8432711cc730bc8e8e82080e1e79396422813c228c8a01af3d701b530",
+      "bytes": 695
+    },
+    {
+      "path": "framework/projects/Mockito/trigger_tests/7",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Mockito/trigger_tests/7",
+      "sha256": "4d4a2c1b04113c53ee34df843b578e97c9bfa26fe6a1803993e5394d7f8995ce",
+      "bytes": 4259
+    },
+    {
+      "path": "framework/projects/Mockito/patches/8.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Mockito/patches/8.src.patch",
+      "sha256": "93fdbaf6d6421a86b670114584c8ca3ef52c66d76c80d35e8c30a66adb90be10",
+      "bytes": 1022
+    },
+    {
+      "path": "framework/projects/Mockito/trigger_tests/8",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Mockito/trigger_tests/8",
+      "sha256": "fddc7cebc587ac92fc566027f2356c0e2dbeeefdec1b35c9829ce706a9c33bab",
+      "bytes": 124871
+    },
+    {
+      "path": "framework/projects/Time/active-bugs.csv",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Time/active-bugs.csv",
+      "sha256": "29d5edb2fb6276d509fb8243683df80bd1aeafd6c4a3979d1745ea3102ca7935",
+      "bytes": 3543
+    },
+    {
+      "path": "framework/projects/Time/patches/1.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Time/patches/1.src.patch",
+      "sha256": "f34713be9412950fc2484510d7dea99db3eec33b7d312081eab69f02e39ac0ef",
+      "bytes": 2343
+    },
+    {
+      "path": "framework/projects/Time/trigger_tests/1",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Time/trigger_tests/1",
+      "sha256": "aee158f7c45e2f0451e88967c36340804c50ea031fb321c8db562d08a3ac2973",
+      "bytes": 2740
+    },
+    {
+      "path": "framework/projects/Time/patches/2.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Time/patches/2.src.patch",
+      "sha256": "12c98b827104ef4fd7c6fa004f5ade181d802a4c01d7209052cb091611851c28",
+      "bytes": 2068
+    },
+    {
+      "path": "framework/projects/Time/trigger_tests/2",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Time/trigger_tests/2",
+      "sha256": "5d531b0db04a2eb29150ac3b62e0efd477ef46b662917b14d80fa6404f7d8c9b",
+      "bytes": 2711
+    },
+    {
+      "path": "framework/projects/Time/patches/3.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Time/patches/3.src.patch",
+      "sha256": "50df2aee70ab50e28b0813ba0ec79d2c0b60cc166436a04bd3f6122dae1a80d6",
+      "bytes": 3977
+    },
+    {
+      "path": "framework/projects/Time/trigger_tests/3",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Time/trigger_tests/3",
+      "sha256": "fbde8d319191b69f361e633ce76d45e7484252a2fd6772bf874353cae59b6fb6",
+      "bytes": 14291
+    },
+    {
+      "path": "framework/projects/Time/patches/4.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Time/patches/4.src.patch",
+      "sha256": "89af5b92bd380a665470ca8853597d8c0031b3cfcb328ce380239a6c7ac420db",
+      "bytes": 740
+    },
+    {
+      "path": "framework/projects/Time/trigger_tests/4",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Time/trigger_tests/4",
+      "sha256": "0b503a181d2ce394946038150539cede87e3a845e5cf294b53223fe4f120d5e3",
+      "bytes": 2666
+    },
+    {
+      "path": "framework/projects/Time/patches/5.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Time/patches/5.src.patch",
+      "sha256": "d49cc59c0c8a97120381a7b0b1a3bb13e101e130bd199f0b98eaffdc312c88c4",
+      "bytes": 1535
+    },
+    {
+      "path": "framework/projects/Time/trigger_tests/5",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Time/trigger_tests/5",
+      "sha256": "4a45a3f11e0cc4e1712e9d0aca521cb9e6d8478de13e89b7bcb0bfb4e7bc6805",
+      "bytes": 8366
+    },
+    {
+      "path": "framework/projects/Time/patches/6.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Time/patches/6.src.patch",
+      "sha256": "3bc70a9ebdccd59d9d2f0334fe59fa9c92084871e7ee31f7ac43e7ae10bfba86",
+      "bytes": 2747
+    },
+    {
+      "path": "framework/projects/Time/trigger_tests/6",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Time/trigger_tests/6",
+      "sha256": "7d18d255c0dc1570a86790145c6b8f13875162bf516c56d1421363b4e7f805ad",
+      "bytes": 15044
+    },
+    {
+      "path": "framework/projects/Time/patches/7.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Time/patches/7.src.patch",
+      "sha256": "0788f8e304cf74955fc2570d425f2cdf7b24f4e0b15f8135291b577c7a2cba00",
+      "bytes": 884
+    },
+    {
+      "path": "framework/projects/Time/trigger_tests/7",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Time/trigger_tests/7",
+      "sha256": "6d5b45ebbcd3cdc619b3843fa11e9e098d91fb9ce2a57a5731019bcf2ea67a9a",
+      "bytes": 6432
+    },
+    {
+      "path": "framework/projects/Time/patches/8.src.patch",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Time/patches/8.src.patch",
+      "sha256": "f4aabe7f725293809a01b95c30827c040c8f75a1dabe3d405221ff27cd0cdcac",
+      "bytes": 1245
+    },
+    {
+      "path": "framework/projects/Time/trigger_tests/8",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Time/trigger_tests/8",
+      "sha256": "325696e184a5df4fecff755ee6aa52331c05ed48fad6d083da412d35ed1ae7bf",
+      "bytes": 2660
+    }
+  ],
+  "training_approved": false,
+  "license_scope": "Repository notice does not automatically cover all upstream artifacts"
+}

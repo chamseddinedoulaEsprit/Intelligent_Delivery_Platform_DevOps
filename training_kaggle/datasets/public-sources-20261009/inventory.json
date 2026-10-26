@@ -1,0 +1,141 @@
+{
+  "sources": [
+    {
+      "source": "Defects4J",
+      "revision": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+      "downloaded_files": 287,
+      "downloaded_bytes": 1631218
+    },
+    {
+      "source": "IDoFT",
+      "file": "gr-data.csv",
+      "rows": 1029,
+      "columns": [
+        "Project URL",
+        "SHA Detected",
+        "Module Path",
+        "Fully-Qualified Test Name (packageName.ClassName.methodName)",
+        "Category",
+        "Status",
+        "PR Link",
+        "Notes"
+      ]
+    },
+    {
+      "source": "IDoFT",
+      "file": "odr-tests.csv",
+      "rows": 1908,
+      "columns": [
+        "Project URL",
+        "SHA Detected",
+        "Module Path",
+        "OD-test",
+        "Relevant-test(if it is VP/BSS)",
+        "Relevant-test(if it is VPC)",
+        "OD-test-type"
+      ]
+    },
+    {
+      "source": "IDoFT",
+      "file": "pr-data.csv",
+      "rows": 8075,
+      "columns": [
+        "Project URL",
+        "SHA Detected",
+        "Module Path",
+        "Fully-Qualified Test Name (packageName.ClassName.methodName)",
+        "Category",
+        "Status",
+        "PR Link",
+        "Notes"
+      ]
+    },
+    {
+      "source": "IDoFT",
+      "file": "py-data.csv",
+      "rows": 1618,
+      "columns": [
+        "Project URL",
+        "SHA Detected",
+        "Pytest Test Name (PathToFile::TestClass::TestMethod or PathToFile::TestMethod)",
+        "Category",
+        "Status",
+        "PR Link",
+        "Notes"
+      ]
+    },
+    {
+      "source": "IDoFT",
+      "file": "tic-fic-data.csv",
+      "rows": 245,
+      "columns": [
+        "Project URL",
+        "SHA Detected",
+        "Module Path",
+        "Fully-Qualified Test Name (packageName.ClassName.methodName)",
+        "TIC = FIC",
+        "Test-Introducing Commit SHA",
+        "Test-Introducing Commit Fully-Qualified Test Name",
+        "Test-Introducing Commit Module Path",
+        "Flakiness-Introducing Commit SHA",
+        "Flaky Test File Modified",
+        "Other Test Files Modified",
+        "Code Under Test Files Modified",
+        "Build Related Files Modified",
+        "Commits Between TIC-FIC Modifying Flaky Test Class",
+        "Commits Between TIC-FIC Modifying Other Test Files",
+        "Commits Between TIC-FIC Modifying Code Under Test Files",
+        "Commits Between TIC-FIC Modifying Build Related Files",
+        "Commits Between TIC-FIC",
+        "Days Between TIC-FIC"
+      ]
+    },
+    {
+      "source": "IDoFT",
+      "file": "tso-iso-rates.csv",
+      "rows": 101,
+      "columns": [
+        "Project URL",
+        "SHA Detected",
+        "Module Path",
+        "Fully-Qualified Test Name (packageName.ClassName.methodName)",
+        "Number Of Test Failures In Test Suite",
+        "Number Of Test Runs In Test Suite",
+        "P-Value",
+        "Is P-Value Less Or Greater Than 0.05",
+        "Total Runs In Test Suite",
+        "Number of Times Test Passed In Test Suite",
+        "Total Runs In Isolation",
+        "Number of Times Test Passed In Isolation"
+      ]
+    },
+    {
+      "source": "IDoFT",
+      "revision": "4903dc9233eead4e4191c66f9ed0b14eea091052",
+      "downloaded_files": 7,
+      "downloaded_bytes": 3308968
+    },
+    {
+      "source": "LogHub",
+      "revision": "dd61d0952749ee7963bde24220d1be5ede023033",
+      "downloaded_files": 8,
+      "downloaded_bytes": 1458124
+    },
+    {
+      "source": "GHALogs",
+      "revision": "f1cc6685cb58585eb0c619ea01b06c25bb10e131",
+      "downloaded_files": 1,
+      "downloaded_bytes": 3270
+    },
+    {
+      "source": "BugSwarm",
+      "revision": "2b276ac5c475bcc71c9d62384943206c7768408f",
+      "downloaded_files": 2,
+      "downloaded_bytes": 23948
+    }
+  ],
+  "pending_annotations": 134,
+  "errors": [],
+  "training_executed": false,
+  "expert_validated": false
+}

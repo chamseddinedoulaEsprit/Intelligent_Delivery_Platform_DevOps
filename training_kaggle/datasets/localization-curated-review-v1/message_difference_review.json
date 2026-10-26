@@ -1,0 +1,116 @@
+[
+  {
+    "incident_id": "Codec-1",
+    "official_errors": [
+      "junit.framework.AssertionFailedError: tr: 239",
+      "junit.framework.AssertionFailedError: tr: The character is not mapped: İ"
+    ],
+    "local_errors": [
+      "junit.framework.AssertionFailedError: tr: Index 239 out of bounds for length 26",
+      "junit.framework.AssertionFailedError: tr: The character is not mapped: İ"
+    ],
+    "assessment": "compatible_with_JVM_message_format_change",
+    "assessment_provenance": "automated_comparison_not_confirmed_causal_explanation",
+    "human_review": "pending"
+  },
+  {
+    "incident_id": "Codec-8",
+    "official_errors": [
+      "java.lang.ArrayIndexOutOfBoundsException: 2"
+    ],
+    "local_errors": [
+      "java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2"
+    ],
+    "assessment": "compatible_with_JVM_message_format_change",
+    "assessment_provenance": "automated_comparison_not_confirmed_causal_explanation",
+    "human_review": "pending"
+  },
+  {
+    "incident_id": "Csv-6",
+    "official_errors": [
+      "java.lang.ArrayIndexOutOfBoundsException: 2"
+    ],
+    "local_errors": [
+      "java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2"
+    ],
+    "assessment": "compatible_with_JVM_message_format_change",
+    "assessment_provenance": "automated_comparison_not_confirmed_causal_explanation",
+    "human_review": "pending"
+  },
+  {
+    "incident_id": "Gson-3",
+    "official_errors": [
+      "java.lang.ClassCastException: java.util.LinkedHashMap cannot be cast to java.util.concurrent.ConcurrentMap",
+      "java.lang.ClassCastException: java.util.TreeMap cannot be cast to java.util.concurrent.ConcurrentNavigableMap"
+    ],
+    "local_errors": [
+      "java.lang.ClassCastException: class java.util.LinkedHashMap cannot be cast to class java.util.concurrent.ConcurrentMap (java.util.LinkedHashMap and java.util.concurrent.ConcurrentMap are in module java.base of loader 'bootstrap')",
+      "java.lang.ClassCastException: class java.util.TreeMap cannot be cast to class java.util.concurrent.ConcurrentNavigableMap (java.util.TreeMap and java.util.concurrent.ConcurrentNavigableMap are in module java.base of loader 'bootstrap')"
+    ],
+    "assessment": "compatible_with_JVM_message_format_change",
+    "assessment_provenance": "automated_comparison_not_confirmed_causal_explanation",
+    "human_review": "pending"
+  },
+  {
+    "incident_id": "JacksonCore-1",
+    "official_errors": [
+      "junit.framework.AssertionFailedError: Expected an exception with one of substrings ([can not be represented as BigDecimal]): got one with message \"null\""
+    ],
+    "local_errors": [
+      "junit.framework.AssertionFailedError: Expected an exception with one of substrings ([can not be represented as BigDecimal]): got one with message \"Character N is neither a decimal digit number, decimal point, nor \"e\" notation exponential mark.\""
+    ],
+    "assessment": "semantic_or_environment_difference_requires_review",
+    "assessment_provenance": "automated_comparison_not_confirmed_causal_explanation",
+    "human_review": "pending"
+  },
+  {
+    "incident_id": "Lang-6",
+    "official_errors": [
+      "java.lang.StringIndexOutOfBoundsException: String index out of range: 2"
+    ],
+    "local_errors": [
+      "java.lang.StringIndexOutOfBoundsException: index 2,length 2"
+    ],
+    "assessment": "compatible_with_JVM_message_format_change",
+    "assessment_provenance": "automated_comparison_not_confirmed_causal_explanation",
+    "human_review": "pending"
+  },
+  {
+    "incident_id": "Lang-8",
+    "official_errors": [
+      "junit.framework.AssertionFailedError: expected:<2:43PM [IC]T> but was:<2:43PM [PS]T>",
+      "junit.framework.AssertionFailedError: expected:<2:43PM [IC]T> but was:<2:43PM [PS]T>"
+    ],
+    "local_errors": [
+      "junit.framework.AssertionFailedError: expected:<10:42AM [IC]T> but was:<10:42AM [PS]T>",
+      "junit.framework.AssertionFailedError: expected:<10:42AM [IC]T> but was:<10:42AM [PS]T>"
+    ],
+    "assessment": "semantic_or_environment_difference_requires_review",
+    "assessment_provenance": "automated_comparison_not_confirmed_causal_explanation",
+    "human_review": "pending"
+  },
+  {
+    "incident_id": "Math-2",
+    "official_errors": [
+      "junit.framework.AssertionFailedError: sample=-50"
+    ],
+    "local_errors": [
+      "junit.framework.AssertionFailedError: sample=-49"
+    ],
+    "assessment": "semantic_or_environment_difference_requires_review",
+    "assessment_provenance": "automated_comparison_not_confirmed_causal_explanation",
+    "human_review": "pending"
+  },
+  {
+    "incident_id": "Math-3",
+    "official_errors": [
+      "java.lang.ArrayIndexOutOfBoundsException: 1"
+    ],
+    "local_errors": [
+      "java.lang.ArrayIndexOutOfBoundsException: Index 1 out of bounds for length 1"
+    ],
+    "assessment": "compatible_with_JVM_message_format_change",
+    "assessment_provenance": "automated_comparison_not_confirmed_causal_explanation",
+    "human_review": "pending"
+  }
+]

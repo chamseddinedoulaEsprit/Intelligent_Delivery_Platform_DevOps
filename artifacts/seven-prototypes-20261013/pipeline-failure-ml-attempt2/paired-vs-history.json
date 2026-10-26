@@ -1,0 +1,12 @@
+{
+  "metric": "paired_average_precision_difference_vs_observable_history",
+  "project_clusters": 2,
+  "valid_draws": 1000,
+  "ci95": [
+    -0.20516892669172349,
+    0.0359189421689422
+  ],
+  "limit": "few projects and same source mixture; not proof of transfer to this application",
+  "new_model_inference": false,
+  "point_difference": -0.20516892669172349
+}

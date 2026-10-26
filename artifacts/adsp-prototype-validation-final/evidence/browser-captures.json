@@ -1,0 +1,218 @@
+[
+  {
+    "name": "agent-dashboard",
+    "path": "/validation/",
+    "file": "screenshots/agent-dashboard.png",
+    "width": 1440,
+    "height": 2803,
+    "visible_characters": 4063,
+    "source": "real headless browser rendering of running Django localhost:8010"
+  },
+  {
+    "name": "architecture",
+    "path": "/validation/architecture/",
+    "file": "screenshots/architecture.png",
+    "width": 1440,
+    "height": 1100,
+    "visible_characters": 1467,
+    "source": "real headless browser rendering of running Django localhost:8010"
+  },
+  {
+    "name": "real-github",
+    "path": "/validation/real/",
+    "file": "screenshots/real-github.png",
+    "width": 1440,
+    "height": 1100,
+    "visible_characters": 844,
+    "source": "real headless browser rendering of running Django localhost:8010"
+  },
+  {
+    "name": "memory",
+    "path": "/validation/memory/",
+    "file": "screenshots/memory.png",
+    "width": 1440,
+    "height": 2483,
+    "visible_characters": 2842,
+    "source": "real headless browser rendering of running Django localhost:8010"
+  },
+  {
+    "name": "shared-model-profiles",
+    "path": "/validation/models/",
+    "file": "screenshots/shared-model-profiles.png",
+    "width": 1440,
+    "height": 1912,
+    "visible_characters": 5903,
+    "source": "real headless browser rendering of running Django localhost:8010"
+  },
+  {
+    "name": "idea-six-requirements",
+    "path": "/validation/idea/1.01/",
+    "file": "screenshots/idea-six-requirements.png",
+    "width": 1440,
+    "height": 1809,
+    "visible_characters": 2428,
+    "source": "real headless browser rendering of running Django localhost:8010"
+  },
+  {
+    "name": "real-pipeline-evidence",
+    "path": "/workspace/pipelines/8a1a1615-b98a-4791-afc6-ef442fc6b55d/",
+    "file": "screenshots/real-pipeline-evidence.png",
+    "width": 1440,
+    "height": 4523,
+    "visible_characters": 3601,
+    "source": "real headless browser rendering of running Django localhost:8010"
+  },
+  {
+    "name": "real-supervisor",
+    "path": "/investigations/5c3ace02-e73f-451b-9949-08a0563cb0a6/",
+    "file": "screenshots/real-supervisor.png",
+    "width": 1440,
+    "height": 2426,
+    "visible_characters": 2179,
+    "source": "real headless browser rendering of running Django localhost:8010"
+  },
+  {
+    "name": "trace-1-01",
+    "path": "/validation/trace/56667287-9a25-4348-ae74-c4709ef12e4c/",
+    "file": "screenshots/trace-1-01.png",
+    "width": 1440,
+    "height": 1714,
+    "visible_characters": 4398,
+    "source": "real headless browser rendering of running Django localhost:8010"
+  },
+  {
+    "name": "trace-1-02",
+    "path": "/validation/trace/fb128de4-0f42-4b5f-9463-4a18225f27f2/",
+    "file": "screenshots/trace-1-02.png",
+    "width": 1440,
+    "height": 1714,
+    "visible_characters": 3006,
+    "source": "real headless browser rendering of running Django localhost:8010"
+  },
+  {
+    "name": "trace-1-03",
+    "path": "/validation/trace/7da6e9aa-fd7c-4c49-8a5b-c5fa52d04ca9/",
+    "file": "screenshots/trace-1-03.png",
+    "width": 1440,
+    "height": 1714,
+    "visible_characters": 2342,
+    "source": "real headless browser rendering of running Django localhost:8010"
+  },
+  {
+    "name": "trace-1-04",
+    "path": "/validation/trace/79f2244e-0b50-4350-914b-def50a598fa5/",
+    "file": "screenshots/trace-1-04.png",
+    "width": 1440,
+    "height": 1714,
+    "visible_characters": 3942,
+    "source": "real headless browser rendering of running Django localhost:8010"
+  },
+  {
+    "name": "trace-2-01",
+    "path": "/validation/trace/0a507f07-6d73-4035-adef-c62099575cab/",
+    "file": "screenshots/trace-2-01.png",
+    "width": 1440,
+    "height": 1714,
+    "visible_characters": 2918,
+    "source": "real headless browser rendering of running Django localhost:8010"
+  },
+  {
+    "name": "trace-2-02",
+    "path": "/validation/trace/5df1fc13-7a2b-4ae7-bc23-4eb5f3113c20/",
+    "file": "screenshots/trace-2-02.png",
+    "width": 1440,
+    "height": 1714,
+    "visible_characters": 3020,
+    "source": "real headless browser rendering of running Django localhost:8010"
+  },
+  {
+    "name": "trace-2-03",
+    "path": "/validation/trace/17ba9e7d-65dd-4902-96c7-6d15bccdf051/",
+    "file": "screenshots/trace-2-03.png",
+    "width": 1440,
+    "height": 1714,
+    "visible_characters": 2219,
+    "source": "real headless browser rendering of running Django localhost:8010"
+  },
+  {
+    "name": "trace-2-08",
+    "path": "/validation/trace/8593ef40-d12a-4ba1-8298-1f9cda20b1a8/",
+    "file": "screenshots/trace-2-08.png",
+    "width": 1440,
+    "height": 1714,
+    "visible_characters": 3113,
+    "source": "real headless browser rendering of running Django localhost:8010"
+  },
+  {
+    "name": "trace-3-01",
+    "path": "/validation/trace/3c9202d3-83e6-42dc-9d90-04503296697b/",
+    "file": "screenshots/trace-3-01.png",
+    "width": 1440,
+    "height": 1714,
+    "visible_characters": 2085,
+    "source": "real headless browser rendering of running Django localhost:8010"
+  },
+  {
+    "name": "trace-3-02",
+    "path": "/validation/trace/543057eb-39d4-41db-a0f9-8af2a4051390/",
+    "file": "screenshots/trace-3-02.png",
+    "width": 1440,
+    "height": 1714,
+    "visible_characters": 2247,
+    "source": "real headless browser rendering of running Django localhost:8010"
+  },
+  {
+    "name": "trace-3-03",
+    "path": "/validation/trace/33818268-1d1a-40e1-9ade-4a6cc8678dfc/",
+    "file": "screenshots/trace-3-03.png",
+    "width": 1440,
+    "height": 1714,
+    "visible_characters": 8737,
+    "source": "real headless browser rendering of running Django localhost:8010"
+  },
+  {
+    "name": "trace-3-04",
+    "path": "/validation/trace/f713827b-3c75-44e2-bbca-d0320de6d7b7/",
+    "file": "screenshots/trace-3-04.png",
+    "width": 1440,
+    "height": 1714,
+    "visible_characters": 2681,
+    "source": "real headless browser rendering of running Django localhost:8010"
+  },
+  {
+    "name": "trace-4-01",
+    "path": "/validation/trace/e9eeccbe-66e5-47b2-9768-06fa1d227265/",
+    "file": "screenshots/trace-4-01.png",
+    "width": 1440,
+    "height": 1714,
+    "visible_characters": 2160,
+    "source": "real headless browser rendering of running Django localhost:8010"
+  },
+  {
+    "name": "trace-4-02",
+    "path": "/validation/trace/6a466c53-f29b-49d6-9f2f-e29ee18ded46/",
+    "file": "screenshots/trace-4-02.png",
+    "width": 1440,
+    "height": 1714,
+    "visible_characters": 3142,
+    "source": "real headless browser rendering of running Django localhost:8010"
+  },
+  {
+    "name": "trace-4-03",
+    "path": "/validation/trace/ab95eba6-756f-4e02-99e8-813b1c8098dc/",
+    "file": "screenshots/trace-4-03.png",
+    "width": 1440,
+    "height": 1714,
+    "visible_characters": 2083,
+    "source": "real headless browser rendering of running Django localhost:8010"
+  },
+  {
+    "name": "trace-4-04",
+    "path": "/validation/trace/cf03932e-ae77-45e0-95d8-e9341a33eef5/",
+    "file": "screenshots/trace-4-04.png",
+    "width": 1440,
+    "height": 1714,
+    "visible_characters": 2206,
+    "source": "real headless browser rendering of running Django localhost:8010"
+  }
+]

@@ -1,0 +1,215 @@
+{
+  "schema": "localization-eval-input-audit-v1",
+  "inference_run": false,
+  "dataset": "training_kaggle/datasets/defects4j-validation-evidence-v1",
+  "input_count": 18,
+  "review_packet_count": 18,
+  "all_inputs_match_review_packets": true,
+  "all_reference_keys_separate": true,
+  "no_target_fields_injected": true,
+  "caveat": "Structural separation only; does not prove what an Ollama server received. Candidate paths may independently overlap patch paths.",
+  "sha256": {
+    "validation_inputs": "f0a2387b1c51ec710a56b718bd102ac797685b09263fc6c6d655e57883b4060f",
+    "review_packets": "75e3e210cb3dcabd1b788e889134e4c7791f59ecb9c9c956bc6b6b879aa1b9e4"
+  },
+  "cases": [
+    {
+      "incident_id": "Chart-1",
+      "input_matches_review_packet": true,
+      "reference_fields_absent_from_top_level_input": true,
+      "patch_reference_fields": [
+        "first_matching_candidate_rank",
+        "patch_touched_files",
+        "root_cause_validated"
+      ],
+      "target_files_injected_as_top_level_fields": false
+    },
+    {
+      "incident_id": "Chart-2",
+      "input_matches_review_packet": true,
+      "reference_fields_absent_from_top_level_input": true,
+      "patch_reference_fields": [
+        "first_matching_candidate_rank",
+        "patch_touched_files",
+        "root_cause_validated"
+      ],
+      "target_files_injected_as_top_level_fields": false
+    },
+    {
+      "incident_id": "Chart-3",
+      "input_matches_review_packet": true,
+      "reference_fields_absent_from_top_level_input": true,
+      "patch_reference_fields": [
+        "first_matching_candidate_rank",
+        "patch_touched_files",
+        "root_cause_validated"
+      ],
+      "target_files_injected_as_top_level_fields": false
+    },
+    {
+      "incident_id": "Chart-4",
+      "input_matches_review_packet": true,
+      "reference_fields_absent_from_top_level_input": true,
+      "patch_reference_fields": [
+        "first_matching_candidate_rank",
+        "patch_touched_files",
+        "root_cause_validated"
+      ],
+      "target_files_injected_as_top_level_fields": false
+    },
+    {
+      "incident_id": "Chart-5",
+      "input_matches_review_packet": true,
+      "reference_fields_absent_from_top_level_input": true,
+      "patch_reference_fields": [
+        "first_matching_candidate_rank",
+        "patch_touched_files",
+        "root_cause_validated"
+      ],
+      "target_files_injected_as_top_level_fields": false
+    },
+    {
+      "incident_id": "Chart-6",
+      "input_matches_review_packet": true,
+      "reference_fields_absent_from_top_level_input": true,
+      "patch_reference_fields": [
+        "first_matching_candidate_rank",
+        "patch_touched_files",
+        "root_cause_validated"
+      ],
+      "target_files_injected_as_top_level_fields": false
+    },
+    {
+      "incident_id": "Chart-7",
+      "input_matches_review_packet": true,
+      "reference_fields_absent_from_top_level_input": true,
+      "patch_reference_fields": [
+        "first_matching_candidate_rank",
+        "patch_touched_files",
+        "root_cause_validated"
+      ],
+      "target_files_injected_as_top_level_fields": false
+    },
+    {
+      "incident_id": "Chart-8",
+      "input_matches_review_packet": true,
+      "reference_fields_absent_from_top_level_input": true,
+      "patch_reference_fields": [
+        "first_matching_candidate_rank",
+        "patch_touched_files",
+        "root_cause_validated"
+      ],
+      "target_files_injected_as_top_level_fields": false
+    },
+    {
+      "incident_id": "JxPath-1",
+      "input_matches_review_packet": true,
+      "reference_fields_absent_from_top_level_input": true,
+      "patch_reference_fields": [
+        "first_matching_candidate_rank",
+        "patch_touched_files",
+        "root_cause_validated"
+      ],
+      "target_files_injected_as_top_level_fields": false
+    },
+    {
+      "incident_id": "JxPath-2",
+      "input_matches_review_packet": true,
+      "reference_fields_absent_from_top_level_input": true,
+      "patch_reference_fields": [
+        "first_matching_candidate_rank",
+        "patch_touched_files",
+        "root_cause_validated"
+      ],
+      "target_files_injected_as_top_level_fields": false
+    },
+    {
+      "incident_id": "JxPath-3",
+      "input_matches_review_packet": true,
+      "reference_fields_absent_from_top_level_input": true,
+      "patch_reference_fields": [
+        "first_matching_candidate_rank",
+        "patch_touched_files",
+        "root_cause_validated"
+      ],
+      "target_files_injected_as_top_level_fields": false
+    },
+    {
+      "incident_id": "JxPath-4",
+      "input_matches_review_packet": true,
+      "reference_fields_absent_from_top_level_input": true,
+      "patch_reference_fields": [
+        "first_matching_candidate_rank",
+        "patch_touched_files",
+        "root_cause_validated"
+      ],
+      "target_files_injected_as_top_level_fields": false
+    },
+    {
+      "incident_id": "JxPath-5",
+      "input_matches_review_packet": true,
+      "reference_fields_absent_from_top_level_input": true,
+      "patch_reference_fields": [
+        "first_matching_candidate_rank",
+        "patch_touched_files",
+        "root_cause_validated"
+      ],
+      "target_files_injected_as_top_level_fields": false
+    },
+    {
+      "incident_id": "JxPath-6",
+      "input_matches_review_packet": true,
+      "reference_fields_absent_from_top_level_input": true,
+      "patch_reference_fields": [
+        "first_matching_candidate_rank",
+        "patch_touched_files",
+        "root_cause_validated"
+      ],
+      "target_files_injected_as_top_level_fields": false
+    },
+    {
+      "incident_id": "JxPath-7",
+      "input_matches_review_packet": true,
+      "reference_fields_absent_from_top_level_input": true,
+      "patch_reference_fields": [
+        "first_matching_candidate_rank",
+        "patch_touched_files",
+        "root_cause_validated"
+      ],
+      "target_files_injected_as_top_level_fields": false
+    },
+    {
+      "incident_id": "JxPath-8",
+      "input_matches_review_packet": true,
+      "reference_fields_absent_from_top_level_input": true,
+      "patch_reference_fields": [
+        "first_matching_candidate_rank",
+        "patch_touched_files",
+        "root_cause_validated"
+      ],
+      "target_files_injected_as_top_level_fields": false
+    },
+    {
+      "incident_id": "Mockito-2",
+      "input_matches_review_packet": true,
+      "reference_fields_absent_from_top_level_input": true,
+      "patch_reference_fields": [
+        "first_matching_candidate_rank",
+        "patch_touched_files",
+        "root_cause_validated"
+      ],
+      "target_files_injected_as_top_level_fields": false
+    },
+    {
+      "incident_id": "Mockito-7",
+      "input_matches_review_packet": true,
+      "reference_fields_absent_from_top_level_input": true,
+      "patch_reference_fields": [
+        "first_matching_candidate_rank",
+        "patch_touched_files",
+        "root_cause_validated"
+      ],
+      "target_files_injected_as_top_level_fields": false
+    }
+  ]
+}

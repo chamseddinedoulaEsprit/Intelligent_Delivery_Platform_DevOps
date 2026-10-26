@@ -1,0 +1,33 @@
+{
+  "schema": "localization-weak-patch-evaluation-v1",
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "split": "validation",
+  "project_count": 3,
+  "project_names": [
+    "Chart",
+    "JxPath",
+    "Mockito"
+  ],
+  "base": {
+    "cases": 8,
+    "json_valid": 8,
+    "schema_valid": 4,
+    "patch_overlap_top1": 0.5,
+    "patch_overlap_top3": 0.5,
+    "patch_overlap_mrr": 0.5,
+    "label_semantics": "weak patch-file overlap, not verified causal localization"
+  },
+  "weak_adapter": {
+    "cases": 8,
+    "json_valid": 8,
+    "schema_valid": 3,
+    "patch_overlap_top1": 0.375,
+    "patch_overlap_top3": 0.375,
+    "patch_overlap_mrr": 0.375,
+    "label_semantics": "weak patch-file overlap, not verified causal localization"
+  },
+  "expert_validated": false,
+  "causal_validated": false,
+  "semantic_review": "not_performed"
+}

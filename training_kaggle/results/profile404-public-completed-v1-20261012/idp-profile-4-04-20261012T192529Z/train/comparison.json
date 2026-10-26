@@ -1,0 +1,59 @@
+{
+  "base": {
+    "cases": 57,
+    "schema_valid": 0,
+    "accepted": 0,
+    "rejected_by_guard": 57,
+    "model_abstained": 0,
+    "candidate_accepted": 0,
+    "decision_exact": 0,
+    "evidence_ids_exact": 0
+  },
+  "adapter": {
+    "cases": 57,
+    "schema_valid": 6,
+    "accepted": 6,
+    "rejected_by_guard": 51,
+    "model_abstained": 0,
+    "candidate_accepted": 6,
+    "decision_exact": 6,
+    "evidence_ids_exact": 6
+  },
+  "profile_id": "4.04",
+  "expert_validated": false,
+  "promotion": "not_performed",
+  "semantic_review": "not_performed",
+  "discordant_decisions": [
+    {
+      "sample_id": "6b11b6e9ff8d2874a0babf46b316a2ee6eb52c6dbbd3c6e7207caa2c4aaa1ca2:{\"window_start\": 60}",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "6b11b6e9ff8d2874a0babf46b316a2ee6eb52c6dbbd3c6e7207caa2c4aaa1ca2:{\"window_start\": 65}",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "0cd1fe403845511bc3dbe2b04af6ff203bf18b3d9a478f665177a5332d7db871:{\"window_start\": 0}",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "0cd1fe403845511bc3dbe2b04af6ff203bf18b3d9a478f665177a5332d7db871:{\"window_start\": 25}",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "0cd1fe403845511bc3dbe2b04af6ff203bf18b3d9a478f665177a5332d7db871:{\"window_start\": 30}",
+      "base": false,
+      "adapter": true
+    },
+    {
+      "sample_id": "0cd1fe403845511bc3dbe2b04af6ff203bf18b3d9a478f665177a5332d7db871:{\"window_start\": 35}",
+      "base": false,
+      "adapter": true
+    }
+  ],
+  "limitation": "Decision and existing-reference counts do not validate explanation relevance or business efficacy."
+}

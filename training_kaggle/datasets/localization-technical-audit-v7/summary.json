@@ -1,0 +1,21 @@
+{
+  "rows": 92,
+  "split_counts": {
+    "train": 74,
+    "validation": 18
+  },
+  "status_counts": {
+    "candidate": 71,
+    "insufficient_evidence": 21
+  },
+  "technical_findings": {},
+  "trace_hash_ok": 92,
+  "all_selected_blocks_with_signature": 92,
+  "max_tokens": 1977,
+  "source_evidence_items": 124,
+  "source_hash_ok": 124,
+  "apache_header_observed": 82,
+  "human_approved": 0,
+  "training_executed": false,
+  "scope": "Technical consistency and pattern scan only; no semantic, causal, license or privacy approval."
+}

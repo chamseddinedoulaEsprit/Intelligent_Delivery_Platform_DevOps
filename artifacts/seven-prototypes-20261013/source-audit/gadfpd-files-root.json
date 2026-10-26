@@ -1,0 +1,19 @@
+[
+  {
+    "filename": "final_research_dataset_MASTER.csv",
+    "id": "19b6dd3d-d6cc-4965-b6f5-afda17583e18",
+    "content_details": {
+      "id": "e102c4ac-c1d8-418d-a786-d076612ef47e",
+      "sha256_hash": "b6a89418e39e6144f4ac71496256474c7bc27651e099557fe074d7798da1e73e",
+      "content_type": "text/csv",
+      "size": 194638363,
+      "created_date": "2026-06-28T22:16:45.091Z",
+      "download_url": "https://data.mendeley.com/public-files/datasets/mggwn7rj9f/files/19b6dd3d-d6cc-4965-b6f5-afda17583e18/file_downloaded",
+      "view_url": "https://data.mendeley.com/public-files/datasets/mggwn7rj9f/files/19b6dd3d-d6cc-4965-b6f5-afda17583e18/file_viewed",
+      "download_expiry_time": "2126-10-13T15:52:35.883205574Z"
+    },
+    "size": 194638363,
+    "last_modified_date": "2026-06-28T22:16:45.091Z",
+    "status": "COMPLETED"
+  }
+]

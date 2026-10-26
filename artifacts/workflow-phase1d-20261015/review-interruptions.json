@@ -1,0 +1,32 @@
+{
+  "scope": "Historical review attempts, not product performance measurements",
+  "initial_full_attempt": {
+    "outcome": "review_process_timeout",
+    "configured_timeout_seconds": 300,
+    "results_complete": false,
+    "cause_verified": false
+  },
+  "first_focused_attempt": {
+    "log": "tests-focused-first.log",
+    "tests_run": 23,
+    "errors": 2,
+    "issues": [
+      "Missing savepoint in negative M2M test; test corrected",
+      "Existing Git time budget exceeded during fixture setup; budget not increased"
+    ]
+  },
+  "next_focused_attempt": {
+    "log": "tests-focused.log",
+    "tests_run": 23,
+    "passed": true,
+    "seconds": 39.016
+  },
+  "final_full_attempt": {
+    "log": "tests-proposition.log",
+    "tests_run": 115,
+    "passed": 114,
+    "skipped": 1,
+    "seconds": 82.963
+  },
+  "application_modified": false
+}

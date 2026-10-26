@@ -1,0 +1,15 @@
+{
+  "command": [
+    "/kaggle/working/new-holdout-reproduction/defects4j/framework/bin/defects4j",
+    "checkout",
+    "-p",
+    "Jsoup",
+    "-v",
+    "84b",
+    "-w",
+    "/kaggle/working/new-holdout-reproduction/reproduction-v1/artifacts/Jsoup-84/worktree"
+  ],
+  "exit_code": 0,
+  "timeout": false,
+  "elapsed_seconds": 1.37
+}

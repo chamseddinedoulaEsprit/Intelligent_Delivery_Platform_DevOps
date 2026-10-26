@@ -1,0 +1,8 @@
+{
+  "kernel_id": "chamsdl/idp-profile-1-07-qlora",
+  "version": 3,
+  "status": "QUEUED",
+  "checked_at": "2026-10-12T10:52:31.167481+00:00",
+  "gpu_smoke_verified": false,
+  "expert_validated": false
+}

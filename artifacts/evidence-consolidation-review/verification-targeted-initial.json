@@ -1,0 +1,41 @@
+{
+  "checks": [
+    {
+      "log": "tests-targeted.log",
+      "exit_code": 1
+    }
+  ],
+  "live_changed": [],
+  "live_added": [],
+  "protected_file_count": 639,
+  "files": [
+    {
+      "path": "devops_portal/delivery/evidence_contracts.py",
+      "before": null,
+      "after": "074acdeaac0754ad17700c7ec37e363c84c23669c512e504b771e6b36951f7b0"
+    },
+    {
+      "path": "devops_portal/delivery/services/dispatch.py",
+      "before": "4b7c6ee38cf389410dd95e3a15117e85c7b567f3ffc0c441b9709be691cfc365",
+      "after": "bd854785ae3ecc29c6e026729733e1811a7565a1af4c3c5238a775bb564959e5"
+    },
+    {
+      "path": "devops_portal/delivery/services/evidence.py",
+      "before": "09dc1ea7bfa7791a57eba80bd7c2ad56351544bebf0f97ea300a5de11219cd95",
+      "after": "0f9b18ef5e7a28637434e9e4d58c2be27842e480a72d8a48ab01d80cf20d11fc"
+    },
+    {
+      "path": "devops_portal/delivery/services/provenance.py",
+      "before": null,
+      "after": "34c89c5fc215d6188508d16dd5a3baa1d1b87abdb1aef596fd5085f71d0b6285"
+    },
+    {
+      "path": "devops_portal/delivery/test_evidence_contracts.py",
+      "before": null,
+      "after": "c19860b712b805daad353cea7edb3b97dddce3bbb7b8149e4d618c5e4a22d78b"
+    }
+  ],
+  "applied": false,
+  "database": "in-memory only",
+  "live_database_unchanged": true
+}

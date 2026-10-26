@@ -1,0 +1,67 @@
+     1 | ﻿2026-10-24T13:29:45.2454183Z Current runner version: '2.338.0'
+     2 | 2026-10-24T13:29:45.2479192Z ##[group]Runner Image Provisioner
+     3 | 2026-10-24T13:29:45.2480027Z Hosted Compute Agent
+     4 | 2026-10-24T13:29:45.2480736Z Version: 20261012.601
+     5 | 2026-10-24T13:29:45.2481879Z Commit: f3dc54e1fb89da6852db922499a0233137369e1d
+     6 | 2026-10-24T13:29:45.2482712Z Build Date: 2026-10-12T17:48:21Z
+     7 | 2026-10-24T13:29:45.2483411Z Worker ID: {fcd3d00b-6fcd-4a40-941b-74d827c9950c}
+     8 | 2026-10-24T13:29:45.2484108Z Region: canadaeast
+     9 | 2026-10-24T13:29:45.2484725Z Cloud: Azure
+    10 | 2026-10-24T13:29:45.2485290Z ##[endgroup]
+    11 | 2026-10-24T13:29:45.2486895Z ##[group]Operating System
+    12 | 2026-10-24T13:29:45.2487567Z Ubuntu
+    13 | 2026-10-24T13:29:45.2488088Z 24.04.5
+    14 | 2026-10-24T13:29:45.2488691Z LTS
+    15 | 2026-10-24T13:29:45.2489273Z ##[endgroup]
+    16 | 2026-10-24T13:29:45.2489944Z ##[group]Runner Image
+    17 | 2026-10-24T13:29:45.2490564Z Image: ubuntu-24.04
+    18 | 2026-10-24T13:29:45.2491386Z Version: 20261012.334.1
+    19 | 2026-10-24T13:29:45.2492778Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261012.334/images/ubuntu/Ubuntu2404-Readme.md
+    20 | 2026-10-24T13:29:45.2494382Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261012.334
+    21 | 2026-10-24T13:29:45.2495374Z ##[endgroup]
+    22 | 2026-10-24T13:29:45.2498349Z ##[group]GITHUB_TOKEN Permissions
+    23 | 2026-10-24T13:29:45.2500543Z Actions: read
+    24 | 2026-10-24T13:29:45.2501479Z ArtifactMetadata: read
+    25 | 2026-10-24T13:29:45.2502300Z Attestations: read
+    26 | 2026-10-24T13:29:45.2502944Z Checks: read
+    27 | 2026-10-24T13:29:45.2503597Z CodeQuality: read
+    28 | 2026-10-24T13:29:45.2504275Z Contents: read
+    29 | 2026-10-24T13:29:45.2504886Z Deployments: read
+    30 | 2026-10-24T13:29:45.2505556Z Discussions: read
+    31 | 2026-10-24T13:29:45.2506162Z Drives: read
+    32 | 2026-10-24T13:29:45.2506735Z Issues: read
+    33 | 2026-10-24T13:29:45.2507420Z Metadata: read
+    34 | 2026-10-24T13:29:45.2508141Z Models: read
+    35 | 2026-10-24T13:29:45.2508828Z Packages: read
+    36 | 2026-10-24T13:29:45.2509416Z Pages: read
+    37 | 2026-10-24T13:29:45.2509934Z PullRequests: read
+    38 | 2026-10-24T13:29:45.2510962Z RepositoryProjects: read
+    39 | 2026-10-24T13:29:45.2511968Z SecurityEvents: read
+    40 | 2026-10-24T13:29:45.2512625Z Statuses: read
+    41 | 2026-10-24T13:29:45.2513221Z VulnerabilityAlerts: read
+    42 | 2026-10-24T13:29:45.2513820Z ##[endgroup]
+    43 | 2026-10-24T13:29:45.2516117Z Secret source: None
+    44 | 2026-10-24T13:29:45.2517023Z Cache mode: write
+    45 | 2026-10-24T13:29:45.2517793Z Prepare workflow directory
+    46 | 2026-10-24T13:29:45.2856418Z Prepare all required actions
+    47 | 2026-10-24T13:29:45.2904670Z Getting action download info
+    48 | 2026-10-24T13:29:45.5483461Z Download action repository 'actions/github-script@v9' (SHA:3a2844b7e9c422d3c10d287c895573f7108da1b3)
+    49 | 2026-10-24T13:29:46.0629366Z Complete job name: Backport label added
+    50 | 2026-10-24T13:29:46.1458531Z ##[group]Run actions/github-script@v9
+    51 | 2026-10-24T13:29:46.1459915Z with:
+    52 | 2026-10-24T13:29:46.1465392Z   github-token: ***
+    53 | 2026-10-24T13:29:46.1466993Z   script: const pr = await github.rest.pulls.get({
+    54 |   owner: context.repo.owner,
+    55 |   repo: context.repo.repo,
+    56 |   pull_number: context.payload.pull_request.number
+    57 | });
+    58 | if (!pr.data.labels.find(l => l.name.startsWith("backport")))
+    59 |   process.exit(1);
+    60 | 
+    61 | 2026-10-24T13:29:46.1468621Z   debug: false
+    62 | 2026-10-24T13:29:46.1469094Z   user-agent: actions/github-script
+    63 | 2026-10-24T13:29:46.1469646Z   result-encoding: json
+    64 | 2026-10-24T13:29:46.1470108Z   retries: 0
+    65 | 2026-10-24T13:29:46.1470888Z   retry-exempt-status-codes: 400,401,403,404,422
+    66 | 2026-10-24T13:29:46.1472083Z ##[endgroup]
+    67 | 2026-10-24T13:29:47.0855201Z Cleaning up orphan processes

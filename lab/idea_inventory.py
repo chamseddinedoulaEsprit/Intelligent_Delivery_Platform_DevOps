@@ -8,17 +8,9 @@ import model_lab
 from examples import example
 from .common import BATCH, RESULTS, ROOT, read, save, sha, utc
 
-SELECTED = {
-    '1.01', '1.02', '1.03', '1.04',
-    '2.01', '2.02', '2.03', '2.08',
-    '3.01', '3.02', '3.03', '3.04',
-    '4.01', '4.02', '4.03', '4.04',
-}
-BACKUP = {
-    '1.07', '1.08', '1.09',
-    '2.07', '2.06', '2.11', '2.04', '2.09', '2.14',
-    '3.05', '3.12', '3.06', '4.05', '4.09', '4.10',
-}
+from delivery_agents.catalog import SPECS
+SELECTED = {aid for aid, spec in SPECS.items() if spec.selection == 'selected'}
+BACKUP = set(SPECS) - SELECTED
 
 
 def main():

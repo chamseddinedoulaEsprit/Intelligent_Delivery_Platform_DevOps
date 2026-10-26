@@ -1,0 +1,16 @@
+{
+  "matches_reviewed_proposal": true,
+  "all_applied_hashes_match": true,
+  "new_migrations": false,
+  "source_mismatches": [],
+  "proposal_mismatches": [],
+  "applied_files_checked": 11,
+  "protected_files_checked": 31,
+  "migration_files": [
+    "devops_portal/console/migrations/0001_initial.py",
+    "devops_portal/console/migrations/__init__.py",
+    "devops_portal/workflow/migrations/0001_initial.py",
+    "devops_portal/workflow/migrations/__init__.py"
+  ],
+  "phase_1C_started": false
+}

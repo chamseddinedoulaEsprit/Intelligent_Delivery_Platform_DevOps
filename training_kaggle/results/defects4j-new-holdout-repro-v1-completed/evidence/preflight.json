@@ -1,0 +1,12 @@
+{
+  "preflight_passed": true,
+  "queue_sha256": "349e8d9d1758b6c27a3ca1bd25baa5dfeb0a0c1eb6d469ba53eaa4dc19bd1a78",
+  "script_sha256": "82a1af30018bc091f92f007c2bfaa1d0d69d60c90dd346e289211e2114faa955",
+  "jdk_sha256": "5c3f68887c325d36d852ba534303e1f5f1f5cae7d6cc1e951d73e0d8e98a058d",
+  "jdk_version": "11.0.32.1",
+  "defects4j_revision": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+  "holdout_rows": 24,
+  "patches_opened": false,
+  "model_evaluated": false,
+  "training_executed": false
+}

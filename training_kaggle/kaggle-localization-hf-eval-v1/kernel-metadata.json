@@ -1,0 +1,15 @@
+{
+  "id": "chamsdl/idp-qwen3-localization-hf-eval-v1",
+  "title": "IDP Qwen3 Localization HF Eval v1",
+  "code_file": "evaluation.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [
+    "chamsdl/idp-qwen3-localization-hf-eval-input-v1"
+  ],
+  "competition_sources": [],
+  "kernel_sources": []
+}

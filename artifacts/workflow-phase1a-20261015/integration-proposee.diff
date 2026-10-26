@@ -1,0 +1,16 @@
+--- a/devops_portal/portal/settings.py
++++ b/devops_portal/portal/settings.py
+@@ -15,7 +15,7 @@
+         keyfile.write_text(secrets.token_urlsafe(48))
+     SECRET_KEY = keyfile.read_text()
+ ALLOWED_HOSTS = os.environ.get('PORTAL_ALLOWED_HOSTS', '127.0.0.1,localhost').split(',')
+-INSTALLED_APPS = ['django.contrib.auth', 'django.contrib.contenttypes', 'django.contrib.sessions', 'django.contrib.staticfiles', 'console']
++INSTALLED_APPS = ['django.contrib.auth', 'django.contrib.contenttypes', 'django.contrib.sessions', 'django.contrib.staticfiles', 'console', 'workflow.apps.WorkflowConfig']
+ MIDDLEWARE = ['django.middleware.security.SecurityMiddleware', 'django.contrib.sessions.middleware.SessionMiddleware', 'django.middleware.common.CommonMiddleware', 'django.middleware.csrf.CsrfViewMiddleware', 'django.contrib.auth.middleware.AuthenticationMiddleware', 'django.middleware.clickjacking.XFrameOptionsMiddleware']
+ ROOT_URLCONF = 'portal.urls'
+ TEMPLATES = [{'BACKEND': 'django.template.backends.django.DjangoTemplates', 'DIRS': [BASE_DIR / 'templates'], 'APP_DIRS': True, 'OPTIONS': {'context_processors': ['django.template.context_processors.request']}}]
+@@ -39,3 +39,4 @@
+ IDP_OLLAMA = os.environ.get('IDP_OLLAMA', 'http://127.0.0.1:11434')
+ IDP_MODEL = os.environ.get('IDP_ORCHESTRATOR_MODEL', 'idp-qwen3-code-localization-base:q4_k_m')
+ IDP_TIMEOUT = int(os.environ.get('IDP_ORCHESTRATOR_TIMEOUT', '120'))
++WORKFLOW_ALLOWED_REPOSITORY_ROOTS = (RUNTIME / 'simulations',)

@@ -1,0 +1,116 @@
+{
+  "created_at": "2026-10-12T10:24:57.242854+00:00",
+  "registry_sha256": "a4c3c2a04b1dc489a30daab9323fc273928d209e5b29accafa0361d6f49476b4",
+  "submit_ready": true,
+  "expert_validated": false,
+  "profiles": [
+    {
+      "profile_id": "1.01",
+      "status": "blocked",
+      "training_executed": false,
+      "reason": "Corpus non admis : LRTS; CI-Repair-Bench"
+    },
+    {
+      "profile_id": "1.02",
+      "status": "blocked",
+      "training_executed": false,
+      "reason": "Corpus non admis : LRTS; CI-Datasets"
+    },
+    {
+      "profile_id": "1.04",
+      "status": "blocked",
+      "training_executed": false,
+      "reason": "Corpus non admis : FlakeFlagger; IDoFT"
+    },
+    {
+      "profile_id": "1.07",
+      "status": "already_submitted_do_not_duplicate",
+      "training_executed": "unknown",
+      "data": "C:\\Users\\chams\\OneDrive\\Bureau\\projetPIDEV\\Intelligent_Delivery_Platform_DevOps\\training_kaggle\\datasets\\selected-107-public-tool-v2-20261012",
+      "rows": {
+        "train": 170,
+        "validation": 40,
+        "test": 27
+      },
+      "data_sha256": {
+        "train": "d47dd33784a6f621d4d8c8881b4b7cd310131ab202c8ccf3a440e1cf7c4f01f1",
+        "validation": "b1ca5d67a2820ad8a9b4e90e5a96c5023e546dc623613c3dae91853496761479",
+        "test": "12f1051564c79140d9fffd888bd241a4c4fb20560a4fdde04e3a58bbe1ca6802"
+      },
+      "token_report_sha256": "85465ff0d1b4276a241150eb6c2d1e91a49cc59f3e162b309edbfec57fe68304",
+      "submission_record": "C:\\Users\\chams\\OneDrive\\Bureau\\projetPIDEV\\Intelligent_Delivery_Platform_DevOps\\training_kaggle\\submission-selected-107-public-tool-v3\\SUBMISSION.json"
+    },
+    {
+      "profile_id": "2.01",
+      "status": "blocked",
+      "training_executed": false,
+      "reason": "Corpus non admis : internal action checks and policies"
+    },
+    {
+      "profile_id": "2.02",
+      "status": "blocked",
+      "training_executed": false,
+      "reason": "Corpus non admis : RCAEval; reviewed incident evidence"
+    },
+    {
+      "profile_id": "2.03",
+      "status": "blocked",
+      "training_executed": false,
+      "reason": "Corpus non admis : reviewed component/configuration evidence; RCAEval only for service task"
+    },
+    {
+      "profile_id": "2.08",
+      "status": "blocked",
+      "training_executed": false,
+      "reason": "Corpus non admis : internal admissible actions and outcomes"
+    },
+    {
+      "profile_id": "3.03",
+      "status": "blocked",
+      "training_executed": false,
+      "reason": "Corpus non admis : OSV; NVD; dated SBOM/scanner reports"
+    },
+    {
+      "profile_id": "3.04",
+      "status": "blocked",
+      "training_executed": false,
+      "reason": "Corpus non admis : versioned expected/observed configuration pairs"
+    },
+    {
+      "profile_id": "3.05",
+      "status": "blocked",
+      "training_executed": false,
+      "reason": "Corpus non admis : IaCSecBench; verified IaC fixtures"
+    },
+    {
+      "profile_id": "3.06",
+      "status": "blocked",
+      "training_executed": false,
+      "reason": "Corpus non admis : Defects4J coverage; same-revision changed/covered executable lines"
+    },
+    {
+      "profile_id": "4.02",
+      "status": "blocked",
+      "training_executed": false,
+      "reason": "Corpus non admis : actual versioned pipeline dependency graphs"
+    },
+    {
+      "profile_id": "4.03",
+      "status": "blocked",
+      "training_executed": false,
+      "reason": "Corpus non admis : NAB; internal CI metric histories"
+    },
+    {
+      "profile_id": "4.04",
+      "status": "blocked",
+      "training_executed": false,
+      "reason": "Corpus non admis : LRTS; CI-Datasets"
+    },
+    {
+      "profile_id": "4.09",
+      "status": "blocked",
+      "training_executed": false,
+      "reason": "Corpus non admis : actual DAGs and measured job durations"
+    }
+  ]
+}

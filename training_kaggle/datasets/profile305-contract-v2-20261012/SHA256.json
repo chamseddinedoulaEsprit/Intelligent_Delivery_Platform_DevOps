@@ -1,0 +1,13 @@
+{
+  "CONTRACT_V2_PROTOCOL.json": "09c91d478b58ff65115987e8f2c8ebfb05bae1e1a9040bc60ab6a1163e4150f0",
+  "corpus_manifest.json": "ba994ec9bda4d70df3622fdb1a17a1c70db63f171c09cce62294057106404d86",
+  "excluded-source-records.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "test.jsonl": "26dc3b5657dd0c275f752b4e0b53fab2c93987d88b239a6f7a68badde36fca76",
+  "train.jsonl": "ce86ec5d7b6720bf46e43641eda39978d0f6f29aef7514fa0b7d66d8c83e579f",
+  "upstream/LICENSE": "ea45084c567928ec4116df7172beba374bbf67bc96c06a38171fafcb49a37510",
+  "upstream/tests/terraform/checks/resource/aws/example_SecurityGroupUnrestrictedIngress22/main.tf": "f6ef37227a6c9ff0a90d847200f2141c99cf32af66ec9a4e2b19aabf79d8f968",
+  "upstream/tests/terraform/checks/resource/aws/example_SecurityGroupUnrestrictedIngress3389/main.tf": "c4658328aaf726071bf12d44d61a59372f6d307f5975242937f2d7a3e4368d60",
+  "upstream/tests/terraform/checks/resource/aws/example_SecurityGroupUnrestrictedIngress80/main.tf": "e27982f27d2cb92abb2811855db37b0b60987679d6aa8ca88e8ec91ba64f87ab",
+  "upstream/tests/terraform/checks/resource/aws/example_SecurityGroupUnrestrictedIngressAny/main.tf": "49d511d9e56529d409c5310825c46f840b5d2f5eca21033bfaec84f564cb37f9",
+  "validation.jsonl": "a5636dd47a2413dd28c435f719a91dbdbb6dda5ee0e4ee14f00d05c0b339cb11"
+}

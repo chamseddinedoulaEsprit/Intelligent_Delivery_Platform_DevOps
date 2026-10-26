@@ -1,0 +1,12 @@
+{
+  "packages": {
+    "transformers": "4.56.2",
+    "tokenizers": "0.22.2",
+    "huggingface-hub": "0.36.2",
+    "jinja2": "3.1.6",
+    "jsonschema": "4.26.0"
+  },
+  "manual_prompt_tokens": 166,
+  "model_loaded": false,
+  "generation_executed": false
+}

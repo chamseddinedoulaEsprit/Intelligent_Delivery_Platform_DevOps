@@ -1,0 +1,11 @@
+{
+  "training_executed": false,
+  "expert_validated": false,
+  "lab_smoke": true,
+  "credentials_embedded": false,
+  "requires": [
+    "HF_TOKEN secret authorized for THIS notebook",
+    "Llama weight access",
+    "Kaggle GPU quota"
+  ]
+}

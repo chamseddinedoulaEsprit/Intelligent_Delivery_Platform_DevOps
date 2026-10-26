@@ -1,0 +1,235 @@
+     1 | ﻿2026-10-24T17:41:45.9075908Z Current runner version: '2.338.0'
+     2 | 2026-10-24T17:41:45.9096077Z ##[group]Runner Image Provisioner
+     3 | 2026-10-24T17:41:45.9096655Z Hosted Compute Agent
+     4 | 2026-10-24T17:41:45.9097099Z Version: 20261012.601
+     5 | 2026-10-24T17:41:45.9097572Z Commit: f3dc54e1fb89da6852db922499a0233137369e1d
+     6 | 2026-10-24T17:41:45.9098008Z Build Date: 2026-10-12T17:48:21Z
+     7 | 2026-10-24T17:41:45.9098495Z Worker ID: {8768fec6-d945-4d6e-9c9b-16aab9ae3f80}
+     8 | 2026-10-24T17:41:45.9098955Z Region: westus3
+     9 | 2026-10-24T17:41:45.9099324Z Cloud: Azure
+    10 | 2026-10-24T17:41:45.9099679Z ##[endgroup]
+    11 | 2026-10-24T17:41:45.9100517Z ##[group]Operating System
+    12 | 2026-10-24T17:41:45.9100941Z Ubuntu
+    13 | 2026-10-24T17:41:45.9101271Z 24.04.5
+    14 | 2026-10-24T17:41:45.9101623Z LTS
+    15 | 2026-10-24T17:41:45.9102062Z ##[endgroup]
+    16 | 2026-10-24T17:41:45.9102410Z ##[group]Runner Image
+    17 | 2026-10-24T17:41:45.9102997Z Image: ubuntu-24.04
+    18 | 2026-10-24T17:41:45.9103356Z Version: 20261012.334.1
+    19 | 2026-10-24T17:41:45.9104205Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261012.334/images/ubuntu/Ubuntu2404-Readme.md
+    20 | 2026-10-24T17:41:45.9105154Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261012.334
+    21 | 2026-10-24T17:41:45.9105765Z ##[endgroup]
+    22 | 2026-10-24T17:41:45.9106504Z ##[group]GITHUB_TOKEN Permissions
+    23 | 2026-10-24T17:41:45.9108043Z Metadata: read
+    24 | 2026-10-24T17:41:45.9108439Z PullRequests: write
+    25 | 2026-10-24T17:41:45.9108797Z ##[endgroup]
+    26 | 2026-10-24T17:41:45.9110271Z Secret source: Actions
+    27 | 2026-10-24T17:41:45.9110848Z Cache mode: read
+    28 | 2026-10-24T17:41:45.9111602Z Prepare workflow directory
+    29 | 2026-10-24T17:41:45.9601738Z Prepare all required actions
+    30 | 2026-10-24T17:41:45.9637952Z Getting action download info
+    31 | 2026-10-24T17:41:46.2635912Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+    32 | 2026-10-24T17:41:46.4516122Z Download action repository 'actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333' (SHA:9000827ccba6bdab643e8b6fd33ac0654aef8333)
+    33 | 2026-10-24T17:41:47.7861523Z Download action repository 'actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0' (SHA:6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
+    34 | 2026-10-24T17:41:48.6920381Z Download action repository 'peter-evans/find-comment@b30e6a3c0ed37e7c023ccd3f1db5c6c0b0c23aad' (SHA:b30e6a3c0ed37e7c023ccd3f1db5c6c0b0c23aad)
+    35 | 2026-10-24T17:41:49.1685091Z Download action repository 'peter-evans/create-or-update-comment@e8674b075228eee787fea43ef493e45ece1004c9' (SHA:e8674b075228eee787fea43ef493e45ece1004c9)
+    36 | 2026-10-24T17:41:49.7130690Z Complete job name: comment
+    37 | 2026-10-24T17:41:49.7662407Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+    38 | 2026-10-24T17:41:49.7662989Z with:
+    39 | 2026-10-24T17:41:49.7663118Z   persist-credentials: false
+    40 | 2026-10-24T17:41:49.7663271Z   repository: psf/black
+    41 | 2026-10-24T17:41:49.7664664Z   token: ***
+    42 | 2026-10-24T17:41:49.7664780Z   ssh-strict: true
+    43 | 2026-10-24T17:41:49.7664899Z   ssh-user: git
+    44 | 2026-10-24T17:41:49.7665012Z   clean: true
+    45 | 2026-10-24T17:41:49.7665142Z   sparse-checkout-cone-mode: true
+    46 | 2026-10-24T17:41:49.7665317Z   fetch-depth: 1
+    47 | 2026-10-24T17:41:49.7665446Z   fetch-tags: false
+    48 | 2026-10-24T17:41:49.7665576Z   show-progress: true
+    49 | 2026-10-24T17:41:49.7665704Z   lfs: false
+    50 | 2026-10-24T17:41:49.7665812Z   submodules: false
+    51 | 2026-10-24T17:41:49.7665936Z   set-safe-directory: true
+    52 | 2026-10-24T17:41:49.7666078Z   allow-unsafe-pr-checkout: false
+    53 | 2026-10-24T17:41:49.7666290Z env:
+    54 | 2026-10-24T17:41:49.7666406Z   PIP_UPLOADED_PRIOR_TO: P2D
+    55 | 2026-10-24T17:41:49.7666543Z ##[endgroup]
+    56 | 2026-10-24T17:41:49.8366360Z Syncing repository: psf/black
+    57 | 2026-10-24T17:41:49.8367296Z ##[group]Getting Git version info
+    58 | 2026-10-24T17:41:49.8367569Z Working directory is '/home/runner/work/black/black'
+    59 | 2026-10-24T17:41:49.8367861Z [command]/usr/bin/git version
+    60 | 2026-10-24T17:41:49.8434382Z git version 2.55.0
+    61 | 2026-10-24T17:41:49.8446725Z ##[endgroup]
+    62 | 2026-10-24T17:41:49.8454531Z Temporarily overriding HOME='/home/runner/work/_temp/64da1bf1-7ab6-44ad-92ea-0ff074174bef' before making global git config changes
+    63 | 2026-10-24T17:41:49.8455625Z Adding repository directory to the temporary git global config as a safe directory
+    64 | 2026-10-24T17:41:49.8458778Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/black/black
+    65 | 2026-10-24T17:41:49.8498719Z Deleting the contents of '/home/runner/work/black/black'
+    66 | 2026-10-24T17:41:49.8501116Z ##[group]Determining repository object format
+    67 | 2026-10-24T17:41:49.8502227Z ##[endgroup]
+    68 | 2026-10-24T17:41:49.8502632Z ##[group]Initializing the repository
+    69 | 2026-10-24T17:41:49.8505413Z [command]/usr/bin/git init /home/runner/work/black/black
+    70 | 2026-10-24T17:41:49.8605519Z hint: Using 'master' as the name for the initial branch. This default branch name
+    71 | 2026-10-24T17:41:49.8606053Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+    72 | 2026-10-24T17:41:49.8606615Z hint: to use in all of your new repositories, which will suppress this warning,
+    73 | 2026-10-24T17:41:49.8606980Z hint: call:
+    74 | 2026-10-24T17:41:49.8607147Z hint:
+    75 | 2026-10-24T17:41:49.8607431Z hint: 	git config --global init.defaultBranch <name>
+    76 | 2026-10-24T17:41:49.8607726Z hint:
+    77 | 2026-10-24T17:41:49.8607994Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+    78 | 2026-10-24T17:41:49.8608446Z hint: 'development'. The just-created branch can be renamed via this command:
+    79 | 2026-10-24T17:41:49.8608722Z hint:
+    80 | 2026-10-24T17:41:49.8608908Z hint: 	git branch -m <name>
+    81 | 2026-10-24T17:41:49.8609119Z hint:
+    82 | 2026-10-24T17:41:49.8609399Z hint: Disable this message with "git config set advice.defaultBranchName false"
+    83 | 2026-10-24T17:41:49.8609979Z Initialized empty Git repository in /home/runner/work/black/black/.git/
+    84 | 2026-10-24T17:41:49.8617127Z [command]/usr/bin/git remote add origin https://github.com/psf/black
+    85 | 2026-10-24T17:41:49.8666337Z ##[endgroup]
+    86 | 2026-10-24T17:41:49.8666644Z ##[group]Disabling automatic garbage collection
+    87 | 2026-10-24T17:41:49.8668831Z [command]/usr/bin/git config --local gc.auto 0
+    88 | 2026-10-24T17:41:49.8694307Z ##[endgroup]
+    89 | 2026-10-24T17:41:49.8694541Z ##[group]Setting up auth
+    90 | 2026-10-24T17:41:49.8694958Z Removing SSH command configuration
+    91 | 2026-10-24T17:41:49.8698940Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+    92 | 2026-10-24T17:41:49.8724557Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+    93 | 2026-10-24T17:41:49.9038753Z Removing HTTP extra header
+    94 | 2026-10-24T17:41:49.9043968Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+    95 | 2026-10-24T17:41:49.9071755Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+    96 | 2026-10-24T17:41:49.9254362Z Removing includeIf entries pointing to credentials config files
+    97 | 2026-10-24T17:41:49.9259863Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+    98 | 2026-10-24T17:41:49.9288089Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+    99 | 2026-10-24T17:41:49.9463188Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-61cc8496-69c5-40c0-a601-802c6a105a3f.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+   100 | 2026-10-24T17:41:49.9493384Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/black/black/.git.path /home/runner/work/_temp/git-credentials-61cc8496-69c5-40c0-a601-802c6a105a3f.config
+   101 | 2026-10-24T17:41:49.9516816Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/black/black/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-61cc8496-69c5-40c0-a601-802c6a105a3f.config
+   102 | 2026-10-24T17:41:49.9687928Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-61cc8496-69c5-40c0-a601-802c6a105a3f.config
+   103 | 2026-10-24T17:41:49.9717817Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-61cc8496-69c5-40c0-a601-802c6a105a3f.config
+   104 | 2026-10-24T17:41:49.9745813Z ##[endgroup]
+   105 | 2026-10-24T17:41:49.9746207Z ##[group]Fetching the repository
+   106 | 2026-10-24T17:41:49.9752152Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +55996d1fb8342725c8a19b6023cd9439c3c1d6f7:refs/remotes/origin/main
+   107 | 2026-10-24T17:41:50.8533859Z From https://github.com/psf/black
+   108 | 2026-10-24T17:41:50.8534869Z  * [new ref]         55996d1fb8342725c8a19b6023cd9439c3c1d6f7 -> origin/main
+   109 | 2026-10-24T17:41:50.8543819Z [command]/usr/bin/git branch --list --remote origin/main
+   110 | 2026-10-24T17:41:50.8564215Z   origin/main
+   111 | 2026-10-24T17:41:50.8570090Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+   112 | 2026-10-24T17:41:50.8588232Z 55996d1fb8342725c8a19b6023cd9439c3c1d6f7
+   113 | 2026-10-24T17:41:50.8591423Z ##[endgroup]
+   114 | 2026-10-24T17:41:50.8591826Z ##[group]Determining the checkout info
+   115 | 2026-10-24T17:41:50.8592327Z ##[endgroup]
+   116 | 2026-10-24T17:41:50.8595576Z [command]/usr/bin/git sparse-checkout disable
+   117 | 2026-10-24T17:41:50.8638541Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+   118 | 2026-10-24T17:41:50.8661783Z ##[group]Checking out the ref
+   119 | 2026-10-24T17:41:50.8665507Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+   120 | 2026-10-24T17:41:50.8986647Z Switched to a new branch 'main'
+   121 | 2026-10-24T17:41:50.8989554Z branch 'main' set up to track 'origin/main'.
+   122 | 2026-10-24T17:41:50.8995884Z ##[endgroup]
+   123 | 2026-10-24T17:41:50.9033551Z [command]/usr/bin/git log -1 --format=%H
+   124 | 2026-10-24T17:41:50.9052420Z 55996d1fb8342725c8a19b6023cd9439c3c1d6f7
+   125 | 2026-10-24T17:41:50.9060244Z ##[group]Removing auth
+   126 | 2026-10-24T17:41:50.9060426Z Removing SSH command configuration
+   127 | 2026-10-24T17:41:50.9063670Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+   128 | 2026-10-24T17:41:50.9086191Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+   129 | 2026-10-24T17:41:50.9277531Z Removing HTTP extra header
+   130 | 2026-10-24T17:41:50.9280508Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+   131 | 2026-10-24T17:41:50.9304402Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+   132 | 2026-10-24T17:41:50.9501494Z Removing includeIf entries pointing to credentials config files
+   133 | 2026-10-24T17:41:50.9503568Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+   134 | 2026-10-24T17:41:50.9536842Z includeif.gitdir:/home/runner/work/black/black/.git.path
+   135 | 2026-10-24T17:41:50.9538369Z includeif.gitdir:/home/runner/work/black/black/.git/worktrees/*.path
+   136 | 2026-10-24T17:41:50.9538839Z includeif.gitdir:/github/workspace/.git.path
+   137 | 2026-10-24T17:41:50.9540272Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+   138 | 2026-10-24T17:41:50.9548067Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/black/black/.git.path
+   139 | 2026-10-24T17:41:50.9569707Z /home/runner/work/_temp/git-credentials-61cc8496-69c5-40c0-a601-802c6a105a3f.config
+   140 | 2026-10-24T17:41:50.9576867Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/black/black/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-61cc8496\-69c5\-40c0\-a601\-802c6a105a3f\.config
+   141 | 2026-10-24T17:41:50.9615473Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/black/black/.git/worktrees/*.path
+   142 | 2026-10-24T17:41:50.9635560Z /home/runner/work/_temp/git-credentials-61cc8496-69c5-40c0-a601-802c6a105a3f.config
+   143 | 2026-10-24T17:41:50.9641794Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/black/black/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-61cc8496\-69c5\-40c0\-a601\-802c6a105a3f\.config
+   144 | 2026-10-24T17:41:50.9671004Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+   145 | 2026-10-24T17:41:50.9718947Z /github/runner_temp/git-credentials-61cc8496-69c5-40c0-a601-802c6a105a3f.config
+   146 | 2026-10-24T17:41:50.9734724Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-61cc8496\-69c5\-40c0\-a601\-802c6a105a3f\.config
+   147 | 2026-10-24T17:41:50.9803860Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+   148 | 2026-10-24T17:41:50.9822512Z /github/runner_temp/git-credentials-61cc8496-69c5-40c0-a601-802c6a105a3f.config
+   149 | 2026-10-24T17:41:50.9828195Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-61cc8496\-69c5\-40c0\-a601\-802c6a105a3f\.config
+   150 | 2026-10-24T17:41:50.9867907Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+   151 | 2026-10-24T17:41:51.0174093Z Removing credentials config '/home/runner/work/_temp/git-credentials-61cc8496-69c5-40c0-a601-802c6a105a3f.config'
+   152 | 2026-10-24T17:41:51.0195730Z ##[endgroup]
+   153 | 2026-10-24T17:41:51.0499056Z ##[group]Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+   154 | 2026-10-24T17:41:51.0499294Z with:
+   155 | 2026-10-24T17:41:51.0499411Z   merge-multiple: true
+   156 | 2026-10-24T17:41:51.0499547Z   pattern: .*.pr-comment.md
+   157 | 2026-10-24T17:41:51.0499712Z   path: /home/runner/work/_temp/diff-shades-artifacts
+   158 | 2026-10-24T17:41:51.0501119Z   github-token: ***
+   159 | 2026-10-24T17:41:51.0501244Z   run-id: 36036082541
+   160 | 2026-10-24T17:41:51.0501370Z   repository: psf/black
+   161 | 2026-10-24T17:41:51.0501501Z   skip-decompress: false
+   162 | 2026-10-24T17:41:51.0501632Z   digest-mismatch: error
+   163 | 2026-10-24T17:41:51.0501757Z env:
+   164 | 2026-10-24T17:41:51.0501873Z   PIP_UPLOADED_PRIOR_TO: P2D
+   165 | 2026-10-24T17:41:51.0502009Z ##[endgroup]
+   166 | 2026-10-24T17:41:51.1429710Z Fetching artifact list for workflow run 36036082541 in repository psf/black
+   167 | 2026-10-24T17:41:51.4476155Z Found 0 artifact(s)
+   168 | 2026-10-24T17:41:51.4485653Z Filtering artifacts by pattern '.*.pr-comment.md'
+   169 | 2026-10-24T17:41:51.4486459Z Total of 0 artifact(s) downloaded
+   170 | 2026-10-24T17:41:51.4490210Z Download artifact has finished successfully
+   171 | 2026-10-24T17:41:51.4736495Z ##[group]Run set -euo pipefail
+   172 | 2026-10-24T17:41:51.4736833Z [36;1mset -euo pipefail[0m
+   173 | 2026-10-24T17:41:51.4737024Z [36;1m[0m
+   174 | 2026-10-24T17:41:51.4737244Z [36;1martifact_dir="${RUNNER_TEMP}/diff-shades-artifacts"[0m
+   175 | 2026-10-24T17:41:51.4737592Z [36;1mpreview_artifact="${artifact_dir}/.preview.pr-comment.md"[0m
+   176 | 2026-10-24T17:41:51.4737943Z [36;1mstable_artifact="${artifact_dir}/.stable.pr-comment.md"[0m
+   177 | 2026-10-24T17:41:51.4738217Z [36;1m[0m
+   178 | 2026-10-24T17:41:51.4738402Z [36;1mif [ ! -d "$artifact_dir" ]; then[0m
+   179 | 2026-10-24T17:41:51.4738717Z [36;1m    echo "::error::Artifact directory does not exist: ${artifact_dir}"[0m
+   180 | 2026-10-24T17:41:51.4739039Z [36;1m    exit 1[0m
+   181 | 2026-10-24T17:41:51.4739210Z [36;1mfi[0m
+   182 | 2026-10-24T17:41:51.4739365Z [36;1m[0m
+   183 | 2026-10-24T17:41:51.4739570Z [36;1mwhile IFS= read -r -d '' entry; do[0m
+   184 | 2026-10-24T17:41:51.4739907Z [36;1m    if [ "$(dirname "$entry")" != "$artifact_dir" ]; then[0m
+   185 | 2026-10-24T17:41:51.4740345Z [36;1m        echo "::error::Unexpected nested artifact path: ${entry}"[0m
+   186 | 2026-10-24T17:41:51.4740850Z [36;1m        exit 1[0m
+   187 | 2026-10-24T17:41:51.4741032Z [36;1m    fi[0m
+   188 | 2026-10-24T17:41:51.4741198Z [36;1m[0m
+   189 | 2026-10-24T17:41:51.4741368Z [36;1m    case "$(basename "$entry")" in[0m
+   190 | 2026-10-24T17:41:51.4741677Z [36;1m        .preview.pr-comment.md|.stable.pr-comment.md) ;;[0m
+   191 | 2026-10-24T17:41:51.4741952Z [36;1m        *)[0m
+   192 | 2026-10-24T17:41:51.4742186Z [36;1m            echo "::error::Unexpected artifact path: ${entry}"[0m
+   193 | 2026-10-24T17:41:51.4742465Z [36;1m            exit 1[0m
+   194 | 2026-10-24T17:41:51.4742629Z [36;1m            ;;[0m
+   195 | 2026-10-24T17:41:51.4743029Z [36;1m    esac[0m
+   196 | 2026-10-24T17:41:51.4743299Z [36;1m[0m
+   197 | 2026-10-24T17:41:51.4743427Z [36;1m    if [ ! -f "$entry" ] || [ -L "$entry" ]; then[0m
+   198 | 2026-10-24T17:41:51.4743639Z [36;1m        echo "::error::Artifact must be a regular file: ${entry}"[0m
+   199 | 2026-10-24T17:41:51.4743824Z [36;1m        exit 1[0m
+   200 | 2026-10-24T17:41:51.4743942Z [36;1m    fi[0m
+   201 | 2026-10-24T17:41:51.4744088Z [36;1mdone < <(find "$artifact_dir" -mindepth 1 -print0)[0m
+   202 | 2026-10-24T17:41:51.4744257Z [36;1m[0m
+   203 | 2026-10-24T17:41:51.4744403Z [36;1mfor artifact in "$preview_artifact" "$stable_artifact"; do[0m
+   204 | 2026-10-24T17:41:51.4744619Z [36;1m    if [ ! -f "$artifact" ] || [ -L "$artifact" ]; then[0m
+   205 | 2026-10-24T17:41:51.4744835Z [36;1m        echo "::error::Missing expected artifact file: ${artifact}"[0m
+   206 | 2026-10-24T17:41:51.4745021Z [36;1m        exit 1[0m
+   207 | 2026-10-24T17:41:51.4745133Z [36;1m    fi[0m
+   208 | 2026-10-24T17:41:51.4745236Z [36;1mdone[0m
+   209 | 2026-10-24T17:41:51.4745337Z [36;1m[0m
+   210 | 2026-10-24T17:41:51.4745433Z [36;1m{[0m
+   211 | 2026-10-24T17:41:51.4745555Z [36;1m    echo "preview=${preview_artifact}"[0m
+   212 | 2026-10-24T17:41:51.4745722Z [36;1m    echo "stable=${stable_artifact}"[0m
+   213 | 2026-10-24T17:41:51.4745877Z [36;1m} >> "$GITHUB_OUTPUT"[0m
+   214 | 2026-10-24T17:41:51.4972183Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+   215 | 2026-10-24T17:41:51.4972388Z env:
+   216 | 2026-10-24T17:41:51.4972529Z   PIP_UPLOADED_PRIOR_TO: P2D
+   217 | 2026-10-24T17:41:51.4972814Z ##[endgroup]
+   218 | 2026-10-24T17:41:51.5065411Z ##[error]Artifact directory does not exist: /home/runner/work/_temp/diff-shades-artifacts
+   219 | 2026-10-24T17:41:51.5071729Z ##[error]Process completed with exit code 1.
+   220 | 2026-10-24T17:41:51.5161937Z Post job cleanup.
+   221 | 2026-10-24T17:41:51.5725277Z [command]/usr/bin/git version
+   222 | 2026-10-24T17:41:51.5753343Z git version 2.55.0
+   223 | 2026-10-24T17:41:51.5773288Z Temporarily overriding HOME='/home/runner/work/_temp/306f68d7-1cde-4a8e-9687-cb312ccba26c' before making global git config changes
+   224 | 2026-10-24T17:41:51.5773836Z Adding repository directory to the temporary git global config as a safe directory
+   225 | 2026-10-24T17:41:51.5776553Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/black/black
+   226 | 2026-10-24T17:41:51.5801220Z Removing SSH command configuration
+   227 | 2026-10-24T17:41:51.5805518Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+   228 | 2026-10-24T17:41:51.5831560Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+   229 | 2026-10-24T17:41:51.6002217Z Removing HTTP extra header
+   230 | 2026-10-24T17:41:51.6005599Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+   231 | 2026-10-24T17:41:51.6028988Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+   232 | 2026-10-24T17:41:51.6194351Z Removing includeIf entries pointing to credentials config files
+   233 | 2026-10-24T17:41:51.6198650Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+   234 | 2026-10-24T17:41:51.6223332Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+   235 | 2026-10-24T17:41:51.6500335Z Cleaning up orphan processes

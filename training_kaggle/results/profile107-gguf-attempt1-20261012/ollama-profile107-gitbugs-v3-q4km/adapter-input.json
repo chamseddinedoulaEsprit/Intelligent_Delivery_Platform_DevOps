@@ -1,0 +1,7 @@
+{
+  "path": "/kaggle/input/notebooks/chamsdl/idp-profile-1-07-qlora/idp-profile-1-07-20261012T111719Z/train/adapter",
+  "sha256": {
+    "adapter_config.json": "0a00189065f24536a7922eb91bfb0af5f29fa03712a03242a67c21480c269b69",
+    "adapter_model.safetensors": "68e3545e787d877982083304ba64ab1d2eb9487ef5774267d8ce68d4d99d16eb"
+  }
+}

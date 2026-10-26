@@ -1,0 +1,47 @@
+{
+  "base": {
+    "available_cases": 18,
+    "planned_cases": 24,
+    "unavailable_cases": 6,
+    "json_valid": 18,
+    "schema_valid": 14,
+    "abstentions": 2,
+    "patch_location_top1": 0.4444444444444444,
+    "patch_location_top3": 0.4444444444444444,
+    "patch_location_mrr": 0.4444444444444444,
+    "top1_over_planned_cases": 0.3333333333333333,
+    "semantic_review": "pending",
+    "expert_validated": false,
+    "scope": "Patch-file overlap, not confirmed causal correctness; legacy adapters tested with a common new schema."
+  },
+  "synthetic": {
+    "available_cases": 18,
+    "planned_cases": 24,
+    "unavailable_cases": 6,
+    "json_valid": 18,
+    "schema_valid": 11,
+    "abstentions": 1,
+    "patch_location_top1": 0.2777777777777778,
+    "patch_location_top3": 0.2777777777777778,
+    "patch_location_mrr": 0.2777777777777778,
+    "top1_over_planned_cases": 0.20833333333333334,
+    "semantic_review": "pending",
+    "expert_validated": false,
+    "scope": "Patch-file overlap, not confirmed causal correctness; legacy adapters tested with a common new schema."
+  },
+  "rcaeval": {
+    "available_cases": 18,
+    "planned_cases": 24,
+    "unavailable_cases": 6,
+    "json_valid": 17,
+    "schema_valid": 11,
+    "abstentions": 4,
+    "patch_location_top1": 0.16666666666666666,
+    "patch_location_top3": 0.16666666666666666,
+    "patch_location_mrr": 0.16666666666666666,
+    "top1_over_planned_cases": 0.125,
+    "semantic_review": "pending",
+    "expert_validated": false,
+    "scope": "Patch-file overlap, not confirmed causal correctness; legacy adapters tested with a common new schema."
+  }
+}

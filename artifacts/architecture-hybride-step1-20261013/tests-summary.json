@@ -1,0 +1,18 @@
+{
+  "date": "2026-10-13",
+  "framework": {
+    "command": "python -m unittest discover -s tests_analysis_framework -v",
+    "count": 22,
+    "duration_s": 0.504,
+    "status": "passed"
+  },
+  "core_regression": {
+    "command": "python -m unittest discover -s tests_explainers -p test_core.py -v",
+    "count": 18,
+    "duration_s": 0.494,
+    "status": "passed"
+  },
+  "git_status": "failed_dubious_ownership",
+  "network_calls": 0,
+  "test_101_opened": false
+}

@@ -1,0 +1,1657 @@
+{
+  "schema": "localization-v2-postscore-analysis-v1",
+  "input_sha256": "3dafe581e113476d971bb554236417ce4a9cf6dad0a62cefe1bebb370538235d",
+  "generation_sha256": "cd32c96f9469388f8de2ea7a344bdbde17eb37490d1db1c1a45a239ca56462f1",
+  "pre_score_audit_sha256": "674d4b8db005b9e621597a27290955d014a3a7ffda8e9a8572238dd15c53efd6",
+  "reference_manifest_sha256": "0324d6627e03813c5fe503121e8a18699d3f07ab15531b892a8861925e1f5602",
+  "reference_targets_sha256": "e30a8e424341da95290f77507ded71ab5ce74591957d07bd883b4daf2668558b",
+  "verified_run_file_count": 8,
+  "verified_reference_file_count": 26,
+  "cohort_cases": 24,
+  "evaluable_cases": 17,
+  "target_absent_cases": 7,
+  "non_evaluable_reasons": {
+    "target_absent_from_pool": 7
+  },
+  "evaluable_threshold": 12,
+  "rule_decision": "aucune valeur de classement démontrée",
+  "point_estimates_beat_required_baselines": false,
+  "all_four_paired_bootstrap_lows_positive": false,
+  "bootstrap": {
+    "method": "paired case bootstrap, percentile 95% CI",
+    "draws": 10000,
+    "seed_vs_first_shuffled": 20261012,
+    "seed_vs_random_mean": 20261012,
+    "warnings": [
+      "Case bootstrap ignores within-project correlation; intervals may be optimistic.",
+      "Project-specific results are descriptive; do not draw a Time-only conclusion."
+    ]
+  },
+  "random_baseline": {
+    "draws_per_case": 10000,
+    "seed_derivation": "int(first 8 hex of SHA256(seed:incident_id))",
+    "seed": 20261011,
+    "aggregate_monte_carlo_distribution_95pct": {
+      "top1": {
+        "low": 0.058823529411764705,
+        "high": 0.47058823529411764
+      },
+      "top3": {
+        "low": 0.5294117647058824,
+        "high": 0.9411764705882353
+      },
+      "mrr": {
+        "low": 0.38725490196078427,
+        "high": 0.6617647058823529
+      }
+    }
+  },
+  "metrics_on_evaluable_cases": {
+    "model": {
+      "n": 17,
+      "top1": 0.11764705882352941,
+      "top3": 0.23529411764705882,
+      "mrr": 0.1568627450980392
+    },
+    "first_shuffled": {
+      "n": 17,
+      "top1": 0.17647058823529413,
+      "top3": 0.8823529411764706,
+      "mrr": 0.46078431372549017
+    },
+    "selection_order": {
+      "n": 17,
+      "top1": 0.7647058823529411,
+      "top3": 0.9411764705882353,
+      "mrr": 0.857843137254902
+    },
+    "bm25": {
+      "n": 17,
+      "top1": 0.47058823529411764,
+      "top3": 0.9411764705882353,
+      "mrr": 0.6715686274509803
+    },
+    "random_mean_over_10000_draws": {
+      "n": 17,
+      "top1": 0.25021176470588236,
+      "top3": 0.752070588235294,
+      "mrr": 0.5212813725490196
+    }
+  },
+  "paired_top1_discordance": {
+    "first_shuffled": {
+      "model_wins_top1": 2,
+      "model_losses_top1": 3,
+      "ties_top1": 12
+    },
+    "selection_order": {
+      "model_wins_top1": 0,
+      "model_losses_top1": 11,
+      "ties_top1": 6
+    },
+    "bm25": {
+      "model_wins_top1": 2,
+      "model_losses_top1": 8,
+      "ties_top1": 7
+    },
+    "random_per_case_expected_top1": {
+      "model_wins_vs_expected_hit_probability": 2,
+      "model_losses_vs_expected_hit_probability": 15,
+      "ties": 0,
+      "note": "Compares each binary model outcome with that case's Monte-Carlo mean random hit probability; not a single random draw."
+    }
+  },
+  "paired_bootstrap_differences_model_minus_baseline": {
+    "top1_vs_first_shuffled": {
+      "low": -0.29411764705882354,
+      "high": 0.17647058823529413
+    },
+    "mrr_vs_first_shuffled": {
+      "low": -0.5196078431372549,
+      "high": -0.07352941176470587
+    },
+    "top1_vs_random_mean": {
+      "low": -0.25125882352941176,
+      "high": 0.044329411764705895
+    },
+    "mrr_vs_random_mean": {
+      "low": -0.5015779411764706,
+      "high": -0.1882529411764706
+    }
+  },
+  "by_project_descriptive": {
+    "Compress": {
+      "evaluable_cases": 7,
+      "model": {
+        "n": 7,
+        "top1": 0.14285714285714285,
+        "top3": 0.14285714285714285,
+        "mrr": 0.14285714285714285
+      },
+      "first_shuffled": {
+        "n": 7,
+        "top1": 0.2857142857142857,
+        "top3": 1.0,
+        "mrr": 0.5238095238095238
+      },
+      "selection_order": {
+        "n": 7,
+        "top1": 0.8571428571428571,
+        "top3": 0.8571428571428571,
+        "mrr": 0.8928571428571429
+      },
+      "bm25": {
+        "n": 7,
+        "top1": 0.2857142857142857,
+        "top3": 1.0,
+        "mrr": 0.5952380952380952
+      },
+      "random_mean_over_10000_draws": {
+        "n": 7,
+        "top1": 0.2502142857142857,
+        "top3": 0.7516999999999999,
+        "mrr": 0.5211940476190476
+      }
+    },
+    "Jsoup": {
+      "evaluable_cases": 4,
+      "model": {
+        "n": 4,
+        "top1": 0.25,
+        "top3": 0.5,
+        "mrr": 0.3333333333333333
+      },
+      "first_shuffled": {
+        "n": 4,
+        "top1": 0.0,
+        "top3": 0.75,
+        "mrr": 0.35416666666666663
+      },
+      "selection_order": {
+        "n": 4,
+        "top1": 0.5,
+        "top3": 1.0,
+        "mrr": 0.7083333333333334
+      },
+      "bm25": {
+        "n": 4,
+        "top1": 0.25,
+        "top3": 0.75,
+        "mrr": 0.47916666666666663
+      },
+      "random_mean_over_10000_draws": {
+        "n": 4,
+        "top1": 0.247975,
+        "top3": 0.752875,
+        "mrr": 0.5202770833333333
+      }
+    },
+    "Time": {
+      "evaluable_cases": 6,
+      "model": {
+        "n": 6,
+        "top1": 0.0,
+        "top3": 0.16666666666666666,
+        "mrr": 0.05555555555555555
+      },
+      "first_shuffled": {
+        "n": 6,
+        "top1": 0.16666666666666666,
+        "top3": 0.8333333333333334,
+        "mrr": 0.4583333333333333
+      },
+      "selection_order": {
+        "n": 6,
+        "top1": 0.8333333333333334,
+        "top3": 1.0,
+        "mrr": 0.9166666666666666
+      },
+      "bm25": {
+        "n": 6,
+        "top1": 0.8333333333333334,
+        "top3": 1.0,
+        "mrr": 0.8888888888888888
+      },
+      "random_mean_over_10000_draws": {
+        "n": 6,
+        "top1": 0.2517,
+        "top3": 0.7519666666666667,
+        "mrr": 0.5220527777777778
+      }
+    }
+  },
+  "compliance": {
+    "json_schema_valid": 24,
+    "guard_accepted": 24,
+    "rejected_by_guard": 0,
+    "rejection_reasons": {},
+    "model_abstained": 18,
+    "authorizes_execution_true": 0,
+    "all_stop_reasons": {
+      "eos": 24
+    },
+    "generated_tokens_total": 5079,
+    "status_counts": {
+      "insufficient_evidence": 18,
+      "candidate": 6
+    },
+    "by_project": {
+      "Compress": {
+        "cases": 8,
+        "guard_accepted": 8,
+        "rejected_by_guard": 0,
+        "model_abstained": 6
+      },
+      "Jsoup": {
+        "cases": 8,
+        "guard_accepted": 8,
+        "rejected_by_guard": 0,
+        "model_abstained": 5
+      },
+      "Time": {
+        "cases": 8,
+        "guard_accepted": 8,
+        "rejected_by_guard": 0,
+        "model_abstained": 7
+      }
+    }
+  },
+  "limitations": [
+    "Patch overlap is weak supervision, not causal ground truth.",
+    "Defects4J contamination in model pretraining is possible.",
+    "The candidate pool is mostly within the same package.",
+    "Code excerpts and traces were explicitly truncated.",
+    "BM25 shares the candidate pool and is non-independent.",
+    "The target class is named in the trace in many cases and the pre-score audit found other target-correlated structural signals."
+  ],
+  "cases": [
+    {
+      "incident_id": "Compress-22",
+      "project": "Compress",
+      "evaluable": true,
+      "non_evaluable_reasons": [],
+      "target_paths": [
+        "src/main/java/org/apache/commons/compress/compressors/bzip2/BZip2CompressorInputStream.java"
+      ],
+      "target_present_in_pool": true,
+      "candidate_count": 4,
+      "model_status": "insufficient_evidence",
+      "guard_accepted": true,
+      "rejected_by_guard": false,
+      "guard_reasons": [],
+      "model_abstained": true,
+      "generated_tokens": 172,
+      "stop_reason": "eos",
+      "predicted_ranked_files": [],
+      "first_shuffled_order": [
+        "src/main/java/org/apache/commons/compress/archivers/sevenz/LZMA2Decoder.java",
+        "src/main/java/org/apache/commons/compress/compressors/bzip2/BZip2Utils.java",
+        "src/main/java/org/apache/commons/compress/compressors/bzip2/BZip2CompressorInputStream.java",
+        "src/main/java/org/apache/commons/compress/compressors/bzip2/BZip2Constants.java"
+      ],
+      "selection_order": [
+        "src/main/java/org/apache/commons/compress/compressors/bzip2/BZip2CompressorInputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/sevenz/LZMA2Decoder.java",
+        "src/main/java/org/apache/commons/compress/compressors/bzip2/BZip2Constants.java",
+        "src/main/java/org/apache/commons/compress/compressors/bzip2/BZip2Utils.java"
+      ],
+      "bm25_order": [
+        "src/main/java/org/apache/commons/compress/compressors/bzip2/BZip2CompressorInputStream.java",
+        "src/main/java/org/apache/commons/compress/compressors/bzip2/BZip2Constants.java",
+        "src/main/java/org/apache/commons/compress/compressors/bzip2/BZip2Utils.java",
+        "src/main/java/org/apache/commons/compress/archivers/sevenz/LZMA2Decoder.java"
+      ],
+      "model_scores": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "first_shuffled_scores": [
+        0.0,
+        1.0,
+        0.3333333333333333
+      ],
+      "selection_order_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bm25_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "random_mean_scores_10000_draws": [
+        0.2561,
+        0.7531,
+        0.5242083333333333
+      ]
+    },
+    {
+      "incident_id": "Compress-25",
+      "project": "Compress",
+      "evaluable": true,
+      "non_evaluable_reasons": [],
+      "target_paths": [
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveInputStream.java"
+      ],
+      "target_present_in_pool": true,
+      "candidate_count": 4,
+      "model_status": "insufficient_evidence",
+      "guard_accepted": true,
+      "rejected_by_guard": false,
+      "guard_reasons": [],
+      "model_abstained": true,
+      "generated_tokens": 198,
+      "stop_reason": "eos",
+      "predicted_ranked_files": [],
+      "first_shuffled_order": [
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveInputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/ar/ArArchiveInputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveInputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveOutputStream.java"
+      ],
+      "selection_order": [
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveInputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveInputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveOutputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/ar/ArArchiveInputStream.java"
+      ],
+      "bm25_order": [
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveInputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveOutputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveInputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/ar/ArArchiveInputStream.java"
+      ],
+      "model_scores": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "first_shuffled_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "selection_order_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bm25_scores": [
+        0.0,
+        1.0,
+        0.3333333333333333
+      ],
+      "random_mean_scores_10000_draws": [
+        0.2442,
+        0.748,
+        0.5171666666666667
+      ]
+    },
+    {
+      "incident_id": "Compress-16",
+      "project": "Compress",
+      "evaluable": true,
+      "non_evaluable_reasons": [],
+      "target_paths": [
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveStreamFactory.java"
+      ],
+      "target_present_in_pool": true,
+      "candidate_count": 4,
+      "model_status": "insufficient_evidence",
+      "guard_accepted": true,
+      "rejected_by_guard": false,
+      "guard_reasons": [],
+      "model_abstained": true,
+      "generated_tokens": 156,
+      "stop_reason": "eos",
+      "predicted_ranked_files": [],
+      "first_shuffled_order": [
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveStreamFactory.java",
+        "src/main/java/org/apache/commons/compress/compressors/CompressorStreamFactory.java",
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveInputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveOutputStream.java"
+      ],
+      "selection_order": [
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveStreamFactory.java",
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveInputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveOutputStream.java",
+        "src/main/java/org/apache/commons/compress/compressors/CompressorStreamFactory.java"
+      ],
+      "bm25_order": [
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveInputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveStreamFactory.java",
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveOutputStream.java",
+        "src/main/java/org/apache/commons/compress/compressors/CompressorStreamFactory.java"
+      ],
+      "model_scores": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "first_shuffled_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "selection_order_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bm25_scores": [
+        0.0,
+        1.0,
+        0.5
+      ],
+      "random_mean_scores_10000_draws": [
+        0.2487,
+        0.7515,
+        0.5199916666666667
+      ]
+    },
+    {
+      "incident_id": "Compress-15",
+      "project": "Compress",
+      "evaluable": true,
+      "non_evaluable_reasons": [],
+      "target_paths": [
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveEntry.java"
+      ],
+      "target_present_in_pool": true,
+      "candidate_count": 4,
+      "model_status": "insufficient_evidence",
+      "guard_accepted": true,
+      "rejected_by_guard": false,
+      "guard_reasons": [],
+      "model_abstained": true,
+      "generated_tokens": 187,
+      "stop_reason": "eos",
+      "predicted_ranked_files": [],
+      "first_shuffled_order": [
+        "src/main/java/org/apache/commons/compress/archivers/ar/ArArchiveEntry.java",
+        "src/main/java/org/apache/commons/compress/archivers/cpio/CpioArchiveEntry.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveEntry.java",
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveEntry.java"
+      ],
+      "selection_order": [
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveEntry.java",
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveEntry.java",
+        "src/main/java/org/apache/commons/compress/archivers/ar/ArArchiveEntry.java",
+        "src/main/java/org/apache/commons/compress/archivers/cpio/CpioArchiveEntry.java"
+      ],
+      "bm25_order": [
+        "src/main/java/org/apache/commons/compress/archivers/cpio/CpioArchiveEntry.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveEntry.java",
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveEntry.java",
+        "src/main/java/org/apache/commons/compress/archivers/ar/ArArchiveEntry.java"
+      ],
+      "model_scores": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "first_shuffled_scores": [
+        0.0,
+        1.0,
+        0.3333333333333333
+      ],
+      "selection_order_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bm25_scores": [
+        0.0,
+        1.0,
+        0.5
+      ],
+      "random_mean_scores_10000_draws": [
+        0.2487,
+        0.7525,
+        0.5200083333333333
+      ]
+    },
+    {
+      "incident_id": "Compress-19",
+      "project": "Compress",
+      "evaluable": true,
+      "non_evaluable_reasons": [],
+      "target_paths": [
+        "src/main/java/org/apache/commons/compress/archivers/zip/Zip64ExtendedInformationExtraField.java"
+      ],
+      "target_present_in_pool": true,
+      "candidate_count": 4,
+      "model_status": "candidate",
+      "guard_accepted": true,
+      "rejected_by_guard": false,
+      "guard_reasons": [],
+      "model_abstained": false,
+      "generated_tokens": 348,
+      "stop_reason": "eos",
+      "predicted_ranked_files": [
+        "src/main/java/org/apache/commons/compress/archivers/zip/Zip64ExtendedInformationExtraField.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipFile.java"
+      ],
+      "first_shuffled_order": [
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipConstants.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipFile.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/Zip64ExtendedInformationExtraField.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipEncoding.java"
+      ],
+      "selection_order": [
+        "src/main/java/org/apache/commons/compress/archivers/zip/Zip64ExtendedInformationExtraField.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipFile.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipConstants.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipEncoding.java"
+      ],
+      "bm25_order": [
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipFile.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/Zip64ExtendedInformationExtraField.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipEncoding.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipConstants.java"
+      ],
+      "model_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "first_shuffled_scores": [
+        0.0,
+        1.0,
+        0.3333333333333333
+      ],
+      "selection_order_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bm25_scores": [
+        0.0,
+        1.0,
+        0.5
+      ],
+      "random_mean_scores_10000_draws": [
+        0.2465,
+        0.7497,
+        0.5193583333333333
+      ]
+    },
+    {
+      "incident_id": "Compress-13",
+      "project": "Compress",
+      "evaluable": false,
+      "non_evaluable_reasons": [
+        "target_absent_from_pool"
+      ],
+      "target_paths": [
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveEntry.java"
+      ],
+      "target_present_in_pool": false,
+      "candidate_count": 4,
+      "model_status": "candidate",
+      "guard_accepted": true,
+      "rejected_by_guard": false,
+      "guard_reasons": [],
+      "model_abstained": false,
+      "generated_tokens": 354,
+      "stop_reason": "eos",
+      "predicted_ranked_files": [
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveInputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveOutputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipFile.java",
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveInputStream.java"
+      ],
+      "first_shuffled_order": [
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveOutputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveInputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipFile.java",
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveInputStream.java"
+      ],
+      "selection_order": [
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveInputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipFile.java",
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveInputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveOutputStream.java"
+      ],
+      "bm25_order": [
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveInputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveInputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveOutputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipFile.java"
+      ],
+      "model_scores": null,
+      "first_shuffled_scores": null,
+      "selection_order_scores": null,
+      "bm25_scores": null,
+      "random_mean_scores_10000_draws": null
+    },
+    {
+      "incident_id": "Compress-10",
+      "project": "Compress",
+      "evaluable": true,
+      "non_evaluable_reasons": [],
+      "target_paths": [
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipFile.java"
+      ],
+      "target_present_in_pool": true,
+      "candidate_count": 4,
+      "model_status": "insufficient_evidence",
+      "guard_accepted": true,
+      "rejected_by_guard": false,
+      "guard_reasons": [],
+      "model_abstained": true,
+      "generated_tokens": 159,
+      "stop_reason": "eos",
+      "predicted_ranked_files": [],
+      "first_shuffled_order": [
+        "src/main/java/org/apache/commons/compress/archivers/zip/Simple8BitZipEncoding.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipEncoding.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipFile.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipConstants.java"
+      ],
+      "selection_order": [
+        "src/main/java/org/apache/commons/compress/archivers/zip/Simple8BitZipEncoding.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipConstants.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipEncoding.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipFile.java"
+      ],
+      "bm25_order": [
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipEncoding.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipConstants.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipFile.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/Simple8BitZipEncoding.java"
+      ],
+      "model_scores": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "first_shuffled_scores": [
+        0.0,
+        1.0,
+        0.3333333333333333
+      ],
+      "selection_order_scores": [
+        0.0,
+        0.0,
+        0.25
+      ],
+      "bm25_scores": [
+        0.0,
+        1.0,
+        0.3333333333333333
+      ],
+      "random_mean_scores_10000_draws": [
+        0.2516,
+        0.7512,
+        0.5216666666666667
+      ]
+    },
+    {
+      "incident_id": "Compress-37",
+      "project": "Compress",
+      "evaluable": true,
+      "non_evaluable_reasons": [],
+      "target_paths": [
+        "src/main/java/org/apache/commons/compress/archivers/tar/TarArchiveInputStream.java"
+      ],
+      "target_present_in_pool": true,
+      "candidate_count": 4,
+      "model_status": "insufficient_evidence",
+      "guard_accepted": true,
+      "rejected_by_guard": false,
+      "guard_reasons": [],
+      "model_abstained": true,
+      "generated_tokens": 214,
+      "stop_reason": "eos",
+      "predicted_ranked_files": [],
+      "first_shuffled_order": [
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveInputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/ar/ArArchiveInputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/tar/TarArchiveInputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/tar/TarArchiveOutputStream.java"
+      ],
+      "selection_order": [
+        "src/main/java/org/apache/commons/compress/archivers/tar/TarArchiveInputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveInputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/tar/TarArchiveOutputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/ar/ArArchiveInputStream.java"
+      ],
+      "bm25_order": [
+        "src/main/java/org/apache/commons/compress/archivers/tar/TarArchiveInputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveInputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/tar/TarArchiveOutputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/ar/ArArchiveInputStream.java"
+      ],
+      "model_scores": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "first_shuffled_scores": [
+        0.0,
+        1.0,
+        0.3333333333333333
+      ],
+      "selection_order_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bm25_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "random_mean_scores_10000_draws": [
+        0.2557,
+        0.7559,
+        0.5259583333333333
+      ]
+    },
+    {
+      "incident_id": "Jsoup-91",
+      "project": "Jsoup",
+      "evaluable": false,
+      "non_evaluable_reasons": [
+        "target_absent_from_pool"
+      ],
+      "target_paths": [
+        "src/main/java/org/jsoup/UncheckedIOException.java",
+        "src/main/java/org/jsoup/parser/CharacterReader.java"
+      ],
+      "target_present_in_pool": false,
+      "candidate_count": 3,
+      "model_status": "insufficient_evidence",
+      "guard_accepted": true,
+      "rejected_by_guard": false,
+      "guard_reasons": [],
+      "model_abstained": true,
+      "generated_tokens": 178,
+      "stop_reason": "eos",
+      "predicted_ranked_files": [],
+      "first_shuffled_order": [
+        "src/main/java/org/jsoup/parser/ParseSettings.java",
+        "src/main/java/org/jsoup/parser/ParseError.java",
+        "src/main/java/org/jsoup/parser/ParseErrorList.java"
+      ],
+      "selection_order": [
+        "src/main/java/org/jsoup/parser/ParseError.java",
+        "src/main/java/org/jsoup/parser/ParseSettings.java",
+        "src/main/java/org/jsoup/parser/ParseErrorList.java"
+      ],
+      "bm25_order": [
+        "src/main/java/org/jsoup/parser/ParseErrorList.java",
+        "src/main/java/org/jsoup/parser/ParseError.java",
+        "src/main/java/org/jsoup/parser/ParseSettings.java"
+      ],
+      "model_scores": null,
+      "first_shuffled_scores": null,
+      "selection_order_scores": null,
+      "bm25_scores": null,
+      "random_mean_scores_10000_draws": null
+    },
+    {
+      "incident_id": "Jsoup-85",
+      "project": "Jsoup",
+      "evaluable": true,
+      "non_evaluable_reasons": [],
+      "target_paths": [
+        "src/main/java/org/jsoup/nodes/Attribute.java"
+      ],
+      "target_present_in_pool": true,
+      "candidate_count": 4,
+      "model_status": "candidate",
+      "guard_accepted": true,
+      "rejected_by_guard": false,
+      "guard_reasons": [],
+      "model_abstained": false,
+      "generated_tokens": 299,
+      "stop_reason": "eos",
+      "predicted_ranked_files": [
+        "src/main/java/org/jsoup/nodes/Attribute.java",
+        "src/main/java/org/jsoup/nodes/Attributes.java",
+        "src/main/java/org/jsoup/nodes/BooleanAttribute.java",
+        "src/main/java/org/jsoup/nodes/CDataNode.java"
+      ],
+      "first_shuffled_order": [
+        "src/main/java/org/jsoup/nodes/CDataNode.java",
+        "src/main/java/org/jsoup/nodes/Attributes.java",
+        "src/main/java/org/jsoup/nodes/BooleanAttribute.java",
+        "src/main/java/org/jsoup/nodes/Attribute.java"
+      ],
+      "selection_order": [
+        "src/main/java/org/jsoup/nodes/Attribute.java",
+        "src/main/java/org/jsoup/nodes/BooleanAttribute.java",
+        "src/main/java/org/jsoup/nodes/Attributes.java",
+        "src/main/java/org/jsoup/nodes/CDataNode.java"
+      ],
+      "bm25_order": [
+        "src/main/java/org/jsoup/nodes/BooleanAttribute.java",
+        "src/main/java/org/jsoup/nodes/CDataNode.java",
+        "src/main/java/org/jsoup/nodes/Attributes.java",
+        "src/main/java/org/jsoup/nodes/Attribute.java"
+      ],
+      "model_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "first_shuffled_scores": [
+        0.0,
+        0.0,
+        0.25
+      ],
+      "selection_order_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bm25_scores": [
+        0.0,
+        0.0,
+        0.25
+      ],
+      "random_mean_scores_10000_draws": [
+        0.2504,
+        0.7594,
+        0.5231
+      ]
+    },
+    {
+      "incident_id": "Jsoup-84",
+      "project": "Jsoup",
+      "evaluable": true,
+      "non_evaluable_reasons": [],
+      "target_paths": [
+        "src/main/java/org/jsoup/helper/W3CDom.java"
+      ],
+      "target_present_in_pool": true,
+      "candidate_count": 4,
+      "model_status": "insufficient_evidence",
+      "guard_accepted": true,
+      "rejected_by_guard": false,
+      "guard_reasons": [],
+      "model_abstained": true,
+      "generated_tokens": 184,
+      "stop_reason": "eos",
+      "predicted_ranked_files": [],
+      "first_shuffled_order": [
+        "src/main/java/org/jsoup/nodes/CDataNode.java",
+        "src/main/java/org/jsoup/select/NodeTraversor.java",
+        "src/main/java/org/jsoup/helper/W3CDom.java",
+        "src/main/java/org/jsoup/helper/ChangeNotifyingArrayList.java"
+      ],
+      "selection_order": [
+        "src/main/java/org/jsoup/select/NodeTraversor.java",
+        "src/main/java/org/jsoup/helper/W3CDom.java",
+        "src/main/java/org/jsoup/nodes/CDataNode.java",
+        "src/main/java/org/jsoup/helper/ChangeNotifyingArrayList.java"
+      ],
+      "bm25_order": [
+        "src/main/java/org/jsoup/helper/W3CDom.java",
+        "src/main/java/org/jsoup/select/NodeTraversor.java",
+        "src/main/java/org/jsoup/helper/ChangeNotifyingArrayList.java",
+        "src/main/java/org/jsoup/nodes/CDataNode.java"
+      ],
+      "model_scores": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "first_shuffled_scores": [
+        0.0,
+        1.0,
+        0.3333333333333333
+      ],
+      "selection_order_scores": [
+        0.0,
+        1.0,
+        0.5
+      ],
+      "bm25_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "random_mean_scores_10000_draws": [
+        0.2487,
+        0.7539,
+        0.520625
+      ]
+    },
+    {
+      "incident_id": "Jsoup-53",
+      "project": "Jsoup",
+      "evaluable": false,
+      "non_evaluable_reasons": [
+        "target_absent_from_pool"
+      ],
+      "target_paths": [
+        "src/main/java/org/jsoup/parser/TokenQueue.java"
+      ],
+      "target_present_in_pool": false,
+      "candidate_count": 4,
+      "model_status": "insufficient_evidence",
+      "guard_accepted": true,
+      "rejected_by_guard": false,
+      "guard_reasons": [],
+      "model_abstained": true,
+      "generated_tokens": 203,
+      "stop_reason": "eos",
+      "predicted_ranked_files": [],
+      "first_shuffled_order": [
+        "src/main/java/org/jsoup/nodes/Element.java",
+        "src/main/java/org/jsoup/select/QueryParser.java",
+        "src/main/java/org/jsoup/select/Selector.java",
+        "src/main/java/org/jsoup/nodes/Attribute.java"
+      ],
+      "selection_order": [
+        "src/main/java/org/jsoup/select/QueryParser.java",
+        "src/main/java/org/jsoup/select/Selector.java",
+        "src/main/java/org/jsoup/nodes/Element.java",
+        "src/main/java/org/jsoup/nodes/Attribute.java"
+      ],
+      "bm25_order": [
+        "src/main/java/org/jsoup/select/Selector.java",
+        "src/main/java/org/jsoup/select/QueryParser.java",
+        "src/main/java/org/jsoup/nodes/Element.java",
+        "src/main/java/org/jsoup/nodes/Attribute.java"
+      ],
+      "model_scores": null,
+      "first_shuffled_scores": null,
+      "selection_order_scores": null,
+      "bm25_scores": null,
+      "random_mean_scores_10000_draws": null
+    },
+    {
+      "incident_id": "Jsoup-43",
+      "project": "Jsoup",
+      "evaluable": true,
+      "non_evaluable_reasons": [],
+      "target_paths": [
+        "src/main/java/org/jsoup/nodes/Element.java"
+      ],
+      "target_present_in_pool": true,
+      "candidate_count": 4,
+      "model_status": "insufficient_evidence",
+      "guard_accepted": true,
+      "rejected_by_guard": false,
+      "guard_reasons": [],
+      "model_abstained": true,
+      "generated_tokens": 159,
+      "stop_reason": "eos",
+      "predicted_ranked_files": [],
+      "first_shuffled_order": [
+        "src/main/java/org/jsoup/nodes/FormElement.java",
+        "src/main/java/org/jsoup/nodes/Element.java",
+        "src/main/java/org/jsoup/nodes/Attribute.java",
+        "src/main/java/org/jsoup/nodes/Attributes.java"
+      ],
+      "selection_order": [
+        "src/main/java/org/jsoup/nodes/Element.java",
+        "src/main/java/org/jsoup/nodes/FormElement.java",
+        "src/main/java/org/jsoup/nodes/Attribute.java",
+        "src/main/java/org/jsoup/nodes/Attributes.java"
+      ],
+      "bm25_order": [
+        "src/main/java/org/jsoup/nodes/Attribute.java",
+        "src/main/java/org/jsoup/nodes/Attributes.java",
+        "src/main/java/org/jsoup/nodes/Element.java",
+        "src/main/java/org/jsoup/nodes/FormElement.java"
+      ],
+      "model_scores": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "first_shuffled_scores": [
+        0.0,
+        1.0,
+        0.5
+      ],
+      "selection_order_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bm25_scores": [
+        0.0,
+        1.0,
+        0.3333333333333333
+      ],
+      "random_mean_scores_10000_draws": [
+        0.2459,
+        0.7461,
+        0.518275
+      ]
+    },
+    {
+      "incident_id": "Jsoup-46",
+      "project": "Jsoup",
+      "evaluable": false,
+      "non_evaluable_reasons": [
+        "target_absent_from_pool"
+      ],
+      "target_paths": [
+        "src/main/java/org/jsoup/nodes/Entities.java"
+      ],
+      "target_present_in_pool": false,
+      "candidate_count": 4,
+      "model_status": "candidate",
+      "guard_accepted": true,
+      "rejected_by_guard": false,
+      "guard_reasons": [],
+      "model_abstained": false,
+      "generated_tokens": 302,
+      "stop_reason": "eos",
+      "predicted_ranked_files": [
+        "src/main/java/org/jsoup/nodes/Attribute.java",
+        "src/main/java/org/jsoup/nodes/Attributes.java",
+        "src/main/java/org/jsoup/nodes/Document.java",
+        "src/main/java/org/jsoup/nodes/DocumentType.java"
+      ],
+      "first_shuffled_order": [
+        "src/main/java/org/jsoup/nodes/DocumentType.java",
+        "src/main/java/org/jsoup/nodes/Attribute.java",
+        "src/main/java/org/jsoup/nodes/Document.java",
+        "src/main/java/org/jsoup/nodes/Attributes.java"
+      ],
+      "selection_order": [
+        "src/main/java/org/jsoup/nodes/Document.java",
+        "src/main/java/org/jsoup/nodes/DocumentType.java",
+        "src/main/java/org/jsoup/nodes/Attribute.java",
+        "src/main/java/org/jsoup/nodes/Attributes.java"
+      ],
+      "bm25_order": [
+        "src/main/java/org/jsoup/nodes/Attribute.java",
+        "src/main/java/org/jsoup/nodes/Attributes.java",
+        "src/main/java/org/jsoup/nodes/Document.java",
+        "src/main/java/org/jsoup/nodes/DocumentType.java"
+      ],
+      "model_scores": null,
+      "first_shuffled_scores": null,
+      "selection_order_scores": null,
+      "bm25_scores": null,
+      "random_mean_scores_10000_draws": null
+    },
+    {
+      "incident_id": "Jsoup-67",
+      "project": "Jsoup",
+      "evaluable": true,
+      "non_evaluable_reasons": [],
+      "target_paths": [
+        "src/main/java/org/jsoup/parser/HtmlTreeBuilder.java"
+      ],
+      "target_present_in_pool": true,
+      "candidate_count": 4,
+      "model_status": "candidate",
+      "guard_accepted": true,
+      "rejected_by_guard": false,
+      "guard_reasons": [],
+      "model_abstained": false,
+      "generated_tokens": 318,
+      "stop_reason": "eos",
+      "predicted_ranked_files": [
+        "src/main/java/org/jsoup/parser/HtmlTreeBuilderState.java",
+        "src/main/java/org/jsoup/select/QueryParser.java",
+        "src/main/java/org/jsoup/parser/HtmlTreeBuilder.java",
+        "src/main/java/org/jsoup/parser/Parser.java"
+      ],
+      "first_shuffled_order": [
+        "src/main/java/org/jsoup/parser/HtmlTreeBuilderState.java",
+        "src/main/java/org/jsoup/select/QueryParser.java",
+        "src/main/java/org/jsoup/parser/HtmlTreeBuilder.java",
+        "src/main/java/org/jsoup/parser/Parser.java"
+      ],
+      "selection_order": [
+        "src/main/java/org/jsoup/parser/Parser.java",
+        "src/main/java/org/jsoup/select/QueryParser.java",
+        "src/main/java/org/jsoup/parser/HtmlTreeBuilder.java",
+        "src/main/java/org/jsoup/parser/HtmlTreeBuilderState.java"
+      ],
+      "bm25_order": [
+        "src/main/java/org/jsoup/parser/HtmlTreeBuilderState.java",
+        "src/main/java/org/jsoup/parser/Parser.java",
+        "src/main/java/org/jsoup/parser/HtmlTreeBuilder.java",
+        "src/main/java/org/jsoup/select/QueryParser.java"
+      ],
+      "model_scores": [
+        0.0,
+        1.0,
+        0.3333333333333333
+      ],
+      "first_shuffled_scores": [
+        0.0,
+        1.0,
+        0.3333333333333333
+      ],
+      "selection_order_scores": [
+        0.0,
+        1.0,
+        0.3333333333333333
+      ],
+      "bm25_scores": [
+        0.0,
+        1.0,
+        0.3333333333333333
+      ],
+      "random_mean_scores_10000_draws": [
+        0.2469,
+        0.7521,
+        0.5191083333333333
+      ]
+    },
+    {
+      "incident_id": "Jsoup-17",
+      "project": "Jsoup",
+      "evaluable": false,
+      "non_evaluable_reasons": [
+        "target_absent_from_pool"
+      ],
+      "target_paths": [
+        "src/main/java/org/jsoup/parser/TreeBuilderState.java"
+      ],
+      "target_present_in_pool": false,
+      "candidate_count": 4,
+      "model_status": "insufficient_evidence",
+      "guard_accepted": true,
+      "rejected_by_guard": false,
+      "guard_reasons": [],
+      "model_abstained": true,
+      "generated_tokens": 177,
+      "stop_reason": "eos",
+      "predicted_ranked_files": [],
+      "first_shuffled_order": [
+        "src/main/java/org/jsoup/parser/Parser.java",
+        "src/main/java/org/jsoup/select/QueryParser.java",
+        "src/main/java/org/jsoup/parser/ParseError.java",
+        "src/main/java/org/jsoup/parser/CharacterReader.java"
+      ],
+      "selection_order": [
+        "src/main/java/org/jsoup/parser/Parser.java",
+        "src/main/java/org/jsoup/select/QueryParser.java",
+        "src/main/java/org/jsoup/parser/CharacterReader.java",
+        "src/main/java/org/jsoup/parser/ParseError.java"
+      ],
+      "bm25_order": [
+        "src/main/java/org/jsoup/select/QueryParser.java",
+        "src/main/java/org/jsoup/parser/CharacterReader.java",
+        "src/main/java/org/jsoup/parser/Parser.java",
+        "src/main/java/org/jsoup/parser/ParseError.java"
+      ],
+      "model_scores": null,
+      "first_shuffled_scores": null,
+      "selection_order_scores": null,
+      "bm25_scores": null,
+      "random_mean_scores_10000_draws": null
+    },
+    {
+      "incident_id": "Time-22",
+      "project": "Time",
+      "evaluable": false,
+      "non_evaluable_reasons": [
+        "target_absent_from_pool"
+      ],
+      "target_paths": [
+        "src/main/java/org/joda/time/base/BasePeriod.java"
+      ],
+      "target_present_in_pool": false,
+      "candidate_count": 4,
+      "model_status": "insufficient_evidence",
+      "guard_accepted": true,
+      "rejected_by_guard": false,
+      "guard_reasons": [],
+      "model_abstained": true,
+      "generated_tokens": 198,
+      "stop_reason": "eos",
+      "predicted_ranked_files": [],
+      "first_shuffled_order": [
+        "src/main/java/org/joda/time/Duration.java",
+        "src/main/java/org/joda/time/MutablePeriod.java",
+        "src/main/java/org/joda/time/DurationField.java",
+        "src/main/java/org/joda/time/Period.java"
+      ],
+      "selection_order": [
+        "src/main/java/org/joda/time/Duration.java",
+        "src/main/java/org/joda/time/Period.java",
+        "src/main/java/org/joda/time/DurationField.java",
+        "src/main/java/org/joda/time/MutablePeriod.java"
+      ],
+      "bm25_order": [
+        "src/main/java/org/joda/time/Duration.java",
+        "src/main/java/org/joda/time/DurationField.java",
+        "src/main/java/org/joda/time/MutablePeriod.java",
+        "src/main/java/org/joda/time/Period.java"
+      ],
+      "model_scores": null,
+      "first_shuffled_scores": null,
+      "selection_order_scores": null,
+      "bm25_scores": null,
+      "random_mean_scores_10000_draws": null
+    },
+    {
+      "incident_id": "Time-23",
+      "project": "Time",
+      "evaluable": true,
+      "non_evaluable_reasons": [],
+      "target_paths": [
+        "src/main/java/org/joda/time/DateTimeZone.java"
+      ],
+      "target_present_in_pool": true,
+      "candidate_count": 4,
+      "model_status": "insufficient_evidence",
+      "guard_accepted": true,
+      "rejected_by_guard": false,
+      "guard_reasons": [],
+      "model_abstained": true,
+      "generated_tokens": 141,
+      "stop_reason": "eos",
+      "predicted_ranked_files": [],
+      "first_shuffled_order": [
+        "src/main/java/org/joda/time/tz/DateTimeZoneBuilder.java",
+        "src/main/java/org/joda/time/tz/CachedDateTimeZone.java",
+        "src/main/java/org/joda/time/DateTimeZone.java",
+        "src/main/java/org/joda/time/tz/FixedDateTimeZone.java"
+      ],
+      "selection_order": [
+        "src/main/java/org/joda/time/DateTimeZone.java",
+        "src/main/java/org/joda/time/tz/CachedDateTimeZone.java",
+        "src/main/java/org/joda/time/tz/DateTimeZoneBuilder.java",
+        "src/main/java/org/joda/time/tz/FixedDateTimeZone.java"
+      ],
+      "bm25_order": [
+        "src/main/java/org/joda/time/DateTimeZone.java",
+        "src/main/java/org/joda/time/tz/CachedDateTimeZone.java",
+        "src/main/java/org/joda/time/tz/DateTimeZoneBuilder.java",
+        "src/main/java/org/joda/time/tz/FixedDateTimeZone.java"
+      ],
+      "model_scores": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "first_shuffled_scores": [
+        0.0,
+        1.0,
+        0.3333333333333333
+      ],
+      "selection_order_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bm25_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "random_mean_scores_10000_draws": [
+        0.2504,
+        0.7502,
+        0.5210666666666667
+      ]
+    },
+    {
+      "incident_id": "Time-27",
+      "project": "Time",
+      "evaluable": true,
+      "non_evaluable_reasons": [],
+      "target_paths": [
+        "src/main/java/org/joda/time/format/PeriodFormatterBuilder.java"
+      ],
+      "target_present_in_pool": true,
+      "candidate_count": 4,
+      "model_status": "candidate",
+      "guard_accepted": true,
+      "rejected_by_guard": false,
+      "guard_reasons": [],
+      "model_abstained": false,
+      "generated_tokens": 273,
+      "stop_reason": "eos",
+      "predicted_ranked_files": [
+        "src/main/java/org/joda/time/Period.java",
+        "src/main/java/org/joda/time/format/DateTimeFormatterBuilder.java",
+        "src/main/java/org/joda/time/format/PeriodFormatterBuilder.java",
+        "src/main/java/org/joda/time/format/PeriodFormatter.java"
+      ],
+      "first_shuffled_order": [
+        "src/main/java/org/joda/time/Period.java",
+        "src/main/java/org/joda/time/format/DateTimeFormatterBuilder.java",
+        "src/main/java/org/joda/time/format/PeriodFormatterBuilder.java",
+        "src/main/java/org/joda/time/format/PeriodFormatter.java"
+      ],
+      "selection_order": [
+        "src/main/java/org/joda/time/format/PeriodFormatter.java",
+        "src/main/java/org/joda/time/format/PeriodFormatterBuilder.java",
+        "src/main/java/org/joda/time/format/DateTimeFormatterBuilder.java",
+        "src/main/java/org/joda/time/Period.java"
+      ],
+      "bm25_order": [
+        "src/main/java/org/joda/time/format/PeriodFormatterBuilder.java",
+        "src/main/java/org/joda/time/format/PeriodFormatter.java",
+        "src/main/java/org/joda/time/format/DateTimeFormatterBuilder.java",
+        "src/main/java/org/joda/time/Period.java"
+      ],
+      "model_scores": [
+        0.0,
+        1.0,
+        0.3333333333333333
+      ],
+      "first_shuffled_scores": [
+        0.0,
+        1.0,
+        0.3333333333333333
+      ],
+      "selection_order_scores": [
+        0.0,
+        1.0,
+        0.5
+      ],
+      "bm25_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "random_mean_scores_10000_draws": [
+        0.2492,
+        0.7474,
+        0.5204833333333333
+      ]
+    },
+    {
+      "incident_id": "Time-15",
+      "project": "Time",
+      "evaluable": true,
+      "non_evaluable_reasons": [],
+      "target_paths": [
+        "src/main/java/org/joda/time/field/FieldUtils.java"
+      ],
+      "target_present_in_pool": true,
+      "candidate_count": 4,
+      "model_status": "insufficient_evidence",
+      "guard_accepted": true,
+      "rejected_by_guard": false,
+      "guard_reasons": [],
+      "model_abstained": true,
+      "generated_tokens": 186,
+      "stop_reason": "eos",
+      "predicted_ranked_files": [],
+      "first_shuffled_order": [
+        "src/main/java/org/joda/time/DurationField.java",
+        "src/main/java/org/joda/time/field/BaseDurationField.java",
+        "src/main/java/org/joda/time/field/FieldUtils.java",
+        "src/main/java/org/joda/time/format/FormatUtils.java"
+      ],
+      "selection_order": [
+        "src/main/java/org/joda/time/field/FieldUtils.java",
+        "src/main/java/org/joda/time/DurationField.java",
+        "src/main/java/org/joda/time/format/FormatUtils.java",
+        "src/main/java/org/joda/time/field/BaseDurationField.java"
+      ],
+      "bm25_order": [
+        "src/main/java/org/joda/time/DurationField.java",
+        "src/main/java/org/joda/time/field/BaseDurationField.java",
+        "src/main/java/org/joda/time/field/FieldUtils.java",
+        "src/main/java/org/joda/time/format/FormatUtils.java"
+      ],
+      "model_scores": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "first_shuffled_scores": [
+        0.0,
+        1.0,
+        0.3333333333333333
+      ],
+      "selection_order_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bm25_scores": [
+        0.0,
+        1.0,
+        0.3333333333333333
+      ],
+      "random_mean_scores_10000_draws": [
+        0.2601,
+        0.7548,
+        0.5273833333333333
+      ]
+    },
+    {
+      "incident_id": "Time-16",
+      "project": "Time",
+      "evaluable": true,
+      "non_evaluable_reasons": [],
+      "target_paths": [
+        "src/main/java/org/joda/time/format/DateTimeFormatter.java"
+      ],
+      "target_present_in_pool": true,
+      "candidate_count": 4,
+      "model_status": "insufficient_evidence",
+      "guard_accepted": true,
+      "rejected_by_guard": false,
+      "guard_reasons": [],
+      "model_abstained": true,
+      "generated_tokens": 163,
+      "stop_reason": "eos",
+      "predicted_ranked_files": [],
+      "first_shuffled_order": [
+        "src/main/java/org/joda/time/DateTime.java",
+        "src/main/java/org/joda/time/format/DateTimeFormat.java",
+        "src/main/java/org/joda/time/format/DateTimeFormatterBuilder.java",
+        "src/main/java/org/joda/time/format/DateTimeFormatter.java"
+      ],
+      "selection_order": [
+        "src/main/java/org/joda/time/format/DateTimeFormatter.java",
+        "src/main/java/org/joda/time/format/DateTimeFormatterBuilder.java",
+        "src/main/java/org/joda/time/DateTime.java",
+        "src/main/java/org/joda/time/format/DateTimeFormat.java"
+      ],
+      "bm25_order": [
+        "src/main/java/org/joda/time/format/DateTimeFormatter.java",
+        "src/main/java/org/joda/time/format/DateTimeFormat.java",
+        "src/main/java/org/joda/time/format/DateTimeFormatterBuilder.java",
+        "src/main/java/org/joda/time/DateTime.java"
+      ],
+      "model_scores": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "first_shuffled_scores": [
+        0.0,
+        0.0,
+        0.25
+      ],
+      "selection_order_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bm25_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "random_mean_scores_10000_draws": [
+        0.2519,
+        0.7553,
+        0.5225083333333334
+      ]
+    },
+    {
+      "incident_id": "Time-25",
+      "project": "Time",
+      "evaluable": true,
+      "non_evaluable_reasons": [],
+      "target_paths": [
+        "src/main/java/org/joda/time/DateTimeZone.java"
+      ],
+      "target_present_in_pool": true,
+      "candidate_count": 4,
+      "model_status": "insufficient_evidence",
+      "guard_accepted": true,
+      "rejected_by_guard": false,
+      "guard_reasons": [],
+      "model_abstained": true,
+      "generated_tokens": 173,
+      "stop_reason": "eos",
+      "predicted_ranked_files": [],
+      "first_shuffled_order": [
+        "src/main/java/org/joda/time/DateTimeZone.java",
+        "src/main/java/org/joda/time/tz/CachedDateTimeZone.java",
+        "src/main/java/org/joda/time/tz/DateTimeZoneBuilder.java",
+        "src/main/java/org/joda/time/tz/FixedDateTimeZone.java"
+      ],
+      "selection_order": [
+        "src/main/java/org/joda/time/DateTimeZone.java",
+        "src/main/java/org/joda/time/tz/CachedDateTimeZone.java",
+        "src/main/java/org/joda/time/tz/DateTimeZoneBuilder.java",
+        "src/main/java/org/joda/time/tz/FixedDateTimeZone.java"
+      ],
+      "bm25_order": [
+        "src/main/java/org/joda/time/DateTimeZone.java",
+        "src/main/java/org/joda/time/tz/DateTimeZoneBuilder.java",
+        "src/main/java/org/joda/time/tz/CachedDateTimeZone.java",
+        "src/main/java/org/joda/time/tz/FixedDateTimeZone.java"
+      ],
+      "model_scores": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "first_shuffled_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "selection_order_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bm25_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "random_mean_scores_10000_draws": [
+        0.2494,
+        0.7546,
+        0.5213166666666667
+      ]
+    },
+    {
+      "incident_id": "Time-19",
+      "project": "Time",
+      "evaluable": true,
+      "non_evaluable_reasons": [],
+      "target_paths": [
+        "src/main/java/org/joda/time/DateTimeZone.java"
+      ],
+      "target_present_in_pool": true,
+      "candidate_count": 4,
+      "model_status": "insufficient_evidence",
+      "guard_accepted": true,
+      "rejected_by_guard": false,
+      "guard_reasons": [],
+      "model_abstained": true,
+      "generated_tokens": 155,
+      "stop_reason": "eos",
+      "predicted_ranked_files": [],
+      "first_shuffled_order": [
+        "src/main/java/org/joda/time/tz/CachedDateTimeZone.java",
+        "src/main/java/org/joda/time/DateTimeZone.java",
+        "src/main/java/org/joda/time/tz/FixedDateTimeZone.java",
+        "src/main/java/org/joda/time/tz/DateTimeZoneBuilder.java"
+      ],
+      "selection_order": [
+        "src/main/java/org/joda/time/DateTimeZone.java",
+        "src/main/java/org/joda/time/tz/CachedDateTimeZone.java",
+        "src/main/java/org/joda/time/tz/DateTimeZoneBuilder.java",
+        "src/main/java/org/joda/time/tz/FixedDateTimeZone.java"
+      ],
+      "bm25_order": [
+        "src/main/java/org/joda/time/DateTimeZone.java",
+        "src/main/java/org/joda/time/tz/CachedDateTimeZone.java",
+        "src/main/java/org/joda/time/tz/DateTimeZoneBuilder.java",
+        "src/main/java/org/joda/time/tz/FixedDateTimeZone.java"
+      ],
+      "model_scores": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "first_shuffled_scores": [
+        0.0,
+        1.0,
+        0.5
+      ],
+      "selection_order_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bm25_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "random_mean_scores_10000_draws": [
+        0.2492,
+        0.7495,
+        0.5195583333333333
+      ]
+    },
+    {
+      "incident_id": "Time-24",
+      "project": "Time",
+      "evaluable": false,
+      "non_evaluable_reasons": [
+        "target_absent_from_pool"
+      ],
+      "target_paths": [
+        "src/main/java/org/joda/time/format/DateTimeParserBucket.java"
+      ],
+      "target_present_in_pool": false,
+      "candidate_count": 4,
+      "model_status": "insufficient_evidence",
+      "guard_accepted": true,
+      "rejected_by_guard": false,
+      "guard_reasons": [],
+      "model_abstained": true,
+      "generated_tokens": 182,
+      "stop_reason": "eos",
+      "predicted_ranked_files": [],
+      "first_shuffled_order": [
+        "src/main/java/org/joda/time/format/DateTimeFormatter.java",
+        "src/main/java/org/joda/time/DateTime.java",
+        "src/main/java/org/joda/time/format/DateTimeFormat.java",
+        "src/main/java/org/joda/time/format/DateTimeFormatterBuilder.java"
+      ],
+      "selection_order": [
+        "src/main/java/org/joda/time/format/DateTimeFormatter.java",
+        "src/main/java/org/joda/time/format/DateTimeFormatterBuilder.java",
+        "src/main/java/org/joda/time/DateTime.java",
+        "src/main/java/org/joda/time/format/DateTimeFormat.java"
+      ],
+      "bm25_order": [
+        "src/main/java/org/joda/time/format/DateTimeFormatter.java",
+        "src/main/java/org/joda/time/format/DateTimeFormat.java",
+        "src/main/java/org/joda/time/format/DateTimeFormatterBuilder.java",
+        "src/main/java/org/joda/time/DateTime.java"
+      ],
+      "model_scores": null,
+      "first_shuffled_scores": null,
+      "selection_order_scores": null,
+      "bm25_scores": null,
+      "random_mean_scores_10000_draws": null
+    }
+  ]
+}

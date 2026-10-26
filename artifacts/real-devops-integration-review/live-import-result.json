@@ -1,0 +1,293 @@
+{
+  "source": "real public GitHub Actions API + full local Git clone, no repository code executed",
+  "remote_repository": "actions/hello-world-javascript-action",
+  "remote_run_id": 24355267857,
+  "remote_attempt": 1,
+  "commit": "bac7286622589a3ef9f1be674c72890339d35a94",
+  "status": "FAILED",
+  "jobs": [
+    {
+      "job_key": "gha-71120441823",
+      "remote_id": 71120441823,
+      "name": "Lint Codebase",
+      "conclusion": "failure",
+      "duration_source": "remote_timestamps",
+      "exit_code": "not_provided",
+      "dependencies": "unknown"
+    }
+  ],
+  "issues": [
+    {
+      "resource": "log",
+      "job_id": 71120441823,
+      "code": "http_403"
+    },
+    {
+      "resource": "tests",
+      "job_id": 71120441823,
+      "code": "report_absent_or_ambiguous"
+    }
+  ],
+  "source_responses": [
+    {
+      "path": "/repos/actions/hello-world-javascript-action",
+      "sha256": "c5ac243e7ccfeb67eeaf0a50cdaaf0e64400b2ce06007de95d19c7e3f178593f",
+      "bytes": 7134
+    },
+    {
+      "path": "/repos/actions/hello-world-javascript-action/actions/runs/24355267857/attempts/1",
+      "sha256": "0bb00371c161ae8c0b2d8fd331c62179882606951e80e4f2abc7c430729adba9",
+      "bytes": 18759
+    },
+    {
+      "path": "/repos/actions/hello-world-javascript-action/actions/runs/24355267857/attempts/1/jobs?per_page=30&page=1",
+      "sha256": "19106b6a1405f23d4911d2cf3e7164090e28702c58d77bd1c994a02679ce28cf",
+      "bytes": 1033
+    },
+    {
+      "path": "/repos/actions/hello-world-javascript-action/actions/runs/24355267857/artifacts?per_page=30&page=1",
+      "sha256": "244563f989470892c537c9a4622920af0d228ee4528f7d00c64a06d6cd95856c",
+      "bytes": 32
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "JOB_TIMINGS",
+      "sha256": "e5c3b396d62f6b9b239e7aa7b2697831f26c8a9dbaf7a2a39528c0378274deae",
+      "origin": "USER_IMPORT"
+    },
+    {
+      "kind": "PIPELINE_HISTORY",
+      "sha256": "7cec7bf71188c08d8d94a43ad1cc82e08cc2ab4b8ab071541e55beddf3456ef8",
+      "origin": "USER_IMPORT"
+    }
+  ],
+  "capabilities": [
+    {
+      "analyzer": "1.01",
+      "admissible": false,
+      "reasons": [
+        "MISSING"
+      ]
+    },
+    {
+      "analyzer": "1.07",
+      "admissible": false,
+      "reasons": [
+        "MISSING",
+        "MISSING"
+      ]
+    },
+    {
+      "analyzer": "2.02",
+      "admissible": false,
+      "reasons": [
+        "MISSING"
+      ]
+    },
+    {
+      "analyzer": "2.03",
+      "admissible": false,
+      "reasons": [
+        "MISSING",
+        "MISSING"
+      ]
+    },
+    {
+      "analyzer": "4.02",
+      "admissible": false,
+      "reasons": [
+        "MISSING"
+      ]
+    },
+    {
+      "analyzer": "4.03",
+      "admissible": false,
+      "reasons": [
+        "MISSING"
+      ]
+    },
+    {
+      "analyzer": "4.04",
+      "admissible": true,
+      "reasons": []
+    },
+    {
+      "analyzer": "4.09",
+      "admissible": false,
+      "reasons": [
+        "MISSING"
+      ]
+    }
+  ],
+  "supervisor_status": "BLOCKED",
+  "supervisor_summary": {
+    "pipeline": "8a1a1615-b98a-4791-afc6-ef442fc6b55d",
+    "commit": "bac7286622589a3ef9f1be674c72890339d35a94",
+    "failed_jobs": [
+      {
+        "id": "5795872a-cc72-4c2b-a18b-84864fc1829f",
+        "job_key": "gha-71120441823",
+        "attempt": 1,
+        "status": "FAILED",
+        "exit_code": null
+      }
+    ],
+    "status": "BLOCKED",
+    "observed_facts": {
+      "pipeline_status": "FAILED",
+      "mode": "OBSERVED_IMPORT"
+    },
+    "collection": {
+      "status": "COLLECTION_PARTIAL",
+      "remote_run_id": 24355267857,
+      "remote_attempt": 1,
+      "receipt_sha256": "e0fbb5e6548064f57d12c2a25ff68ed83ddc6f05e19d7d79734a429026b9db76",
+      "access_refused": [
+        {
+          "resource": "log",
+          "job_id": 71120441823,
+          "code": "http_403"
+        }
+      ],
+      "missing": [
+        {
+          "resource": "tests",
+          "job_id": 71120441823,
+          "code": "report_absent_or_ambiguous"
+        }
+      ],
+      "other_errors": [],
+      "stored_evidence": [
+        {
+          "kind": "JOB_TIMINGS",
+          "sha256": "e5c3b396d62f6b9b239e7aa7b2697831f26c8a9dbaf7a2a39528c0378274deae"
+        },
+        {
+          "kind": "PIPELINE_HISTORY",
+          "sha256": "7cec7bf71188c08d8d94a43ad1cc82e08cc2ab4b8ab071541e55beddf3456ef8"
+        }
+      ],
+      "analysis_execution": "explicit_authorization_required",
+      "cause_confirmed": false
+    },
+    "agents": [],
+    "verified_results": [],
+    "relevant_logs": [],
+    "possible_root_causes": [],
+    "suspicious_components": [],
+    "similar_incidents": [],
+    "recommended_remediations": [],
+    "policy_risk": [],
+    "unavailable_capabilities": [
+      {
+        "analyzer": "1.01",
+        "event_id": "92683f99-ff56-4ced-a4f6-5b4f1cdfbcef",
+        "reasons": [
+          {
+            "code": "MISSING",
+            "artifact_type": "JOB_LOG",
+            "artifact_id": null,
+            "field": "",
+            "message": "Preuve absente. Type : JOB_LOG"
+          }
+        ]
+      },
+      {
+        "analyzer": "1.07",
+        "event_id": "92683f99-ff56-4ced-a4f6-5b4f1cdfbcef",
+        "reasons": [
+          {
+            "code": "MISSING",
+            "artifact_type": "JOB_LOG",
+            "artifact_id": null,
+            "field": "",
+            "message": "Preuve absente. Type : JOB_LOG"
+          },
+          {
+            "code": "MISSING",
+            "artifact_type": "INCIDENT_HISTORY",
+            "artifact_id": null,
+            "field": "",
+            "message": "Preuve absente. Type : INCIDENT_HISTORY"
+          }
+        ]
+      },
+      {
+        "analyzer": "2.02",
+        "event_id": "92683f99-ff56-4ced-a4f6-5b4f1cdfbcef",
+        "reasons": [
+          {
+            "code": "MISSING",
+            "artifact_type": "OBSERVATIONS",
+            "artifact_id": null,
+            "field": "",
+            "message": "Preuve absente. Type : OBSERVATIONS"
+          }
+        ]
+      },
+      {
+        "analyzer": "2.03",
+        "event_id": "92683f99-ff56-4ced-a4f6-5b4f1cdfbcef",
+        "reasons": [
+          {
+            "code": "MISSING",
+            "artifact_type": "JOB_LOG",
+            "artifact_id": null,
+            "field": "",
+            "message": "Preuve absente. Type : JOB_LOG"
+          },
+          {
+            "code": "MISSING",
+            "artifact_type": "COMPONENT_MAP",
+            "artifact_id": null,
+            "field": "",
+            "message": "Preuve absente. Type : COMPONENT_MAP"
+          }
+        ]
+      },
+      {
+        "analyzer": "2.01",
+        "reasons": [
+          {
+            "code": "EVENT_ABSENT",
+            "message": "Événement et preuves requis absents."
+          }
+        ]
+      },
+      {
+        "analyzer": "2.08",
+        "reasons": [
+          {
+            "code": "EVENT_ABSENT",
+            "message": "Événement et preuves requis absents."
+          }
+        ]
+      }
+    ],
+    "inconsistencies": [],
+    "limitations": [
+      "Prototype consultatif. Aucune exécution de remédiation.",
+      "Les contrôles de structure et de références ne confirment pas la causalité.",
+      "Les résultats backend restent soumis à revue humaine ; moteurs non exécutés non vérifiés."
+    ],
+    "next_human_action": "Collecter les preuves indiquées ; aucune cause établie.",
+    "authorizes_execution": false,
+    "status_label": "prototype"
+  },
+  "delivery_investigation_status": "WAITING_APPROVAL",
+  "delivery_analysis_steps": [
+    {
+      "analyzer": "4.04",
+      "status": "WAITING_APPROVAL"
+    }
+  ],
+  "same_import_on_replay": true,
+  "other_owner_404": true,
+  "backend_calls": 0,
+  "execution_tickets": 0,
+  "verification_duration_seconds": 7.484,
+  "resumed_after_test_client_host_correction": true,
+  "database": "live-check/isolated.sqlite3",
+  "live_portal_modified": false
+}

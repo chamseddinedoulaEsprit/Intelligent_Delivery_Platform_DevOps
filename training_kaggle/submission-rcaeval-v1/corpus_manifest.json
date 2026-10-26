@@ -1,0 +1,26 @@
+{
+  "dataset": "RCAEval-RE2-SS",
+  "revision": "afeacb11bcc94dadfd1c8f483ee4377b2b8b614e",
+  "case_count": 90,
+  "rows": {
+    "train": 120,
+    "validation": 30,
+    "test": 30
+  },
+  "families": {
+    "train": 20,
+    "validation": 5,
+    "test": 5
+  },
+  "split": "disjoint service/fault families; repetitions and task views grouped",
+  "expert_validated": false,
+  "independent_system_test": false,
+  "limitations": [
+    "Single laboratory benchmark system, injected faults.",
+    "Only service localization and cautious cause-candidate output; not all 16 ideas.",
+    "Reference citation tests provenance transport, not causal evidence selection.",
+    "No claims of independently human-annotated explanations."
+  ],
+  "license_source": "https://huggingface.co/datasets/phamquiluan/RCAEval",
+  "generator_sha256": "2fb4b9687001c0bb6e417139851d324d453924fae8b6137ba0a695d47970922d"
+}

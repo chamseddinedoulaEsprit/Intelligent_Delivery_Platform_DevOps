@@ -1,0 +1,8 @@
+{
+  "step": 0,
+  "sha256": {
+    "evidence.json": "150c65f7170632f1dcc67189012ff2004490fc0b1a8c84934203db84a1b16bb9",
+    "rapport-etape0.md": "58090d98dd7ec37a3ed3c25a5555a38601ea201d0223d7ddd3edffdf9e69bf2b",
+    "script_audit": "0346d28837f19a79208478829f9d2267b109c29e5c4161e8343fbe33ef5199d6"
+  }
+}

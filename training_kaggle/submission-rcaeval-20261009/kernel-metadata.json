@@ -1,0 +1,13 @@
+{
+  "id": "chamsdl/idp-qwen3-rcaeval-20261009",
+  "title": "IDP Qwen3 RCAEval 20261009",
+  "code_file": "multitask.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": []
+}

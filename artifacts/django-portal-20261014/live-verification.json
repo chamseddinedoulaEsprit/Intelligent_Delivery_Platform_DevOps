@@ -1,0 +1,10 @@
+{
+  "portal_url": "http://127.0.0.1:8006",
+  "run_url": "http://127.0.0.1:8006/runs/cb1487fd-80d4-4ca5-96b8-ffd6d59f3747/",
+  "authenticated_http": true,
+  "csrf_enabled": true,
+  "real_backend_job": true,
+  "measured_log_from_synthetic_git_repository": true,
+  "excerpt_rendered": true,
+  "browser_visual_verification": false
+}

@@ -1,0 +1,2611 @@
+diff --git a/devops_portal/ci_integration/__init__.py b/devops_portal/ci_integration/__init__.py
+new file mode 100644
+--- /dev/null
++++ b/devops_portal/ci_integration/__init__.py
+@@ -0,0 +1 @@
++"""Read-only CI collection; never executes a repository or analyzer."""
+diff --git a/devops_portal/ci_integration/client.py b/devops_portal/ci_integration/client.py
+new file mode 100644
+--- /dev/null
++++ b/devops_portal/ci_integration/client.py
+@@ -0,0 +1,218 @@
++"""Public GitHub Actions GET-only client, closed paths and bounded downloads."""
++import hashlib
++import io
++import json
++import math
++import re
++import time
++import zipfile
++import xml.etree.ElementTree as ET
++from datetime import datetime, timezone
++from urllib.request import Request, build_opener, ProxyHandler, HTTPRedirectHandler
++from urllib.error import HTTPError, URLError
++from urllib.parse import urlsplit
++
++class CIError(ValueError):
++    """Static diagnostic only; never carry response bodies or signed URLs."""
++
++def require(condition,code='invalid_ci_response'):
++    if not condition: raise CIError(code)
++
++def repository_name(value):
++    require(isinstance(value,str) and re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9-]{0,38}/[A-Za-z0-9_.-]{1,100}',value)
++            and '..' not in value,'invalid_repository_name')
++    return value.lower()
++
++def positive(value):
++    require(type(value) is int and 0<value<2**63,'invalid_remote_id')
++    return value
++
++def stamp(value):
++    try:
++        d=datetime.fromisoformat(value.replace('Z','+00:00'))
++        require(d.tzinfo is not None and d<=datetime.now(timezone.utc),'invalid_ci_time')
++        return d
++    except (ValueError,TypeError,AttributeError):
++        raise CIError('invalid_ci_time') from None
++
++class NoRedirect(HTTPRedirectHandler):
++    def redirect_request(self,*args,**kwargs): return None
++
++class GitHub:
++    def __init__(self,name,*,token=''):
++        self.name=repository_name(name)
++        require(isinstance(token,str) and len(token)<=1024 and not any(ord(c)<33 or ord(c)>126 for c in token),'invalid_ci_credential')
++        self._token=token
++        self.sensitive_values=(token,) if token else ()
++        self.prefix='/repos/'+self.name
++        self.opener=build_opener(ProxyHandler({}),NoRedirect())
++        self.deadline=time.monotonic()+90
++        self.calls=0
++        self.trace=[]
++
++    def _read(self,url,limit,*,redirect=False):
++        require(time.monotonic()<self.deadline and self.calls<32,'collection_budget')
++        self.calls+=1
++        try:
++            headers={
++                'User-Agent':'IDP-public-read-only-prototype',
++                'Accept':'application/vnd.github+json',
++                'X-GitHub-Api-Version':'2022-11-28'}
++            if self._token and urlsplit(url).hostname=='api.github.com':
++                headers['Authorization']='Bearer '+self._token
++            request=Request(url,method='GET',headers=headers)
++            with self.opener.open(request,timeout=min(8,max(.1,self.deadline-time.monotonic()))) as response:
++                require(response.status==200,'unexpected_http_status')
++                chunks=[];size=0
++                while True:
++                    require(time.monotonic()<self.deadline,'collection_timeout')
++                    block=response.read(min(16384,limit+1-size))
++                    if not block: break
++                    chunks.append(block);size+=len(block)
++                    require(size<=limit,'response_size_limit')
++                data=b''.join(chunks)
++                return data
++        except HTTPError as exc:
++            if redirect and exc.code in (301,302,303,307,308):
++                target=exc.headers.get('Location','');parts=urlsplit(target)
++                require(parts.scheme=='https' and not parts.username and not parts.password and
++                    parts.port in (None,443) and not parts.fragment and
++                    re.fullmatch(r'(?:productionresultssa[a-z0-9]*\.blob\.core\.windows\.net|[a-z0-9-]+\.actions\.githubusercontent\.com)',parts.hostname or ''),
++                    'download_redirect_refused')
++                return self._read(target,limit,redirect=False)
++            raise CIError('http_'+str(exc.code)) from None
++        except (URLError,TimeoutError,OSError):
++            raise CIError('ci_unavailable') from None
++
++    def get(self,suffix,*,binary=False):
++        allowed=(
++            r'',r'/actions/workflows\?per_page=30&page=[12]',
++            r'/actions/runs\?per_page=30&page=[12]',
++            r'/actions/runs/[1-9][0-9]*/attempts/[1-9][0-9]*',
++            r'/actions/runs/[1-9][0-9]*/attempts/[1-9][0-9]*/jobs\?per_page=30&page=[123]',
++            r'/actions/runs/[1-9][0-9]*/artifacts\?per_page=30&page=[12]',
++            r'/actions/jobs/[1-9][0-9]*/logs',
++            r'/actions/artifacts/[1-9][0-9]*/zip')
++        require(isinstance(suffix,str) and any(re.fullmatch(p,suffix) for p in allowed),'endpoint_refused')
++        is_download=suffix.endswith(('/logs','/zip'))
++        require(binary==is_download,'invalid_download_request')
++        limit=65536 if suffix.endswith('/logs') else 1048576
++        data=self._read('https://api.github.com'+self.prefix+suffix,limit,redirect=is_download)
++        self.trace.append({'path':self.prefix+suffix,'sha256':hashlib.sha256(data).hexdigest(),'bytes':len(data)})
++        if binary: return data
++        try: result=json.loads(data)
++        except (ValueError,UnicodeError): raise CIError('invalid_json') from None
++        require(isinstance(result,dict),'invalid_json')
++        return result
++
++    def listing(self,suffix,key,maximum=60):
++        records=[];total=None
++        for page in range(1,4):
++            data=self.get(suffix+f'?per_page=30&page={page}')
++            count=data.get('total_count')
++            require(type(count) is int and 0<=count<=maximum,'pagination_limit')
++            require(total is None or total==count,'pagination_changed')
++            total=count;batch=data.get(key)
++            require(isinstance(batch,list) and len(batch)<=30 and all(isinstance(x,dict) for x in batch))
++            records.extend(batch)
++            require(len({positive(x.get('id')) for x in records})==len(records),'duplicate_remote_id')
++            require(len(records)<=total,'pagination_changed')
++            if len(records)==total: return records
++            require(len(batch)==30,'partial_response')
++        raise CIError('pagination_limit')
++
++    def catalog(self):
++        # Discovery is intentionally a window, not an assertion of completeness.
++        result={}
++        for suffix,key in [('/actions/workflows','workflows'),('/actions/runs','workflow_runs')]:
++            data=self.get(suffix+'?per_page=30&page=1')
++            require(isinstance(data.get(key),list) and len(data[key])<=30)
++            result[key]=[{k:r.get(k) for k in ('id','name','status','conclusion','head_sha','run_attempt')} for r in data[key]]
++            result[key+'_total']=data.get('total_count')
++        return result
++
++    def collect(self,run_id,attempt):
++        try:
++            return self._collect(run_id,attempt)
++        except CIError: raise
++        except (KeyError,ValueError,TypeError,AttributeError,OverflowError):
++            raise CIError('invalid_ci_response') from None
++
++    def _collect(self,run_id,attempt):
++        positive(run_id);positive(attempt)
++        repo=self.get('')
++        require(repo.get('private') is False and repository_name(repo.get('full_name'))==self.name,'repository_mismatch')
++        positive(repo.get('id'))
++        run=self.get(f'/actions/runs/{run_id}/attempts/{attempt}')
++        require(run.get('id')==run_id and run.get('run_attempt')==attempt,'attempt_mismatch')
++        require(run.get('repository',{}).get('id')==repo['id'],'repository_mismatch')
++        require(run.get('status')=='completed','only_completed_attempts')
++        require(run.get('conclusion') in ('success','failure','cancelled','timed_out','neutral','skipped','action_required','startup_failure','stale'),'unknown_conclusion')
++        require(isinstance(run.get('head_sha'),str) and re.fullmatch('[0-9a-f]{40}',run['head_sha']),'invalid_commit')
++        positive(run.get('workflow_id'));started=stamp(run.get('run_started_at'))
++        jobs=self.listing(f'/actions/runs/{run_id}/attempts/{attempt}/jobs','jobs',maximum=20)
++        require(jobs,'jobs_missing')
++        issues=[];logs={};reports={}
++        for job in jobs:
++            require(job.get('run_id')==run_id and job.get('run_attempt')==attempt and job.get('head_sha')==run['head_sha'],'job_scope_mismatch')
++            require(job.get('status')=='completed' and job.get('conclusion') in ('success','failure','cancelled','timed_out','neutral','skipped','action_required','startup_failure','stale'),'job_not_terminal')
++            require(isinstance(job.get('name'),str) and 0<len(job['name'])<=240)
++            begin=stamp(job['started_at']) if job.get('started_at') else None
++            end=stamp(job['completed_at']) if job.get('completed_at') else None
++            require(not begin or begin>=started,'job_time_mismatch')
++            require(not (begin and end) or begin<=end,'job_time_mismatch')
++            try:
++                data=self.get(f"/actions/jobs/{positive(job['id'])}/logs",binary=True)
++                text=data.decode('utf-8')
++                require(text.strip(),'empty_log')
++                logs[str(job['id'])]=text
++            except (CIError,UnicodeError) as exc:
++                issues.append({'resource':'log','job_id':job['id'],'code':str(exc) if isinstance(exc,CIError) else 'log_encoding'})
++        ends=[stamp(j['completed_at']) for j in jobs if j.get('completed_at')]
++        require(ends and max(ends)>=started,'completion_time_missing')
++        try:
++            artifacts=self.listing(f'/actions/runs/{run_id}/artifacts','artifacts')
++            for job in jobs:
++                matches=[a for a in artifacts if a.get('name')==f"junit-job-{job['id']}"]
++                if len(matches)!=1 or matches[0].get('expired') is not False:
++                    issues.append({'resource':'tests','job_id':job['id'],'code':'report_absent_or_ambiguous'});continue
++                a=matches[0]
++                if a.get('workflow_run',{}).get('id')!=run_id or a.get('workflow_run',{}).get('head_sha')!=run['head_sha']:
++                    raise CIError('report_scope_mismatch')
++                reports[str(job['id'])]=junit(self.get(f"/actions/artifacts/{positive(a['id'])}/zip",binary=True))
++        except CIError as exc:
++            issues.append({'resource':'tests','code':str(exc)})
++        return {'repository_id':repo['id'],'repository':self.name,'run_id':run_id,'attempt':attempt,
++            'workflow_id':run['workflow_id'],'commit_sha':run['head_sha'],'conclusion':run['conclusion'],
++            'started_at':started.isoformat(),'finished_at':max(ends).isoformat(),
++            'jobs':jobs,'logs':logs,'reports':reports,'issues':issues,'trace':self.trace}
++
++def junit(data):
++    try:
++        with zipfile.ZipFile(io.BytesIO(data)) as archive:
++            entries=archive.infolist()
++            require(0<len(entries)<=10,'archive_limit')
++            require(sum(x.file_size for x in entries)<=1048576,'archive_limit')
++            cases=[]
++            for entry in entries:
++                require(not entry.filename.startswith(('/','\\')) and ':' not in entry.filename
++                        and '..' not in entry.filename.replace('\\','/').split('/'),'archive_path')
++                require(not entry.flag_bits & 1 and entry.file_size<=524288,'archive_limit')
++                require(entry.filename.endswith('.xml') and not entry.is_dir(),'archive_format')
++                xml=archive.read(entry)
++                require(b'<!DOCTYPE' not in xml.upper() and b'<!ENTITY' not in xml.upper() and b'\x00' not in xml,'xml_entities')
++                root=ET.fromstring(xml)
++                require(root.tag in ('testsuite','testsuites'),'xml_format')
++                for case in root.iter('testcase'):
++                    name=case.get('name','')
++                    require(0<len(name)<=240,'test_name')
++                    duration=float(case.get('time')) if case.get('time') is not None else None
++                    require(duration is None or (math.isfinite(duration) and duration>=0),'test_duration')
++                    outcome='error' if case.find('error') is not None else 'fail' if case.find('failure') is not None else 'skipped' if case.find('skipped') is not None else 'pass'
++                    cases.append({'name':name,'outcome':outcome,'duration_s':duration})
++                    require(len(cases)<=1000,'test_limit')
++            require(cases,'empty_test_report')
++            return cases
++    except CIError: raise
++    except (ValueError,zipfile.BadZipFile,ET.ParseError,RuntimeError,NotImplementedError):
++        raise CIError('invalid_test_report') from None
+diff --git a/devops_portal/ci_integration/diagnostics.py b/devops_portal/ci_integration/diagnostics.py
+new file mode 100644
+--- /dev/null
++++ b/devops_portal/ci_integration/diagnostics.py
+@@ -0,0 +1,23 @@
++"""Receipt diagnostics only; no collection, synchronization or model call."""
++import hashlib
++from delivery.models import encoded
++from .models import CIImport
++
++def collection_status(run):
++    row=CIImport.objects.filter(pipeline=run).first()
++    if row is None:
++        return {'status':'RECEIPT_MISSING','access_refused':[],'missing':[],'other_errors':[]}
++    if hashlib.sha256(encoded(row.receipt)).hexdigest()!=row.sha256:
++        return {'status':'RECEIPT_INVALID','access_refused':[],'missing':[],'other_errors':[]}
++    refused=[];missing=[];errors=[]
++    for issue in row.receipt.get('issues',[]):
++        item={k:issue[k] for k in ('resource','job_id','code') if k in issue}
++        if issue.get('code') in ('http_401','http_403'):refused.append(item)
++        elif issue.get('code') in ('report_absent_or_ambiguous','http_404','http_410','empty_log'):missing.append(item)
++        else:errors.append(item)
++    return {'status':'COLLECTION_PARTIAL' if refused or missing or errors else 'COLLECTED_WITHIN_SCOPE',
++        'remote_run_id':row.remote_run_id,'remote_attempt':row.remote_attempt,
++        'receipt_sha256':row.sha256,'access_refused':refused,'missing':missing,'other_errors':errors,
++        'stored_evidence':list(run.evidence.values('kind','sha256')),
++        'analysis_execution':'explicit_authorization_required',
++        'cause_confirmed':False}
+diff --git a/devops_portal/ci_integration/migrations/0001_initial.py b/devops_portal/ci_integration/migrations/0001_initial.py
+new file mode 100644
+--- /dev/null
++++ b/devops_portal/ci_integration/migrations/0001_initial.py
+@@ -0,0 +1,101 @@
++# Generated by Django 5.2.18 on 2026-10-20 17:38
++
++import django.core.validators
++import django.db.models.deletion
++import uuid
++from django.db import migrations, models
++
++
++class Migration(migrations.Migration):
++
++    initial = True
++
++    dependencies = [
++        ("workflow", "0002_pipeline_runs"),
++    ]
++
++    operations = [
++        migrations.CreateModel(
++            name="CIConnection",
++            fields=[
++                (
++                    "id",
++                    models.UUIDField(
++                        default=uuid.uuid4,
++                        editable=False,
++                        primary_key=True,
++                        serialize=False,
++                    ),
++                ),
++                ("created_at", models.DateTimeField(auto_now_add=True)),
++                ("updated_at", models.DateTimeField(auto_now=True)),
++                ("remote_name", models.CharField(max_length=180)),
++                ("remote_repository_id", models.PositiveBigIntegerField()),
++                (
++                    "repository",
++                    models.OneToOneField(
++                        on_delete=django.db.models.deletion.PROTECT,
++                        related_name="ci_connection",
++                        to="workflow.repository",
++                    ),
++                ),
++            ],
++            options={
++                "abstract": False,
++            },
++        ),
++        migrations.CreateModel(
++            name="CIImport",
++            fields=[
++                (
++                    "id",
++                    models.UUIDField(
++                        default=uuid.uuid4,
++                        editable=False,
++                        primary_key=True,
++                        serialize=False,
++                    ),
++                ),
++                ("created_at", models.DateTimeField(auto_now_add=True)),
++                ("updated_at", models.DateTimeField(auto_now=True)),
++                ("remote_run_id", models.PositiveBigIntegerField()),
++                ("remote_attempt", models.PositiveIntegerField()),
++                ("receipt", models.JSONField()),
++                (
++                    "sha256",
++                    models.CharField(
++                        max_length=64,
++                        validators=[
++                            django.core.validators.RegexValidator(
++                                "\\A[0-9a-f]{64}\\Z", "Expected a lowercase SHA256."
++                            )
++                        ],
++                    ),
++                ),
++                (
++                    "connection",
++                    models.ForeignKey(
++                        on_delete=django.db.models.deletion.PROTECT,
++                        related_name="imports",
++                        to="ci_integration.ciconnection",
++                    ),
++                ),
++                (
++                    "pipeline",
++                    models.OneToOneField(
++                        on_delete=django.db.models.deletion.PROTECT,
++                        related_name="ci_import",
++                        to="workflow.pipelinerun",
++                    ),
++                ),
++            ],
++            options={
++                "constraints": [
++                    models.UniqueConstraint(
++                        fields=("connection", "remote_run_id", "remote_attempt"),
++                        name="ci_attempt_once",
++                    )
++                ],
++            },
++        ),
++    ]
+diff --git a/devops_portal/ci_integration/migrations/__init__.py b/devops_portal/ci_integration/migrations/__init__.py
+new file mode 100644
+index 0000000..e69de29
+diff --git a/devops_portal/ci_integration/models.py b/devops_portal/ci_integration/models.py
+new file mode 100644
+--- /dev/null
++++ b/devops_portal/ci_integration/models.py
+@@ -0,0 +1,45 @@
++import hashlib
++from django.db import models
++from django.core.exceptions import ValidationError
++from workflow.pipeline_models import RunModel
++from workflow.models import SHA256
++from delivery.models import encoded, payload_check
++from .client import repository_name
++
++class CIConnection(RunModel):
++    repository=models.OneToOneField('workflow.Repository',on_delete=models.PROTECT,related_name='ci_connection')
++    remote_name=models.CharField(max_length=180)
++    remote_repository_id=models.PositiveBigIntegerField()
++
++    def clean(self):
++        if (repository_name(self.remote_name)!=self.remote_name or
++            self.repository.kind!='REAL' or self.repository.registration_status!='VALID' or
++            self.repository.project.archived or not self.remote_repository_id):
++            raise ValidationError('invalid_ci_connection')
++
++class CIImport(RunModel):
++    connection=models.ForeignKey(CIConnection,on_delete=models.PROTECT,related_name='imports')
++    pipeline=models.OneToOneField('workflow.PipelineRun',on_delete=models.PROTECT,related_name='ci_import')
++    remote_run_id=models.PositiveBigIntegerField()
++    remote_attempt=models.PositiveIntegerField()
++    receipt=models.JSONField()
++    sha256=models.CharField(max_length=64,validators=[SHA256])
++
++    class Meta:
++        constraints=[models.UniqueConstraint(fields=['connection','remote_run_id','remote_attempt'],name='ci_attempt_once')]
++
++    def clean(self):
++        payload_check(self.receipt)
++        expected={'remote_run_id':self.remote_run_id,'remote_attempt':self.remote_attempt,
++                  'repository':self.connection.remote_name}
++        manifest=self.pipeline.manifest_snapshot
++        if (self.pipeline.repository_id!=self.connection.repository_id or
++            self.pipeline.mode!='OBSERVED_IMPORT' or
++            any(manifest.get(k)!=v for k,v in expected.items()) or
++            self.receipt.get('run_id')!=self.remote_run_id or
++            self.receipt.get('run_attempt')!=self.remote_attempt or
++            self.receipt.get('repository')!=self.connection.remote_name or
++            self.receipt.get('commit_sha')!=self.pipeline.commit.sha or
++            hashlib.sha256(encoded(self.receipt)).hexdigest()!=self.sha256 or
++            self.remote_run_id<1 or self.remote_attempt<1):
++            raise ValidationError('invalid_ci_receipt')
+diff --git a/devops_portal/ci_integration/services.py b/devops_portal/ci_integration/services.py
+new file mode 100644
+--- /dev/null
++++ b/devops_portal/ci_integration/services.py
+@@ -0,0 +1,151 @@
++"""Explicit user-scoped import, no CI mutation, runner, backend or model calls."""
++import hashlib
++import uuid
++from datetime import datetime, timedelta
++from django.db import transaction, IntegrityError
++from django.shortcuts import get_object_or_404
++from django.utils import timezone
++from console.identity import require_user
++from workflow.models import Repository, Commit, PipelineRun, JobRun
++from workflow.services.git_reader import GitReader
++from workflow.services.portal import require_public_content
++from delivery.models import encoded
++from delivery.services.evidence import put, emit
++from delivery.services.provenance import envelope
++from delivery.services.dispatch import refresh_plan
++from .client import GitHub, CIError, require, positive, repository_name, stamp
++from .models import CIConnection, CIImport
++
++def owned_repo(user,pk):
++    require_user(user)
++    return get_object_or_404(Repository,pk=pk,project__owner_user=user,
++        project__owner_key__isnull=True,project__archived=False,
++        kind='REAL',registration_status='VALID')
++
++def connection_for(user,pk):
++    require_user(user)
++    return get_object_or_404(CIConnection,pk=pk,repository__project__owner_user=user,
++        repository__project__owner_key__isnull=True,repository__project__archived=False,
++        repository__registration_status='VALID',repository__kind='REAL')
++
++def bind(user,repository_id,name,*,client=None):
++    repo=owned_repo(user,repository_id)
++    name=repository_name(name)
++    old=CIConnection.objects.filter(repository=repo).first()
++    if old:
++        require(old.remote_name==name,'connection_conflict')
++        return old
++    GitReader(repo.pk,project_id=repo.project_id).resolve_branch()
++    remote=(client or GitHub(name)).get('')
++    require(remote.get('private') is False and repository_name(remote.get('full_name'))==name,'repository_mismatch')
++    with transaction.atomic():
++        row,created=CIConnection.objects.get_or_create(repository=repo,
++            defaults={'remote_name':name,'remote_repository_id':positive(remote.get('id'))})
++        require(row.remote_name==name and row.remote_repository_id==remote['id'],'connection_conflict')
++    return row
++
++PIPELINE_STATUS={'success':'SUCCEEDED','failure':'FAILED','cancelled':'CANCELLED','timed_out':'FAILED',
++    'neutral':'COMPLETED_WITH_ERRORS','skipped':'COMPLETED_WITH_ERRORS','action_required':'COMPLETED_WITH_ERRORS',
++    'startup_failure':'FAILED','stale':'COMPLETED_WITH_ERRORS'}
++JOB_STATUS={**PIPELINE_STATUS,'timed_out':'TIMED_OUT','neutral':'SKIPPED','skipped':'SKIPPED',
++    'action_required':'FAILED','stale':'FAILED'}
++
++def import_attempt(user,connection_id,run_id,attempt,*,client=None):
++    link=connection_for(user,connection_id)
++    positive(run_id);positive(attempt)
++    old=CIImport.objects.filter(connection=link,remote_run_id=run_id,remote_attempt=attempt).first()
++    if old: return old
++    api=client or GitHub(link.remote_name)
++    data=api.collect(run_id,attempt)
++    require(data['repository_id']==link.remote_repository_id and data['repository']==link.remote_name,'repository_mismatch')
++    require(data['run_id']==run_id and data['attempt']==attempt,'attempt_mismatch')
++    require_public_content([data['logs'],data['reports'],data['issues'],data['trace']],
++        sensitive_values=api.sensitive_values)
++    repo=link.repository
++    snapshot=GitReader(repo.pk,project_id=repo.project_id).read_commit(data['commit_sha'])
++    require_public_content(snapshot)
++    observed=timezone.now()
++    meta={'provider':'github_actions','repository':link.remote_name,'remote_run_id':run_id,
++          'remote_attempt':attempt,'workflow_id':data['workflow_id']}
++    fingerprint=hashlib.sha256(encoded([str(link.pk),meta,data['commit_sha']])).hexdigest()
++    key=uuid.uuid5(uuid.NAMESPACE_URL,'idp-ci:'+str(link.pk)+':'+str(run_id)+':'+str(attempt))
++    # No overwrites: an identity race rolls back the complete transaction.
++    try:
++        with transaction.atomic():
++            connection_for(user,connection_id)  # Recheck rights after network/Git reads.
++            previous=CIImport.objects.filter(connection=link,remote_run_id=run_id,remote_attempt=attempt).first()
++            if previous:return previous
++            values=dict(snapshot);sha=values.pop('sha')
++            for field in ('authored_at','committed_at'):values[field]=datetime.fromisoformat(values[field])
++            commit,created=Commit.objects.get_or_create(repository=repo,sha=sha,defaults=values)
++            require(commit.metadata_sha256==snapshot['metadata_sha256'],'commit_snapshot_conflict')
++            pipeline=PipelineRun.objects.create(repository=repo,commit=commit,mode='OBSERVED_IMPORT',
++                trigger='MANUAL',request_key=key,request_fingerprint=fingerprint,
++                manifest_snapshot=meta,manifest_sha256=hashlib.sha256(encoded(meta)).hexdigest(),
++                status=PIPELINE_STATUS[data['conclusion']],started_at=stamp(data['started_at']),
++                finished_at=stamp(data['finished_at']))
++            def evidence(kind,payload,job=None):
++                producer='github_actions_public_v1'
++                wrapped=envelope(pipeline,kind,payload,origin='USER_IMPORT',producer=producer,
++                    observed_at=observed,job=job)
++                wrapped['_evidence']['source']['reference']=(
++                    f'https://github.com/{link.remote_name}/actions/runs/{run_id}/attempts/{attempt}')
++                return put(pipeline,kind,wrapped,producer=producer,origin='USER_IMPORT',
++                    observed_at=observed,job=job)
++            jobs=[];statistics={}
++            for raw in data['jobs']:
++                jid=positive(raw['id']);jobkey='gha-'+str(jid)
++                begin=stamp(raw['started_at']) if raw.get('started_at') else None
++                end=stamp(raw['completed_at']) if raw.get('completed_at') else None
++                duration=round((end-begin).total_seconds()*1000) if begin and end else None
++                text=data['logs'].get(str(jid),'')
++                job=JobRun.objects.create(pipeline_run=pipeline,job_key=jobkey,stage='OBSERVE',
++                    command_id='',status=JOB_STATUS[raw['conclusion']],started_at=begin,finished_at=end,
++                    duration_ms=duration,exit_code=None,stdout=text,
++                    skip_reason='remote_'+raw['conclusion'] if raw['conclusion'] in ('skipped','neutral') else '')
++                jobs.append({'job_key':jobkey,'remote_id':jid,'name':raw['name'],
++                    'conclusion':raw['conclusion'],'duration_source':'remote_timestamps',
++                    'exit_code':'not_provided','dependencies':'unknown'})
++                if text:
++                    evidence('JOB_LOG',{'log':text,'job_context':{
++                        'commit_sha':sha,'job_key':jobkey,'attempt':1,'exit_code':None,
++                        'remote_run_attempt':attempt,'remote_job_id':jid}},job)
++                if str(jid) in data['reports']:
++                    evidence('CI_TEST_REPORT',{'cases':data['reports'][str(jid)],'source_job_id':jid,'commit_sha':sha},job)
++                    emit(pipeline,'tests_completed','tests:'+str(jid),job)
++                if duration is not None:
++                    statistics[jobkey]={'duration_s':duration/1000,'samples':1}
++                if job.status in ('FAILED','TIMED_OUT'):
++                    emit(pipeline,'job_failed','job_failed:'+str(jid),job)
++            if statistics:
++                evidence('JOB_TIMINGS',{'duration_statistics':statistics,
++                    'metadata':{'commit_sha':sha,'low_confidence':True,'source':'remote_timestamps',
++                        'dependencies':'unknown','remote_run_attempt':attempt}})
++            # Only conclusive success/failure/cancellation have the historical contract's vocabulary.
++            if data['conclusion'] in ('success','failure','cancelled','timed_out','startup_failure'):
++                finish=pipeline.finished_at
++                evidence('PIPELINE_HISTORY',{'runs':[{'id':str(pipeline.pk),
++                    'pipeline_type':'github_workflow_'+str(data['workflow_id']),
++                    'status':{'success':'success','cancelled':'cancelled'}.get(data['conclusion'],'failed'),
++                    'duration_min':(finish-pipeline.started_at).total_seconds()/60,
++                    'finished_at':finish.isoformat(),'available_at':observed.isoformat()}],
++                    'period_start':pipeline.started_at.isoformat(),
++                    'period_end':min(finish+timedelta(microseconds=1),observed).isoformat(),
++                    'decision_at':observed.isoformat()})
++            emit(pipeline,'pipeline_completed','pipeline_completed')
++            report={'provider':'github_actions','repository':link.remote_name,
++                'run_id':run_id,'run_attempt':attempt,'commit_sha':sha,'conclusion':data['conclusion'],
++                'collected_at':observed.isoformat(),'jobs':jobs,'issues':data['issues'],
++                'source_responses':data['trace'],'synthetic':False,
++                'limitations':['Public API observation; not independent attestation.',
++                    'Repository binding declared by owner; exact Git commit verified locally.',
++                    'Missing logs/reports remain absent; no inferred exit codes or dependencies.',
++                    'One completed attempt, not complete pipeline history.']}
++            result=CIImport.objects.create(connection=link,pipeline=pipeline,remote_run_id=run_id,
++                remote_attempt=attempt,receipt=report,sha256=hashlib.sha256(encoded(report)).hexdigest())
++            refresh_plan(user,pipeline.pk)  # Planning only; no submission.
++            return result
++    except IntegrityError:
++        result=CIImport.objects.filter(connection=link,remote_run_id=run_id,remote_attempt=attempt).first()
++        if result:return result
++        raise CIError('import_conflict') from None
+diff --git a/devops_portal/ci_integration/templates/ci_integration/catalog.html b/devops_portal/ci_integration/templates/ci_integration/catalog.html
+new file mode 100644
+--- /dev/null
++++ b/devops_portal/ci_integration/templates/ci_integration/catalog.html
+@@ -0,0 +1,6 @@
++{% extends 'delivery/base.html' %}{% block workspace %}
++<h1>Catalogue public · {{ link.remote_name }}</h1>
++<p>Fenêtre de 30 workflows et 30 exécutions maximum. Cette consultation explicite ne crée aucun pipeline ni analyse.</p>
++<h2>Workflows</h2>{% for row in catalog.workflows %}<p>{{ row.id }} · {{ row.name }}</p>{% empty %}<p>Aucun workflow disponible.</p>{% endfor %}
++<h2>Exécutions</h2>{% for row in catalog.workflow_runs %}<p>{{ row.id }} · {{ row.name }} · tentative {{ row.run_attempt }} · {{ row.status }} / {{ row.conclusion }} · {{ row.head_sha }}</p>{% endfor %}
++<a href="{% url 'ci:index' %}">Retour aux imports</a>{% endblock %}
+diff --git a/devops_portal/ci_integration/templates/ci_integration/index.html b/devops_portal/ci_integration/templates/ci_integration/index.html
+new file mode 100644
+--- /dev/null
++++ b/devops_portal/ci_integration/templates/ci_integration/index.html
+@@ -0,0 +1,20 @@
++{% extends 'delivery/base.html' %}{% block workspace %}
++<h1>Pipelines CI observés</h1>
++<p>Import en lecture seule depuis GitHub Actions public. Aucun lancement, déploiement ou analyse automatique.</p>
++<section><h2>Lier un dépôt existant</h2>
++<p>Le dépôt REAL doit être enregistré localement, dans une racine autorisée, avec le commit du pipeline. La liaison distante est déclarative ; le contenu du commit sera vérifié par Git.</p>
++<form method="post" action="{% url 'ci:connect' %}">{% csrf_token %}{{ bind_form.as_p }}<button>Vérifier et lier</button></form></section>
++<section><h2>Importer une tentative terminée</h2>
++<p>Jusqu’à 20 jobs ; 90 secondes de budget de collecte. Les logs et rapports absents seront signalés. Un nouvel import de la même tentative retrouve le même résultat.</p>
++<form method="post" action="{% url 'ci:import' %}">{% csrf_token %}{{ import_form.as_p }}<button>Importer les observations</button></form></section>
++{% for link in links %}<form method="post" action="{% url 'ci:catalog' link.pk %}">{% csrf_token %}<button>Consulter le catalogue public : {{ link.remote_name }}</button></form>{% endfor %}
++<section><h2>Imports conservés</h2>
++{% for row in rows %}<article class="card"><h3>{{ row.connection.remote_name }} · {{ row.remote_run_id }} · tentative {{ row.remote_attempt }}</h3>
++<p>{{ row.pipeline.status }} · OBSERVED_IMPORT · SHA {{ row.pipeline.commit.sha }}</p>
++<a href="{% url 'delivery:pipeline' row.pipeline_id %}">Faits et preuves</a> · <a href="{% url 'supervisor:prepare' row.pipeline_id %}">Préparer une investigation</a>
++<p>Reçu SHA256 : {{ row.sha256 }}</p>
++{% for issue in row.receipt.issues %}<p>Collecte partielle : {{ issue.resource }} · {{ issue.job_id }} · {{ issue.code }}</p>{% endfor %}
++<details><summary>Jobs et limites de collecte</summary>{% for job in row.receipt.jobs %}<p>{{ job.name }} · {{ job.job_key }} · {{ job.conclusion }} · dépendances inconnues · code de sortie non fourni.</p>{% endfor %}
++{% for limit in row.receipt.limitations %}<p>{{ limit }}</p>{% endfor %}</details></article>
++{% empty %}<p>Aucun pipeline importé pour votre compte.</p>{% endfor %}</section>
++{% endblock %}
+diff --git a/devops_portal/ci_integration/tests.py b/devops_portal/ci_integration/tests.py
+new file mode 100644
+--- /dev/null
++++ b/devops_portal/ci_integration/tests.py
+@@ -0,0 +1,348 @@
++"""Synthetic API fixtures explicitly labelled; real Git, ORM and Supervisor."""
++from copy import deepcopy
++import io
++import json
++from pathlib import Path
++import shutil
++from tempfile import TemporaryDirectory
++import uuid
++import zipfile
++from unittest.mock import patch, Mock
++from urllib.error import HTTPError, URLError
++from django.contrib.auth import get_user_model
++from django.core.exceptions import ValidationError
++from django.http import Http404
++from django.test import TestCase, SimpleTestCase, Client, override_settings
++from workflow.tests.fixtures import build_fixture
++from workflow.services.git_reader import register_repository, GitReadError
++from workflow.services.projects import create_project
++from workflow.models import PipelineRun, JobRun
++from delivery.models import Artifact, AnalysisRun, ExecutionTicket
++from delivery.services.dispatch import capabilities
++from console.models import WorkflowRun
++from supervisor.services import start, request_step
++from supervisor.models import Investigation
++from .client import GitHub, CIError, junit, repository_name
++from .services import bind, import_attempt
++from .models import CIConnection, CIImport
++
++def archive(xml):
++    b=io.BytesIO()
++    with zipfile.ZipFile(b,'w') as z:z.writestr('junit.xml',xml)
++    return b.getvalue()
++
++class FixtureGitHub(GitHub):
++    def __init__(self,sha,attempt=1):
++        super().__init__('sample/repo')
++        self.sha=sha;self.attempt=attempt;self.paths=[];self.log_error=False
++    def get(self,path,*,binary=False):
++        self.paths.append(path)
++        if path=='':return {'id':99,'full_name':'sample/repo','private':False}
++        if path==f'/actions/runs/8/attempts/{self.attempt}':
++            return {'id':8,'run_attempt':self.attempt,'repository':{'id':99},
++                'status':'completed','conclusion':'failure','head_sha':self.sha,
++                'workflow_id':3,'run_started_at':'2026-01-01T10:00:00Z'}
++        if '/jobs?' in path:
++            return {'total_count':1,'jobs':[{'id':11,'run_id':8,'run_attempt':self.attempt,
++                'head_sha':self.sha,'status':'completed','conclusion':'failure','name':'Synthetic test',
++                'started_at':'2026-01-01T10:00:01Z','completed_at':'2026-01-01T10:00:03Z'}]}
++        if path=='/actions/jobs/11/logs':
++            if self.log_error:raise CIError('http_403')
++            return b'SYNTHETIC API FIXTURE\nAssertionError: fixture failure\n'
++        if '/artifacts?' in path:
++            return {'total_count':1,'artifacts':[{'id':12,'name':'junit-job-11','expired':False,
++                'workflow_run':{'id':8,'head_sha':self.sha}}]}
++        if path=='/actions/artifacts/12/zip':
++            return archive('<testsuite><testcase name="synthetic_add" time="0.1"><failure/></testcase></testsuite>')
++        raise AssertionError(path)
++
++class ImportTests(TestCase):
++    @classmethod
++    def setUpClass(cls):
++        super().setUpClass()
++        cls.tmp=TemporaryDirectory();cls.addClassCleanup(cls.tmp.cleanup)
++        cls.path=Path(cls.tmp.name)/'repo';cls.shas=build_fixture(cls.path)
++    @classmethod
++    def setUpTestData(cls):
++        cls.a=get_user_model().objects.create_user(username='ci-a')
++        cls.b=get_user_model().objects.create_user(username='ci-b')
++    def setUp(self):
++        self.override=override_settings(WORKFLOW_ALLOWED_REPOSITORY_ROOTS=(self.path.parent,))
++        self.override.enable();self.addCleanup(self.override.disable)
++        self.project=create_project(self.a,name='CI A',slug='ci-a')
++        self.repo=register_repository(project=self.project,name='Public fixture',path=self.path,kind='REAL')
++        self.api=FixtureGitHub(self.shas[1])
++        self.link=bind(self.a,self.repo.pk,'sample/repo',client=self.api)
++        self.client.force_login(self.a)
++        self.backend=patch('console.services.Backend.request',side_effect=AssertionError('No 8005 call')).start()
++        self.addCleanup(patch.stopall)
++    def imported(self,api=None):
++        return import_attempt(self.a,self.link.pk,8,(api or self.api).attempt,client=api or self.api)
++    def test_import_real_models_observed_no_execution(self):
++        row=self.imported();p=row.pipeline;j=p.jobs.get()
++        self.assertEqual(p.mode,'OBSERVED_IMPORT');self.assertEqual(p.status,'FAILED')
++        self.assertEqual(j.duration_ms,2000);self.assertIsNone(j.exit_code)
++        self.assertEqual(j.command_id,'');self.assertFalse(j.needs.exists())
++        self.assertFalse(ExecutionTicket.objects.exists());self.assertFalse(WorkflowRun.objects.exists())
++    def test_replay_returns_existing_without_network(self):
++        one=self.imported()
++        with patch.object(self.api,'collect',side_effect=AssertionError('no recollect')):
++            two=self.imported()
++        self.assertEqual(one.pk,two.pk);self.assertEqual(PipelineRun.objects.count(),1)
++    def test_new_attempt_preserves_previous(self):
++        first=self.imported();old=first.sha256
++        second=self.imported(FixtureGitHub(self.shas[1],2))
++        self.assertNotEqual(first.pipeline_id,second.pipeline_id)
++        first.refresh_from_db();self.assertEqual(first.sha256,old)
++    def test_other_user_denied_before_network(self):
++        with self.assertRaises(Http404):import_attempt(self.b,self.link.pk,8,1,client=Mock())
++    def test_other_user_bind_denied(self):
++        with self.assertRaises(Http404):bind(self.b,self.repo.pk,'sample/repo',client=Mock())
++    def test_anonymous_denied(self):
++        self.assertEqual(Client().get('/ci/').status_code,403)
++    def test_cross_owner_ui_hidden_and_direct_refused(self):
++        self.imported();self.client.force_login(self.b)
++        self.assertNotContains(self.client.get('/ci/'),'sample/repo')
++        self.assertEqual(self.client.post(f'/ci/{self.link.pk}/catalog/').status_code,404)
++        self.assertEqual(self.client.post('/ci/import/',{'connection':self.link.pk,'run_id':8,'attempt':1}).status_code,404)
++    def test_get_does_not_collect_or_analyze(self):
++        row=self.imported()
++        with patch('ci_integration.views.GitHub',side_effect=AssertionError('network')):
++            self.assertEqual(self.client.get('/ci/').status_code,200)
++            page=self.client.get(f'/workspace/pipelines/{row.pipeline_id}/')
++            self.assertContains(page,'Prérequis : inconnus')
++            self.assertContains(page,'non fourni par la CI')
++            self.assertContains(page,'Durées issues des horodatages distants')
++        self.assertFalse(Investigation.objects.exists());self.assertFalse(WorkflowRun.objects.exists())
++    def test_post_requires_csrf_and_get_cannot_import(self):
++        c=Client(enforce_csrf_checks=True);c.force_login(self.a)
++        self.assertEqual(c.post('/ci/import/',{}).status_code,403)
++        self.assertEqual(c.get('/ci/import/').status_code,405)
++    def test_missing_local_commit_rolls_back(self):
++        with self.assertRaises(GitReadError):self.imported(FixtureGitHub('f'*40))
++        self.assertFalse(PipelineRun.objects.exists())
++    def test_wrong_remote_repository_refused(self):
++        data=self.api.collect(8,1);data['repository_id']=123
++        with patch.object(self.api,'collect',return_value=data),self.assertRaises(CIError):self.imported()
++        self.assertFalse(CIImport.objects.exists())
++    def test_secret_log_rejected_not_persisted(self):
++        data=self.api.collect(8,1);data['logs']['11']='ghp_'+'a'*36
++        with patch.object(self.api,'collect',return_value=data),self.assertRaises(ValueError):self.imported()
++        self.assertFalse(Artifact.objects.exists())
++    def test_optional_log_failure_is_visible(self):
++        self.api.log_error=True;row=self.imported()
++        self.assertFalse(row.pipeline.evidence.filter(kind='JOB_LOG').exists())
++        self.assertIn('http_403',str(row.receipt['issues']))
++        self.assertEqual(AnalysisRun.objects.get(event__pipeline=row.pipeline,analyzer='1.01').status,'WAITING_DATA')
++    def test_network_failure_creates_nothing(self):
++        with patch.object(self.api,'collect',side_effect=CIError('ci_unavailable')),self.assertRaises(CIError):self.imported()
++        self.assertFalse(PipelineRun.objects.exists())
++    def test_evidence_contracts_and_junit_not_flaky(self):
++        row=self.imported();p=row.pipeline
++        for a in p.evidence.all():
++            self.assertEqual(a.payload['_evidence']['context']['commit_sha'],self.shas[1])
++            self.assertEqual(a.origin,'USER_IMPORT')
++        self.assertTrue(p.evidence.filter(kind='CI_TEST_REPORT').exists())
++        self.assertFalse(p.evidence.filter(kind='TEST_EXECUTIONS').exists())
++        caps=capabilities(self.a,p.pk)
++        self.assertTrue(next(c for c in caps if c['analyzer']=='1.01')['admissible'])
++        self.assertFalse(next(c for c in caps if c['analyzer']=='4.09')['admissible'])
++        self.assertFalse(next(c for c in caps if c['analyzer']=='1.04')['admissible'])
++    def test_test_report_cannot_claim_other_job(self):
++        from delivery.services.provenance import inspect_artifact
++        row=self.imported();artifact=row.pipeline.evidence.get(kind='CI_TEST_REPORT')
++        artifact.payload['source_job_id']=99
++        from delivery.models import encoded
++        import hashlib
++        artifact.sha256=hashlib.sha256(encoded(artifact.payload)).hexdigest()
++        result=inspect_artifact(artifact,row.pipeline)
++        self.assertFalse(result['admissible'])
++        self.assertEqual(result['reasons'][0]['code'],'WRONG_JOB')
++    def test_supervisor_investigates_import_without_automatic_execution(self):
++        row=self.imported();inv=start(self.a,row.pipeline_id,uuid.uuid4())
++        step=inv.steps.get(analyzer='1.01')
++        self.assertTrue(step.evidence_ids)
++        self.assertFalse(WorkflowRun.objects.exists())
++        result=request_step(self.a,{},inv.pk,step.pk)
++        self.assertEqual(result.stop_reason,'authorization_missing_expired_or_revoked')
++        step.refresh_from_db();self.assertEqual(step.status,'BLOCKED')
++        self.assertFalse(WorkflowRun.objects.exists())
++    def test_read_only_receipt(self):
++        row=self.imported();row.remote_attempt=2
++        with self.assertRaises(ValidationError):row.save()
++    def test_local_runner_refuses_observed(self):
++        from workflow.services.pipelines import orchestrate
++        row=self.imported()
++        with patch('workflow.services.pipelines.run_trusted',side_effect=AssertionError('No execution')):
++            result=orchestrate(self.a,row.pipeline_id)
++        self.assertEqual(result.pk,row.pipeline_id)
++        self.assertEqual(result.status,'FAILED')
++        self.assertFalse(ExecutionTicket.objects.exists())
++    def test_explicit_authorized_request_on_import(self):
++        row=self.imported();inv=start(self.a,row.pipeline_id,uuid.uuid4())
++        step=inv.steps.get(analyzer='1.01')
++        token='ci-fixture-personal-authorization-only'
++        with patch('console.services.Backend.catalog',return_value=[]):
++            self.assertEqual(self.client.post('/login/',{'action':'backend_connect','token':token}).status_code,302)
++            request_step(self.a,self.client.session,inv.pk,step.pk)
++        step.refresh_from_db()
++        self.assertEqual(step.status,'WAITING_RESULTS')
++        self.assertEqual(WorkflowRun.objects.count(),1)
++        self.assertNotIn(token,str(CIImport.objects.get().receipt))
++    def test_empty_local_command_still_invalid_for_simulation(self):
++        from workflow.services.pipeline_commands import COMMANDS
++        self.assertNotIn('',COMMANDS)
++        row=self.imported();job=row.pipeline.jobs.get()
++        job.command_id='arbitrary_shell'
++        with self.assertRaises(ValidationError):job.full_clean()
++    def test_known_ci_credential_echo_is_rejected(self):
++        api=FixtureGitHub(self.shas[1]);api.sensitive_values=('opaque-personal-credential',)
++        data=api.collect(8,1);data['logs']['11']='opaque-personal-credential'
++        with patch.object(api,'collect',return_value=data),self.assertRaises(ValueError):self.imported(api)
++        self.assertFalse(PipelineRun.objects.exists())
++    def test_supervisor_distinguishes_403_missing_and_unavailable(self):
++        self.api.log_error=True
++        row=self.imported();inv=start(self.a,row.pipeline_id,uuid.uuid4(),goal='security')
++        self.assertEqual(inv.summary['collection']['status'],'COLLECTION_PARTIAL')
++        self.assertEqual(inv.summary['collection']['access_refused'][0]['code'],'http_403')
++        unavailable=next(x for x in inv.summary['unavailable_capabilities'] if x['analyzer']=='3.06')
++        self.assertIn('CAPABILITY_UNAVAILABLE',[r['code'] for r in unavailable['reasons']])
++        self.assertEqual(inv.status,'BLOCKED')
++        self.assertEqual(inv.summary['possible_root_causes'],[])
++        page=self.client.get(f'/investigations/{inv.pk}/')
++        self.assertContains(page,'http_403')
++        self.assertContains(page,'Accès refusé par la CI')
++    def test_verified_synthetic_result_is_partial_not_confirmed_cause(self):
++        row=self.imported()
++        analysis=AnalysisRun.objects.get(event__pipeline=row.pipeline,analyzer='1.01')
++        line=analysis.input_snapshot['log'].splitlines()[1]
++        analysis.status='SUCCEEDED'
++        analysis.result={'analyzer':'1.01','status':'ok','facts':{},'authorizes_execution':False,
++            'analysis':{'excerpt':line,'start_line':2,'end_line':2,'summary':'Synthetic integration fixture only'},
++            'validation':{'schema_ok':True,'references_ok':True,'numbers_ok':True,'source':'rules'}}
++        analysis.save()
++        inv=start(self.a,row.pipeline_id,uuid.uuid4())
++        self.assertEqual(inv.status,'PARTIAL')
++        self.assertTrue(inv.summary['verified_results'])
++        self.assertEqual(inv.summary['possible_root_causes'],[])
++    def test_temporary_credential_not_in_sqlite_or_debug_response(self):
++        token='opaque-private-ci-fixture-value'
++        def failed(*args,**kwargs):raise RuntimeError(token)
++        with patch('ci_integration.views.import_attempt',side_effect=failed):
++            response=self.client.post('/ci/import/',{'connection':self.link.pk,'run_id':8,'attempt':1,'ci_token':token})
++        self.assertEqual(response.status_code,400)
++        self.assertNotIn(token,response.content.decode())
++        from django.db import connection
++        with connection.cursor() as cursor:
++            for table in connection.introspection.table_names():
++                cursor.execute('SELECT * FROM '+connection.ops.quote_name(table))
++                self.assertNotIn(token,str(cursor.fetchall()),table)
++    def test_receipt_wrong_attempt_rejected_even_with_rehashed_payload(self):
++        row=self.imported();row.remote_attempt=2
++        with self.assertRaises(ValidationError):row.full_clean()
++
++class TransportTests(SimpleTestCase):
++    def test_wrong_job_commit_refused(self):
++        api=FixtureGitHub('a'*40);original=api.get
++        def changed(path,**kwargs):
++            data=original(path,**kwargs)
++            if '/jobs?' in path:data['jobs'][0]['head_sha']='b'*40
++            return data
++        with patch.object(api,'get',side_effect=changed),self.assertRaisesRegex(CIError,'job_scope_mismatch'):api.collect(8,1)
++    def test_wrong_job_attempt_refused(self):
++        api=FixtureGitHub('a'*40);original=api.get
++        def changed(path,**kwargs):
++            data=original(path,**kwargs)
++            if '/jobs?' in path:data['jobs'][0]['run_attempt']=2
++            return data
++        with patch.object(api,'get',side_effect=changed),self.assertRaisesRegex(CIError,'job_scope_mismatch'):api.collect(8,1)
++    def test_private_repository_refused(self):
++        api=FixtureGitHub('a'*40)
++        with patch.object(api,'get',return_value={'private':True}),self.assertRaisesRegex(CIError,'repository_mismatch'):api.collect(8,1)
++    def test_running_attempt_refused(self):
++        api=FixtureGitHub('a'*40);original=api.get
++        def changed(path,**kwargs):
++            data=original(path,**kwargs)
++            if path.endswith('/attempts/1'):data['status']='in_progress'
++            return data
++        with patch.object(api,'get',side_effect=changed),self.assertRaisesRegex(CIError,'only_completed_attempts'):api.collect(8,1)
++    def test_response_bytes_bounded(self):
++        api=GitHub('sample/repo')
++        response=Mock();response.status=200;response.read.return_value=b'x'*16384
++        response.__enter__=Mock(return_value=response);response.__exit__=Mock(return_value=False)
++        with patch.object(api.opener,'open',return_value=response),self.assertRaisesRegex(CIError,'response_size_limit'):
++            api.get('/actions/jobs/1/logs',binary=True)
++    def test_credential_not_forwarded_to_storage(self):
++        api=GitHub('sample/repo',token='opaque-test-credential')
++        response=Mock();response.status=200;response.read.side_effect=[b'log',b'']
++        response.__enter__=Mock(return_value=response);response.__exit__=Mock(return_value=False)
++        redirect=HTTPError('hidden',302,'',{'Location':'https://productionresultssa0.blob.core.windows.net/x?sig=hidden'},None)
++        with patch.object(api.opener,'open',side_effect=[redirect,response]) as opened:
++            api.get('/actions/jobs/1/logs',binary=True)
++        self.assertEqual(opened.call_args_list[0][0][0].headers['Authorization'],'Bearer opaque-test-credential')
++        self.assertNotIn('Authorization',opened.call_args_list[1][0][0].headers)
++        self.assertNotIn('hidden',str(api.trace))
++    def test_header_injection_credential_refused(self):
++        with self.assertRaises(CIError):GitHub('sample/repo',token='x\r\nInjected: y')
++    def test_names_and_free_urls_refused(self):
++        for name in ['https://evil.test/x','a/../x','a/b?token=x','../b']:
++            with self.assertRaises(CIError):repository_name(name)
++    def test_mutating_or_arbitrary_paths_refused(self):
++        api=GitHub('sample/repo')
++        for path in ['/actions/runs/8/rerun','/../../x','https://evil.test','/actions/runs/8/cancel']:
++            with self.assertRaises(CIError):api.get(path)
++    def test_transport_only_get_no_credentials(self):
++        api=GitHub('sample/repo')
++        response=Mock();response.status=200;response.read.side_effect=[b'{}',b'']
++        response.__enter__=Mock(return_value=response);response.__exit__=Mock(return_value=False)
++        with patch.object(api.opener,'open',return_value=response) as opened:api.get('')
++        request=opened.call_args[0][0]
++        self.assertEqual(request.method,'GET');self.assertIsNone(request.data)
++        self.assertNotIn('Authorization',request.headers)
++    def test_redirect_to_localhost_refused(self):
++        api=GitHub('sample/repo')
++        with patch.object(api.opener,'open',side_effect=HTTPError('hidden',302,'',{'Location':'http://127.0.0.1/secret'},None)):
++            with self.assertRaisesRegex(CIError,'download_redirect_refused'):api.get('/actions/jobs/1/logs',binary=True)
++    def test_api_redirect_refused(self):
++        api=GitHub('sample/repo')
++        with patch.object(api.opener,'open',side_effect=HTTPError('hidden',302,'',{},None)):
++            with self.assertRaisesRegex(CIError,'http_302'):api.get('')
++    def test_http_rate_limit_safe(self):
++        api=GitHub('sample/repo')
++        with patch.object(api.opener,'open',side_effect=HTTPError('secret',429,'secret',{},None)):
++            with self.assertRaisesRegex(CIError,'^http_429$'):api.get('')
++    def test_network_error_safe(self):
++        api=GitHub('sample/repo')
++        with patch.object(api.opener,'open',side_effect=URLError('secret')):
++            with self.assertRaisesRegex(CIError,'^ci_unavailable$'):api.get('')
++    def test_budget_before_request(self):
++        api=GitHub('sample/repo');api.calls=32
++        with self.assertRaisesRegex(CIError,'collection_budget'):api.get('')
++    def test_timeout_before_request(self):
++        api=GitHub('sample/repo');api.deadline=0
++        with self.assertRaisesRegex(CIError,'collection_budget'):api.get('')
++    def test_pagination_complete(self):
++        api=GitHub('sample/repo')
++        with patch.object(api,'get',side_effect=[{'total_count':31,'jobs':[{'id':i+1} for i in range(30)]},{'total_count':31,'jobs':[{'id':31}]}]):
++            self.assertEqual(len(api.listing('/actions/runs/1/attempts/1/jobs','jobs')),31)
++    def test_partial_page_rejected(self):
++        api=GitHub('sample/repo')
++        with patch.object(api,'get',return_value={'total_count':2,'jobs':[{'id':1}]}):
++            with self.assertRaisesRegex(CIError,'partial_response'):api.listing('/actions/runs/1/attempts/1/jobs','jobs')
++    def test_pagination_limit(self):
++        api=GitHub('sample/repo')
++        with patch.object(api,'get',return_value={'total_count':10000,'jobs':[]}):
++            with self.assertRaises(CIError):api.listing('/actions/runs/1/attempts/1/jobs','jobs')
++    def test_junit_outcomes(self):
++        cases=junit(archive('<testsuite><testcase name="a"/><testcase name="b"><failure/></testcase><testcase name="c"><skipped/></testcase></testsuite>'))
++        self.assertEqual([r['outcome'] for r in cases],['pass','fail','skipped'])
++    def test_xml_entities_refused(self):
++        with self.assertRaisesRegex(CIError,'xml_entities'):junit(archive('<!DOCTYPE a [<!ENTITY x SYSTEM "file:///etc/passwd">]><testsuite/>'))
++    def test_zip_traversal_refused(self):
++        b=io.BytesIO()
++        with zipfile.ZipFile(b,'w') as z:z.writestr('../x.xml','<testsuite/>')
++        with self.assertRaisesRegex(CIError,'archive_path'):junit(b.getvalue())
++    def test_zip_bomb_size_refused(self):
++        with self.assertRaisesRegex(CIError,'archive_limit'):junit(archive(' '*1048577))
++    def test_nonfinite_test_time_refused(self):
++        with self.assertRaisesRegex(CIError,'test_duration'):junit(archive('<testsuite><testcase name="a" time="nan"/></testsuite>'))
+diff --git a/devops_portal/ci_integration/urls.py b/devops_portal/ci_integration/urls.py
+new file mode 100644
+--- /dev/null
++++ b/devops_portal/ci_integration/urls.py
+@@ -0,0 +1,7 @@
++from django.urls import path
++from . import views
++app_name='ci'
++urlpatterns=[
++    path('',views.index,name='index'),path('connect/',views.connect,name='connect'),
++    path('import/',views.collect,name='import'),
++    path('<uuid:pk>/catalog/',views.catalog,name='catalog')]
+diff --git a/devops_portal/ci_integration/validation.py b/devops_portal/ci_integration/validation.py
+new file mode 100644
+--- /dev/null
++++ b/devops_portal/ci_integration/validation.py
+@@ -0,0 +1,43 @@
++"""Separate observed snapshots from locally executable manifests."""
++from django.core.exceptions import ValidationError
++from django.utils import timezone
++from workflow.services.portal import require_public_content
++from delivery.models import encoded
++import hashlib
++
++def require(value):
++    if not value:
++        raise ValidationError('invalid_observed_snapshot')
++
++def observed_pipeline(run):
++    m=run.manifest_snapshot
++    require(set(m)=={'provider','repository','remote_run_id','remote_attempt','workflow_id'})
++    require(run.repository.kind=='REAL' and run.repository.registration_status=='VALID')
++    require(run.commit.repository_id==run.repository_id and not run.repository.project.archived)
++    require(run.manifest_artifact is None and not run.cancel_requested)
++    require(run.trigger=='MANUAL' and run.rerun_of_id is None)
++    require(all(type(m[k]) is int and m[k]>0 for k in ('remote_run_id','remote_attempt','workflow_id')))
++    require(isinstance(m['repository'],str))
++    require(run.manifest_sha256==hashlib.sha256(encoded(m)).hexdigest())
++    require(run.status in ('SUCCEEDED','FAILED','COMPLETED_WITH_ERRORS','CANCELLED'))
++    require(run.started_at and run.finished_at and
++            not timezone.is_naive(run.started_at) and not timezone.is_naive(run.finished_at)
++            and run.commit.committed_at<=run.started_at<=run.finished_at<=timezone.now())
++    require_public_content([m,run.failure_summary])
++
++def observed_job(job):
++    import re
++    require(re.fullmatch(r'gha-[1-9][0-9]{0,19}',job.job_key))
++    require(job.stage=='OBSERVE' and job.command_id=='' and job.execution_context=={})
++    require(job.attempt==1 and job.max_attempts==1 and job.timeout_s==5)
++    require(job.exit_code is None and not job.stderr and not job.output_truncated)
++    require(job.status in ('SUCCEEDED','FAILED','SKIPPED','TIMED_OUT','CANCELLED'))
++    require(not job.started_at or (not timezone.is_naive(job.started_at) and job.started_at<=timezone.now()))
++    require(not job.finished_at or (not timezone.is_naive(job.finished_at) and job.finished_at<=timezone.now()))
++    if job.started_at and job.finished_at:
++        require(job.started_at<=job.finished_at)
++        require(job.duration_ms==round((job.finished_at-job.started_at).total_seconds()*1000))
++    else:
++        require(job.duration_ms is None)
++    require(len(job.stdout.encode())<=65536)
++    require_public_content([job.stdout,job.skip_reason,job.error_summary])
+diff --git a/devops_portal/ci_integration/views.py b/devops_portal/ci_integration/views.py
+new file mode 100644
+--- /dev/null
++++ b/devops_portal/ci_integration/views.py
+@@ -0,0 +1,76 @@
++from django import forms
++from django.core.exceptions import ValidationError
++from django.shortcuts import render, redirect
++from django.http import Http404
++from django.views.decorators.http import require_GET, require_POST
++from django.views.decorators.debug import sensitive_post_parameters
++from workflow.views import django_identity
++from workflow.models import Repository
++from workflow.services.git_reader import GitReadError
++from workflow.services.portal import PortalInputError
++from delivery.views import notice
++from .models import CIConnection, CIImport
++from .services import bind, import_attempt, connection_for
++from .client import GitHub, CIError
++
++class BindForm(forms.Form):
++    repository=forms.UUIDField()
++    remote_name=forms.CharField(max_length=180,label='Dépôt public GitHub (owner/repo)')
++
++class ImportForm(forms.Form):
++    connection=forms.UUIDField()
++    run_id=forms.IntegerField(min_value=1,max_value=2**63-1,label='Identifiant du run GitHub')
++    attempt=forms.IntegerField(min_value=1,max_value=100000,label='Tentative GitHub')
++    ci_token=forms.CharField(required=False,max_length=1024,widget=forms.PasswordInput,
++        label='Jeton GitHub personnel facultatif — Actions en lecture',
++        help_text='Utilisé pour cette demande seulement ; ni enregistré ni associé à votre identité Django.')
++
++@django_identity
++@require_GET
++def index(request):
++    links=CIConnection.objects.filter(repository__project__owner_user=request.user,
++        repository__project__owner_key__isnull=True).select_related('repository')[:100]
++    repositories=Repository.objects.filter(project__owner_user=request.user,
++        project__owner_key__isnull=True,project__archived=False,kind='REAL',registration_status='VALID')[:100]
++    binding=BindForm();binding.fields['repository'].widget=forms.Select(choices=[(r.pk,r.name) for r in repositories])
++    importing=ImportForm(initial={'attempt':1})
++    importing.fields['connection'].widget=forms.Select(choices=[(r.pk,r.remote_name) for r in links])
++    rows=CIImport.objects.filter(connection__repository__project__owner_user=request.user,
++        connection__repository__project__owner_key__isnull=True).select_related('pipeline','connection').order_by('-created_at')[:50]
++    return render(request,'ci_integration/index.html',{'links':links,'rows':rows,'bind_form':binding,'import_form':importing})
++
++@django_identity
++@require_POST
++def connect(request):
++    form=BindForm(request.POST)
++    if not form.is_valid():return notice(request,'Dépôt ou identifiant invalide.')
++    try:bind(request.user,form.cleaned_data['repository'],form.cleaned_data['remote_name'])
++    except (CIError,GitReadError,PortalInputError,ValidationError):
++        return notice(request,'Liaison refusée : vérifier le dépôt local REAL et le nom GitHub public.')
++    return redirect('ci:index')
++
++@django_identity
++@require_POST
++@sensitive_post_parameters()
++def collect(request):
++    form=ImportForm(request.POST)
++    if not form.is_valid():return notice(request,'Run ou tentative invalide.')
++    try:
++        link=connection_for(request.user,form.cleaned_data['connection'])
++        api=GitHub(link.remote_name,token=form.cleaned_data['ci_token'])
++        row=import_attempt(request.user,link.pk,form.cleaned_data['run_id'],form.cleaned_data['attempt'],client=api)
++    except Http404:
++        raise
++    except Exception:
++        # Never expose a debug traceback containing this request's transient credential.
++        # The service's atomic write transaction rolls back; no automatic retry.
++        return notice(request,'Import refusé : vérifier le commit local, les limites et l’accès à la tentative GitHub. Aucune analyse lancée.')
++    return redirect('delivery:pipeline',pk=row.pipeline_id)
++
++@django_identity
++@require_POST
++def catalog(request,pk):
++    link=connection_for(request.user,pk)
++    try:data=GitHub(link.remote_name).catalog()
++    except CIError:return notice(request,'Catalogue CI indisponible ou quota atteint.')
++    return render(request,'ci_integration/catalog.html',{'link':link,'catalog':data})
+diff --git a/devops_portal/delivery/evidence_contracts.py b/devops_portal/delivery/evidence_contracts.py
+--- a/devops_portal/delivery/evidence_contracts.py
++++ b/devops_portal/delivery/evidence_contracts.py
+@@ -1,284 +1,295 @@
+-"""Versioned evidence contracts. Pure validation: no network, Git, model or execution.
+-
+-The envelope is reserved metadata inside Artifact.payload, covered by its existing
+-SHA256. It never goes to an analyzer. All times need an explicit UTC offset.
+-"""
+-from dataclasses import dataclass
+-import math
+-import re
+-from delivery_agents.validation import instant, canonical
+-
+-VERSION = 1
+-MAX_BYTES = 196608
+-MAX_ROWS = 1000
+-CONTROL_KEYS = ('test_id', 'commit_id', 'environment_id', 'artifact_id', 'seed', 'order_id')
+-
+-
+-@dataclass(frozen=True)
+-class Contract:
+-    required: dict
+-    optional: tuple = ()
+-
+-
+-# Names already stored by delivery.registry remain canonical; no migration of choices.
+-CONTRACTS = {
+-    'JOB_LOG': Contract({'log': str, 'job_context': dict}),
+-    'GIT_DIFF': Contract({'base': str, 'head': str, 'diff': str}),
+-    'GIT_DIFF_STATS': Contract({'additions': int, 'deletions': int, 'previous_runs': int,
+-        'previous_failures': int, 'history': list, 'decision_at': str},
+-        ('num_parents','is_merge','message_length','trigger_hour','trigger_weekday')),
+-    'TEST_EXECUTIONS': Contract({'test_attempts': list, 'decision_at': str}, ('synthetic',)),
+-    'COVERAGE_REPORT': Contract({'commit_sha': str, 'format': str, 'files': list}),
+-    'JOB_TIMINGS': Contract({'duration_statistics': dict, 'metadata': dict}),
+-    'PIPELINE_HISTORY': Contract({'runs': list, 'period_start': str, 'period_end': str, 'decision_at': str}),
+-    'PIPELINE_STATES': Contract({'pipeline_graph': dict, 'decision_at': str}),
+-    'OBSERVATIONS': Contract({'observations': list, 'decision_at': str}, ('hypotheses',)),
+-    'DEPENDENCY_MANIFEST': Contract({'manifest_type': str, 'manifest_text': str}, ('packages','roots','dependencies')),
+-    'EXPECTED_CONFIG': Contract({'expected_config': dict, 'reference_version': str}, ('approved_changes',)),
+-    'OBSERVED_CONFIG': Contract({'current_config': dict}),
+-    'METRIC_SERIES': Contract({'context': str, 'history': list, 'observed_value': (int,float), 'decision_at': str}, ('minimum_delta','metadata')),
+-    'IAC_RESOURCES': Contract({'iac_resources': list, 'decision_at': str}),
+-    'ACTION_PROPOSAL': Contract({'action': dict, 'checks': dict, 'decision_at': str}, ('candidates',)),
+-    'ACTION_POLICY': Contract({'policy': dict, 'decision_at': str}),
+-    'INCIDENT_HISTORY': Contract({'documents': list, 'decision_at': str}),
+-    'COMPONENT_MAP': Contract({'components': list, 'decision_at': str}),
+-    'PIPELINE_MANIFEST': Contract({'version': int, 'jobs': list}),
+-    'WORKFLOW_DEFINITION': Contract({'workflow_yaml': str}),
+-}
+-# Designed contracts only: not enabled for storage/import or dispatch in this phase.
+-RESERVED = {
+-    'GIT_COMMIT_METADATA': Contract({'commit_sha': str, 'parents': list, 'committed_at': str, 'message': str}),
+-    'SBOM': Contract({'format': str, 'packages': list, 'dependencies': list}),
+-    'PIPELINE_DEPENDENCIES': Contract({'nodes': list, 'edges': list, 'decision_at': str}),
+-    'IAC_SOURCE': Contract({'commit_sha': str, 'relative_path': str, 'format': str, 'content': str}),
+-    'REMEDIATION_CANDIDATES': Contract({'candidates': list, 'decision_at': str}),
+-}
+-ALIASES = {'INCIDENT_OBSERVATIONS': 'OBSERVATIONS', 'IAC_NORMALIZED_RESOURCES': 'IAC_RESOURCES'}
+-
+-MESSAGES = {
+-    'MISSING': 'Preuve absente.', 'INVALID': 'Format ou contenu de preuve invalide.',
+-    'SCHEMA_UNSUPPORTED': 'Schéma ou version incompatible ; preuve conservée pour consultation.',
+-    'LEGACY_UNDOCUMENTED': 'Preuve legacy sans provenance suffisante pour cette analyse ; fournir un rapport versionné.',
+-    'HASH_MISMATCH': 'Intégrité de la preuve refusée.', 'SIZE_LIMIT': 'Preuve au-delà de 192 Kio ou de la limite de lignes.',
+-    'WRONG_REPOSITORY': 'Preuve associée à un autre dépôt.', 'WRONG_COMMIT': 'Preuve associée à un autre commit.',
+-    'WRONG_PIPELINE': 'Preuve associée à un autre pipeline.', 'WRONG_JOB': 'Preuve associée à un autre job.',
+-    'WRONG_ATTEMPT': 'Preuve associée à une autre tentative.',
+-    'TEMPORAL_INVALID': 'Dates incohérentes ou données non disponibles à la décision.',
+-    'EXPIRED': 'Preuve expirée pour la décision demandée.',
+-    'PROVENANCE_INSUFFICIENT': 'Provenance insuffisante ou assertion non corroborée.',
+-    'ORIGIN_MISMATCH': 'Origine incompatible ; aucune requalification automatique autorisée.',
+-    'RERUNS_NOT_COMPARABLE': 'Fournir au moins trois tentatives distinctes et comparables du même commit.',
+-    'DEPENDENCIES_UNRESOLVED': 'Versions exactes non résolues ; fournir un manifeste verrouillé admissible.',
+-    'STATES_MISSING': 'États horodatés ou dépendances de pipeline manquants.',
+-    'CAPABILITY_UNAVAILABLE': 'Connecteur sécurisé de couverture vers 8005 non activé ; aucun chemin local transmis.',
+-    'EVENT_NOT_RELEVANT': 'Analyse non pertinente pour cet événement.',
+-    'PREDICTION_CLOSED': 'Prédiction pré-exécution fermée : le pipeline a déjà démarré.',
+-}
+-
+-
+-class ContractError(ValueError):
+-    def __init__(self, code, field=''):
+-        self.code, self.field = code, field
+-        super().__init__(code)
+-
+-
+-def require(condition, code='INVALID', field=''):
+-    if not condition:
+-        raise ContractError(code, field)
+-
+-
+-def reason(code, kind='', artifact_id=None, field=''):
+-    # Never echo submitted values, statements, paths or exception strings.
+-    return {'code': code, 'artifact_type': kind, 'artifact_id': artifact_id,
+-            'field': field, 'message': MESSAGES[code] + (' Type : ' + kind if kind else '')}
+-
+-
+-def timestamp(value):
+-    try:
+-        return instant(value)
+-    except (TypeError, ValueError, OverflowError):
+-        raise ContractError('TEMPORAL_INVALID') from None
+-
+-
+-def finite(value, minimum=0):
+-    return type(value) in (int,float) and math.isfinite(value) and value >= minimum
+-
+-
+-def rows(value, maximum=MAX_ROWS, *, empty=False):
+-    require(isinstance(value,list) and len(value)<=maximum and (empty or value), 'INVALID')
+-    require(all(isinstance(r,dict) for r in value))
+-    return value
+-
+-
+-def available(records, decision, *, strict=False):
+-    for row in records:
+-        t=timestamp(row.get('available_at'))
+-        require(t < decision if strict else t <= decision, 'TEMPORAL_INVALID')
+-        if 'observed_at' in row:
+-            require(timestamp(row['observed_at']) <= t, 'TEMPORAL_INVALID')
+-
+-
+-def validate_data(kind, payload, commit_sha):
+-    catalogue = {**CONTRACTS, **RESERVED}
+-    require(kind in catalogue, 'SCHEMA_UNSUPPORTED')
+-    require(isinstance(payload,dict))
+-    try:
+-        size = len(canonical(payload).encode())
+-    except (TypeError, ValueError, RecursionError):
+-        raise ContractError('INVALID') from None
+-    require(size <= MAX_BYTES, 'SIZE_LIMIT')
+-    for key, types in catalogue[kind].required.items():
+-        val=payload.get(key)
+-        require(isinstance(val,types) and not (isinstance(val,bool) and types != bool), field=key)
+-        if types == str: require(bool(val.strip()), field=key)
+-        if isinstance(val,list): require(len(val)<=MAX_ROWS, 'SIZE_LIMIT',key)
+-    p=payload
+-    decision=timestamp(p['decision_at']) if 'decision_at' in p else None
+-    if kind=='JOB_LOG':
+-        require(p['job_context'].get('commit_sha')==commit_sha,'WRONG_COMMIT')
+-        require(type(p['job_context'].get('attempt')) is int and p['job_context']['attempt']>=1,'WRONG_ATTEMPT')
+-    elif kind=='GIT_DIFF':
+-        require(p['head']==commit_sha,'WRONG_COMMIT')
+-        require(re.fullmatch(r'[0-9a-f]{40}|[0-9a-f]{64}',p['base']) is not None)
+-    elif kind=='GIT_DIFF_STATS':
+-        for name in ('additions','deletions','previous_runs','previous_failures'):
+-            require(type(p[name]) is int and p[name]>=0,field=name)
+-        history=rows(p['history'],100,empty=True)
+-        available(history,decision,strict=True)
+-        require(len({r.get('id') for r in history})==len(history) and all(r.get('id') for r in history))
+-        require(all(r.get('status') in ('SUCCEEDED','FAILED','COMPLETED_WITH_ERRORS','CANCELLED') for r in history))
+-        require(p['previous_runs']==len(history) and p['previous_failures']==sum(r['status'] in ('FAILED','COMPLETED_WITH_ERRORS') for r in history))
+-        for r in history: require(timestamp(r.get('finished_at'))<=timestamp(r['available_at']),'TEMPORAL_INVALID')
+-    elif kind=='TEST_EXECUTIONS':
+-        rr=rows(p['test_attempts'],100)
+-        require(len(rr)>=3,'RERUNS_NOT_COMPARABLE')
+-        require(all(all(k in r and r[k] is not None and str(r[k]) for k in CONTROL_KEYS) for r in rr),'RERUNS_NOT_COMPARABLE')
+-        require(all(r['commit_id']==commit_sha for r in rr),'WRONG_COMMIT')
+-        require(len({tuple(str(r[k]) for k in CONTROL_KEYS) for r in rr})==1,'RERUNS_NOT_COMPARABLE')
+-        require(all(type(r.get('attempt')) is int and r['attempt']>=1 and r.get('execution_id') for r in rr),'RERUNS_NOT_COMPARABLE')
+-        require(len({r['execution_id'] for r in rr})==len(rr) and len({r['attempt'] for r in rr})==len(rr),'RERUNS_NOT_COMPARABLE')
+-        require(all(r.get('outcome') in ('pass','fail') for r in rr),'RERUNS_NOT_COMPARABLE')
+-        available(rr,decision)
+-    elif kind=='COVERAGE_REPORT':
+-        require(p['commit_sha']==commit_sha,'WRONG_COMMIT')
+-        require(p['format'] in ('coverage.py','cobertura','jacoco','lcov'))
+-        paths=set()
+-        for f in rows(p['files']):
+-            path=f.get('path','')
+-            require(isinstance(path,str) and path and not path.startswith(('/','\\')) and ':' not in path and '..' not in path.replace('\\','/').split('/'))
+-            require(path not in paths);paths.add(path)
+-            executable=f.get('executable_lines');covered=f.get('covered_lines')
+-            require(isinstance(executable,list) and isinstance(covered,list) and len(executable)<=10000 and len(covered)<=10000)
+-            require(all(type(v) is int and v>=1 for v in executable+covered))
+-            require(len(set(executable))==len(executable) and len(set(covered))==len(covered) and set(covered)<=set(executable))
+-    elif kind=='JOB_TIMINGS':
+-        require(p['metadata'].get('commit_sha')==commit_sha,'WRONG_COMMIT')
+-        require(0<len(p['duration_statistics'])<=100)
+-        for stat in p['duration_statistics'].values():
+-            require(isinstance(stat,dict) and finite(stat.get('duration_s')))
+-            require(type(stat.get('samples')) is int and stat['samples']>=1)
+-            for key in ('min_s','max_s','stddev_s'):
+-                if key in stat: require(finite(stat[key]))
+-            require(stat.get('min_s',stat['duration_s'])<=stat['duration_s']<=stat.get('max_s',stat['duration_s']))
+-            if stat['samples']<3: require(p['metadata'].get('low_confidence') is True)
+-    elif kind=='PIPELINE_HISTORY':
+-        start,end=timestamp(p['period_start']),timestamp(p['period_end'])
+-        require(start<end<=decision,'TEMPORAL_INVALID')
+-        rr=rows(p['runs'],100);available(rr,decision)
+-        require(len({r.get('id') for r in rr})==len(rr) and all(r.get('id') for r in rr))
+-        for r in rr:
+-            t=timestamp(r.get('finished_at'))
+-            require(start<=t<end and t<=timestamp(r['available_at']),'TEMPORAL_INVALID')
+-            require(r.get('status') in ('success','failed','cancelled') and finite(r.get('duration_min')) and bool(r.get('pipeline_type')))
+-    elif kind=='PIPELINE_STATES':
+-        g=p['pipeline_graph'];nodes=g.get('nodes')
+-        require(isinstance(nodes,dict) and 0<len(nodes)<=100,'STATES_MISSING')
+-        ids=set(nodes)
+-        require(all(isinstance(r,dict) and r.get('state') in ('success','failed','running','queued','cancelled','blocked') for r in nodes.values()),'STATES_MISSING')
+-        available(nodes.values(),decision)
+-        edges=rows(g.get('edges'),500,empty=True)
+-        require(all(e.get('from') in ids and e.get('to') in ids and e.get('from')!=e.get('to') and e.get('kind') in ('hard','soft','artifact','trigger') for e in edges),'STATES_MISSING')
+-        require(g.get('source') in ids,'STATES_MISSING')
+-        remaining=set(ids)
+-        while remaining:
+-            roots={n for n in remaining if not any(e['to']==n and e['from'] in remaining for e in edges)}
+-            require(bool(roots),'STATES_MISSING');remaining-=roots
+-    elif kind in ('OBSERVATIONS','INCIDENT_HISTORY','COMPONENT_MAP','IAC_RESOURCES'):
+-        key={'OBSERVATIONS':'observations','INCIDENT_HISTORY':'documents','COMPONENT_MAP':'components','IAC_RESOURCES':'iac_resources'}[kind]
+-        rr=rows(p[key]);available(rr,decision)
+-        if kind=='OBSERVATIONS': require(all(isinstance(r.get('statement'),str) and r['statement'] and r.get('id') for r in rr))
+-        if kind=='IAC_RESOURCES': require(all(r.get('id') and r.get('type') for r in rr))
+-    elif kind=='METRIC_SERIES':
+-        rr=rows(p['history'],100);require(len(rr)>=3)
+-        require(finite(p['observed_value']))
+-        available(rr,decision,strict=True)
+-        require(all(r.get('context')==p['context'] and finite(r.get('value')) for r in rr))
+-    elif kind=='DEPENDENCY_MANIFEST':
+-        # Existing parser is pure. No OSV call, package install or model invocation.
+-        from pipeline_prototypes.dependencies import parse_manifest
+-        try: graph=parse_manifest(p['manifest_type'],p['manifest_text'])
+-        except (ValueError,TypeError,KeyError,AttributeError): raise ContractError('DEPENDENCIES_UNRESOLVED') from None
+-        require(bool(graph.get('packages')) and len(graph['packages'])<=200,'DEPENDENCIES_UNRESOLVED')
+-        require(not any(x!='requirements_without_lock_has_no_transitive_graph' for x in graph.get('missing',[])),'DEPENDENCIES_UNRESOLVED')
+-        require(all(r.get('version') and not re.search(r'[<>=*~^\s]',r['version']) for r in graph['packages']),'DEPENDENCIES_UNRESOLVED')
+-    elif kind=='ACTION_PROPOSAL':
+-        require(all(type(p['action'].get(k)) is bool for k in ('destructive','reversible')))
+-        if 'candidates' in p: rows(p['candidates'],100)
+-    elif kind=='PIPELINE_MANIFEST':
+-        from workflow.services.pipeline_manifest import validate_manifest
+-        validate_manifest({k:v for k,v in p.items() if k!='_evidence'})
+-    elif kind=='GIT_COMMIT_METADATA':
+-        require(p['commit_sha']==commit_sha,'WRONG_COMMIT')
+-        timestamp(p['committed_at'])
+-        require(len(p['parents'])<=32 and len(set(p['parents']))==len(p['parents']))
+-        require(all(isinstance(v,str) and v!=commit_sha and re.fullmatch(r'[0-9a-f]{40}|[0-9a-f]{64}',v) for v in p['parents']))
+-    elif kind=='SBOM':
+-        require(p['format'] in ('CycloneDX','SPDX'))
+-        packages=rows(p['packages'],200);ids={r.get('id') for r in packages}
+-        require(None not in ids and len(ids)==len(packages))
+-        require(all(all(isinstance(r.get(k),str) and r[k] for k in ('name','version','ecosystem')) for r in packages),'DEPENDENCIES_UNRESOLVED')
+-        require(all(not re.search(r'[<>=*~^\s]',r['version']) for r in packages),'DEPENDENCIES_UNRESOLVED')
+-        for edge in rows(p['dependencies'],1000,empty=True):
+-            require(edge.get('from') in ids and edge.get('to') in ids)
+-    elif kind=='PIPELINE_DEPENDENCIES':
+-        nodes=rows(p['nodes'],100);available(nodes,decision)
+-        ids={n.get('id') for n in nodes};require(None not in ids and len(ids)==len(nodes))
+-        edges=rows(p['edges'],500,empty=True)
+-        require(all(e.get('from') in ids and e.get('to') in ids and e.get('kind') in ('hard','soft','artifact','trigger') for e in edges))
+-    elif kind=='IAC_SOURCE':
+-        require(p['commit_sha']==commit_sha,'WRONG_COMMIT')
+-        path=p['relative_path']
+-        require(not path.startswith(('/','\\')) and ':' not in path and '..' not in path.replace('\\','/').split('/'))
+-        require(p['format'] in ('hcl','yaml','json','dockerfile'))
+-    elif kind=='REMEDIATION_CANDIDATES':
+-        rr=rows(p['candidates'],100);available(rr,decision)
+-        require(all(r.get('id') and isinstance(r.get('evidence_ids'),list) and r['evidence_ids'] for r in rr))
+-
+-
+-def validate_envelope(kind, payload, *, run, job, origin, producer, observed_at, stored_at, now):
+-    m=payload.get('_evidence')
+-    require(isinstance(m,dict),'LEGACY_UNDOCUMENTED')
+-    require(m.get('schema_id')=='idp.evidence.'+kind and type(m.get('schema_version')) is int and m['schema_version']==VERSION,'SCHEMA_UNSUPPORTED')
+-    ctx=m.get('context');require(isinstance(ctx,dict),'PROVENANCE_INSUFFICIENT')
+-    for field,expected,code in [('repository_id',str(run.repository_id),'WRONG_REPOSITORY'),('commit_sha',run.commit.sha,'WRONG_COMMIT'),('pipeline_id',str(run.pk),'WRONG_PIPELINE'),('job_id',str(job.pk) if job else None,'WRONG_JOB'),('attempt',job.attempt if job else None,'WRONG_ATTEMPT')]:
+-        require(field in ctx and ctx[field]==expected,code)
+-    require(m.get('original_origin')==origin,'ORIGIN_MISMATCH')
+-    require(m.get('origin_kind') in ('OBSERVED','MEASURED','CALCULATED','MODEL_OUTPUT','SYNTHETIC'),'ORIGIN_MISMATCH')
+-    require(type(m.get('synthetic')) is bool,'ORIGIN_MISMATCH')
+-    if origin=='SYNTHETIC_TEST': require(m['synthetic'] and m['origin_kind']=='SYNTHETIC','ORIGIN_MISMATCH')
+-    if origin=='MEASURED_SIMULATION':
+-        calculated={'GIT_DIFF_STATS','JOB_TIMINGS','PIPELINE_HISTORY','METRIC_SERIES','WORKFLOW_DEFINITION','PIPELINE_MANIFEST'}
+-        require(m['synthetic'] and run.mode=='LOCAL_DEMO' and run.repository.kind=='SIMULATION','ORIGIN_MISMATCH')
+-        require(m['origin_kind']==('CALCULATED' if kind in calculated else 'MEASURED'),'ORIGIN_MISMATCH')
+-    if origin=='USER_IMPORT': require(not m['synthetic'] and m['origin_kind']!='SYNTHETIC','ORIGIN_MISMATCH')
+-    if 'synthetic' in payload: require(payload['synthetic']==m['synthetic'],'ORIGIN_MISMATCH')
+-    if m['origin_kind']=='MODEL_OUTPUT': raise ContractError('PROVENANCE_INSUFFICIENT')
+-    source=m.get('source');require(isinstance(source,dict),'PROVENANCE_INSUFFICIENT')
+-    require(source.get('producer')==producer and isinstance(source.get('reference'),str) and 0<len(source['reference'])<=240,'PROVENANCE_INSUFFICIENT')
+-    require(source.get('attestation')==('local_record' if origin=='MEASURED_SIMULATION' else 'user_claim'),'PROVENANCE_INSUFFICIENT')
+-    observed,available_at,collected=(timestamp(m.get(k)) for k in ('observed_at','available_at','collected_at'))
+-    require(observed==observed_at and observed<=available_at<=collected<=stored_at<=now,'TEMPORAL_INVALID')
+-    if 'decision_at' in payload: require(timestamp(payload['decision_at'])<=collected,'TEMPORAL_INVALID')
+-    if 'expires_at' in m: require(timestamp(m['expires_at'])>=now,'EXPIRED')
+-    validate_data(kind,payload,run.commit.sha)
+-    return m
++"""Versioned evidence contracts. Pure validation: no network, Git, model or execution.
++
++The envelope is reserved metadata inside Artifact.payload, covered by its existing
++SHA256. It never goes to an analyzer. All times need an explicit UTC offset.
++"""
++from dataclasses import dataclass
++import math
++import re
++from delivery_agents.validation import instant, canonical
++
++VERSION = 1
++MAX_BYTES = 196608
++MAX_ROWS = 1000
++CONTROL_KEYS = ('test_id', 'commit_id', 'environment_id', 'artifact_id', 'seed', 'order_id')
++
++
++@dataclass(frozen=True)
++class Contract:
++    required: dict
++    optional: tuple = ()
++
++
++# Names already stored by delivery.registry remain canonical; no migration of choices.
++CONTRACTS = {
++    'CI_TEST_REPORT': Contract({'cases': list, 'source_job_id': int, 'commit_sha': str}),
++    'JOB_LOG': Contract({'log': str, 'job_context': dict}),
++    'GIT_DIFF': Contract({'base': str, 'head': str, 'diff': str}),
++    'GIT_DIFF_STATS': Contract({'additions': int, 'deletions': int, 'previous_runs': int,
++        'previous_failures': int, 'history': list, 'decision_at': str},
++        ('num_parents','is_merge','message_length','trigger_hour','trigger_weekday')),
++    'TEST_EXECUTIONS': Contract({'test_attempts': list, 'decision_at': str}, ('synthetic',)),
++    'COVERAGE_REPORT': Contract({'commit_sha': str, 'format': str, 'files': list}),
++    'JOB_TIMINGS': Contract({'duration_statistics': dict, 'metadata': dict}),
++    'PIPELINE_HISTORY': Contract({'runs': list, 'period_start': str, 'period_end': str, 'decision_at': str}),
++    'PIPELINE_STATES': Contract({'pipeline_graph': dict, 'decision_at': str}),
++    'OBSERVATIONS': Contract({'observations': list, 'decision_at': str}, ('hypotheses',)),
++    'DEPENDENCY_MANIFEST': Contract({'manifest_type': str, 'manifest_text': str}, ('packages','roots','dependencies')),
++    'EXPECTED_CONFIG': Contract({'expected_config': dict, 'reference_version': str}, ('approved_changes',)),
++    'OBSERVED_CONFIG': Contract({'current_config': dict}),
++    'METRIC_SERIES': Contract({'context': str, 'history': list, 'observed_value': (int,float), 'decision_at': str}, ('minimum_delta','metadata')),
++    'IAC_RESOURCES': Contract({'iac_resources': list, 'decision_at': str}),
++    'ACTION_PROPOSAL': Contract({'action': dict, 'checks': dict, 'decision_at': str}, ('candidates',)),
++    'ACTION_POLICY': Contract({'policy': dict, 'decision_at': str}),
++    'INCIDENT_HISTORY': Contract({'documents': list, 'decision_at': str}),
++    'COMPONENT_MAP': Contract({'components': list, 'decision_at': str}),
++    'PIPELINE_MANIFEST': Contract({'version': int, 'jobs': list}),
++    'WORKFLOW_DEFINITION': Contract({'workflow_yaml': str}),
++}
++# Designed contracts only: not enabled for storage/import or dispatch in this phase.
++RESERVED = {
++    'GIT_COMMIT_METADATA': Contract({'commit_sha': str, 'parents': list, 'committed_at': str, 'message': str}),
++    'SBOM': Contract({'format': str, 'packages': list, 'dependencies': list}),
++    'PIPELINE_DEPENDENCIES': Contract({'nodes': list, 'edges': list, 'decision_at': str}),
++    'IAC_SOURCE': Contract({'commit_sha': str, 'relative_path': str, 'format': str, 'content': str}),
++    'REMEDIATION_CANDIDATES': Contract({'candidates': list, 'decision_at': str}),
++}
++ALIASES = {'INCIDENT_OBSERVATIONS': 'OBSERVATIONS', 'IAC_NORMALIZED_RESOURCES': 'IAC_RESOURCES'}
++
++MESSAGES = {
++    'MISSING': 'Preuve absente.', 'INVALID': 'Format ou contenu de preuve invalide.',
++    'SCHEMA_UNSUPPORTED': 'Schéma ou version incompatible ; preuve conservée pour consultation.',
++    'LEGACY_UNDOCUMENTED': 'Preuve legacy sans provenance suffisante pour cette analyse ; fournir un rapport versionné.',
++    'HASH_MISMATCH': 'Intégrité de la preuve refusée.', 'SIZE_LIMIT': 'Preuve au-delà de 192 Kio ou de la limite de lignes.',
++    'WRONG_REPOSITORY': 'Preuve associée à un autre dépôt.', 'WRONG_COMMIT': 'Preuve associée à un autre commit.',
++    'WRONG_PIPELINE': 'Preuve associée à un autre pipeline.', 'WRONG_JOB': 'Preuve associée à un autre job.',
++    'WRONG_ATTEMPT': 'Preuve associée à une autre tentative.',
++    'TEMPORAL_INVALID': 'Dates incohérentes ou données non disponibles à la décision.',
++    'EXPIRED': 'Preuve expirée pour la décision demandée.',
++    'PROVENANCE_INSUFFICIENT': 'Provenance insuffisante ou assertion non corroborée.',
++    'ORIGIN_MISMATCH': 'Origine incompatible ; aucune requalification automatique autorisée.',
++    'RERUNS_NOT_COMPARABLE': 'Fournir au moins trois tentatives distinctes et comparables du même commit.',
++    'DEPENDENCIES_UNRESOLVED': 'Versions exactes non résolues ; fournir un manifeste verrouillé admissible.',
++    'STATES_MISSING': 'États horodatés ou dépendances de pipeline manquants.',
++    'CAPABILITY_UNAVAILABLE': 'Connecteur sécurisé de couverture vers 8005 non activé ; aucun chemin local transmis.',
++    'EVENT_NOT_RELEVANT': 'Analyse non pertinente pour cet événement.',
++    'PREDICTION_CLOSED': 'Prédiction pré-exécution fermée : le pipeline a déjà démarré.',
++}
++
++
++class ContractError(ValueError):
++    def __init__(self, code, field=''):
++        self.code, self.field = code, field
++        super().__init__(code)
++
++
++def require(condition, code='INVALID', field=''):
++    if not condition:
++        raise ContractError(code, field)
++
++
++def reason(code, kind='', artifact_id=None, field=''):
++    # Never echo submitted values, statements, paths or exception strings.
++    return {'code': code, 'artifact_type': kind, 'artifact_id': artifact_id,
++            'field': field, 'message': MESSAGES[code] + (' Type : ' + kind if kind else '')}
++
++
++def timestamp(value):
++    try:
++        return instant(value)
++    except (TypeError, ValueError, OverflowError):
++        raise ContractError('TEMPORAL_INVALID') from None
++
++
++def finite(value, minimum=0):
++    return type(value) in (int,float) and math.isfinite(value) and value >= minimum
++
++
++def rows(value, maximum=MAX_ROWS, *, empty=False):
++    require(isinstance(value,list) and len(value)<=maximum and (empty or value), 'INVALID')
++    require(all(isinstance(r,dict) for r in value))
++    return value
++
++
++def available(records, decision, *, strict=False):
++    for row in records:
++        t=timestamp(row.get('available_at'))
++        require(t < decision if strict else t <= decision, 'TEMPORAL_INVALID')
++        if 'observed_at' in row:
++            require(timestamp(row['observed_at']) <= t, 'TEMPORAL_INVALID')
++
++
++def validate_data(kind, payload, commit_sha):
++    catalogue = {**CONTRACTS, **RESERVED}
++    require(kind in catalogue, 'SCHEMA_UNSUPPORTED')
++    require(isinstance(payload,dict))
++    try:
++        size = len(canonical(payload).encode())
++    except (TypeError, ValueError, RecursionError):
++        raise ContractError('INVALID') from None
++    require(size <= MAX_BYTES, 'SIZE_LIMIT')
++    for key, types in catalogue[kind].required.items():
++        val=payload.get(key)
++        require(isinstance(val,types) and not (isinstance(val,bool) and types != bool), field=key)
++        if types == str: require(bool(val.strip()), field=key)
++        if isinstance(val,list): require(len(val)<=MAX_ROWS, 'SIZE_LIMIT',key)
++    p=payload
++    decision=timestamp(p['decision_at']) if 'decision_at' in p else None
++    if kind=='CI_TEST_REPORT':
++        require(p['commit_sha']==commit_sha,'WRONG_COMMIT')
++        require(type(p['source_job_id']) is int and p['source_job_id']>0)
++        for r in rows(p['cases'],1000):
++            require(isinstance(r.get('name'),str) and 0<len(r['name'])<=240)
++            require(r.get('outcome') in ('pass','fail','error','skipped'))
++            require(r.get('duration_s') is None or finite(r['duration_s']))
++    elif kind=='JOB_LOG':
++        require(p['job_context'].get('commit_sha')==commit_sha,'WRONG_COMMIT')
++        require(type(p['job_context'].get('attempt')) is int and p['job_context']['attempt']>=1,'WRONG_ATTEMPT')
++    elif kind=='GIT_DIFF':
++        require(p['head']==commit_sha,'WRONG_COMMIT')
++        require(re.fullmatch(r'[0-9a-f]{40}|[0-9a-f]{64}',p['base']) is not None)
++    elif kind=='GIT_DIFF_STATS':
++        for name in ('additions','deletions','previous_runs','previous_failures'):
++            require(type(p[name]) is int and p[name]>=0,field=name)
++        history=rows(p['history'],100,empty=True)
++        available(history,decision,strict=True)
++        require(len({r.get('id') for r in history})==len(history) and all(r.get('id') for r in history))
++        require(all(r.get('status') in ('SUCCEEDED','FAILED','COMPLETED_WITH_ERRORS','CANCELLED') for r in history))
++        require(p['previous_runs']==len(history) and p['previous_failures']==sum(r['status'] in ('FAILED','COMPLETED_WITH_ERRORS') for r in history))
++        for r in history: require(timestamp(r.get('finished_at'))<=timestamp(r['available_at']),'TEMPORAL_INVALID')
++    elif kind=='TEST_EXECUTIONS':
++        rr=rows(p['test_attempts'],100)
++        require(len(rr)>=3,'RERUNS_NOT_COMPARABLE')
++        require(all(all(k in r and r[k] is not None and str(r[k]) for k in CONTROL_KEYS) for r in rr),'RERUNS_NOT_COMPARABLE')
++        require(all(r['commit_id']==commit_sha for r in rr),'WRONG_COMMIT')
++        require(len({tuple(str(r[k]) for k in CONTROL_KEYS) for r in rr})==1,'RERUNS_NOT_COMPARABLE')
++        require(all(type(r.get('attempt')) is int and r['attempt']>=1 and r.get('execution_id') for r in rr),'RERUNS_NOT_COMPARABLE')
++        require(len({r['execution_id'] for r in rr})==len(rr) and len({r['attempt'] for r in rr})==len(rr),'RERUNS_NOT_COMPARABLE')
++        require(all(r.get('outcome') in ('pass','fail') for r in rr),'RERUNS_NOT_COMPARABLE')
++        available(rr,decision)
++    elif kind=='COVERAGE_REPORT':
++        require(p['commit_sha']==commit_sha,'WRONG_COMMIT')
++        require(p['format'] in ('coverage.py','cobertura','jacoco','lcov'))
++        paths=set()
++        for f in rows(p['files']):
++            path=f.get('path','')
++            require(isinstance(path,str) and path and not path.startswith(('/','\\')) and ':' not in path and '..' not in path.replace('\\','/').split('/'))
++            require(path not in paths);paths.add(path)
++            executable=f.get('executable_lines');covered=f.get('covered_lines')
++            require(isinstance(executable,list) and isinstance(covered,list) and len(executable)<=10000 and len(covered)<=10000)
++            require(all(type(v) is int and v>=1 for v in executable+covered))
++            require(len(set(executable))==len(executable) and len(set(covered))==len(covered) and set(covered)<=set(executable))
++    elif kind=='JOB_TIMINGS':
++        require(p['metadata'].get('commit_sha')==commit_sha,'WRONG_COMMIT')
++        require(0<len(p['duration_statistics'])<=100)
++        for stat in p['duration_statistics'].values():
++            require(isinstance(stat,dict) and finite(stat.get('duration_s')))
++            require(type(stat.get('samples')) is int and stat['samples']>=1)
++            for key in ('min_s','max_s','stddev_s'):
++                if key in stat: require(finite(stat[key]))
++            require(stat.get('min_s',stat['duration_s'])<=stat['duration_s']<=stat.get('max_s',stat['duration_s']))
++            if stat['samples']<3: require(p['metadata'].get('low_confidence') is True)
++    elif kind=='PIPELINE_HISTORY':
++        start,end=timestamp(p['period_start']),timestamp(p['period_end'])
++        require(start<end<=decision,'TEMPORAL_INVALID')
++        rr=rows(p['runs'],100);available(rr,decision)
++        require(len({r.get('id') for r in rr})==len(rr) and all(r.get('id') for r in rr))
++        for r in rr:
++            t=timestamp(r.get('finished_at'))
++            require(start<=t<end and t<=timestamp(r['available_at']),'TEMPORAL_INVALID')
++            require(r.get('status') in ('success','failed','cancelled') and finite(r.get('duration_min')) and bool(r.get('pipeline_type')))
++    elif kind=='PIPELINE_STATES':
++        g=p['pipeline_graph'];nodes=g.get('nodes')
++        require(isinstance(nodes,dict) and 0<len(nodes)<=100,'STATES_MISSING')
++        ids=set(nodes)
++        require(all(isinstance(r,dict) and r.get('state') in ('success','failed','running','queued','cancelled','blocked') for r in nodes.values()),'STATES_MISSING')
++        available(nodes.values(),decision)
++        edges=rows(g.get('edges'),500,empty=True)
++        require(all(e.get('from') in ids and e.get('to') in ids and e.get('from')!=e.get('to') and e.get('kind') in ('hard','soft','artifact','trigger') for e in edges),'STATES_MISSING')
++        require(g.get('source') in ids,'STATES_MISSING')
++        remaining=set(ids)
++        while remaining:
++            roots={n for n in remaining if not any(e['to']==n and e['from'] in remaining for e in edges)}
++            require(bool(roots),'STATES_MISSING');remaining-=roots
++    elif kind in ('OBSERVATIONS','INCIDENT_HISTORY','COMPONENT_MAP','IAC_RESOURCES'):
++        key={'OBSERVATIONS':'observations','INCIDENT_HISTORY':'documents','COMPONENT_MAP':'components','IAC_RESOURCES':'iac_resources'}[kind]
++        rr=rows(p[key]);available(rr,decision)
++        if kind=='OBSERVATIONS': require(all(isinstance(r.get('statement'),str) and r['statement'] and r.get('id') for r in rr))
++        if kind=='IAC_RESOURCES': require(all(r.get('id') and r.get('type') for r in rr))
++    elif kind=='METRIC_SERIES':
++        rr=rows(p['history'],100);require(len(rr)>=3)
++        require(finite(p['observed_value']))
++        available(rr,decision,strict=True)
++        require(all(r.get('context')==p['context'] and finite(r.get('value')) for r in rr))
++    elif kind=='DEPENDENCY_MANIFEST':
++        # Existing parser is pure. No OSV call, package install or model invocation.
++        from pipeline_prototypes.dependencies import parse_manifest
++        try: graph=parse_manifest(p['manifest_type'],p['manifest_text'])
++        except (ValueError,TypeError,KeyError,AttributeError): raise ContractError('DEPENDENCIES_UNRESOLVED') from None
++        require(bool(graph.get('packages')) and len(graph['packages'])<=200,'DEPENDENCIES_UNRESOLVED')
++        require(not any(x!='requirements_without_lock_has_no_transitive_graph' for x in graph.get('missing',[])),'DEPENDENCIES_UNRESOLVED')
++        require(all(r.get('version') and not re.search(r'[<>=*~^\s]',r['version']) for r in graph['packages']),'DEPENDENCIES_UNRESOLVED')
++    elif kind=='ACTION_PROPOSAL':
++        require(all(type(p['action'].get(k)) is bool for k in ('destructive','reversible')))
++        if 'candidates' in p: rows(p['candidates'],100)
++    elif kind=='PIPELINE_MANIFEST':
++        from workflow.services.pipeline_manifest import validate_manifest
++        validate_manifest({k:v for k,v in p.items() if k!='_evidence'})
++    elif kind=='GIT_COMMIT_METADATA':
++        require(p['commit_sha']==commit_sha,'WRONG_COMMIT')
++        timestamp(p['committed_at'])
++        require(len(p['parents'])<=32 and len(set(p['parents']))==len(p['parents']))
++        require(all(isinstance(v,str) and v!=commit_sha and re.fullmatch(r'[0-9a-f]{40}|[0-9a-f]{64}',v) for v in p['parents']))
++    elif kind=='SBOM':
++        require(p['format'] in ('CycloneDX','SPDX'))
++        packages=rows(p['packages'],200);ids={r.get('id') for r in packages}
++        require(None not in ids and len(ids)==len(packages))
++        require(all(all(isinstance(r.get(k),str) and r[k] for k in ('name','version','ecosystem')) for r in packages),'DEPENDENCIES_UNRESOLVED')
++        require(all(not re.search(r'[<>=*~^\s]',r['version']) for r in packages),'DEPENDENCIES_UNRESOLVED')
++        for edge in rows(p['dependencies'],1000,empty=True):
++            require(edge.get('from') in ids and edge.get('to') in ids)
++    elif kind=='PIPELINE_DEPENDENCIES':
++        nodes=rows(p['nodes'],100);available(nodes,decision)
++        ids={n.get('id') for n in nodes};require(None not in ids and len(ids)==len(nodes))
++        edges=rows(p['edges'],500,empty=True)
++        require(all(e.get('from') in ids and e.get('to') in ids and e.get('kind') in ('hard','soft','artifact','trigger') for e in edges))
++    elif kind=='IAC_SOURCE':
++        require(p['commit_sha']==commit_sha,'WRONG_COMMIT')
++        path=p['relative_path']
++        require(not path.startswith(('/','\\')) and ':' not in path and '..' not in path.replace('\\','/').split('/'))
++        require(p['format'] in ('hcl','yaml','json','dockerfile'))
++    elif kind=='REMEDIATION_CANDIDATES':
++        rr=rows(p['candidates'],100);available(rr,decision)
++        require(all(r.get('id') and isinstance(r.get('evidence_ids'),list) and r['evidence_ids'] for r in rr))
++
++
++def validate_envelope(kind, payload, *, run, job, origin, producer, observed_at, stored_at, now):
++    m=payload.get('_evidence')
++    require(isinstance(m,dict),'LEGACY_UNDOCUMENTED')
++    require(m.get('schema_id')=='idp.evidence.'+kind and type(m.get('schema_version')) is int and m['schema_version']==VERSION,'SCHEMA_UNSUPPORTED')
++    ctx=m.get('context');require(isinstance(ctx,dict),'PROVENANCE_INSUFFICIENT')
++    for field,expected,code in [('repository_id',str(run.repository_id),'WRONG_REPOSITORY'),('commit_sha',run.commit.sha,'WRONG_COMMIT'),('pipeline_id',str(run.pk),'WRONG_PIPELINE'),('job_id',str(job.pk) if job else None,'WRONG_JOB'),('attempt',job.attempt if job else None,'WRONG_ATTEMPT')]:
++        require(field in ctx and ctx[field]==expected,code)
++    if kind=='CI_TEST_REPORT':
++        require(job is not None and run.mode=='OBSERVED_IMPORT','WRONG_JOB')
++        require(job.job_key=='gha-'+str(payload.get('source_job_id')),'WRONG_JOB')
++    require(m.get('original_origin')==origin,'ORIGIN_MISMATCH')
++    require(m.get('origin_kind') in ('OBSERVED','MEASURED','CALCULATED','MODEL_OUTPUT','SYNTHETIC'),'ORIGIN_MISMATCH')
++    require(type(m.get('synthetic')) is bool,'ORIGIN_MISMATCH')
++    if origin=='SYNTHETIC_TEST': require(m['synthetic'] and m['origin_kind']=='SYNTHETIC','ORIGIN_MISMATCH')
++    if origin=='MEASURED_SIMULATION':
++        calculated={'GIT_DIFF_STATS','JOB_TIMINGS','PIPELINE_HISTORY','METRIC_SERIES','WORKFLOW_DEFINITION','PIPELINE_MANIFEST'}
++        require(m['synthetic'] and run.mode=='LOCAL_DEMO' and run.repository.kind=='SIMULATION','ORIGIN_MISMATCH')
++        require(m['origin_kind']==('CALCULATED' if kind in calculated else 'MEASURED'),'ORIGIN_MISMATCH')
++    if origin=='USER_IMPORT': require(not m['synthetic'] and m['origin_kind']!='SYNTHETIC','ORIGIN_MISMATCH')
++    if 'synthetic' in payload: require(payload['synthetic']==m['synthetic'],'ORIGIN_MISMATCH')
++    if m['origin_kind']=='MODEL_OUTPUT': raise ContractError('PROVENANCE_INSUFFICIENT')
++    source=m.get('source');require(isinstance(source,dict),'PROVENANCE_INSUFFICIENT')
++    require(source.get('producer')==producer and isinstance(source.get('reference'),str) and 0<len(source['reference'])<=240,'PROVENANCE_INSUFFICIENT')
++    require(source.get('attestation')==('local_record' if origin=='MEASURED_SIMULATION' else 'user_claim'),'PROVENANCE_INSUFFICIENT')
++    observed,available_at,collected=(timestamp(m.get(k)) for k in ('observed_at','available_at','collected_at'))
++    require(observed==observed_at and observed<=available_at<=collected<=stored_at<=now,'TEMPORAL_INVALID')
++    if 'decision_at' in payload: require(timestamp(payload['decision_at'])<=collected,'TEMPORAL_INVALID')
++    if 'expires_at' in m: require(timestamp(m['expires_at'])>=now,'EXPIRED')
++    validate_data(kind,payload,run.commit.sha)
++    return m
+diff --git a/devops_portal/delivery/migrations/0002_alter_artifact_kind.py b/devops_portal/delivery/migrations/0002_alter_artifact_kind.py
+new file mode 100644
+--- /dev/null
++++ b/devops_portal/delivery/migrations/0002_alter_artifact_kind.py
+@@ -0,0 +1,43 @@
++# Generated by Django 5.2.18 on 2026-10-20 17:38
++
++from django.db import migrations, models
++
++
++class Migration(migrations.Migration):
++
++    dependencies = [
++        ("delivery", "0001_evidence_workflow"),
++    ]
++
++    operations = [
++        migrations.AlterField(
++            model_name="artifact",
++            name="kind",
++            field=models.CharField(
++                choices=[
++                    ("ACTION_POLICY", "ACTION_POLICY"),
++                    ("ACTION_PROPOSAL", "ACTION_PROPOSAL"),
++                    ("CI_TEST_REPORT", "CI_TEST_REPORT"),
++                    ("COMPONENT_MAP", "COMPONENT_MAP"),
++                    ("COVERAGE_REPORT", "COVERAGE_REPORT"),
++                    ("DEPENDENCY_MANIFEST", "DEPENDENCY_MANIFEST"),
++                    ("EXPECTED_CONFIG", "EXPECTED_CONFIG"),
++                    ("GIT_DIFF", "GIT_DIFF"),
++                    ("GIT_DIFF_STATS", "GIT_DIFF_STATS"),
++                    ("IAC_RESOURCES", "IAC_RESOURCES"),
++                    ("INCIDENT_HISTORY", "INCIDENT_HISTORY"),
++                    ("JOB_LOG", "JOB_LOG"),
++                    ("JOB_TIMINGS", "JOB_TIMINGS"),
++                    ("METRIC_SERIES", "METRIC_SERIES"),
++                    ("OBSERVATIONS", "OBSERVATIONS"),
++                    ("OBSERVED_CONFIG", "OBSERVED_CONFIG"),
++                    ("PIPELINE_HISTORY", "PIPELINE_HISTORY"),
++                    ("PIPELINE_MANIFEST", "PIPELINE_MANIFEST"),
++                    ("PIPELINE_STATES", "PIPELINE_STATES"),
++                    ("TEST_EXECUTIONS", "TEST_EXECUTIONS"),
++                    ("WORKFLOW_DEFINITION", "WORKFLOW_DEFINITION"),
++                ],
++                max_length=32,
++            ),
++        ),
++    ]
+diff --git a/devops_portal/delivery/registry.py b/devops_portal/delivery/registry.py
+--- a/devops_portal/delivery/registry.py
++++ b/devops_portal/delivery/registry.py
+@@ -1,47 +1,47 @@
+-"""Closed routing policy. This registry never invokes models or commands."""
+-from dataclasses import dataclass
+-from model_workflow.selected_portfolio import TITLES
+-
+-
+-@dataclass(frozen=True)
+-class AnalyzerSpec:
+-    identifier: str
+-    objective: str
+-    event: str
+-    artifacts: tuple
+-    fields: tuple
+-    engine: str
+-    limit: str
+-
+-
+-OBJECTIVES = {
+-    'developer': 'Débloquer le développeur',
+-    'investigation': 'Guider une investigation sûre',
+-    'security': 'Vérifier les changements avant livraison',
+-    'delivery': 'Comprendre et améliorer les livraisons',
+-}
+-# fields describes the payload accepted from an evidence package, never an executable.
+-SPECS = {s.identifier: s for s in [
+-    AnalyzerSpec('1.01', 'developer', 'job_failed', ('JOB_LOG',), ('log', 'job_context'), 'TF-IDF / règles', 'Suggestion de passage · F1 val 0,507 / CV 0,250.'),
+-    AnalyzerSpec('1.02', 'developer', 'commit_created', ('GIT_DIFF_STATS',), ('additions', 'deletions', 'num_parents', 'is_merge', 'message_length', 'trigger_hour', 'trigger_weekday', 'previous_failures', 'previous_runs'), 'Modèle classique', 'Exploratoire · AP 0,524 contre 0,730 pour l’historique.'),
+-    AnalyzerSpec('1.04', 'developer', 'tests_completed', ('TEST_EXECUTIONS',), ('test_attempts', 'decision_at', 'synthetic'), 'Règles de reruns', 'Trois reruns comparables minimum ; causes non confirmées.'),
+-    AnalyzerSpec('1.07', 'developer', 'job_failed', ('JOB_LOG', 'INCIDENT_HISTORY'), ('documents', 'query_text', 'decision_at'), 'Recherche / profil configuré', 'Similarité ≠ applicabilité d’une résolution.'),
+-    AnalyzerSpec('2.01', 'investigation', 'intervention_proposed', ('ACTION_PROPOSAL',), ('action', 'checks', 'decision_at'), 'Politique', 'Admissibilité consultative ; aucune exécution.'),
+-    AnalyzerSpec('2.02', 'investigation', 'job_failed', ('OBSERVATIONS',), ('observations', 'hypotheses', 'decision_at'), 'Faits + explication', 'Hypothèses uniquement, avec preuves.'),
+-    AnalyzerSpec('2.03', 'investigation', 'job_failed', ('JOB_LOG', 'COMPONENT_MAP'), ('logs', 'components', 'decision_at'), 'Signatures / profil configuré', 'Localisation proposée, causalité non établie.'),
+-    AnalyzerSpec('2.08', 'investigation', 'intervention_proposed', ('ACTION_PROPOSAL', 'ACTION_POLICY'), ('candidates', 'policy', 'decision_at'), 'Politique / classement', 'Efficacité des actions non démontrée.'),
+-    AnalyzerSpec('3.03', 'security', 'commit_created', ('DEPENDENCY_MANIFEST',), ('manifest_type', 'manifest_text', 'packages', 'roots', 'dependencies'), 'OSV / règles', 'Scan partiel possible ; aucun résultat ≠ sécurité garantie.'),
+-    AnalyzerSpec('3.04', 'security', 'release_requested', ('EXPECTED_CONFIG', 'OBSERVED_CONFIG'), ('expected_config', 'current_config', 'reference_version', 'approved_changes'), 'Diff structuré', 'Un écart ne prouve pas une violation.'),
+-    AnalyzerSpec('3.05', 'security', 'commit_created', ('IAC_RESOURCES',), ('iac_resources', 'decision_at'), 'Règles / profil configuré', 'Périmètre des types de ressources explicite.'),
+-    AnalyzerSpec('3.06', 'security', 'tests_completed', ('GIT_DIFF', 'COVERAGE_REPORT'), (), 'Diff + couverture', 'Connecteur sécurisé de couverture vers 8005 à valider ; aucun chemin client transmis.'),
+-    AnalyzerSpec('4.02', 'delivery', 'pipeline_completed', ('PIPELINE_STATES',), ('pipeline_graph', 'decision_at'), 'Graphe', 'Atteignabilité ≠ probabilité d’échec.'),
+-    AnalyzerSpec('4.03', 'delivery', 'pipeline_completed', ('METRIC_SERIES',), ('context', 'history', 'observed_value', 'minimum_delta', 'decision_at'), 'Statistiques / profil configuré', 'Anomalie ≠ incident confirmé.'),
+-    AnalyzerSpec('4.04', 'delivery', 'pipeline_completed', ('PIPELINE_HISTORY',), ('runs', 'period_start', 'period_end', 'decision_at'), 'Agrégations / profil configuré', 'Statistiques descriptives ; annulations séparées.'),
+-    AnalyzerSpec('4.09', 'delivery', 'pipeline_completed', ('WORKFLOW_DEFINITION', 'JOB_TIMINGS'), ('workflow_yaml', 'duration_statistics', 'metadata'), 'DAG + explication', 'Durées mesurées ; parallélisme théorique, gains hypothétiques.'),
+-]}
+-ARTIFACT_TYPES = sorted({a for s in SPECS.values() for a in s.artifacts} | {'PIPELINE_MANIFEST'})
+-EVENT_TYPES = sorted({s.event for s in SPECS.values()} | {'evidence_added'})
+-
+-
+-def title(identifier):
+-    return TITLES[identifier]
++"""Closed routing policy. This registry never invokes models or commands."""
++from dataclasses import dataclass
++from model_workflow.selected_portfolio import TITLES
++
++
++@dataclass(frozen=True)
++class AnalyzerSpec:
++    identifier: str
++    objective: str
++    event: str
++    artifacts: tuple
++    fields: tuple
++    engine: str
++    limit: str
++
++
++OBJECTIVES = {
++    'developer': 'Débloquer le développeur',
++    'investigation': 'Guider une investigation sûre',
++    'security': 'Vérifier les changements avant livraison',
++    'delivery': 'Comprendre et améliorer les livraisons',
++}
++# fields describes the payload accepted from an evidence package, never an executable.
++SPECS = {s.identifier: s for s in [
++    AnalyzerSpec('1.01', 'developer', 'job_failed', ('JOB_LOG',), ('log', 'job_context'), 'TF-IDF / règles', 'Suggestion de passage · F1 val 0,507 / CV 0,250.'),
++    AnalyzerSpec('1.02', 'developer', 'commit_created', ('GIT_DIFF_STATS',), ('additions', 'deletions', 'num_parents', 'is_merge', 'message_length', 'trigger_hour', 'trigger_weekday', 'previous_failures', 'previous_runs'), 'Modèle classique', 'Exploratoire · AP 0,524 contre 0,730 pour l’historique.'),
++    AnalyzerSpec('1.04', 'developer', 'tests_completed', ('TEST_EXECUTIONS',), ('test_attempts', 'decision_at', 'synthetic'), 'Règles de reruns', 'Trois reruns comparables minimum ; causes non confirmées.'),
++    AnalyzerSpec('1.07', 'developer', 'job_failed', ('JOB_LOG', 'INCIDENT_HISTORY'), ('documents', 'query_text', 'decision_at'), 'Recherche / profil configuré', 'Similarité ≠ applicabilité d’une résolution.'),
++    AnalyzerSpec('2.01', 'investigation', 'intervention_proposed', ('ACTION_PROPOSAL',), ('action', 'checks', 'decision_at'), 'Politique', 'Admissibilité consultative ; aucune exécution.'),
++    AnalyzerSpec('2.02', 'investigation', 'job_failed', ('OBSERVATIONS',), ('observations', 'hypotheses', 'decision_at'), 'Faits + explication', 'Hypothèses uniquement, avec preuves.'),
++    AnalyzerSpec('2.03', 'investigation', 'job_failed', ('JOB_LOG', 'COMPONENT_MAP'), ('logs', 'components', 'decision_at'), 'Signatures / profil configuré', 'Localisation proposée, causalité non établie.'),
++    AnalyzerSpec('2.08', 'investigation', 'intervention_proposed', ('ACTION_PROPOSAL', 'ACTION_POLICY'), ('candidates', 'policy', 'decision_at'), 'Politique / classement', 'Efficacité des actions non démontrée.'),
++    AnalyzerSpec('3.03', 'security', 'commit_created', ('DEPENDENCY_MANIFEST',), ('manifest_type', 'manifest_text', 'packages', 'roots', 'dependencies'), 'OSV / règles', 'Scan partiel possible ; aucun résultat ≠ sécurité garantie.'),
++    AnalyzerSpec('3.04', 'security', 'release_requested', ('EXPECTED_CONFIG', 'OBSERVED_CONFIG'), ('expected_config', 'current_config', 'reference_version', 'approved_changes'), 'Diff structuré', 'Un écart ne prouve pas une violation.'),
++    AnalyzerSpec('3.05', 'security', 'commit_created', ('IAC_RESOURCES',), ('iac_resources', 'decision_at'), 'Règles / profil configuré', 'Périmètre des types de ressources explicite.'),
++    AnalyzerSpec('3.06', 'security', 'tests_completed', ('GIT_DIFF', 'COVERAGE_REPORT'), (), 'Diff + couverture', 'Connecteur sécurisé de couverture vers 8005 à valider ; aucun chemin client transmis.'),
++    AnalyzerSpec('4.02', 'delivery', 'pipeline_completed', ('PIPELINE_STATES',), ('pipeline_graph', 'decision_at'), 'Graphe', 'Atteignabilité ≠ probabilité d’échec.'),
++    AnalyzerSpec('4.03', 'delivery', 'pipeline_completed', ('METRIC_SERIES',), ('context', 'history', 'observed_value', 'minimum_delta', 'decision_at'), 'Statistiques / profil configuré', 'Anomalie ≠ incident confirmé.'),
++    AnalyzerSpec('4.04', 'delivery', 'pipeline_completed', ('PIPELINE_HISTORY',), ('runs', 'period_start', 'period_end', 'decision_at'), 'Agrégations / profil configuré', 'Statistiques descriptives ; annulations séparées.'),
++    AnalyzerSpec('4.09', 'delivery', 'pipeline_completed', ('WORKFLOW_DEFINITION', 'JOB_TIMINGS'), ('workflow_yaml', 'duration_statistics', 'metadata'), 'DAG + explication', 'Durées mesurées ; parallélisme théorique, gains hypothétiques.'),
++]}
++ARTIFACT_TYPES = sorted({a for s in SPECS.values() for a in s.artifacts} | {'PIPELINE_MANIFEST', 'CI_TEST_REPORT'})
++EVENT_TYPES = sorted({s.event for s in SPECS.values()} | {'evidence_added'})
++
++
++def title(identifier):
++    return TITLES[identifier]
+diff --git a/devops_portal/delivery/templates/delivery/base.html b/devops_portal/delivery/templates/delivery/base.html
+--- a/devops_portal/delivery/templates/delivery/base.html
++++ b/devops_portal/delivery/templates/delivery/base.html
+@@ -1,9 +1,9 @@
+-{% extends 'base.html' %}
+-{% load tz %}
+-{% block head %}<style>
+-.workspace-nav{margin:20px 0;padding:16px;background:#e9eff8;border-radius:12px}.workspace-nav a{text-decoration:none;font-weight:600}.stages{display:flex;flex-wrap:wrap;gap:12px;padding:0;list-style:none}.stages li{flex:1;min-width:145px;border:1px solid #ccd8e6;padding:16px;border-radius:10px;background:#fff}.stage-FAILED,.stage-TIMED_OUT{border-top:5px solid #ac2933!important}.stage-SUCCEEDED{border-top:5px solid #24805a!important}.stage-SKIPPED{border-top:5px solid #8e9aaa!important}.status{font-size:14px;font-weight:650}.small-id{font:12px monospace;overflow-wrap:anywhere}.proofs{display:flex;flex-wrap:wrap;gap:12px}summary{cursor:pointer;font-weight:600}pre{max-height:450px;overflow:auto}.table-scroll{overflow-x:auto}.inline{display:inline-block}.compact{padding:8px 14px}section:target{outline:3px solid #255bce}.kpi{font-size:30px;font-weight:700}
+-</style>{% endblock %}
+-{% block content %}
+-<nav class="workspace-nav" aria-label="Navigation DevOps"><a href="{% url 'delivery:dashboard' %}">Vue d’ensemble</a><a href="{% url 'workflow:project_list' %}">Projets et dépôts</a><a href="{% url 'delivery:objective' 'developer' %}">Développeur</a><a href="{% url 'delivery:objective' 'investigation' %}">Investigation</a><a href="{% url 'delivery:objective' 'security' %}">Sécurité</a><a href="{% url 'delivery:analytics' %}">Livraisons</a><a href="{% url 'home' %}">Connexion backend</a></nav>
+-{% timezone 'Africa/Tunis' %}{% block workspace %}{% endblock %}{% endtimezone %}
+-{% endblock %}
++{% extends 'base.html' %}
++{% load tz %}
++{% block head %}<style>
++.workspace-nav{margin:20px 0;padding:16px;background:#e9eff8;border-radius:12px}.workspace-nav a{text-decoration:none;font-weight:600}.stages{display:flex;flex-wrap:wrap;gap:12px;padding:0;list-style:none}.stages li{flex:1;min-width:145px;border:1px solid #ccd8e6;padding:16px;border-radius:10px;background:#fff}.stage-FAILED,.stage-TIMED_OUT{border-top:5px solid #ac2933!important}.stage-SUCCEEDED{border-top:5px solid #24805a!important}.stage-SKIPPED{border-top:5px solid #8e9aaa!important}.status{font-size:14px;font-weight:650}.small-id{font:12px monospace;overflow-wrap:anywhere}.proofs{display:flex;flex-wrap:wrap;gap:12px}summary{cursor:pointer;font-weight:600}pre{max-height:450px;overflow:auto}.table-scroll{overflow-x:auto}.inline{display:inline-block}.compact{padding:8px 14px}section:target{outline:3px solid #255bce}.kpi{font-size:30px;font-weight:700}
++</style>{% endblock %}
++{% block content %}
++<nav class="workspace-nav" aria-label="Navigation DevOps"><a href="{% url 'delivery:dashboard' %}">Vue d’ensemble</a><a href="{% url 'workflow:project_list' %}">Projets et dépôts</a><a href="{% url 'delivery:objective' 'developer' %}">Développeur</a><a href="{% url 'delivery:objective' 'investigation' %}">Investigation</a><a href="{% url 'delivery:objective' 'security' %}">Sécurité</a><a href="{% url 'delivery:analytics' %}">Livraisons</a><a href="{% url 'ci:index' %}">Pipelines CI importés</a><a href="{% url 'home' %}">Connexion backend</a></nav>
++{% timezone 'Africa/Tunis' %}{% block workspace %}{% endblock %}{% endtimezone %}
++{% endblock %}
+diff --git a/devops_portal/delivery/templates/delivery/pipeline.html b/devops_portal/delivery/templates/delivery/pipeline.html
+--- a/devops_portal/delivery/templates/delivery/pipeline.html
++++ b/devops_portal/delivery/templates/delivery/pipeline.html
+@@ -1,33 +1,34 @@
+-{% extends 'delivery/base.html' %}{% block workspace %}
+-<h1>{{ run.repository.name }} · Pipeline</h1><p class="small-id">{{ run.pk }} · commit {{ run.commit.sha }}</p><p><span class="badge">{{ status }}</span> · {{ run.mode }} · {{ run.created_at }}</p>
+-{% if run.failure_summary %}<p class="warning">{{ run.failure_summary }}</p>{% endif %}
+-<p><a href="{% url 'supervisor:prepare' run.pk %}">Préparer une investigation</a> · Consulter les faits et choisir les analyses utiles.</p>
+-{% if ticket.status == 'FAILED' %}<p class="warning">Le worker n’a pas terminé l’exécution ou la collecte des preuves. Les résultats déjà enregistrés sont conservés. Code : {{ ticket.error_code }}. Aucune relance automatique.</p>{% endif %}
+-{% if ticket.status == 'QUEUED' %}<p>Demande enregistrée ; en attente du worker de simulation.</p>{% endif %}
+-<nav><a href="#jobs">Jobs et logs</a><a href="#investigation">Analyses et investigation</a><a href="#proofs">Preuves</a><a href="#actions">Propositions</a></nav>
+-<section><form class="inline" method="post" action="{% url 'delivery:refresh' run.pk %}">{% csrf_token %}<button class="compact">Actualiser les résultats</button></form>
+-{% if run.status == 'QUEUED' %}<form class="inline" method="post" action="{% url 'delivery:start' run.pk %}">{% csrf_token %}<button class="compact">Lancer la simulation</button></form>{% endif %}
+-{% if run.status == 'QUEUED' or run.status == 'RUNNING' %}<form class="inline" method="post" action="{% url 'delivery:cancel' run.pk %}">{% csrf_token %}<button class="compact">Annuler</button></form><p class="muted">Le worker traite la demande en arrière-plan. Actualisez pour suivre les états. Une exécution interrompue n’est jamais reprise silencieusement.</p>{% endif %}</section>
+-<section id="jobs"><h2>Étapes du workflow</h2><ol class="stages">{% for row in jobs %}<li class="stage-{{ row.job.status }}"><strong>{{ row.job.stage }}</strong><br><span class="status">{{ row.label }}</span><br><small>{{ row.job.job_key }} · tentative {{ row.job.attempt }}<br>Prérequis : {{ row.parents|join:', '|default:'aucun' }}<br>{% if row.job.duration_ms != None %}{{ row.job.duration_ms }} ms{% endif %}</small></li>{% endfor %}</ol>
+-{% for row in jobs %}<details><summary>{{ row.job.job_key }} · {{ row.label }} · tentative {{ row.job.attempt }}</summary><p>Code de sortie : {{ row.job.exit_code|default_if_none:'non exécuté' }} · {{ row.job.skip_reason }} {{ row.job.error_summary }}</p>{% if row.job.output_truncated %}<p class="warning">Sortie tronquée : budget dépassé.</p>{% endif %}<pre>{{ row.job.stdout }}
+-{{ row.job.stderr }}</pre></details>{% endfor %}</section>
+-<section id="investigation"><h2>Que s’est-il passé et que vérifier ?</h2><p>Les événements sélectionnent les analyses ; leurs prérequis sont vérifiés avant tout appel. Les causes restent des hypothèses.</p>
+-{% if not backend_connected %}<p class="warning">Aucun jeton backend associé à cette session. <a href="{% url 'home' %}">Associer mon autorisation personnelle</a> pour demander une analyse. Les projets et résultats existants restent consultables.</p>{% endif %}
+-{% for item in rows %}<article class="card"><small>{{ item.objective }} · {{ item.row.event.kind }}</small><h3>{{ item.row.analyzer }} — {{ item.title }}</h3><p><span class="badge">{{ item.label }}</span> · {% if item.row.result %}{{ item.card.engine }}{% else %}{{ item.row.engine_observed }}{% endif %}</p><p class="muted">{{ item.limit }}</p>
+-{% for missing in item.row.missing %}<p class="warning">{{ missing }}</p>{% endfor %}
+-{% if item.row.status == 'READY' %}{% if backend_connected %}<form method="post" action="{% url 'delivery:submit' item.row.pk %}">{% csrf_token %}<button>Demander cette analyse</button></form>{% else %}<a href="{% url 'home' %}">Connecter le backend pour analyser</a>{% endif %}{% endif %}
+-{% if item.row.status == 'QUEUED' or item.row.status == 'RUNNING' %}<p>Analyse en attente du worker backend ou en cours. Actualisez les résultats pour suivre son avancement.</p>{% endif %}
+-{% if item.row.error_code %}<p class="warning">Analyse non disponible : {{ item.row.error_code }}. Vérifiez l’autorisation et le service backend ; ne relancez pas une soumission dont le résultat est incertain.</p>{% endif %}
+-{% if item.row.result %}<strong>{{ item.card.source }}</strong>
+-{% if item.card.latency_s != None %}<p>Durée de l’analyse backend : {{ item.card.latency_s|floatformat:2 }} s (distincte de la durée du pipeline).</p>{% endif %}
+-<p>{{ item.card.summary }}</p>{% if item.card.notice %}<p class="warning">{{ item.card.notice }}</p>{% endif %}
+-{% for fact in item.card.facts %}<p><strong>{{ fact.name }} :</strong> {{ fact.value }}</p>{% endfor %}
+-{% if item.card.observations %}<h4>Observations fournies à l’analyse</h4>{% for observation in item.card.observations %}<pre>{{ observation }}</pre>{% endfor %}{% endif %}
+-{% if item.card.log_signals %}<h4>Messages d’erreur explicites du log</h4><p>Repérage textuel par règles, présenté séparément du classement statistique. Ces extraits ne prouvent pas une cause.</p>{% for signal in item.card.log_signals %}<p>Lignes {{ signal.start_line }}–{{ signal.end_line }}</p><pre>{{ signal.excerpt }}</pre>{% endfor %}{% endif %}
+-{% if item.card.candidates %}<h4>Classement original du modèle de passages</h4>{% for candidate in item.card.candidates %}<p>Lignes {{ candidate.start_line }}–{{ candidate.end_line }} · score de classement {{ candidate.score|floatformat:3 }}</p><pre>{{ candidate.excerpt }}</pre>{% endfor %}{% endif %}
+-{% for caveat in item.card.caveats %}<p class="muted">{{ caveat }}</p>{% endfor %}<details><summary>Résultat complet et contrôles du backend</summary><pre>{{ item.row.result }}</pre></details>{% endif %}
+-<div class="proofs">{% for id in item.row.evidence_ids %}<a href="{% url 'delivery:evidence' id %}">Preuve {{ forloop.counter }}</a>{% endfor %}</div></article>{% empty %}<p>Aucune analyse préparée pour le moment. Les événements apparaissent lorsque les données sont collectées.</p>{% endfor %}</section>
+-<section id="proofs"><h2>Faits et preuves traçables</h2>{% for item in evidence %}<p><a href="{% url 'delivery:evidence' item.pk %}">{{ item.kind }}</a> · {{ item.origin }} · {{ item.producer }}<br><span class="small-id">SHA256 {{ item.sha256 }}</span></p>{% empty %}<p>Aucune preuve collectée.</p>{% endfor %}<details><summary>Importer un rapport disponible</summary><p>JSON public uniquement. Indiquez la date réelle et signalez les données synthétiques. Un import utilisateur n’est pas une preuve vérifiée indépendamment.</p><form method="post" action="{% url 'delivery:upload' run.pk %}">{% csrf_token %}{{ evidence_form.as_p }}<button>Enregistrer la preuve</button></form></details></section>
+-<section id="actions"><h2>Propositions d’intervention</h2><p>Aucune proposition n’autorise ni ne déclenche une exécution. Les contrôles 2.01 et 2.08 sont consultatifs.</p>{% for item in interventions %}<p>{{ item.title }} — revue humaine requise · <a href="{% url 'delivery:evidence' item.action_artifact_id %}">Preuve de la proposition</a></p>{% empty %}<p>Aucune intervention proposée.</p>{% endfor %}<details><summary>Soumettre une proposition à l’analyse</summary><form method="post" action="{% url 'delivery:intervention' run.pk %}">{% csrf_token %}{{ proposal_form.as_p }}<button>Enregistrer sans exécuter</button></form></details></section>
+-<details><summary>Historique des événements</summary>{% for event in events %}<p>{{ event.created_at }} · {{ event.kind }} · {{ event.event_key }}</p>{% endfor %}</details>
+-{% endblock %}
++{% extends 'delivery/base.html' %}{% block workspace %}
++<h1>{{ run.repository.name }} · Pipeline</h1><p class="small-id">{{ run.pk }} · commit {{ run.commit.sha }}</p><p><span class="badge">{{ status }}</span> · {{ run.mode }} · {{ run.created_at }}</p>
++{% if run.mode == 'OBSERVED_IMPORT' %}<p class="warning">Observation CI externe · aucune commande locale. Tentative GitHub : {{ run.ci_import.remote_attempt }}. Durées issues des horodatages distants ; dépendances inconnues. <a href="{% url 'ci:index' %}">Consulter le reçu et les limites de collecte</a>.</p>{% endif %}
++{% if run.failure_summary %}<p class="warning">{{ run.failure_summary }}</p>{% endif %}
++<p><a href="{% url 'supervisor:prepare' run.pk %}">Préparer une investigation</a> · Consulter les faits et choisir les analyses utiles.</p>
++{% if ticket.status == 'FAILED' %}<p class="warning">Le worker n’a pas terminé l’exécution ou la collecte des preuves. Les résultats déjà enregistrés sont conservés. Code : {{ ticket.error_code }}. Aucune relance automatique.</p>{% endif %}
++{% if ticket.status == 'QUEUED' %}<p>Demande enregistrée ; en attente du worker de simulation.</p>{% endif %}
++<nav><a href="#jobs">Jobs et logs</a><a href="#investigation">Analyses et investigation</a><a href="#proofs">Preuves</a><a href="#actions">Propositions</a></nav>
++<section><form class="inline" method="post" action="{% url 'delivery:refresh' run.pk %}">{% csrf_token %}<button class="compact">Actualiser les résultats</button></form>
++{% if run.status == 'QUEUED' %}<form class="inline" method="post" action="{% url 'delivery:start' run.pk %}">{% csrf_token %}<button class="compact">Lancer la simulation</button></form>{% endif %}
++{% if run.status == 'QUEUED' or run.status == 'RUNNING' %}<form class="inline" method="post" action="{% url 'delivery:cancel' run.pk %}">{% csrf_token %}<button class="compact">Annuler</button></form><p class="muted">Le worker traite la demande en arrière-plan. Actualisez pour suivre les états. Une exécution interrompue n’est jamais reprise silencieusement.</p>{% endif %}</section>
++<section id="jobs"><h2>Étapes du workflow</h2><ol class="stages">{% for row in jobs %}<li class="stage-{{ row.job.status }}"><strong>{{ row.job.stage }}</strong><br><span class="status">{{ row.label }}</span><br><small>{{ row.job.job_key }} · tentative locale {{ row.job.attempt }}<br>Prérequis : {% if run.mode == 'OBSERVED_IMPORT' %}inconnus{% else %}{{ row.parents|join:', '|default:'aucun' }}{% endif %}<br>{% if row.job.duration_ms != None %}{{ row.job.duration_ms }} ms{% endif %}</small></li>{% endfor %}</ol>
++{% for row in jobs %}<details><summary>{{ row.job.job_key }} · {{ row.label }} · tentative locale {{ row.job.attempt }}</summary><p>Code de sortie : {% if run.mode == 'OBSERVED_IMPORT' %}non fourni par la CI{% else %}{{ row.job.exit_code|default_if_none:'non exécuté' }}{% endif %} · {{ row.job.skip_reason }} {{ row.job.error_summary }}</p>{% if row.job.output_truncated %}<p class="warning">Sortie tronquée : budget dépassé.</p>{% endif %}<pre>{{ row.job.stdout }}
++{{ row.job.stderr }}</pre></details>{% endfor %}</section>
++<section id="investigation"><h2>Que s’est-il passé et que vérifier ?</h2><p>Les événements sélectionnent les analyses ; leurs prérequis sont vérifiés avant tout appel. Les causes restent des hypothèses.</p>
++{% if not backend_connected %}<p class="warning">Aucun jeton backend associé à cette session. <a href="{% url 'home' %}">Associer mon autorisation personnelle</a> pour demander une analyse. Les projets et résultats existants restent consultables.</p>{% endif %}
++{% for item in rows %}<article class="card"><small>{{ item.objective }} · {{ item.row.event.kind }}</small><h3>{{ item.row.analyzer }} — {{ item.title }}</h3><p><span class="badge">{{ item.label }}</span> · {% if item.row.result %}{{ item.card.engine }}{% else %}{{ item.row.engine_observed }}{% endif %}</p><p class="muted">{{ item.limit }}</p>
++{% for missing in item.row.missing %}<p class="warning">{{ missing }}</p>{% endfor %}
++{% if item.row.status == 'READY' %}{% if backend_connected %}<form method="post" action="{% url 'delivery:submit' item.row.pk %}">{% csrf_token %}<button>Demander cette analyse</button></form>{% else %}<a href="{% url 'home' %}">Connecter le backend pour analyser</a>{% endif %}{% endif %}
++{% if item.row.status == 'QUEUED' or item.row.status == 'RUNNING' %}<p>Analyse en attente du worker backend ou en cours. Actualisez les résultats pour suivre son avancement.</p>{% endif %}
++{% if item.row.error_code %}<p class="warning">Analyse non disponible : {{ item.row.error_code }}. Vérifiez l’autorisation et le service backend ; ne relancez pas une soumission dont le résultat est incertain.</p>{% endif %}
++{% if item.row.result %}<strong>{{ item.card.source }}</strong>
++{% if item.card.latency_s != None %}<p>Durée de l’analyse backend : {{ item.card.latency_s|floatformat:2 }} s (distincte de la durée du pipeline).</p>{% endif %}
++<p>{{ item.card.summary }}</p>{% if item.card.notice %}<p class="warning">{{ item.card.notice }}</p>{% endif %}
++{% for fact in item.card.facts %}<p><strong>{{ fact.name }} :</strong> {{ fact.value }}</p>{% endfor %}
++{% if item.card.observations %}<h4>Observations fournies à l’analyse</h4>{% for observation in item.card.observations %}<pre>{{ observation }}</pre>{% endfor %}{% endif %}
++{% if item.card.log_signals %}<h4>Messages d’erreur explicites du log</h4><p>Repérage textuel par règles, présenté séparément du classement statistique. Ces extraits ne prouvent pas une cause.</p>{% for signal in item.card.log_signals %}<p>Lignes {{ signal.start_line }}–{{ signal.end_line }}</p><pre>{{ signal.excerpt }}</pre>{% endfor %}{% endif %}
++{% if item.card.candidates %}<h4>Classement original du modèle de passages</h4>{% for candidate in item.card.candidates %}<p>Lignes {{ candidate.start_line }}–{{ candidate.end_line }} · score de classement {{ candidate.score|floatformat:3 }}</p><pre>{{ candidate.excerpt }}</pre>{% endfor %}{% endif %}
++{% for caveat in item.card.caveats %}<p class="muted">{{ caveat }}</p>{% endfor %}<details><summary>Résultat complet et contrôles du backend</summary><pre>{{ item.row.result }}</pre></details>{% endif %}
++<div class="proofs">{% for id in item.row.evidence_ids %}<a href="{% url 'delivery:evidence' id %}">Preuve {{ forloop.counter }}</a>{% endfor %}</div></article>{% empty %}<p>Aucune analyse préparée pour le moment. Les événements apparaissent lorsque les données sont collectées.</p>{% endfor %}</section>
++<section id="proofs"><h2>Faits et preuves traçables</h2>{% for item in evidence %}<p><a href="{% url 'delivery:evidence' item.pk %}">{{ item.kind }}</a> · {{ item.origin }} · {{ item.producer }}<br><span class="small-id">SHA256 {{ item.sha256 }}</span></p>{% empty %}<p>Aucune preuve collectée.</p>{% endfor %}<details><summary>Importer un rapport disponible</summary><p>JSON public uniquement. Indiquez la date réelle et signalez les données synthétiques. Un import utilisateur n’est pas une preuve vérifiée indépendamment.</p><form method="post" action="{% url 'delivery:upload' run.pk %}">{% csrf_token %}{{ evidence_form.as_p }}<button>Enregistrer la preuve</button></form></details></section>
++<section id="actions"><h2>Propositions d’intervention</h2><p>Aucune proposition n’autorise ni ne déclenche une exécution. Les contrôles 2.01 et 2.08 sont consultatifs.</p>{% for item in interventions %}<p>{{ item.title }} — revue humaine requise · <a href="{% url 'delivery:evidence' item.action_artifact_id %}">Preuve de la proposition</a></p>{% empty %}<p>Aucune intervention proposée.</p>{% endfor %}<details><summary>Soumettre une proposition à l’analyse</summary><form method="post" action="{% url 'delivery:intervention' run.pk %}">{% csrf_token %}{{ proposal_form.as_p }}<button>Enregistrer sans exécuter</button></form></details></section>
++<details><summary>Historique des événements</summary>{% for event in events %}<p>{{ event.created_at }} · {{ event.kind }} · {{ event.event_key }}</p>{% endfor %}</details>
++{% endblock %}
+diff --git a/devops_portal/portal/settings.py b/devops_portal/portal/settings.py
+--- a/devops_portal/portal/settings.py
++++ b/devops_portal/portal/settings.py
+@@ -1,46 +1,46 @@
+-import os
+-from pathlib import Path
+-
+-BASE_DIR = Path(__file__).resolve().parent.parent
+-RUNTIME = BASE_DIR / 'runtime'
+-RUNTIME.mkdir(exist_ok=True)
+-DEBUG = os.environ.get('PORTAL_PRODUCTION') != '1'
+-SECRET_KEY = os.environ.get('PORTAL_SECRET_KEY', '')
+-if not SECRET_KEY:
+-    if not DEBUG:
+-        raise RuntimeError('PORTAL_SECRET_KEY required in production')
+-    import secrets
+-    keyfile = RUNTIME / 'development-secret'
+-    if not keyfile.exists():
+-        keyfile.write_text(secrets.token_urlsafe(48))
+-    SECRET_KEY = keyfile.read_text()
+-ALLOWED_HOSTS = os.environ.get('PORTAL_ALLOWED_HOSTS', '127.0.0.1,localhost').split(',')
+-INSTALLED_APPS = ['django.contrib.auth', 'django.contrib.contenttypes', 'django.contrib.sessions', 'django.contrib.staticfiles', 'console', 'workflow.apps.WorkflowConfig']
+-MIDDLEWARE = ['django.middleware.security.SecurityMiddleware', 'django.contrib.sessions.middleware.SessionMiddleware', 'django.middleware.common.CommonMiddleware', 'django.middleware.csrf.CsrfViewMiddleware', 'django.contrib.auth.middleware.AuthenticationMiddleware', 'django.middleware.clickjacking.XFrameOptionsMiddleware']
+-ROOT_URLCONF = 'portal.urls'
+-TEMPLATES = [{'BACKEND': 'django.template.backends.django.DjangoTemplates', 'DIRS': [BASE_DIR / 'templates'], 'APP_DIRS': True, 'OPTIONS': {'context_processors': ['django.template.context_processors.request']}}]
+-DATABASES = {'default': {'ENGINE': 'django.db.backends.sqlite3', 'NAME': RUNTIME / 'portal.sqlite3', 'OPTIONS': {'timeout': 20}}}
+-STATIC_URL = '/static/'
+-STATIC_ROOT = BASE_DIR / 'staticfiles'
+-DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+-USE_TZ = True
+-SESSION_COOKIE_HTTPONLY = True
+-SESSION_COOKIE_SAMESITE = 'Strict'
+-SESSION_EXPIRE_AT_BROWSER_CLOSE = True
+-SESSION_COOKIE_SECURE = not DEBUG
+-CSRF_COOKIE_SECURE = not DEBUG
+-SECURE_SSL_REDIRECT = not DEBUG
+-SECURE_HSTS_SECONDS = 31536000 if not DEBUG else 0
+-SECURE_HSTS_INCLUDE_SUBDOMAINS = not DEBUG
+-SECURE_HSTS_PRELOAD = not DEBUG
+-X_FRAME_OPTIONS = 'DENY'
+-DATA_UPLOAD_MAX_MEMORY_SIZE = 1024 * 1024
+-IDP_API = os.environ.get('IDP_API', 'http://127.0.0.1:8005').rstrip('/')
+-IDP_OLLAMA = os.environ.get('IDP_OLLAMA', 'http://127.0.0.1:11434')
+-IDP_MODEL = os.environ.get('IDP_ORCHESTRATOR_MODEL', 'idp-qwen3-code-localization-base:q4_k_m')
+-IDP_TIMEOUT = int(os.environ.get('IDP_ORCHESTRATOR_TIMEOUT', '120'))
+-WORKFLOW_ALLOWED_REPOSITORY_ROOTS = (RUNTIME / 'simulations',)
+-
+-# Evidence-driven workflow workspace; existing analyzers remain behind 8005.
+-INSTALLED_APPS = [*INSTALLED_APPS, 'delivery.apps.DeliveryConfig']
+-INSTALLED_APPS = [*INSTALLED_APPS, 'supervisor.apps.SupervisorConfig']
++import os
++from pathlib import Path
++
++BASE_DIR = Path(__file__).resolve().parent.parent
++RUNTIME = BASE_DIR / 'runtime'
++RUNTIME.mkdir(exist_ok=True)
++DEBUG = os.environ.get('PORTAL_PRODUCTION') != '1'
++SECRET_KEY = os.environ.get('PORTAL_SECRET_KEY', '')
++if not SECRET_KEY:
++    if not DEBUG:
++        raise RuntimeError('PORTAL_SECRET_KEY required in production')
++    import secrets
++    keyfile = RUNTIME / 'development-secret'
++    if not keyfile.exists():
++        keyfile.write_text(secrets.token_urlsafe(48))
++    SECRET_KEY = keyfile.read_text()
++ALLOWED_HOSTS = os.environ.get('PORTAL_ALLOWED_HOSTS', '127.0.0.1,localhost').split(',')
++INSTALLED_APPS = ['django.contrib.auth', 'django.contrib.contenttypes', 'django.contrib.sessions', 'django.contrib.staticfiles', 'console', 'workflow.apps.WorkflowConfig']
++MIDDLEWARE = ['django.middleware.security.SecurityMiddleware', 'django.contrib.sessions.middleware.SessionMiddleware', 'django.middleware.common.CommonMiddleware', 'django.middleware.csrf.CsrfViewMiddleware', 'django.contrib.auth.middleware.AuthenticationMiddleware', 'django.middleware.clickjacking.XFrameOptionsMiddleware']
++ROOT_URLCONF = 'portal.urls'
++TEMPLATES = [{'BACKEND': 'django.template.backends.django.DjangoTemplates', 'DIRS': [BASE_DIR / 'templates'], 'APP_DIRS': True, 'OPTIONS': {'context_processors': ['django.template.context_processors.request']}}]
++DATABASES = {'default': {'ENGINE': 'django.db.backends.sqlite3', 'NAME': RUNTIME / 'portal.sqlite3', 'OPTIONS': {'timeout': 20}}}
++STATIC_URL = '/static/'
++STATIC_ROOT = BASE_DIR / 'staticfiles'
++DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
++USE_TZ = True
++SESSION_COOKIE_HTTPONLY = True
++SESSION_COOKIE_SAMESITE = 'Strict'
++SESSION_EXPIRE_AT_BROWSER_CLOSE = True
++SESSION_COOKIE_SECURE = not DEBUG
++CSRF_COOKIE_SECURE = not DEBUG
++SECURE_SSL_REDIRECT = not DEBUG
++SECURE_HSTS_SECONDS = 31536000 if not DEBUG else 0
++SECURE_HSTS_INCLUDE_SUBDOMAINS = not DEBUG
++SECURE_HSTS_PRELOAD = not DEBUG
++X_FRAME_OPTIONS = 'DENY'
++DATA_UPLOAD_MAX_MEMORY_SIZE = 1024 * 1024
++IDP_API = os.environ.get('IDP_API', 'http://127.0.0.1:8005').rstrip('/')
++IDP_OLLAMA = os.environ.get('IDP_OLLAMA', 'http://127.0.0.1:11434')
++IDP_MODEL = os.environ.get('IDP_ORCHESTRATOR_MODEL', 'idp-qwen3-code-localization-base:q4_k_m')
++IDP_TIMEOUT = int(os.environ.get('IDP_ORCHESTRATOR_TIMEOUT', '120'))
++WORKFLOW_ALLOWED_REPOSITORY_ROOTS = (RUNTIME / 'simulations',)
++
++# Evidence-driven workflow workspace; existing analyzers remain behind 8005.
++INSTALLED_APPS = [*INSTALLED_APPS, 'delivery.apps.DeliveryConfig']
++INSTALLED_APPS = [*INSTALLED_APPS, 'supervisor.apps.SupervisorConfig', 'ci_integration']
+diff --git a/devops_portal/portal/urls.py b/devops_portal/portal/urls.py
+--- a/devops_portal/portal/urls.py
++++ b/devops_portal/portal/urls.py
+@@ -1,9 +1,10 @@
+-from django.urls import include, path
+-from console import views
+-
+-urlpatterns = [path('', views.home, name='home'), path('login/', views.login, name='login'), path('logout/', views.logout, name='logout'), path('plan/', views.plan, name='plan'), path('runs/<uuid:pk>/', views.run, name='run'), path('runs/<uuid:pk>/start/', views.start, name='start'), path('health/', views.health)]
+-
+-urlpatterns += [path('projects/', include('workflow.urls'))]
+-
+-urlpatterns += [path('workspace/', include('delivery.urls'))]
+-urlpatterns += [path('investigations/', include('supervisor.urls'))]
++from django.urls import include, path
++from console import views
++
++urlpatterns = [path('', views.home, name='home'), path('login/', views.login, name='login'), path('logout/', views.logout, name='logout'), path('plan/', views.plan, name='plan'), path('runs/<uuid:pk>/', views.run, name='run'), path('runs/<uuid:pk>/start/', views.start, name='start'), path('health/', views.health)]
++
++urlpatterns += [path('projects/', include('workflow.urls'))]
++
++urlpatterns += [path('workspace/', include('delivery.urls'))]
++urlpatterns += [path('investigations/', include('supervisor.urls'))]
++urlpatterns += [path('ci/', include('ci_integration.urls'))]
+diff --git a/devops_portal/supervisor/services.py b/devops_portal/supervisor/services.py
+--- a/devops_portal/supervisor/services.py
++++ b/devops_portal/supervisor/services.py
+@@ -85,6 +85,7 @@
+         'pipeline':str(inv.pipeline_id),'commit':inv.pipeline.commit.sha,
+         'failed_jobs':first.get('failed_jobs',[]),'status':inv.status,
+         'observed_facts':{'pipeline_status':first.get('status'),'mode':first.get('mode')},
++        'collection':first.get('collection',{}),
+         'agents':sorted({s.agent_role for s in analyses}),
+         'verified_results':[{'analysis_id':str(s.analysis_id),'analyzer':s.analyzer,'step':s.ordinal,
+             'evidence_ids':s.result.get('evidence_ids',[]),'result_sha256':s.result.get('result_sha256'),
+diff --git a/devops_portal/supervisor/templates/supervisor/detail.html b/devops_portal/supervisor/templates/supervisor/detail.html
+--- a/devops_portal/supervisor/templates/supervisor/detail.html
++++ b/devops_portal/supervisor/templates/supervisor/detail.html
+@@ -7,6 +7,12 @@
+ {% if not closed %}<form method="post" action="{% url 'supervisor:refresh' investigation.pk %}">{% csrf_token %}<button>Actualiser l’investigation</button></form>
+ <form method="post" action="{% url 'supervisor:cancel' investigation.pk %}">{% csrf_token %}<button>Arrêter la coordination</button></form>{% endif %}
+ <h2>Faits observés</h2><p>État du pipeline : {{ investigation.summary.observed_facts.pipeline_status }}</p>
++{% if investigation.summary.collection %}<section><h2>Collecte CI</h2>
++<p>{{ investigation.summary.collection.status }} · tentative distante {{ investigation.summary.collection.remote_attempt }}. Aucune cause confirmée par la collecte.</p>
++{% for item in investigation.summary.collection.access_refused %}<p class="warning">Accès refusé par la CI : {{ item.resource }} · {{ item.code }} · job {{ item.job_id }}. Aucun contournement de permission.</p>{% endfor %}
++{% for item in investigation.summary.collection.missing %}<p>Preuve absente ou expirée : {{ item.resource }} · {{ item.code }}</p>{% endfor %}
++{% for item in investigation.summary.collection.other_errors %}<p>Erreur de collecte : {{ item.resource }} · {{ item.code }}</p>{% endfor %}
++<p>Les preuves collectées ne signifient pas que leurs analyses ont été exécutées.</p></section>{% endif %}
+ {% if not closed and not expired and not investigation.summary.planning_advice %}<form method="post" action="{% url 'supervisor:advice' investigation.pk %}">{% csrf_token %}<button>Demander un conseil de priorité IA, si disponible</button></form><p>Option serveur désactivée par défaut. Un conseil ne lance aucune analyse.</p>{% endif %}
+ {% if investigation.summary.planning_advice %}<p>Conseil de priorité : {{ investigation.summary.planning_advice.source }} · {{ investigation.summary.planning_advice.order|join:', ' }} · {{ investigation.summary.planning_advice.fallback_reason }}</p>{% endif %}
+ {% for job in investigation.summary.failed_jobs %}<p>{{ job.job_key }} · tentative {{ job.attempt }} · {{ job.status }} · code {{ job.exit_code }}</p>{% empty %}<p>Aucun job échoué observé dans ce pipeline.</p>{% endfor %}
+diff --git a/devops_portal/supervisor/tools.py b/devops_portal/supervisor/tools.py
+--- a/devops_portal/supervisor/tools.py
++++ b/devops_portal/supervisor/tools.py
+@@ -33,7 +33,12 @@
+ 
+ def pipeline_view(user, pipeline_id):
+     run=scope(user,pipeline_id)
++    collection={}
++    if run.mode=='OBSERVED_IMPORT' and run.manifest_snapshot.get('provider')=='github_actions':
++        from ci_integration.diagnostics import collection_status
++        collection=collection_status(run)
+     return bounded({'pipeline':str(run.pk),'commit':run.commit.sha,'status':run.status,
++        'collection':collection,
+         'mode':run.mode,'failed_jobs':[{'id':str(j.pk),'job_key':j.job_key,'attempt':j.attempt,
+             'status':j.status,'exit_code':j.exit_code} for j in run.jobs.filter(status__in=('FAILED','TIMED_OUT'))],
+         'inconsistencies':(['successful_pipeline_has_failed_jobs'] if run.status=='SUCCEEDED' and
+diff --git a/devops_portal/workflow/migrations/0003_alter_jobrun_command_id.py b/devops_portal/workflow/migrations/0003_alter_jobrun_command_id.py
+new file mode 100644
+--- /dev/null
++++ b/devops_portal/workflow/migrations/0003_alter_jobrun_command_id.py
+@@ -0,0 +1,18 @@
++# Generated by Django 5.2.18 on 2026-10-20 17:40
++
++from django.db import migrations, models
++
++
++class Migration(migrations.Migration):
++
++    dependencies = [
++        ("workflow", "0002_pipeline_runs"),
++    ]
++
++    operations = [
++        migrations.AlterField(
++            model_name="jobrun",
++            name="command_id",
++            field=models.CharField(blank=True, max_length=40),
++        ),
++    ]
+diff --git a/devops_portal/workflow/pipeline_models.py b/devops_portal/workflow/pipeline_models.py
+--- a/devops_portal/workflow/pipeline_models.py
++++ b/devops_portal/workflow/pipeline_models.py
+@@ -1,246 +1,252 @@
+-"""Phase 1D domain. Ordinary ORM updates of observed runs are forbidden."""
+-import uuid
+-from django.core.exceptions import ValidationError
+-from django.db import models
+-from django.db.models import Q, F
+-from .models import DomainModel, Repository, SHA256
+-
+-
+-class RunQuerySet(models.QuerySet):
+-    def update(self, **kwargs):
+-        raise ValidationError('use_pipeline_transition_service')
+-
+-    def bulk_update(self, *args, **kwargs):
+-        raise ValidationError('run_bulk_update_forbidden')
+-
+-    def bulk_create(self, *args, **kwargs):
+-        raise ValidationError('run_bulk_create_forbidden')
+-
+-    def delete(self):
+-        raise ValidationError('run_history_delete_forbidden')
+-
+-
+-class RunModel(DomainModel):
+-    objects = RunQuerySet.as_manager()
+-
+-    class Meta:
+-        abstract = True
+-
+-    def save(self, *args, **kwargs):
+-        if not self._state.adding:
+-            raise ValidationError('use_pipeline_transition_service')
+-        return super().save(*args, **kwargs)
+-
+-    def delete(self, *args, **kwargs):
+-        raise ValidationError('run_history_delete_forbidden')
+-
+-
+-class PipelineRun(RunModel):
+-    class Trigger(models.TextChoices):
+-        MANUAL = 'MANUAL'
+-        COMMIT = 'COMMIT'
+-        RERUN = 'RERUN'
+-
+-    class Mode(models.TextChoices):
+-        LOCAL_DEMO = 'LOCAL_DEMO'
+-        OBSERVED_IMPORT = 'OBSERVED_IMPORT'
+-
+-    class Status(models.TextChoices):
+-        QUEUED = 'QUEUED'
+-        RUNNING = 'RUNNING'
+-        SUCCEEDED = 'SUCCEEDED'
+-        FAILED = 'FAILED'
+-        COMPLETED_WITH_ERRORS = 'COMPLETED_WITH_ERRORS'
+-        CANCELLED = 'CANCELLED'
+-        WAITING_ARTIFACT = 'WAITING_ARTIFACT'
+-
+-    repository = models.ForeignKey('workflow.Repository', on_delete=models.PROTECT, related_name='pipeline_runs')
+-    commit = models.ForeignKey('workflow.Commit', on_delete=models.PROTECT, related_name='pipeline_runs')
+-    manifest_artifact = models.UUIDField(null=True, blank=True, editable=False)
+-    trigger = models.CharField(max_length=8, choices=Trigger.choices, default=Trigger.MANUAL)
+-    mode = models.CharField(max_length=16, choices=Mode.choices)
+-    request_key = models.UUIDField(default=uuid.uuid4, unique=True, editable=False)
+-    request_fingerprint = models.CharField(max_length=64, validators=[SHA256], editable=False)
+-    manifest_snapshot = models.JSONField(default=dict, blank=True)
+-    manifest_sha256 = models.CharField(max_length=64, validators=[SHA256], null=True, blank=True)
+-    status = models.CharField(max_length=24, choices=Status.choices, default=Status.QUEUED)
+-    started_at = models.DateTimeField(null=True, blank=True)
+-    finished_at = models.DateTimeField(null=True, blank=True)
+-    rerun_of = models.ForeignKey('self', on_delete=models.PROTECT, null=True, blank=True, related_name='reruns')
+-    failure_summary = models.CharField(max_length=240, blank=True)
+-    cancel_requested = models.BooleanField(default=False)
+-
+-    class Meta:
+-        constraints = [
+-            models.CheckConstraint(condition=Q(manifest_artifact__isnull=True), name='wf_pipeline_artifact_reserved'),
+-            models.CheckConstraint(condition=~Q(id=F('rerun_of_id')), name='wf_pipeline_not_self_rerun'),
+-            models.CheckConstraint(condition=Q(finished_at__isnull=True) | Q(started_at__isnull=True) | Q(finished_at__gte=F('started_at')), name='wf_pipeline_dates'),
+-        ]
+-
+-    def clean(self):
+-        from .services.pipeline_manifest import validate_manifest, digest
+-        from .services.portal import require_public_content
+-        if self.commit_id and self.repository_id and self.commit.repository_id != self.repository_id:
+-            raise ValidationError('pipeline_commit_repository_mismatch')
+-        if self.mode == self.Mode.LOCAL_DEMO and self.repository.kind != Repository.Kind.SIMULATION:
+-            raise ValidationError('local_demo_requires_simulation')
+-        if self.manifest_artifact is not None:
+-            raise ValidationError('artifact_reserved_for_later_phase')
+-        if bool(self.rerun_of_id) != (self.trigger == self.Trigger.RERUN):
+-            raise ValidationError('rerun_requires_explicit_parent')
+-        if self.rerun_of_id and (self.rerun_of_id == self.id or self.rerun_of.repository_id != self.repository_id or self.rerun_of.commit_id != self.commit_id):
+-            raise ValidationError('rerun_scope_mismatch')
+-        if self.manifest_snapshot:
+-            validated = validate_manifest(self.manifest_snapshot)
+-            if validated != self.manifest_snapshot or digest(validated) != self.manifest_sha256:
+-                raise ValidationError('pipeline_manifest_hash_mismatch')
+-        elif self.manifest_sha256 is not None or self.status not in (self.Status.WAITING_ARTIFACT, self.Status.CANCELLED):
+-            raise ValidationError('pipeline_manifest_missing')
+-        if self.status in (self.Status.QUEUED, self.Status.WAITING_ARTIFACT) and (self.started_at or self.finished_at):
+-            raise ValidationError('pipeline_queued_dates')
+-        if self.status == self.Status.RUNNING and (not self.started_at or self.finished_at):
+-            raise ValidationError('pipeline_running_dates')
+-        if self.status in (self.Status.SUCCEEDED, self.Status.FAILED, self.Status.COMPLETED_WITH_ERRORS) and (not self.started_at or not self.finished_at):
+-            raise ValidationError('pipeline_terminal_dates')
+-        if self.status == self.Status.CANCELLED and not self.finished_at:
+-            raise ValidationError('pipeline_cancelled_date')
+-        require_public_content(self.failure_summary)
+-
+-
+-class JobRun(RunModel):
+-    class Stage(models.TextChoices):
+-        CHECKS = 'CHECKS'
+-        BUILD = 'BUILD'
+-        TESTS = 'TESTS'
+-        PREPARE = 'PREPARE'
+-        DEMO_DELIVERY = 'DEMO_DELIVERY'
+-        OBSERVE = 'OBSERVE'
+-
+-    class Status(models.TextChoices):
+-        QUEUED = 'QUEUED'
+-        RUNNING = 'RUNNING'
+-        SUCCEEDED = 'SUCCEEDED'
+-        FAILED = 'FAILED'
+-        SKIPPED = 'SKIPPED'
+-        TIMED_OUT = 'TIMED_OUT'
+-        CANCELLED = 'CANCELLED'
+-
+-    pipeline_run = models.ForeignKey(PipelineRun, on_delete=models.PROTECT, related_name='jobs')
+-    job_key = models.CharField(max_length=48)
+-    stage = models.CharField(max_length=16, choices=Stage.choices)
+-    attempt = models.PositiveSmallIntegerField(default=1)
+-    needs = models.ManyToManyField('self', through='JobDependency', symmetrical=False,
+-                                 through_fields=('job', 'prerequisite'), related_name='dependents')
+-    command_id = models.CharField(max_length=40)
+-    timeout_s = models.PositiveSmallIntegerField(default=5)
+-    max_attempts = models.PositiveSmallIntegerField(default=1)
+-    execution_context = models.JSONField(default=dict, blank=True)
+-    status = models.CharField(max_length=12, choices=Status.choices, default=Status.QUEUED)
+-    started_at = models.DateTimeField(null=True, blank=True)
+-    finished_at = models.DateTimeField(null=True, blank=True)
+-    duration_ms = models.BigIntegerField(null=True, blank=True)
+-    exit_code = models.BigIntegerField(null=True, blank=True)
+-    skip_reason = models.CharField(max_length=120, blank=True)
+-    error_summary = models.CharField(max_length=240, blank=True)
+-    stdout = models.TextField(max_length=65536, blank=True)
+-    stderr = models.TextField(max_length=65536, blank=True)
+-    output_truncated = models.BooleanField(default=False)
+-
+-    class Meta:
+-        constraints = [
+-            models.UniqueConstraint(fields=['pipeline_run', 'job_key', 'attempt'], name='wf_job_attempt_unique'),
+-            models.CheckConstraint(condition=Q(attempt__gte=1, attempt__lte=3), name='wf_job_attempt_range'),
+-            models.CheckConstraint(condition=Q(duration_ms__isnull=True) | Q(duration_ms__gte=0), name='wf_job_duration_nonnegative'),
+-            models.CheckConstraint(condition=Q(finished_at__isnull=True) | Q(started_at__isnull=True) | Q(finished_at__gte=F('started_at')), name='wf_job_dates'),
+-        ]
+-
+-    def clean(self):
+-        from .services.pipeline_commands import COMMANDS
+-        from .services.pipeline_manifest import KEY, validate_context
+-        from .services.portal import require_public_content
+-        if not KEY.fullmatch(self.job_key) or COMMANDS.get(self.command_id) != self.stage or not 1 <= self.timeout_s <= 10 or not 1 <= self.max_attempts <= 3 or self.attempt > self.max_attempts:
+-            raise ValidationError('job_definition_invalid')
+-        validate_context(self.execution_context)
+-        if self.execution_context and (self.execution_context['commit_sha'] != self.pipeline_run.commit.sha or self.execution_context['manifest_sha256'] != self.pipeline_run.manifest_sha256 or self.execution_context['command_id'] != self.command_id):
+-            raise ValidationError('job_context_scope_mismatch')
+-        if self.status == self.Status.QUEUED and any(v is not None for v in (self.started_at, self.finished_at, self.duration_ms, self.exit_code)):
+-            raise ValidationError('job_queued_execution_fields')
+-        if self.status == self.Status.RUNNING and (not self.started_at or self.finished_at or self.duration_ms is not None or self.exit_code is not None):
+-            raise ValidationError('job_running_dates')
+-        if self.status in (self.Status.SUCCEEDED, self.Status.FAILED, self.Status.TIMED_OUT) and (not self.started_at or not self.finished_at or self.duration_ms is None):
+-            raise ValidationError('job_terminal_execution_fields')
+-        if self.status == self.Status.SUCCEEDED and self.exit_code != 0:
+-            raise ValidationError('job_success_requires_exit_zero')
+-        if self.status == self.Status.FAILED and self.exit_code == 0:
+-            raise ValidationError('job_failed_with_exit_zero')
+-        if self.status == self.Status.SKIPPED and (not self.finished_at or not self.skip_reason or self.started_at or self.duration_ms is not None or self.exit_code is not None):
+-            raise ValidationError('job_skipped_fields')
+-        if self.status == self.Status.CANCELLED and not self.finished_at:
+-            raise ValidationError('job_cancelled_date')
+-        if self._state.adding:
+-            spec = next((s for s in self.pipeline_run.manifest_snapshot.get('jobs', []) if s['job_key'] == self.job_key), None)
+-            if not spec or any(getattr(self, key) != spec[key] for key in ('stage', 'command_id', 'timeout_s', 'max_attempts')) or self.status != 'QUEUED' or self.pipeline_run.status not in ('QUEUED', 'RUNNING'):
+-                raise ValidationError('job_must_match_active_manifest')
+-            previous = type(self).objects.filter(pipeline_run=self.pipeline_run, job_key=self.job_key).order_by('-attempt').first()
+-            if (previous is None and self.attempt != 1) or (previous and (self.attempt != previous.attempt + 1 or previous.status not in ('FAILED', 'TIMED_OUT') or self.pipeline_run.status != 'RUNNING')):
+-                raise ValidationError('job_attempt_sequence')
+-        if len(self.stdout.encode('utf-8')) + len(self.stderr.encode('utf-8')) > 65536:
+-            raise ValidationError('job_output_budget')
+-        require_public_content([self.skip_reason, self.error_summary, self.stdout, self.stderr])
+-
+-
+-class DependencyQuerySet(models.QuerySet):
+-    def bulk_create(self, objs, **kwargs):
+-        from django.db import transaction
+-        if kwargs.get('ignore_conflicts') or kwargs.get('update_conflicts'):
+-            raise ValidationError('dependency_conflict_override_forbidden')
+-        with transaction.atomic(using=self.db):
+-            for obj in objs:
+-                obj.save(force_insert=True, using=self.db)
+-        return objs  # Sequential validation sees all earlier edges in the batch.
+-
+-    def update(self, **kwargs):
+-        raise ValidationError('dependency_update_forbidden')
+-
+-    def bulk_update(self, *args, **kwargs):
+-        raise ValidationError('dependency_update_forbidden')
+-
+-    def delete(self):
+-        raise ValidationError('use_pipeline_graph_service')
+-
+-
+-class JobDependency(DomainModel):
+-    job = models.ForeignKey(JobRun, on_delete=models.PROTECT, related_name='dependency_edges')
+-    prerequisite = models.ForeignKey(JobRun, on_delete=models.PROTECT, related_name='dependent_edges')
+-    objects = DependencyQuerySet.as_manager()
+-
+-    class Meta:
+-        constraints = [
+-            models.UniqueConstraint(fields=['job', 'prerequisite'], name='wf_job_dependency_unique'),
+-            models.CheckConstraint(condition=~Q(job=F('prerequisite')), name='wf_job_dependency_not_self'),
+-        ]
+-
+-    def clean(self):
+-        if self.job_id == self.prerequisite_id or self.job.job_key == self.prerequisite.job_key or self.job.pipeline_run_id != self.prerequisite.pipeline_run_id:
+-            raise ValidationError('dependency_scope_or_self')
+-        if self.job.status != JobRun.Status.QUEUED:
+-            raise ValidationError('dependency_for_started_job_immutable')
+-        seen, pending = set(), [self.prerequisite_id]
+-        while pending:
+-            current = pending.pop()
+-            if current == self.job_id:
+-                raise ValidationError('dependency_cycle')
+-            if current in seen:
+-                continue
+-            seen.add(current)
+-            if len(seen) > 36:
+-                raise ValidationError('dependency_budget')
+-            pending.extend(type(self).objects.filter(job_id=current).values_list('prerequisite_id', flat=True))
+-
+-    def save(self, *args, **kwargs):
+-        if not self._state.adding:
+-            raise ValidationError('dependency_update_forbidden')
+-        return super().save(*args, **kwargs)
+-
+-    def delete(self, *args, **kwargs):
+-        raise ValidationError('use_pipeline_graph_service')
++"""Phase 1D domain. Ordinary ORM updates of observed runs are forbidden."""
++import uuid
++from django.core.exceptions import ValidationError
++from django.db import models
++from django.db.models import Q, F
++from .models import DomainModel, Repository, SHA256
++
++
++class RunQuerySet(models.QuerySet):
++    def update(self, **kwargs):
++        raise ValidationError('use_pipeline_transition_service')
++
++    def bulk_update(self, *args, **kwargs):
++        raise ValidationError('run_bulk_update_forbidden')
++
++    def bulk_create(self, *args, **kwargs):
++        raise ValidationError('run_bulk_create_forbidden')
++
++    def delete(self):
++        raise ValidationError('run_history_delete_forbidden')
++
++
++class RunModel(DomainModel):
++    objects = RunQuerySet.as_manager()
++
++    class Meta:
++        abstract = True
++
++    def save(self, *args, **kwargs):
++        if not self._state.adding:
++            raise ValidationError('use_pipeline_transition_service')
++        return super().save(*args, **kwargs)
++
++    def delete(self, *args, **kwargs):
++        raise ValidationError('run_history_delete_forbidden')
++
++
++class PipelineRun(RunModel):
++    class Trigger(models.TextChoices):
++        MANUAL = 'MANUAL'
++        COMMIT = 'COMMIT'
++        RERUN = 'RERUN'
++
++    class Mode(models.TextChoices):
++        LOCAL_DEMO = 'LOCAL_DEMO'
++        OBSERVED_IMPORT = 'OBSERVED_IMPORT'
++
++    class Status(models.TextChoices):
++        QUEUED = 'QUEUED'
++        RUNNING = 'RUNNING'
++        SUCCEEDED = 'SUCCEEDED'
++        FAILED = 'FAILED'
++        COMPLETED_WITH_ERRORS = 'COMPLETED_WITH_ERRORS'
++        CANCELLED = 'CANCELLED'
++        WAITING_ARTIFACT = 'WAITING_ARTIFACT'
++
++    repository = models.ForeignKey('workflow.Repository', on_delete=models.PROTECT, related_name='pipeline_runs')
++    commit = models.ForeignKey('workflow.Commit', on_delete=models.PROTECT, related_name='pipeline_runs')
++    manifest_artifact = models.UUIDField(null=True, blank=True, editable=False)
++    trigger = models.CharField(max_length=8, choices=Trigger.choices, default=Trigger.MANUAL)
++    mode = models.CharField(max_length=16, choices=Mode.choices)
++    request_key = models.UUIDField(default=uuid.uuid4, unique=True, editable=False)
++    request_fingerprint = models.CharField(max_length=64, validators=[SHA256], editable=False)
++    manifest_snapshot = models.JSONField(default=dict, blank=True)
++    manifest_sha256 = models.CharField(max_length=64, validators=[SHA256], null=True, blank=True)
++    status = models.CharField(max_length=24, choices=Status.choices, default=Status.QUEUED)
++    started_at = models.DateTimeField(null=True, blank=True)
++    finished_at = models.DateTimeField(null=True, blank=True)
++    rerun_of = models.ForeignKey('self', on_delete=models.PROTECT, null=True, blank=True, related_name='reruns')
++    failure_summary = models.CharField(max_length=240, blank=True)
++    cancel_requested = models.BooleanField(default=False)
++
++    class Meta:
++        constraints = [
++            models.CheckConstraint(condition=Q(manifest_artifact__isnull=True), name='wf_pipeline_artifact_reserved'),
++            models.CheckConstraint(condition=~Q(id=F('rerun_of_id')), name='wf_pipeline_not_self_rerun'),
++            models.CheckConstraint(condition=Q(finished_at__isnull=True) | Q(started_at__isnull=True) | Q(finished_at__gte=F('started_at')), name='wf_pipeline_dates'),
++        ]
++
++    def clean(self):
++        if self.mode == self.Mode.OBSERVED_IMPORT and self.manifest_snapshot.get('provider') == 'github_actions':
++            from ci_integration.validation import observed_pipeline
++            return observed_pipeline(self)
++        from .services.pipeline_manifest import validate_manifest, digest
++        from .services.portal import require_public_content
++        if self.commit_id and self.repository_id and self.commit.repository_id != self.repository_id:
++            raise ValidationError('pipeline_commit_repository_mismatch')
++        if self.mode == self.Mode.LOCAL_DEMO and self.repository.kind != Repository.Kind.SIMULATION:
++            raise ValidationError('local_demo_requires_simulation')
++        if self.manifest_artifact is not None:
++            raise ValidationError('artifact_reserved_for_later_phase')
++        if bool(self.rerun_of_id) != (self.trigger == self.Trigger.RERUN):
++            raise ValidationError('rerun_requires_explicit_parent')
++        if self.rerun_of_id and (self.rerun_of_id == self.id or self.rerun_of.repository_id != self.repository_id or self.rerun_of.commit_id != self.commit_id):
++            raise ValidationError('rerun_scope_mismatch')
++        if self.manifest_snapshot:
++            validated = validate_manifest(self.manifest_snapshot)
++            if validated != self.manifest_snapshot or digest(validated) != self.manifest_sha256:
++                raise ValidationError('pipeline_manifest_hash_mismatch')
++        elif self.manifest_sha256 is not None or self.status not in (self.Status.WAITING_ARTIFACT, self.Status.CANCELLED):
++            raise ValidationError('pipeline_manifest_missing')
++        if self.status in (self.Status.QUEUED, self.Status.WAITING_ARTIFACT) and (self.started_at or self.finished_at):
++            raise ValidationError('pipeline_queued_dates')
++        if self.status == self.Status.RUNNING and (not self.started_at or self.finished_at):
++            raise ValidationError('pipeline_running_dates')
++        if self.status in (self.Status.SUCCEEDED, self.Status.FAILED, self.Status.COMPLETED_WITH_ERRORS) and (not self.started_at or not self.finished_at):
++            raise ValidationError('pipeline_terminal_dates')
++        if self.status == self.Status.CANCELLED and not self.finished_at:
++            raise ValidationError('pipeline_cancelled_date')
++        require_public_content(self.failure_summary)
++
++
++class JobRun(RunModel):
++    class Stage(models.TextChoices):
++        CHECKS = 'CHECKS'
++        BUILD = 'BUILD'
++        TESTS = 'TESTS'
++        PREPARE = 'PREPARE'
++        DEMO_DELIVERY = 'DEMO_DELIVERY'
++        OBSERVE = 'OBSERVE'
++
++    class Status(models.TextChoices):
++        QUEUED = 'QUEUED'
++        RUNNING = 'RUNNING'
++        SUCCEEDED = 'SUCCEEDED'
++        FAILED = 'FAILED'
++        SKIPPED = 'SKIPPED'
++        TIMED_OUT = 'TIMED_OUT'
++        CANCELLED = 'CANCELLED'
++
++    pipeline_run = models.ForeignKey(PipelineRun, on_delete=models.PROTECT, related_name='jobs')
++    job_key = models.CharField(max_length=48)
++    stage = models.CharField(max_length=16, choices=Stage.choices)
++    attempt = models.PositiveSmallIntegerField(default=1)
++    needs = models.ManyToManyField('self', through='JobDependency', symmetrical=False,
++                                 through_fields=('job', 'prerequisite'), related_name='dependents')
++    command_id = models.CharField(max_length=40, blank=True)
++    timeout_s = models.PositiveSmallIntegerField(default=5)
++    max_attempts = models.PositiveSmallIntegerField(default=1)
++    execution_context = models.JSONField(default=dict, blank=True)
++    status = models.CharField(max_length=12, choices=Status.choices, default=Status.QUEUED)
++    started_at = models.DateTimeField(null=True, blank=True)
++    finished_at = models.DateTimeField(null=True, blank=True)
++    duration_ms = models.BigIntegerField(null=True, blank=True)
++    exit_code = models.BigIntegerField(null=True, blank=True)
++    skip_reason = models.CharField(max_length=120, blank=True)
++    error_summary = models.CharField(max_length=240, blank=True)
++    stdout = models.TextField(max_length=65536, blank=True)
++    stderr = models.TextField(max_length=65536, blank=True)
++    output_truncated = models.BooleanField(default=False)
++
++    class Meta:
++        constraints = [
++            models.UniqueConstraint(fields=['pipeline_run', 'job_key', 'attempt'], name='wf_job_attempt_unique'),
++            models.CheckConstraint(condition=Q(attempt__gte=1, attempt__lte=3), name='wf_job_attempt_range'),
++            models.CheckConstraint(condition=Q(duration_ms__isnull=True) | Q(duration_ms__gte=0), name='wf_job_duration_nonnegative'),
++            models.CheckConstraint(condition=Q(finished_at__isnull=True) | Q(started_at__isnull=True) | Q(finished_at__gte=F('started_at')), name='wf_job_dates'),
++        ]
++
++    def clean(self):
++        if self.pipeline_run.mode == 'OBSERVED_IMPORT' and self.pipeline_run.manifest_snapshot.get('provider') == 'github_actions':
++            from ci_integration.validation import observed_job
++            return observed_job(self)
++        from .services.pipeline_commands import COMMANDS
++        from .services.pipeline_manifest import KEY, validate_context
++        from .services.portal import require_public_content
++        if not KEY.fullmatch(self.job_key) or COMMANDS.get(self.command_id) != self.stage or not 1 <= self.timeout_s <= 10 or not 1 <= self.max_attempts <= 3 or self.attempt > self.max_attempts:
++            raise ValidationError('job_definition_invalid')
++        validate_context(self.execution_context)
++        if self.execution_context and (self.execution_context['commit_sha'] != self.pipeline_run.commit.sha or self.execution_context['manifest_sha256'] != self.pipeline_run.manifest_sha256 or self.execution_context['command_id'] != self.command_id):
++            raise ValidationError('job_context_scope_mismatch')
++        if self.status == self.Status.QUEUED and any(v is not None for v in (self.started_at, self.finished_at, self.duration_ms, self.exit_code)):
++            raise ValidationError('job_queued_execution_fields')
++        if self.status == self.Status.RUNNING and (not self.started_at or self.finished_at or self.duration_ms is not None or self.exit_code is not None):
++            raise ValidationError('job_running_dates')
++        if self.status in (self.Status.SUCCEEDED, self.Status.FAILED, self.Status.TIMED_OUT) and (not self.started_at or not self.finished_at or self.duration_ms is None):
++            raise ValidationError('job_terminal_execution_fields')
++        if self.status == self.Status.SUCCEEDED and self.exit_code != 0:
++            raise ValidationError('job_success_requires_exit_zero')
++        if self.status == self.Status.FAILED and self.exit_code == 0:
++            raise ValidationError('job_failed_with_exit_zero')
++        if self.status == self.Status.SKIPPED and (not self.finished_at or not self.skip_reason or self.started_at or self.duration_ms is not None or self.exit_code is not None):
++            raise ValidationError('job_skipped_fields')
++        if self.status == self.Status.CANCELLED and not self.finished_at:
++            raise ValidationError('job_cancelled_date')
++        if self._state.adding:
++            spec = next((s for s in self.pipeline_run.manifest_snapshot.get('jobs', []) if s['job_key'] == self.job_key), None)
++            if not spec or any(getattr(self, key) != spec[key] for key in ('stage', 'command_id', 'timeout_s', 'max_attempts')) or self.status != 'QUEUED' or self.pipeline_run.status not in ('QUEUED', 'RUNNING'):
++                raise ValidationError('job_must_match_active_manifest')
++            previous = type(self).objects.filter(pipeline_run=self.pipeline_run, job_key=self.job_key).order_by('-attempt').first()
++            if (previous is None and self.attempt != 1) or (previous and (self.attempt != previous.attempt + 1 or previous.status not in ('FAILED', 'TIMED_OUT') or self.pipeline_run.status != 'RUNNING')):
++                raise ValidationError('job_attempt_sequence')
++        if len(self.stdout.encode('utf-8')) + len(self.stderr.encode('utf-8')) > 65536:
++            raise ValidationError('job_output_budget')
++        require_public_content([self.skip_reason, self.error_summary, self.stdout, self.stderr])
++
++
++class DependencyQuerySet(models.QuerySet):
++    def bulk_create(self, objs, **kwargs):
++        from django.db import transaction
++        if kwargs.get('ignore_conflicts') or kwargs.get('update_conflicts'):
++            raise ValidationError('dependency_conflict_override_forbidden')
++        with transaction.atomic(using=self.db):
++            for obj in objs:
++                obj.save(force_insert=True, using=self.db)
++        return objs  # Sequential validation sees all earlier edges in the batch.
++
++    def update(self, **kwargs):
++        raise ValidationError('dependency_update_forbidden')
++
++    def bulk_update(self, *args, **kwargs):
++        raise ValidationError('dependency_update_forbidden')
++
++    def delete(self):
++        raise ValidationError('use_pipeline_graph_service')
++
++
++class JobDependency(DomainModel):
++    job = models.ForeignKey(JobRun, on_delete=models.PROTECT, related_name='dependency_edges')
++    prerequisite = models.ForeignKey(JobRun, on_delete=models.PROTECT, related_name='dependent_edges')
++    objects = DependencyQuerySet.as_manager()
++
++    class Meta:
++        constraints = [
++            models.UniqueConstraint(fields=['job', 'prerequisite'], name='wf_job_dependency_unique'),
++            models.CheckConstraint(condition=~Q(job=F('prerequisite')), name='wf_job_dependency_not_self'),
++        ]
++
++    def clean(self):
++        if self.job_id == self.prerequisite_id or self.job.job_key == self.prerequisite.job_key or self.job.pipeline_run_id != self.prerequisite.pipeline_run_id:
++            raise ValidationError('dependency_scope_or_self')
++        if self.job.status != JobRun.Status.QUEUED:
++            raise ValidationError('dependency_for_started_job_immutable')
++        seen, pending = set(), [self.prerequisite_id]
++        while pending:
++            current = pending.pop()
++            if current == self.job_id:
++                raise ValidationError('dependency_cycle')
++            if current in seen:
++                continue
++            seen.add(current)
++            if len(seen) > 36:
++                raise ValidationError('dependency_budget')
++            pending.extend(type(self).objects.filter(job_id=current).values_list('prerequisite_id', flat=True))
++
++    def save(self, *args, **kwargs):
++        if not self._state.adding:
++            raise ValidationError('dependency_update_forbidden')
++        return super().save(*args, **kwargs)
++
++    def delete(self, *args, **kwargs):
++        raise ValidationError('use_pipeline_graph_service')

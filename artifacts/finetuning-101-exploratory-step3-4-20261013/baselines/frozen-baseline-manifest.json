@@ -1,0 +1,37 @@
+{
+  "classical_baseline_only": true,
+  "llm_training": false,
+  "test_opened": false,
+  "validation_spans_reproduced": {
+    "02904c48d989f99676af466634da2538cfcf45777c818f1e6aead4479d112cdc": true,
+    "0550086fcbfdb54528c26f87aaa6ff80e08dc044fe534f5ca29e451bf2b35eee": true,
+    "1b7775d56c7298b60844810577c25844addaa186f929900d380822778723381a": true,
+    "31af08e4815cf0f604cf92ec08d85876723b878651635c9e7848c4a3802d419a": true,
+    "31dbc13a3f533cd7d4aca3acbc461b4d3b7b0293542a612a6f52d90eaa51ba1d": true,
+    "376bf99c6fe6f1c83f1d15e3d4e8f44812a93a300993349e4041884925435443": true,
+    "430dcfb14f35ab9b6c7e9fcf8a025c301c08dfc89c8883cbd5db2a6c6057b266": true,
+    "484e7e854645dca54a6526b296f1431899e7375abd546159e26e36c50c156cdc": true,
+    "4f7a58a35ad4ca6d3d0e2aa004a661a283cf237a7707b55439ca46151e076f97": true,
+    "58bd0f93aa92bdd2b72d6640c7d3f27971181d863d5ce2e46f322187c9cbadfb": true,
+    "641ca1cddd2c1d5ce9bdd8f339026f3ae16ba759414f3102cee6126009d70345": true,
+    "6e5142177ae9265fb5c2cda7eb57dcd4c2d9fafab0265c1ef404e6077215686a": true,
+    "8bd192d2ce93d50cbac9d41e7359c408a7a635e6674a8b131168c1a3e8504a32": true,
+    "9011a12b5de67f891041d3aab69a090c4be6b7bb1bb4008d3b094fe9c2d6e188": true,
+    "984c033efe69bdf2753f7108ee7e2f7ccd97e1cc9f08c5696b667f97366eb497": true,
+    "9ca5adeea329aa3cb44c73c50a1ce5194a336e21049a617971605f71f9f6890a": true,
+    "c9cba39a03db9f2dccb0c67ec17c7a1d3fb6181a15be5014ce4e19888d56596c": true,
+    "d0f3bedda78a063d6f64af1bc7003fec689705894b00cec95d9e7b3d6c0540b8": true,
+    "d4ab62a808d3e6ae23c1a27f7a93688f22efb20330185645e31714bead05bf58": true,
+    "f8798ac6e9aaab5cda36f490033b3cd07b2d68d135e2a99a57a3216f6861ab19": true
+  },
+  "pickle_sha256": "65c295bac7fe993562d6d6f2b8c4088c39bf20b1f10b44eef7a3ec8564fb6056",
+  "fit": {
+    "training_lines": 25180,
+    "positive_lines": 1139,
+    "vocabulary_size": 20965,
+    "solver_iterations": [
+      24
+    ]
+  },
+  "note": "Only load this locally produced pickle after checking its hash."
+}

@@ -1,0 +1,9 @@
+{
+  "submitted_at": "2026-10-12T13:50:44.391799+00:00",
+  "status": "submitted_execution_unknown",
+  "training": false,
+  "correction": "venv --without-pip; host pip --python installs only in isolated target; model and adapter unchanged",
+  "returncode": 0,
+  "stdout": "Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.1), please consider upgrading to the latest version (2.2.2)\nKernel version 3 successfully pushed.  Please check progress at https://www.kaggle.com/code/chamsdl/idp-profile107-gitbugs-gguf\n",
+  "stderr": ""
+}

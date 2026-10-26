@@ -1,0 +1,46 @@
+{
+  "profile_id": "4.04",
+  "name": "Large-Scale CI/CD Behavior Analysis",
+  "specialist_method": "cohort_analytics",
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "seed": 42,
+  "max_length": 2048,
+  "max_new_tokens": 512,
+  "rank": 8,
+  "alpha": 16,
+  "epochs": 2,
+  "learning_rate": 0.0001,
+  "smoke_steps": 2,
+  "quantization": "NF4 double quantization",
+  "compute_dtype": "float16",
+  "source_candidates": [
+    "LRTS",
+    "CI-Datasets"
+  ],
+  "status": "prepared_not_submitted",
+  "expert_validated": false,
+  "training_role": "French evidence-grounded advisory response; specialist calculation remains external",
+  "allowed_decisions": [
+    "needs_data",
+    "descriptive"
+  ],
+  "replacement_for": null,
+  "replacement_reason": null,
+  "tool_distillation": true,
+  "supervision": "synthetic_contract_curriculum_not_domain_training",
+  "independent_real_test": false,
+  "related_templates_across_splits": true,
+  "data_sha256": {
+    "train": "f6a45055891e47b4a4022c4fd20c0b7387fccc7abc7bec3e4a980f63528e7fa2",
+    "validation": "d066e04fbfe6095479710c1ae991dacdeb26bdf422e3a3b7e7c973dc54fadfec",
+    "test": "90c46e36a1d9e986f7be989bda597e822b3735a76caacff18c0669545b84728e"
+  },
+  "rows": {
+    "train": 32,
+    "validation": 8,
+    "test": 8
+  },
+  "training_executed": false,
+  "notebook_sha256": "abd8b5ba302a255ddf902c1960972da440c79a3fca34513b2ed1b4f752f40b9f"
+}

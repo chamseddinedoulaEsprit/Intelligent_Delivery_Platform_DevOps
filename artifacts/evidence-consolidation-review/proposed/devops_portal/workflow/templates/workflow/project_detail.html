@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<nav><a href="{% url 'workflow:project_list' %}">Mes projets</a></nav>
+<h1>{{ project.name }}</h1><p>{{ project.description|linebreaksbr }}</p>
+{% if project.archived %}<p class="warning">Projet archivé. Les données enregistrées restent consultables ; les nouvelles écritures sont refusées.</p>
+{% else %}<p><a class="button" href="{% url 'workflow:repository_create' project.id %}">Enregistrer un dépôt local</a></p>{% endif %}
+<section><h2>Dépôts du projet</h2>
+<p>Les dépôts sont lus uniquement à votre demande. Aucun clone, test ou déploiement n’est lancé.</p>
+<table><thead><tr><th>Dépôt</th><th>Origine déclarée</th><th>Branche</th></tr></thead><tbody>
+{% for repository in repositories %}<tr><td><a href="{% url 'workflow:repository_detail' project.id repository.id %}">{{ repository.name }}</a></td><td>{{ repository.kind }}</td><td>{{ repository.branch }}</td></tr>
+{% empty %}<tr><td colspan="3">Aucun dépôt enregistré dans ce projet.</td></tr>{% endfor %}
+</tbody></table>{% include 'workflow/pagination.html' %}</section>
+{% endblock %}

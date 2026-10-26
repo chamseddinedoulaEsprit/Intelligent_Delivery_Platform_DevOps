@@ -1,0 +1,10 @@
+torch==2.8.0
+transformers==4.56.2
+trl==0.23.1
+peft==0.17.1
+datasets==4.0.0
+accelerate==1.10.1
+bitsandbytes==0.47.0
+numpy==1.26.4
+jsonschema==4.23.0
+matplotlib==3.10.6

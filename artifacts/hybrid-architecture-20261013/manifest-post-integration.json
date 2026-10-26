@@ -1,0 +1,13 @@
+{
+  "date": "2026-10-13",
+  "files": {
+    "artifacts/hybrid-architecture-20261013/integration-appliquee.json": "114cb9b4dbf402d1f6419b90e9d4357d0353dcb0761ae849d75f6cee6b65f3e5",
+    "artifacts/hybrid-architecture-20261013/statut-post-integration.json": "1c5cce8fc564a0f27ab2527e754d9f56ab7141558b183c8ecdbb30a648b41fe2",
+    "artifacts/hybrid-architecture-20261013/unittest-post-integration.log": "9123b95d416f2e7d9cd3946a72fb8b79a75870b2af63a83e1c9a89e3223618ea",
+    "artifacts/hybrid-architecture-20261013/integration-presentation-proposee.diff": "812fd8fcf9565476aa6cddd980019f1cf1168aa7970cb06b68beb2b9263c2680",
+    "artifacts/hybrid-architecture-20261013/addendum-integration-appliquee.md": "0738f40b28c9d428c14085de1e31e82347a568ba49946cc9e79f6bfcb6a34cb7",
+    "platform_lab/api.py": "136914afa887502f03cc7351515d25db2891b65c218f6853731eeb4c331547c8",
+    "platform_lab/dashboard.html": "a97dbdfcce3030f071d9acea7538802e6f764cc91ed90e22aca21637a848de61"
+  },
+  "previous_manifest_sha256": "da6284bb1d8dd1bbcb64fc8463884d3f81ec1d30661e55af40bdc155fd833701"
+}

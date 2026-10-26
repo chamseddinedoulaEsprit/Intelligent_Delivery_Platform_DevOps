@@ -1,0 +1,3 @@
+Migrations for 'prototype_lab':
+  prototype_lab\migrations\0001_initial.py
+    + Create model PrototypeRun

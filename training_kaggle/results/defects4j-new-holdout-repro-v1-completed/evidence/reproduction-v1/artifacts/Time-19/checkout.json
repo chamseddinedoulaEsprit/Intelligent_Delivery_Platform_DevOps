@@ -1,0 +1,15 @@
+{
+  "command": [
+    "/kaggle/working/new-holdout-reproduction/defects4j/framework/bin/defects4j",
+    "checkout",
+    "-p",
+    "Time",
+    "-v",
+    "19b",
+    "-w",
+    "/kaggle/working/new-holdout-reproduction/reproduction-v1/artifacts/Time-19/worktree"
+  ],
+  "exit_code": 0,
+  "timeout": false,
+  "elapsed_seconds": 3.67
+}

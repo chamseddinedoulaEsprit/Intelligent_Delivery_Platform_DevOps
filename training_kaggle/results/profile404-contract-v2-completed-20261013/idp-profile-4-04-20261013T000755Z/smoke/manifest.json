@@ -1,0 +1,67 @@
+{
+  "profile_id": "4.04",
+  "name": "Large-Scale CI/CD Behavior Analysis",
+  "specialist_method": "cohort_analytics",
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "seed": 42,
+  "max_length": 2048,
+  "max_new_tokens": 512,
+  "rank": 8,
+  "alpha": 16,
+  "epochs": 2,
+  "learning_rate": 0.0001,
+  "smoke_steps": 2,
+  "quantization": "NF4 double quantization",
+  "compute_dtype": "float16",
+  "source_candidates": [
+    "LRTS",
+    "CI-Datasets"
+  ],
+  "status": "prepared_not_submitted",
+  "expert_validated": false,
+  "training_role": "French evidence-grounded advisory response; specialist calculation remains external",
+  "allowed_decisions": [
+    "needs_data",
+    "descriptive"
+  ],
+  "replacement_for": null,
+  "replacement_reason": null,
+  "tool_distillation": false,
+  "benchmark": "public_tool_source",
+  "trainer_amp_fp16": false,
+  "supervision": "observed_public_ci_metadata_tool_interpretation",
+  "split_unit": "repository",
+  "data_sha256": {
+    "train": "993a78fd2100384dc52cca7476754a626f39fca174d58e0bd0d4f92a46a78a06",
+    "validation": "7f39f12a661f3fbbd98a09e1c7844b89bd5a254ca4c4e4d78f0f9bc8dba237d2",
+    "test": "7b5d6147a45cc52c688bf20ceeaa2eeb2b43501184cc8bbb3674645ab163209a"
+  },
+  "contract_revision": "profile404-format-v2",
+  "test_status": "diagnostic_only_after_observed_failure",
+  "stage": "smoke",
+  "gpu": "Tesla T4",
+  "peak_allocated_bytes": 4978819072,
+  "peak_reserved_bytes": 5760876544,
+  "gradient_checks": 2,
+  "adapter_weights_changed": true,
+  "training_metrics": {
+    "train_runtime": 5.4975,
+    "train_samples_per_second": 0.364,
+    "train_steps_per_second": 0.364,
+    "total_flos": 28649436905472.0,
+    "train_loss": 1.5277763605117798,
+    "epoch": 0.06666666666666667
+  },
+  "global_step": 2,
+  "semantic_review": "not_performed",
+  "packages": {
+    "torch": "2.11.0+cu128",
+    "transformers": "4.56.2",
+    "peft": "0.17.1",
+    "bitsandbytes": "0.47.0",
+    "datasets": "4.0.0",
+    "jsonschema": "4.26.0"
+  },
+  "adapter_reload_loss": 1.446514368057251
+}

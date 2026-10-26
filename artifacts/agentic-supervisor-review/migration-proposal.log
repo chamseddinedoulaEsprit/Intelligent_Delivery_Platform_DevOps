@@ -1,0 +1,10 @@
+Migrations for 'supervisor':
+  supervisor\migrations\0001_initial.py
+    + Create model Investigation
+    + Create model InvestigationStep
+    + Create constraint sup_advisory_only on model investigation
+    + Create constraint sup_tool_budget on model investigation
+    + Create constraint sup_deadline_order on model investigation
+    + Create constraint sup_finish_order on model investigation
+    + Create constraint sup_step_once on model investigationstep
+    + Create constraint sup_step_budget on model investigationstep

@@ -1,0 +1,157 @@
+{
+  "schema": "localization-ranking-one-shot-prompt-length-preflight-v1",
+  "date": "2026-10-10",
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "tokenizer_source": "tokenizer saved with weak-patch-v1-completed-v2; artifact_manifest pinned revision and all tokenizer file hashes verified",
+  "tokenizer_files_sha256": {
+    "adapter/chat_template.jinja": "64f85b198065d0fba2a81f37e10ed68161ce2c19a754c7100e67e0ca2ee9c326",
+    "adapter/merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+    "adapter/tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "adapter/tokenizer_config.json": "6ea222687bb0c5b8b2f8df309357efc93c6f5bb5eb960270a9ac5d846a2780e5",
+    "adapter/vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+  },
+  "chat_template_sha256": "64f85b198065d0fba2a81f37e10ed68161ce2c19a754c7100e67e0ca2ee9c326",
+  "token_count_method": "len(tokenizer.apply_chat_template(..., tokenize=True)[\"input_ids\"])",
+  "input_path": "training_kaggle/datasets/localization-ranking-test-v4/test-inputs.jsonl",
+  "input_sha256": "7e2491fc712e523f724a4cd62b5fd4bd692004de9ca5d2b1c14b133907f1c350",
+  "max_prompt_tokens": 4096,
+  "model_weights_loaded": false,
+  "references_opened": false,
+  "generation_performed": false,
+  "tokenizer_only": true,
+  "python": "3.12.3",
+  "transformers": "5.3.0",
+  "project_counts": {
+    "Compress": {
+      "eligible": 4,
+      "too_long": 4,
+      "total": 8
+    },
+    "Jsoup": {
+      "eligible": 2,
+      "too_long": 6,
+      "total": 8
+    },
+    "Time": {
+      "eligible": 0,
+      "too_long": 2,
+      "total": 2
+    }
+  },
+  "total": {
+    "eligible": 6,
+    "too_long": 12,
+    "rows": 18
+  },
+  "cases": [
+    {
+      "incident_id": "Compress-1",
+      "project": "Compress",
+      "prompt_tokens": 4725,
+      "status": "non_evaluable_prompt_too_long"
+    },
+    {
+      "incident_id": "Compress-2",
+      "project": "Compress",
+      "prompt_tokens": 4320,
+      "status": "non_evaluable_prompt_too_long"
+    },
+    {
+      "incident_id": "Compress-3",
+      "project": "Compress",
+      "prompt_tokens": 3591,
+      "status": "eligible"
+    },
+    {
+      "incident_id": "Compress-4",
+      "project": "Compress",
+      "prompt_tokens": 11766,
+      "status": "non_evaluable_prompt_too_long"
+    },
+    {
+      "incident_id": "Compress-5",
+      "project": "Compress",
+      "prompt_tokens": 4296,
+      "status": "non_evaluable_prompt_too_long"
+    },
+    {
+      "incident_id": "Compress-6",
+      "project": "Compress",
+      "prompt_tokens": 3290,
+      "status": "eligible"
+    },
+    {
+      "incident_id": "Compress-7",
+      "project": "Compress",
+      "prompt_tokens": 3934,
+      "status": "eligible"
+    },
+    {
+      "incident_id": "Compress-8",
+      "project": "Compress",
+      "prompt_tokens": 3684,
+      "status": "eligible"
+    },
+    {
+      "incident_id": "Jsoup-1",
+      "project": "Jsoup",
+      "prompt_tokens": 3979,
+      "status": "eligible"
+    },
+    {
+      "incident_id": "Jsoup-2",
+      "project": "Jsoup",
+      "prompt_tokens": 3999,
+      "status": "eligible"
+    },
+    {
+      "incident_id": "Jsoup-3",
+      "project": "Jsoup",
+      "prompt_tokens": 7983,
+      "status": "non_evaluable_prompt_too_long"
+    },
+    {
+      "incident_id": "Jsoup-4",
+      "project": "Jsoup",
+      "prompt_tokens": 4421,
+      "status": "non_evaluable_prompt_too_long"
+    },
+    {
+      "incident_id": "Jsoup-5",
+      "project": "Jsoup",
+      "prompt_tokens": 6121,
+      "status": "non_evaluable_prompt_too_long"
+    },
+    {
+      "incident_id": "Jsoup-6",
+      "project": "Jsoup",
+      "prompt_tokens": 7671,
+      "status": "non_evaluable_prompt_too_long"
+    },
+    {
+      "incident_id": "Jsoup-7",
+      "project": "Jsoup",
+      "prompt_tokens": 4778,
+      "status": "non_evaluable_prompt_too_long"
+    },
+    {
+      "incident_id": "Jsoup-8",
+      "project": "Jsoup",
+      "prompt_tokens": 4931,
+      "status": "non_evaluable_prompt_too_long"
+    },
+    {
+      "incident_id": "Time-3",
+      "project": "Time",
+      "prompt_tokens": 8326,
+      "status": "non_evaluable_prompt_too_long"
+    },
+    {
+      "incident_id": "Time-4",
+      "project": "Time",
+      "prompt_tokens": 4468,
+      "status": "non_evaluable_prompt_too_long"
+    }
+  ]
+}

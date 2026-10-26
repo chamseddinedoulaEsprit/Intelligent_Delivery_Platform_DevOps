@@ -1,0 +1,34 @@
+{
+  "source": "checkov",
+  "repository": "bridgecrewio/checkov",
+  "profiles": [
+    "3.05"
+  ],
+  "files": [
+    {
+      "path": "LICENSE",
+      "sha256": "ea45084c567928ec4116df7172beba374bbf67bc96c06a38171fafcb49a37510",
+      "bytes": 11348,
+      "url": "https://raw.githubusercontent.com/bridgecrewio/checkov/0f2f7cdf16dc0b71f06e2d33bef097ae1f960446/LICENSE"
+    },
+    {
+      "path": "README.md",
+      "sha256": "3c6aeee9721851b6e94b41331d49f9b11bf7aae0987bd337ce3fdb0b495e67d6",
+      "bytes": 23252,
+      "url": "https://raw.githubusercontent.com/bridgecrewio/checkov/0f2f7cdf16dc0b71f06e2d33bef097ae1f960446/README.md"
+    },
+    {
+      "path": "tests/terraform/checks/resource/aws/example_SecurityGroupUnrestrictedIngress22/main.tf",
+      "sha256": "f6ef37227a6c9ff0a90d847200f2141c99cf32af66ec9a4e2b19aabf79d8f968",
+      "bytes": 7202,
+      "url": "https://raw.githubusercontent.com/bridgecrewio/checkov/0f2f7cdf16dc0b71f06e2d33bef097ae1f960446/tests/terraform/checks/resource/aws/example_SecurityGroupUnrestrictedIngress22/main.tf"
+    }
+  ],
+  "training_approved": false,
+  "human_review": "not_performed",
+  "revision": "0f2f7cdf16dc0b71f06e2d33bef097ae1f960446",
+  "commit_date": "2026-10-12T08:48:56Z",
+  "license_spdx": "Apache-2.0",
+  "matching_files": 3,
+  "status": "snapshot_acquired_not_admitted"
+}

@@ -1,0 +1,196 @@
+     1 | ﻿2026-10-25T01:35:08.5657528Z Current runner version: '2.338.0'
+     2 | 2026-10-25T01:35:08.5678035Z ##[group]Runner Image Provisioner
+     3 | 2026-10-25T01:35:08.5678812Z Hosted Compute Agent
+     4 | 2026-10-25T01:35:08.5679311Z Version: 20261021.618
+     5 | 2026-10-25T01:35:08.5680097Z Commit: 21505ad2541d5be6135ed84fc33697146cf75b8e
+     6 | 2026-10-25T01:35:08.5680764Z Build Date: 2026-10-21T00:45:21Z
+     7 | 2026-10-25T01:35:08.5681434Z Worker ID: {dbb69bc8-f74a-4be0-8bcd-feb504277524}
+     8 | 2026-10-25T01:35:08.5682063Z Region: centralus
+     9 | 2026-10-25T01:35:08.5682607Z Cloud: Azure
+    10 | 2026-10-25T01:35:08.5683094Z ##[endgroup]
+    11 | 2026-10-25T01:35:08.5684447Z ##[group]Operating System
+    12 | 2026-10-25T01:35:08.5685077Z Ubuntu
+    13 | 2026-10-25T01:35:08.5685552Z 26.04.1
+    14 | 2026-10-25T01:35:08.5686032Z LTS
+    15 | 2026-10-25T01:35:08.5686536Z ##[endgroup]
+    16 | 2026-10-25T01:35:08.5687040Z ##[group]Runner Image
+    17 | 2026-10-25T01:35:08.5687668Z Image: ubuntu-26.04
+    18 | 2026-10-25T01:35:08.5688207Z Version: 20261012.163.1
+    19 | 2026-10-25T01:35:08.5689311Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261012.163/images/ubuntu/Ubuntu2604-Readme.md
+    20 | 2026-10-25T01:35:08.5691199Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261012.163
+    21 | 2026-10-25T01:35:08.5692036Z ##[endgroup]
+    22 | 2026-10-25T01:35:08.5693082Z ##[group]GITHUB_TOKEN Permissions
+    23 | 2026-10-25T01:35:08.5694872Z Contents: read
+    24 | 2026-10-25T01:35:08.5695380Z Metadata: read
+    25 | 2026-10-25T01:35:08.5695982Z Packages: read
+    26 | 2026-10-25T01:35:08.5696469Z ##[endgroup]
+    27 | 2026-10-25T01:35:08.5698212Z Secret source: None
+    28 | 2026-10-25T01:35:08.5699051Z Cache mode: read
+    29 | 2026-10-25T01:35:08.5700190Z Prepare workflow directory
+    30 | 2026-10-25T01:35:08.6127970Z Prepare all required actions
+    31 | 2026-10-25T01:35:08.6168126Z Getting action download info
+    32 | 2026-10-25T01:35:08.8431448Z Download action repository 'github/dependabot-action@main' (SHA:3dfaa53a2da572ae1c31f7a876e2e397271acd2e)
+    33 | 2026-10-25T01:35:09.4951014Z Complete job name: Dependabot
+    34 | 2026-10-25T01:35:09.6025579Z ##[group]Run mkdir -p  ./dependabot-job-1650746588-1792892103
+    35 | 2026-10-25T01:35:09.6026849Z [36;1mmkdir -p  ./dependabot-job-1650746588-1792892103[0m
+    36 | 2026-10-25T01:35:09.6261254Z shell: /usr/bin/bash -e {0}
+    37 | 2026-10-25T01:35:09.6262311Z ##[endgroup]
+    38 | 2026-10-25T01:35:09.6646873Z ##[group]Run github/dependabot-action@main
+    39 | 2026-10-25T01:35:09.6647427Z env:
+    40 | 2026-10-25T01:35:09.6647803Z   DEPENDABOT_DISABLE_CLEANUP: 1
+    41 | 2026-10-25T01:35:09.6648274Z   DEPENDABOT_ENABLE_CONNECTIVITY_CHECK: 0
+    42 | 2026-10-25T01:35:09.6651654Z   GITHUB_TOKEN: ***
+    43 | 2026-10-25T01:35:09.6652356Z   GITHUB_DEPENDABOT_JOB_TOKEN: ***
+    44 | 2026-10-25T01:35:09.6653112Z   GITHUB_DEPENDABOT_CRED_TOKEN: ***
+    45 | 2026-10-25T01:35:09.6653603Z   GITHUB_REGISTRIES_PROXY: ***
+    46 | 2026-10-25T01:35:09.6654040Z ##[endgroup]
+    47 | 2026-10-25T01:35:09.8005385Z 🤖 ~ starting update ~
+    48 | 2026-10-25T01:35:09.8021378Z Fetching job details
+    49 | 2026-10-25T01:35:11.8619436Z ##[group]Pulling updater images
+    50 | 2026-10-25T01:35:11.8671348Z Pulling image ghcr.io/dependabot/dependabot-updater-pip:988aecdc369c69af7bb4edeee3a4db6e9c8fa932 (attempt 1)...
+    51 | 2026-10-25T01:35:11.9731813Z Successfully sent metric (dependabot.action.ghcr_image_pull) to remote API endpoint
+    52 | 2026-10-25T01:35:31.3269239Z Pulled image ghcr.io/dependabot/dependabot-updater-pip:988aecdc369c69af7bb4edeee3a4db6e9c8fa932
+    53 | 2026-10-25T01:35:31.3315328Z Pulling image ghcr.io/dependabot/proxy:v2.0.20261016101855@sha256:1a92374ed16022e6fb183f8870d66c72a66e896046bef3a3852d0094d6a948e6 (attempt 1)...
+    54 | 2026-10-25T01:35:31.4407890Z Successfully sent metric (dependabot.action.ghcr_image_pull) to remote API endpoint
+    55 | 2026-10-25T01:35:32.5580073Z Pulled image ghcr.io/dependabot/proxy:v2.0.20261016101855@sha256:1a92374ed16022e6fb183f8870d66c72a66e896046bef3a3852d0094d6a948e6
+    56 | 2026-10-25T01:35:32.5582536Z ##[endgroup]
+    57 | 2026-10-25T01:35:32.5606587Z Starting update process
+    58 | 2026-10-25T01:35:39.4419286Z Created proxy container: 55df4b76728440688fbe183d0ebb0c8119d012a9b67fa28b9d04e3a33929b0f2
+    59 | 2026-10-25T01:35:39.7011283Z   proxy | 2026/10/25 01:35:39 proxy starting, commit: 5f186c538117cf00c0efad3d07dc14ed32dfa42c
+    60 | 2026-10-25T01:35:39.7013924Z   proxy | 2026/10/25 01:35:39 Listening (:1080)
+    61 | 2026-10-25T01:35:39.9207855Z Created container: 66e3947285432085b2fa75dc7593bc2d5db9a0d3350d2f8d132bbbd4389108c9
+    62 | 2026-10-25T01:35:40.0592434Z Started container 66e3947285432085b2fa75dc7593bc2d5db9a0d3350d2f8d132bbbd4389108c9
+    63 | 2026-10-25T01:35:40.0941763Z updater | Updating certificates in /etc/ssl/certs...
+    64 | 2026-10-25T01:35:40.5720896Z updater | rehash: warning: skipping ca-certificates.crt,it does not contain exactly one certificate or CRL
+    65 | 2026-10-25T01:35:40.5757615Z updater | 1 added, 0 removed; done.
+    66 | 2026-10-25T01:35:40.5766168Z updater | Running hooks in /etc/ca-certificates/update.d...
+    67 | 2026-10-25T01:35:40.5766753Z updater | done.
+    68 | 2026-10-25T01:35:40.8477799Z updater | fetch_files command is no longer used directly
+    69 | 2026-10-25T01:35:42.4442910Z updater | 2026/10/25 01:35:42 INFO <job_1650746588> Starting job processing
+    70 | 2026-10-25T01:35:42.4464599Z updater | 2026/10/25 01:35:42 INFO <job_1650746588> Job definition: {"job":{"command":"security","allowed-updates":[{"dependency-type":"direct","update-type":"all"}],"commit-message-options":{"prefix":null,"prefix-development":null,"include-scope":null},"credentials-metadata":[{"type":"git_source","host":"github.com"}],"debug":null,"dependencies":["certifi","setuptools","setuptools","urllib3","urllib3"],"dependency-groups":[{"name":"pip","rules":{"patterns":["*"]},"applies-to":"security-updates"}],"dependency-group-to-refresh":null,"existing-pull-requests":[],"existing-group-pull-requests":[],"experiments":{"record-ecosystem-versions":true,"record-update-job-unknown-error":true,"azure-registry-backup":true,"automatic-github-packages-auth":true,"blocked-versions":true,"workflow-job-summary":true,"async-retry":true,"enable-npmrc-credential-generation":true,"proxy-read-only-git-credentials":true,"proxy-egress-observe":true,"proxy-egress-enforce":true,"github-actions-lockfile":true,"maven-wrapper-updater":true,"prioritize-scm-source":true,"enable-yarn-berry-conflicting-dependencies":true},"ignore-conditions":[],"lockfile-only":false,"package-manager":"pip","requirements-update-strategy":null,"reject-external-code":false,"security-advisories":[{"dependency-name":"setuptools","patched-versions":[],"unaffected-versions":[],"affected-versions":[">= 38.2.2, < 84.1.0"]},{"dependency-name":"certifi","patched-versions":[],"unaffected-versions":[],"affected-versions":[">= 2019.03.09, < 2026.10.19"]},{"dependency-name":"urllib3","patched-versions":[],"unaffected-versions":[],"affected-versions":[">= 2.6.2, < 2.8.0"]},{"dependency-name":"urllib3","patched-versions":[],"unaffected-versions":[],"affected-versions":[">= 1.10.3, < 2.8.0"]},{"dependency-name":"urllib3","patched-versions":[],"unaffected-versions":[],"affected-versions":[">= 1.26.0, < 2.8.0"]},{"dependency-name":"setuptools","patched-versions":[],"unaffected-versions":[],"affected-versions":["< 83.0.0"]},{"dependency-name":"urllib3","patched-versions":[],"unaffected-versions":[],"affected-versions":[">= 2.6.0, < 2.7.0"]},{"dependency-name":"urllib3","patched-versions":[],"unaffected-versions":[],"affected-versions":[">= 1.23, < 2.7.0"]},{"dependency-name":"urllib3","patched-versions":[],"unaffected-versions":[],"affected-versions":[">= 1.22, < 2.6.3"]},{"dependency-name":"urllib3","patched-versions":[],"unaffected-versions":[],"affected-versions":[">= 1.0, < 2.6.0"]},{"dependency-name":"urllib3","patched-versions":[],"unaffected-versions":[],"affected-versions":[">= 1.24, < 2.6.0"]},{"dependency-name":"urllib3","patched-versions":[],"unaffected-versions":[],"affected-versions":[">= 2.2.0, < 2.5.0"]},{"dependency-name":"urllib3","patched-versions":[],"unaffected-versions":[],"affected-versions":["< 2.5.0"]},{"dependency-name":"setuptools","patched-versions":[],"unaffected-versions":[],"affected-versions":["< 78.1.1"]},{"dependency-name":"setuptools","patched-versions":[],"unaffected-versions":[],"affected-versions":["< 70.0.0"]},{"dependency-name":"certifi","patched-versions":[],"unaffected-versions":[],"affected-versions":[">= 2021.5.30, < 2024.7.4"]},{"dependency-name":"urllib3","patched-versions":[],"unaffected-versions":[],"affected-versions":["< 1.26.19",">= 2.0.0, < 2.2.2"]},{"dependency-name":"urllib3","patched-versions":[],"unaffected-versions":[],"affected-versions":[">= 2.0.0, < 2.0.7",">= 0, < 1.26.18"]},{"dependency-name":"urllib3","patched-versions":[],"unaffected-versions":[],"affected-versions":["< 1.24.2"]},{"dependency-name":"urllib3","patched-versions":[],"unaffected-versions":[],"affected-versions":[">= 2.0.0, < 2.0.6","< 1.26.17"]},{"dependency-name":"certifi","patched-versions":[],"unaffected-versions":[],"affected-versions":[">= 2015.4.28, < 2023.7.22"]},{"dependency-name":"setuptools","patched-versions":[],"unaffected-versions":[],"affected-versions":["< 65.5.1"]},{"dependency-name":"certifi","patched-versions":[],"unaffected-versions":[],"affected-versions":[">= 2017.11.05, < 2022.12.07"]},{"dependency-name":"setuptools","patched-versions":[],"unaffected-versions":[],"affected-versions":["< 0.7"]},{"dependency-name":"urllib3","patched-versions":[],"unaffected-versions":[],"affected-versions":[">= 1.17, <= 1.18"]},{"dependency-name":"urllib3","patched-versions":[],"unaffected-versions":[],"affected-versions":["<= 1.24.2"]},{"dependency-name":"urllib3","patched-versions":[],"unaffected-versions":[],"affected-versions":["< 1.25.9"]},{"dependency-name":"urllib3","patched-versions":[],"unaffected-versions":[],"affected-versions":[">= 1.25.4, < 1.26.5"]},{"dependency-name":"urllib3","patched-versions":[],"unaffected-versions":[],"affected-versions":[">= 1.25.2, <= 1.25.7"]},{"dependency-name":"urllib3","patched-versions":[],"unaffected-versions":[],"affected-versions":[">= 1.26.0, < 1.26.4"]},{"dependency-name":"urllib3","patched-versions":[],"unaffected-versions":[],"affected-versions":["< 1.23"]}],"security-updates-only":true,"source":{"provider":"github","repo":"python-poetry/poetry","branch":null,"api-endpoint":"https://api.github.com/","hostname":"github.com","directories":["/tests/masonry/builders/fixtures/excluded_subpackage","/tests/utils/fixtures"]},"updating-a-pull-request":false,"update-subdependencies":false,"vendor-dependencies":false,"enable-beta-ecosystems":false,"repo-private":false,"multi-ecosystem-update":false,"exclude-paths":[]}}
+    71 | 2026-10-25T01:35:42.5651448Z   proxy | 2026/10/25 01:35:42 [002] GET https://github.com:443/python-poetry/poetry.git/info/refs?service=git-upload-pack
+    72 | 2026-10-25T01:35:42.5652867Z   proxy | 2026/10/25 01:35:42 [002] * authenticating git server request (host: github.com)
+    73 | 2026-10-25T01:35:42.7627389Z   proxy | 2026/10/25 01:35:42 [002] 200 https://github.com:443/python-poetry/poetry.git/info/refs?service=git-upload-pack
+    74 | 2026-10-25T01:35:42.9203337Z updater | 2026/10/25 01:35:42 INFO <job_1650746588> Started process PID: 999 with command: {} git clone --no-tags --depth 1 --recurse-submodules --shallow-submodules https://github.com/python-poetry/poetry /home/dependabot/dependabot-updater/repo {}
+    75 | 2026-10-25T01:35:42.9610063Z   proxy | 2026/10/25 01:35:42 [004] GET https://github.com:443/python-poetry/poetry/info/refs?service=git-upload-pack
+    76 | 2026-10-25T01:35:42.9610706Z 2026/10/25 01:35:42 [004] * authenticating git server request (host: github.com)
+    77 | 2026-10-25T01:35:43.0572050Z   proxy | 2026/10/25 01:35:43 [004] 200 https://github.com:443/python-poetry/poetry/info/refs?service=git-upload-pack
+    78 | 2026-10-25T01:35:43.0591869Z   proxy | 2026/10/25 01:35:43 [005] POST https://github.com:443/python-poetry/poetry/git-upload-pack
+    79 | 2026-10-25T01:35:43.0592559Z 2026/10/25 01:35:43 [005] * authenticating git server request (host: github.com)
+    80 | 2026-10-25T01:35:43.1545788Z   proxy | 2026/10/25 01:35:43 [005] 200 https://github.com:443/python-poetry/poetry/git-upload-pack
+    81 | 2026-10-25T01:35:43.1565228Z   proxy | 2026/10/25 01:35:43 [006] POST https://github.com:443/python-poetry/poetry/git-upload-pack
+    82 | 2026-10-25T01:35:43.4143567Z   proxy | 2026/10/25 01:35:43 [006] * authenticating git server request (host: github.com)
+    83 | 2026-10-25T01:35:43.4144503Z   proxy | 2026/10/25 01:35:43 [006] 200 https://github.com:443/python-poetry/poetry/git-upload-pack
+    84 | 2026-10-25T01:35:43.6893819Z updater | 2026/10/25 01:35:43 INFO <job_1650746588> Process PID: 999 completed with status: pid 999 exit 0
+    85 | 2026-10-25T01:35:43.6894653Z 2026/10/25 01:35:43 INFO <job_1650746588> Total execution time: 0.77 seconds
+    86 | 2026-10-25T01:35:43.6907726Z updater | 2026/10/25 01:35:43 INFO <job_1650746588> Started process PID: 1042 with command: {} git -C /home/dependabot/dependabot-updater/repo ls-files --stage {}
+    87 | 2026-10-25T01:35:43.6965396Z updater | 2026/10/25 01:35:43 INFO <job_1650746588> Process PID: 1042 completed with status: pid 1042 exit 0
+    88 | 2026-10-25T01:35:43.6966283Z updater | 2026/10/25 01:35:43 INFO <job_1650746588> Total execution time: 0.01 seconds
+    89 | 2026-10-25T01:35:43.7531005Z updater | 2026/10/25 01:35:43 INFO <job_1650746588> Started process PID: 1135 with command: {} git rev-parse HEAD {}
+    90 | 2026-10-25T01:35:43.7561503Z updater | 2026/10/25 01:35:43 INFO <job_1650746588> Process PID: 1135 completed with status: pid 1135 exit 0
+    91 | 2026-10-25T01:35:43.7562140Z 2026/10/25 01:35:43 INFO <job_1650746588> Total execution time: 0.0 seconds
+    92 | 2026-10-25T01:35:43.8085595Z updater | 2026/10/25 01:35:43 INFO <job_1650746588> DEBUG filter_excluded: entries=3, exclude_paths=[]
+    93 | 2026-10-25T01:35:43.8086841Z updater | 2026/10/25 01:35:43 INFO <job_1650746588> DEBUG filter_excluded: entries=2, exclude_paths=[]
+    94 | 2026-10-25T01:35:43.8301750Z updater | 2026/10/25 01:35:43 INFO <job_1650746588> Dependabot is using Python version '3.10.20'.
+    95 | 2026-10-25T01:35:43.9428520Z   proxy | 2026/10/25 01:35:43 [008] POST /update_jobs/1650746588/record_ecosystem_versions
+    96 | 2026-10-25T01:35:44.3225694Z   proxy | 2026/10/25 01:35:44 [008] 204 /update_jobs/1650746588/record_ecosystem_versions
+    97 | 2026-10-25T01:35:44.3679511Z updater | 2026/10/25 01:35:44 INFO <job_1650746588> DEBUG filter_excluded: entries=1, exclude_paths=[]
+    98 | 2026-10-25T01:35:44.3902065Z updater | 2026/10/25 01:35:44 INFO <job_1650746588> Dependabot is using Python version '3.10.20'.
+    99 | 2026-10-25T01:35:44.4686880Z   proxy | 2026/10/25 01:35:44 [010] POST /update_jobs/1650746588/record_ecosystem_versions
+   100 | 2026-10-25T01:35:44.4687525Z 2026/10/25 01:35:44 [010] 204 /update_jobs/1650746588/record_ecosystem_versions (cached)
+   101 | 2026-10-25T01:35:44.4690639Z updater | 2026/10/25 01:35:44 INFO <job_1650746588> Base commit SHA: f7794d4787fdf201d25b61f33aa8e990a54d54d0
+   102 | 2026-10-25T01:35:44.4692728Z 2026/10/25 01:35:44 INFO <job_1650746588> Finished job processing
+   103 | 2026-10-25T01:35:44.4704408Z updater | 2026/10/25 01:35:44 INFO <job_1650746588> Starting job processing
+   104 | 2026-10-25T01:35:44.5425926Z   proxy | 2026/10/25 01:35:44 [012] GET /update_jobs/1650746588/blocked_versions?package-manager=pip
+   105 | 2026-10-25T01:35:44.6182035Z   proxy | 2026/10/25 01:35:44 [012] 200 /update_jobs/1650746588/blocked_versions?package-manager=pip
+   106 | 2026-10-25T01:35:44.6206522Z updater | 2026/10/25 01:35:44 INFO <job_1650746588> Started process PID: 1321 with command: {} pyenv versions {}
+   107 | 2026-10-25T01:35:44.6632073Z updater | 2026/10/25 01:35:44 INFO <job_1650746588> Process PID: 1321 completed with status: pid 1321 exit 0
+   108 | 2026-10-25T01:35:44.6633067Z 2026/10/25 01:35:44 INFO <job_1650746588> Total execution time: 0.04 seconds
+   109 | 2026-10-25T01:35:44.6778193Z updater | 2026/10/25 01:35:44 INFO <job_1650746588> Started process PID: 1365 with command: {} tar -axf /usr/local/.pyenv/versions/3.10.20.tar.zst -C /usr/local/.pyenv/versions {}
+   110 | 2026-10-25T01:35:45.0640298Z updater | 2026/10/25 01:35:45 INFO <job_1650746588> Process PID: 1365 completed with status: pid 1365 exit 0
+   111 | 2026-10-25T01:35:45.0640812Z 2026/10/25 01:35:45 INFO <job_1650746588> Total execution time: 0.39 seconds
+   112 | 2026-10-25T01:35:45.0655721Z updater | 2026/10/25 01:35:45 INFO <job_1650746588> Started process PID: 1370 with command: {} pyenv local 3.10 {}
+   113 | 2026-10-25T01:35:45.0982015Z updater | 2026/10/25 01:35:45 INFO <job_1650746588> Process PID: 1370 completed with status: pid 1370 exit 0
+   114 | 2026-10-25T01:35:45.0982937Z 2026/10/25 01:35:45 INFO <job_1650746588> Total execution time: 0.03 seconds
+   115 | 2026-10-25T01:35:45.0990122Z updater | 2026/10/25 01:35:45 INFO <job_1650746588> Started process PID: 1414 with command: {} pyenv exec pip --version {}
+   116 | 2026-10-25T01:35:45.7050218Z updater | 2026/10/25 01:35:45 INFO <job_1650746588> Process PID: 1414 completed with status: pid 1414 exit 0
+   117 | 2026-10-25T01:35:45.7050836Z 2026/10/25 01:35:45 INFO <job_1650746588> Total execution time: 0.61 seconds
+   118 | 2026-10-25T01:35:45.7051744Z updater | 2026/10/25 01:35:45 INFO <job_1650746588> Package manager pip, Info : pip 26.2.1 from /usr/local/.pyenv/versions/3.10.20/lib/python3.10/site-packages/pip (python 3.10)
+   119 | 2026-10-25T01:35:45.7052371Z 
+   120 | 2026-10-25T01:35:45.7062153Z updater | 2026/10/25 01:35:45 INFO <job_1650746588> Started process PID: 1544 with command: {} pyenv exec python --version {}
+   121 | 2026-10-25T01:35:45.7965236Z updater | 2026/10/25 01:35:45 INFO <job_1650746588> Process PID: 1544 completed with status: pid 1544 exit 0
+   122 | 2026-10-25T01:35:45.7965897Z 2026/10/25 01:35:45 INFO <job_1650746588> Total execution time: 0.09 seconds
+   123 | 2026-10-25T01:35:45.8049846Z updater | 2026/10/25 01:35:45 INFO <job_1650746588> Started process PID: 1653 with command: pyenv exec python3 /opt/python/run.py
+   124 | 2026-10-25T01:35:47.3527111Z updater | 2026/10/25 01:35:47 INFO <job_1650746588> Process PID: 1653 completed with status: pid 1653 exit 0
+   125 | 2026-10-25T01:35:47.3527832Z 2026/10/25 01:35:47 INFO <job_1650746588> Total execution time: 1.55 seconds
+   126 | 2026-10-25T01:35:47.3547227Z updater | 2026/10/25 01:35:47 INFO <job_1650746588> Started process PID: 1763 with command: {} pyenv versions {}
+   127 | 2026-10-25T01:35:47.4143678Z updater | 2026/10/25 01:35:47 INFO <job_1650746588> Process PID: 1763 completed with status: pid 1763 exit 0
+   128 | 2026-10-25T01:35:47.4144168Z updater | 2026/10/25 01:35:47 INFO <job_1650746588> Total execution time: 0.06 seconds
+   129 | 2026-10-25T01:35:47.4310000Z updater | 2026/10/25 01:35:47 INFO <job_1650746588> Started process PID: 1838 with command: {} pyenv local 3.10 {}
+   130 | 2026-10-25T01:35:47.4638837Z updater | 2026/10/25 01:35:47 INFO <job_1650746588> Process PID: 1838 completed with status: pid 1838 exit 0
+   131 | 2026-10-25T01:35:47.4639476Z 2026/10/25 01:35:47 INFO <job_1650746588> Total execution time: 0.03 seconds
+   132 | 2026-10-25T01:35:47.4644788Z updater | 2026/10/25 01:35:47 INFO <job_1650746588> Started process PID: 1882 with command: {} pyenv exec pip --version {}
+   133 | 2026-10-25T01:35:47.6963642Z updater | 2026/10/25 01:35:47 INFO <job_1650746588> Process PID: 1882 completed with status: pid 1882 exit 0
+   134 | 2026-10-25T01:35:47.6964276Z 2026/10/25 01:35:47 INFO <job_1650746588> Total execution time: 0.23 seconds
+   135 | 2026-10-25T01:35:47.6965186Z updater | 2026/10/25 01:35:47 INFO <job_1650746588> Package manager pip, Info : pip 26.2.1 from /usr/local/.pyenv/versions/3.10.20/lib/python3.10/site-packages/pip (python 3.10)
+   136 | 2026-10-25T01:35:47.6965800Z 
+   137 | 2026-10-25T01:35:47.6971002Z updater | 2026/10/25 01:35:47 INFO <job_1650746588> Started process PID: 2012 with command: {} pyenv exec python --version {}
+   138 | 2026-10-25T01:35:47.7854461Z updater | 2026/10/25 01:35:47 INFO <job_1650746588> Process PID: 2012 completed with status: pid 2012 exit 0
+   139 | 2026-10-25T01:35:47.7854944Z 2026/10/25 01:35:47 INFO <job_1650746588> Total execution time: 0.09 seconds
+   140 | 2026-10-25T01:35:47.7942943Z updater | 2026/10/25 01:35:47 WARN <job_1650746588> Please check your configuration as there are groups where no dependencies match:
+   141 | 2026-10-25T01:35:47.7943591Z - pip
+   142 | 2026-10-25T01:35:47.7943749Z 
+   143 | 2026-10-25T01:35:47.7943855Z This can happen if:
+   144 | 2026-10-25T01:35:47.7944135Z - the group's 'pattern' rules are misspelled
+   145 | 2026-10-25T01:35:47.7944656Z - your configuration's 'allow' rules do not permit any of the dependencies that match the group
+   146 | 2026-10-25T01:35:47.7945317Z - the dependencies that match the group rules have been removed from your project
+   147 | 2026-10-25T01:35:47.7945684Z 
+   148 | 2026-10-25T01:35:47.7946100Z 2026/10/25 01:35:47 WARN <job_1650746588> Please check your configuration as there are groups where no dependencies match:
+   149 | 2026-10-25T01:35:47.7946697Z - pip
+   150 | 2026-10-25T01:35:47.7946820Z 
+   151 | 2026-10-25T01:35:47.7946927Z This can happen if:
+   152 | 2026-10-25T01:35:47.7947205Z - the group's 'pattern' rules are misspelled
+   153 | 2026-10-25T01:35:47.7948167Z - your configuration's 'allow' rules do not permit any of the dependencies that match the group
+   154 | 2026-10-25T01:35:47.7948764Z - the dependencies that match the group rules have been removed from your project
+   155 | 2026-10-25T01:35:47.7949088Z 
+   156 | 2026-10-25T01:35:47.8312821Z   proxy | 2026/10/25 01:35:47 [014] POST /update_jobs/1650746588/update_dependency_list
+   157 | 2026-10-25T01:35:48.1803195Z   proxy | 2026/10/25 01:35:48 [014] 204 /update_jobs/1650746588/update_dependency_list
+   158 | 2026-10-25T01:35:48.2537249Z   proxy | 2026/10/25 01:35:48 [016] POST /update_jobs/1650746588/increment_metric
+   159 | 2026-10-25T01:35:48.2975104Z   proxy | 2026/10/25 01:35:48 [016] 204 /update_jobs/1650746588/increment_metric
+   160 | 2026-10-25T01:35:48.3707117Z   proxy | 2026/10/25 01:35:48 [018] POST /update_jobs/1650746588/record_update_job_error
+   161 | 2026-10-25T01:35:48.7161156Z   proxy | 2026/10/25 01:35:48 [018] 204 /update_jobs/1650746588/record_update_job_error
+   162 | 2026-10-25T01:35:48.7167291Z updater | 2026/10/25 01:35:48 INFO <job_1650746588> Handled error whilst processing job: dependency_not_found {source: "Job dependencies not found in the dependency snapshot: certifi, setuptools, urllib3"}
+   163 | 2026-10-25T01:35:48.7168525Z updater | 2026/10/25 01:35:48 INFO <job_1650746588> Starting grouped update job for python-poetry/poetry
+   164 | 2026-10-25T01:35:48.7169165Z updater | 2026/10/25 01:35:48 INFO <job_1650746588> Found 1 group(s).
+   165 | 2026-10-25T01:35:48.7176806Z updater | 2026/10/25 01:35:48 WARN <job_1650746588> Skipping update group for 'pip' as it does not match any allowed dependencies.
+   166 | 2026-10-25T01:35:48.7177600Z updater | 2026/10/25 01:35:48 INFO <job_1650746588> Marking group 'pip' as handled.
+   167 | 2026-10-25T01:35:48.7180591Z updater | 2026/10/25 01:35:48 INFO <job_1650746588> Adding dependencies as handled: ().
+   168 | 2026-10-25T01:35:48.7181177Z updater | 2026/10/25 01:35:48 INFO <job_1650746588> Adding dependencies as handled: ().
+   169 | 2026-10-25T01:35:48.7183632Z updater | 2026/10/25 01:35:48 INFO <job_1650746588> Found no dependencies to update after filtering allowed updates in /tests/masonry/builders/fixtures/excluded_subpackage
+   170 | 2026-10-25T01:35:48.7184942Z updater | 2026/10/25 01:35:48 INFO <job_1650746588> Found no dependencies to update after filtering allowed updates in /tests/utils/fixtures
+   171 | 2026-10-25T01:35:48.7897218Z   proxy | 2026/10/25 01:35:48 [020] PATCH /update_jobs/1650746588/mark_as_processed
+   172 | 2026-10-25T01:35:49.4779039Z   proxy | 2026/10/25 01:35:49 [020] 204 /update_jobs/1650746588/mark_as_processed
+   173 | 2026-10-25T01:35:49.4782563Z updater | 2026/10/25 01:35:49 INFO <job_1650746588> Finished job processing
+   174 | 2026-10-25T01:35:49.4793599Z updater | 2026/10/25 01:35:49 INFO Results:
+   175 | 2026-10-25T01:35:49.4794106Z Dependabot encountered '1' error(s) during execution, please check the logs for more details.
+   176 | 2026-10-25T01:35:49.4794749Z +--------------------------------------------------------------------------------------------------------------------------+
+   177 | 2026-10-25T01:35:49.4795350Z |                                                          Errors                                                          |
+   178 | 2026-10-25T01:35:49.4795961Z +----------------------+---------------------------------------------------------------------------------------------------+
+   179 | 2026-10-25T01:35:49.4796547Z | Type                 | Details                                                                                           |
+   180 | 2026-10-25T01:35:49.4797105Z +----------------------+---------------------------------------------------------------------------------------------------+
+   181 | 2026-10-25T01:35:49.4797764Z | dependency_not_found | {                                                                                                 |
+   182 | 2026-10-25T01:35:49.4798442Z |                      |   "source": "Job dependencies not found in the dependency snapshot: certifi, setuptools, urllib3" |
+   183 | 2026-10-25T01:35:49.4798896Z |                      | }                                                                                                 |
+   184 | 2026-10-25T01:35:49.4799302Z +----------------------+---------------------------------------------------------------------------------------------------+
+   185 | 2026-10-25T01:35:49.6055618Z Failure running container 66e3947285432085b2fa75dc7593bc2d5db9a0d3350d2f8d132bbbd4389108c9: Error: Command failed with exit code 1: /bin/sh -c $DEPENDABOT_HOME/dependabot-updater/bin/run update_files
+   186 | 2026-10-25T01:35:51.9184302Z Cleaned up container 66e3947285432085b2fa75dc7593bc2d5db9a0d3350d2f8d132bbbd4389108c9
+   187 | 2026-10-25T01:35:52.0512427Z   proxy | 2026/10/25 01:35:52 1/11 calls cached (9%)
+   188 | 2026-10-25T01:35:52.0513417Z   proxy | 2026/10/25 01:35:52 Posting metrics to remote API endpoint
+   189 | 2026-10-25T01:35:53.3707206Z ##[error]Dependabot encountered an error performing the update
+   190 | 
+   191 | Error: The updater encountered one or more errors.
+   192 | 
+   193 | For more information see: https://github.com/python-poetry/poetry/network/updates/1650746588 (write access to the repository is required to view the log)
+   194 | 2026-10-25T01:35:53.3717457Z 🤖 ~ finished: error reported to Dependabot ~
+   195 | 2026-10-25T01:35:53.3848268Z Post job cleanup.
+   196 | 2026-10-25T01:35:53.4978344Z Cleaning up orphan processes

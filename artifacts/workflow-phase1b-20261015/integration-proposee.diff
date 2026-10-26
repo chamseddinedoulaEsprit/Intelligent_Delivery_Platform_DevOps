@@ -1,0 +1,1090 @@
+--- /dev/null
++++ b/devops_portal/console/authorization.py
+@@ -0,0 +1,161 @@
++"""Exact per-run authorization using the existing DB session table, no migration.
++
++Tokens live only in the issuer's server session. A separate, short-lived session
++record holds the issuer session key; it is not a Django login session. Its key
++is derived by HMAC and is never written to a run, artifact, response or log.
++The run stores only a public nonce, actor ID, version and run ID.
++"""
++from datetime import timedelta
++import json
++import secrets
++import uuid
++
++from django.conf import settings
++from django.contrib.auth import get_user_model, SESSION_KEY, HASH_SESSION_KEY, BACKEND_SESSION_KEY
++from django.contrib.sessions.backends.db import SessionStore
++from django.contrib.sessions.models import Session
++from django.utils import timezone
++from django.utils.crypto import salted_hmac, constant_time_compare
++
++from .identity import require_user, owner_for_user
++
++GRANT_TTL_SECONDS = 900
++MAX_SESSION_GRANTS = 100
++
++
++class AuthorizationUnavailable(ValueError):
++    pass
++
++
++def validate_token(token):
++    if not isinstance(token, str) or not 32 <= len(token) <= 512 or any(ord(c) <= 32 or ord(c) >= 127 for c in token):
++        raise AuthorizationUnavailable('backend_token_invalid')
++    return token
++
++
++def _check_backend():
++    if settings.SESSION_ENGINE != 'django.contrib.sessions.backends.db':
++        raise AuthorizationUnavailable('database_session_backend_required')
++
++
++def _grant_key(binding):
++    message = '|'.join(str(binding[k]) for k in ('version', 'run_id', 'user_id', 'nonce'))
++    return salted_hmac('portal.backend.run-grant.v1', message, algorithm='sha256').hexdigest()[:32]
++
++
++def disconnect_backend(session):
++    _check_backend()
++    keys = session.pop('backend_grants', [])
++    if isinstance(keys, list):
++        Session.objects.filter(session_key__in=[k for k in keys if isinstance(k, str)][:MAX_SESSION_GRANTS]).delete()
++    session.pop('backend_authorization', None)
++    # Invalidate any credential left by the pre-Django-login prototype.
++    session.pop('backend_token', None)
++    session.pop('owner', None)
++    session.save()
++
++
++def connect_backend(user, session, token):
++    require_user(user)
++    _check_backend()
++    from .services import Backend
++    disconnect_backend(session)
++    token = validate_token(token)
++    Backend(token).catalog()  # Read access only, never a role-discovery or write probe.
++    session['backend_authorization'] = {'token': token, 'generation': secrets.token_hex(16)}
++    session.save()
++
++
++def session_token(user, session):
++    require_user(user)
++    data = session.get('backend_authorization')
++    if not isinstance(data, dict) or not data.get('generation'):
++        raise AuthorizationUnavailable('backend_authorization_required')
++    return validate_token(data.get('token'))
++
++
++def bind_run(item, user, session):
++    require_user(user)
++    _check_backend()
++    if item.owner != owner_for_user(user):
++        raise AuthorizationUnavailable('run_owner_mismatch')
++    session_token(user, session)
++    session.save()
++    source = Session.objects.filter(session_key=session.session_key, expire_date__gt=timezone.now()).first()
++    if source is None:
++        raise AuthorizationUnavailable('issuing_session_expired')
++    binding = {'version': 1, 'run_id': str(item.pk), 'user_id': str(user.pk), 'nonce': uuid.uuid4().hex}
++    key = _grant_key(binding)
++    previous = item.plan.get('access_context') if isinstance(item.plan, dict) else None
++    if isinstance(previous, dict) and previous.get('run_id') == str(item.pk):
++        try:
++            Session.objects.filter(session_key=_grant_key(previous)).delete()
++        except KeyError:
++            pass
++    keys = session.get('backend_grants', [])
++    if not isinstance(keys, list):
++        raise AuthorizationUnavailable('invalid_grant_index')
++    keys = list(Session.objects.filter(session_key__in=keys, expire_date__gt=timezone.now()).values_list('session_key', flat=True))
++    if len(keys) >= MAX_SESSION_GRANTS:
++        raise AuthorizationUnavailable('session_authorization_limit')
++    data = {'kind': 'portal_run_grant_v1', 'origin_session': session.session_key,
++            'generation': session['backend_authorization']['generation'],
++            'user_id': str(user.pk), 'run_id': str(item.pk)}
++    expiry = min(source.expire_date, timezone.now() + timedelta(seconds=GRANT_TTL_SECONDS))
++    Session.objects.create(session_key=key, session_data=SessionStore().encode(data), expire_date=expiry)
++    session['backend_grants'] = [*keys, key]
++    session.save()
++    return binding
++
++
++def run_token(item):
++    _check_backend()
++    try:
++        binding = item.plan['access_context']
++        if binding['version'] != 1 or binding['run_id'] != str(item.pk) or not isinstance(binding['nonce'], str) or len(binding['nonce']) != 32:
++            raise AuthorizationUnavailable('invalid_run_authorization')
++        grant = Session.objects.filter(session_key=_grant_key(binding), expire_date__gt=timezone.now()).first()
++        if grant is None:
++            raise AuthorizationUnavailable('run_authorization_expired_or_revoked')
++        data = grant.get_decoded()
++        if data.get('kind') != 'portal_run_grant_v1' or data.get('run_id') != str(item.pk) or data.get('user_id') != binding['user_id']:
++            raise AuthorizationUnavailable('run_authorization_mismatch')
++        origin = Session.objects.filter(session_key=data['origin_session'], expire_date__gt=timezone.now()).first()
++        if origin is None:
++            raise AuthorizationUnavailable('issuing_session_expired')
++        source = origin.get_decoded()
++        user = get_user_model().objects.get(pk=binding['user_id'], is_active=True)
++        if item.owner != owner_for_user(user) or str(source.get(SESSION_KEY)) != str(user.pk):
++            raise AuthorizationUnavailable('run_owner_mismatch')
++        if source.get(BACKEND_SESSION_KEY) not in settings.AUTHENTICATION_BACKENDS or not constant_time_compare(source.get(HASH_SESSION_KEY, ''), user.get_session_auth_hash()):
++            raise AuthorizationUnavailable('issuing_login_invalidated')
++        authorization = source.get('backend_authorization') or {}
++        if authorization.get('generation') != data['generation']:
++            raise AuthorizationUnavailable('backend_authorization_replaced')
++        return validate_token(authorization.get('token'))
++    except AuthorizationUnavailable:
++        raise
++    except (KeyError, TypeError, ValueError, get_user_model().DoesNotExist) as exc:
++        raise AuthorizationUnavailable('invalid_run_authorization') from exc
++
++
++def release_run(item):
++    binding = item.plan.get('access_context') if isinstance(item.plan, dict) else None
++    if isinstance(binding, dict):
++        try:
++            Session.objects.filter(session_key=_grant_key(binding)).delete()
++        except KeyError:
++            pass
++
++
++def safe_payload(value, token=None):
++    from platform_lab.store import clean
++    text = json.dumps(clean(value), ensure_ascii=False)
++    if token:
++        text = text.replace(token, '[REDACTED]')
++    return json.loads(text)
++
++
++def check_business_input(value, token):
++    if safe_payload(value, token) != value:
++        raise ValueError('sensitive_input_rejected')
+--- /dev/null
++++ b/devops_portal/console/identity.py
+@@ -0,0 +1,16 @@
++"""Django identity only. Backend credentials never determine ownership."""
++from django.core.exceptions import PermissionDenied
++
++
++def require_user(user):
++    if not user.is_authenticated or not user.is_active:
++        raise PermissionDenied('Django authentication required.')
++    return user
++
++
++def owner_for_user(user):
++    require_user(user)
++    value = 'django:' + str(user.pk)
++    if len(value) > 64:
++        raise PermissionDenied('Unsupported Django identity length.')
++    return value
+--- a/devops_portal/console/management/commands/portal_worker.py
++++ b/devops_portal/console/management/commands/portal_worker.py
+@@ -1,12 +1,14 @@
++import re
+ import time
+ from django.core.management.base import BaseCommand
+-from django.contrib.sessions.models import Session
+ from console.models import WorkflowRun
+-from console.services import Backend, build_plan, audit
++from console.services import Backend, BackendError, build_plan, audit
++from console.authorization import AuthorizationUnavailable, run_token, release_run, safe_payload
+ from console.worker_lock import worker_lock
+ 
++
+ class Command(BaseCommand):
+-    help = 'Single advisory worker. Run exactly one instance; interrupted jobs are not resubmitted.'
++    help = 'Single advisory worker, explicit per-run authorization; legacy owners are not migrated.'
+ 
+     def add_arguments(self, parser):
+         parser.add_argument('--once', action='store_true')
+@@ -17,57 +19,89 @@
+ 
+     def work(self, options):
+         while True:
+-            item = WorkflowRun.objects.filter(state__in=['planning', 'queued']).order_by('created').first()
++            item = WorkflowRun.objects.filter(owner__startswith='django:', state__in=['planning', 'queued']).order_by('created').first()
+             if item:
+-                if item.state == 'planning':
+-                    item.plan = build_plan(item.stage, item.intent, item.inputs)
+-                    item.state = 'planned'
+-                    item.save()
+-                    audit(item)
+-                else:
+-                    item.state = 'running'
+-                    item.save()
+-                    try:
+-                        token = None
+-                        from django.utils import timezone
+-                        for session in Session.objects.filter(expire_date__gt=timezone.now()):
+-                            data = session.get_decoded()
+-                            if data.get('owner') == item.owner:
+-                                token = data.get('backend_token')
+-                                break
+-                        if not token:
+-                            raise ValueError('authentication_expired')
+-                        backend = Backend(token)
+-                        for idea in item.plan['analyzers']:
+-                            try:
+-                                job = backend.submit(idea, item.inputs[idea])
+-                                item.results[idea] = {'job_id': job['job_id'], 'state': 'submitted'}
+-                                item.save()
+-                                deadline = time.monotonic() + 600
+-                                while time.monotonic() < deadline:
+-                                    time.sleep(2)
+-                                    try:
+-                                        result = backend.request('GET', '/api/jobs/' + str(job['job_id']))
+-                                    except Exception as exc:
+-                                        if getattr(getattr(exc, 'response', None), 'status_code', None) == 429:
+-                                            time.sleep(10)
+-                                            continue
+-                                        raise
+-                                    if result.get('state') in ('completed', 'failed', 'cancelled'):
+-                                        item.results[idea] = result
+-                                        break
+-                                else:
+-                                    item.results[idea]['state'] = 'timeout_check_existing_job'
+-                            except Exception as exc:
+-                                item.results.setdefault(idea, {})['error'] = type(exc).__name__
+-                            item.save()
+-                            audit(item)
+-                        item.state = 'completed'
+-                    except Exception as exc:
+-                        item.results['worker_error'] = type(exc).__name__
+-                        item.state = 'error'
+-                    item.save()
+-                    audit(item)
++                token = None
++                try:
++                    token = run_token(item)
++                    Backend(token).catalog()
++                    if item.state == 'planning':
++                        binding = item.plan['access_context']
++                        proposed = build_plan(item.stage, item.intent, item.inputs)
++                        run_token(item)  # Logout/revocation during inference prevents a usable plan.
++                        item.plan = safe_payload({**proposed, 'access_context': binding}, token)
++                        item.state = 'planned'
++                    else:
++                        self.execute_analyses(item)
++                except (AuthorizationUnavailable, BackendError) as exc:
++                    item.results['access_error'] = str(exc)
++                    item.state = 'completed_with_errors'
++                    release_run(item)
++                except Exception as exc:
++                    item.results['worker_error'] = type(exc).__name__
++                    item.state = 'completed_with_errors'
++                    release_run(item)
++                item.results = safe_payload(item.results, token)
++                item.save()
++                audit(item)
+             if options['once']:
+                 return
+             time.sleep(1)
++
++    def execute_analyses(self, item):
++        item.state = 'running'
++        item.save()
++        had_errors = False
++        aborted = False
++        for idea in item.plan['analyzers']:
++            if aborted:
++                item.results[idea] = {'state': 'not_started', 'error': 'authorization_or_backend_unavailable'}
++                continue
++            token = None
++            try:
++                token = run_token(item)  # Exact session, user, generation and run; never another login session.
++                backend = Backend(token)
++                backend.catalog()
++                item.results[idea] = {'state': 'submitting'}
++                item.save()
++                backend = Backend(run_token(item))  # Recheck after the network preflight.
++                job = backend.submit(idea, item.inputs[idea])  # Single POST; 8005 enforces operator/admin.
++                job_id = job.get('job_id')
++                if not isinstance(job_id, str) or not re.fullmatch(r'[0-9a-f]{32}', job_id):
++                    raise ValueError('invalid_backend_job_identifier')
++                item.results[idea] = {'job_id': job_id, 'state': 'submitted'}
++                item.save()
++                deadline = time.monotonic() + 600
++                while time.monotonic() < deadline:
++                    time.sleep(2)
++                    token = run_token(item)
++                    try:
++                        result = Backend(token).request('GET', '/api/jobs/' + job_id)
++                    except BackendError as exc:
++                        if exc.status_code == 429:
++                            time.sleep(10)
++                            continue
++                        raise
++                    if result.get('state') in ('completed', 'failed', 'cancelled'):
++                        item.results[idea] = safe_payload(result, token)
++                        payload = result.get('result') or {}
++                        rejected = isinstance(payload, dict) and (payload.get('status') == 'error' or
++                            any(row.get('status') == 'blocked' for row in payload.get('results', []) if isinstance(row, dict)))
++                        had_errors |= result['state'] != 'completed' or rejected
++                        break
++                else:
++                    item.results[idea]['state'] = 'timeout_check_existing_job'
++                    had_errors = True
++            except (AuthorizationUnavailable, BackendError) as exc:
++                row = item.results.setdefault(idea, {})
++                row['error'] = str(exc)
++                row['state'] = 'check_existing_job' if row.get('job_id') else 'submission_not_confirmed'
++                had_errors = aborted = True
++            except Exception as exc:
++                item.results.setdefault(idea, {})['error'] = type(exc).__name__
++                had_errors = aborted = True
++            item.results = safe_payload(item.results, token)
++            item.save()
++            audit(item)
++        item.state = 'completed_with_errors' if had_errors else 'completed'
++        release_run(item)
+--- a/devops_portal/console/services.py
++++ b/devops_portal/console/services.py
+@@ -10,6 +10,14 @@
+ OBJECTIVES = [('1', 'Réduire le temps de blocage des développeurs'), ('2', 'Automatisation sûre et explicable'), ('3', 'Réduire les échecs de déploiement évitables'), ('4', 'Visibilité et prévisibilité des livraisons')]
+ STAGES = {'commit': ('Commit / revue', ['1.02', '3.03', '3.05', '3.06']), 'ci': ('Build et tests', ['1.01', '1.04', '4.04', '4.09']), 'release': ('Préparer la livraison', ['2.01', '3.03', '3.04', '3.05', '4.02']), 'operate': ('Observer la production', ['3.04', '4.03', '4.04', '4.02']), 'incident': ('Investiguer un incident', ['1.01', '1.07', '2.01', '2.02', '2.03', '2.08'])}
+ 
++class BackendError(RuntimeError):
++    def __init__(self, code, status_code=None):
++        self.code = code
++        self.status_code = status_code
++        self.portal_status = status_code if status_code in (401, 403, 429) else 503
++        super().__init__(code)
++
++
+ class Backend:
+     def __init__(self, token):
+         self.session = requests.Session()
+@@ -18,9 +26,19 @@
+ 
+     def request(self, method, path, payload=None):
+         # Never retry a POST: a timeout may occur after the job was created.
+-        response = self.session.request(method, settings.IDP_API + path, json=payload, timeout=(3, 30), allow_redirects=False)
+-        response.raise_for_status()
+-        return response.json()
++        try:
++            response = self.session.request(method, settings.IDP_API + path, json=payload, timeout=(3, 30), allow_redirects=False)
++        except (requests.Timeout, TimeoutError):
++            raise BackendError('backend_timeout') from None
++        except requests.RequestException:
++            raise BackendError('backend_unavailable') from None
++        if response.status_code not in (200, 201, 202):
++            code = {401: 'backend_unauthorized', 403: 'backend_operator_role_required', 429: 'backend_rate_limited'}.get(response.status_code, 'backend_unavailable')
++            raise BackendError(code, response.status_code)
++        try:
++            return response.json()
++        except ValueError:
++            raise BackendError('backend_invalid_response') from None
+ 
+     def catalog(self):
+         return self.request('GET', '/api/agents')
+@@ -60,6 +78,7 @@
+ def audit(run):
+     folder = settings.RUNTIME / 'audit'
+     folder.mkdir(exist_ok=True)
+-    body = json.dumps({'id': str(run.id), 'stage': run.stage, 'mode': run.mode, 'inputs': run.inputs, 'plan': run.plan, 'results': run.results, 'state': run.state}, ensure_ascii=False, sort_keys=True, indent=2).encode()
++    from .authorization import safe_payload
++    body = json.dumps(safe_payload({'id': str(run.id), 'stage': run.stage, 'mode': run.mode, 'inputs': run.inputs, 'plan': run.plan, 'results': run.results, 'state': run.state}), ensure_ascii=False, sort_keys=True, indent=2).encode()
+     (folder / (str(run.id) + '.json')).write_bytes(body)
+     (folder / (str(run.id) + '.sha256')).write_text(hashlib.sha256(body).hexdigest())
+--- /dev/null
++++ b/devops_portal/console/test_identity.py
+@@ -0,0 +1,298 @@
++from datetime import timedelta
++from pathlib import Path
++from tempfile import TemporaryDirectory
++from unittest.mock import patch, Mock
++import json
++
++from django.contrib.auth import get_user_model
++from django.contrib.sessions.models import Session
++from django.core.exceptions import PermissionDenied
++from django.core.management import call_command
++from django.http import Http404
++from django.test import TestCase, Client, override_settings
++from django.utils import timezone
++
++from .authorization import run_token, AuthorizationUnavailable
++from .identity import owner_for_user
++from .models import WorkflowRun
++from .services import Backend, BackendError
++from workflow.services.projects import create_project, get_owned_project, owned_projects
++
++TOKEN_A = 'test-only-personal-token-A-000000000000'
++TOKEN_B = 'test-only-personal-token-B-000000000000'
++JOB = 'b' * 32
++
++
++class IdentityTests(TestCase):
++    @classmethod
++    def setUpTestData(cls):
++        cls.alice = get_user_model().objects.create_user(username='alice', password='test-only-password-alice')
++        cls.bob = get_user_model().objects.create_user(username='bob', password='test-only-password-bob')
++
++    def setUp(self):
++        self.no_network = patch('requests.sessions.Session.request', side_effect=AssertionError('Real HTTP forbidden in tests'))
++        self.no_network.start()
++        self.addCleanup(self.no_network.stop)
++
++    def login(self, client=None, user=None, token=None):
++        client, user = client or self.client, user or self.alice
++        client.force_login(user)
++        if token:
++            with patch('console.views.Backend.catalog', return_value=[]):
++                self.assertEqual(client.post('/login/', {'action': 'backend_connect', 'token': token}).status_code, 302)
++        return client
++
++    def new_run(self, client=None):
++        client = client or self.client
++        with patch('console.views.Backend.catalog', return_value=[]):
++            response = client.post('/plan/', {'stage': 'ci', 'mode': 'real', 'observations': '{"1.01":{"log":"AssertionError"}}'})
++        self.assertEqual(response.status_code, 302)
++        return WorkflowRun.objects.get(pk=response.url.rstrip('/').rsplit('/', 1)[-1])
++
++    def queued(self):
++        self.login(token=TOKEN_A)
++        item = self.new_run()
++        item.plan['analyzers'] = ['1.01', '1.04']
++        item.state = 'queued'
++        item.save()
++        return item
++
++    def worker(self, backend=None):
++        with TemporaryDirectory() as runtime, override_settings(RUNTIME=Path(runtime)), patch('console.management.commands.portal_worker.time.sleep'), patch('console.management.commands.portal_worker.audit'), patch('console.management.commands.portal_worker.Backend', backend or Mock()) as mock:
++            call_command('portal_worker', once=True)
++            return mock
++
++    def test_django_login_needs_no_backend_and_identity_survives_relogin(self):
++        project = create_project(self.alice, name='Owned', slug='owned')
++        with patch('console.views.Backend') as backend:
++            self.assertEqual(self.client.post('/login/', {'username': 'alice', 'password': 'test-only-password-alice'}).status_code, 302)
++            first = owner_for_user(self.client.get('/').wsgi_request.user)
++            self.client.post('/logout/')
++            self.client.post('/login/', {'username': 'alice', 'password': 'test-only-password-alice'})
++            self.assertEqual(first, owner_for_user(self.client.get('/').wsgi_request.user))
++            backend.assert_not_called()
++        self.assertEqual(get_owned_project(self.alice, project.pk), project)
++        self.assertIsNone(project.owner_key)
++
++    def test_projects_isolated_even_for_staff_and_backend_down(self):
++        project = create_project(self.alice, name='Owned', slug='same')
++        other = create_project(self.bob, name='Other', slug='same')
++        self.assertEqual(list(owned_projects(self.alice)), [project])
++        with self.assertRaises(Http404):
++            get_owned_project(self.bob, project.pk)
++        self.bob.is_superuser = True
++        self.bob.save()
++        with self.assertRaises(Http404):
++            get_owned_project(self.bob, project.pk)
++        self.assertEqual(get_owned_project(self.bob, other.pk), other)
++        with self.assertRaises(TypeError):
++            create_project(self.alice, name='Injected', slug='inject', owner_user=self.bob)
++        from django.contrib.auth.models import AnonymousUser
++        with self.assertRaises(PermissionDenied):
++            owned_projects(AnonymousUser())
++
++    def test_missing_backend_does_not_create_a_run(self):
++        self.login()
++        self.assertEqual(self.client.get('/').status_code, 200)
++        response = self.client.post('/plan/', {'stage': 'ci', 'mode': 'real', 'observations': '{}'})
++        self.assertEqual(response.status_code, 403)
++        self.assertFalse(WorkflowRun.objects.exists())
++
++    def test_unavailable_or_revoked_backend_prevents_new_runs(self):
++        self.login(token=TOKEN_A)
++        for exc in (BackendError('backend_unavailable'), BackendError('backend_unauthorized', 401)):
++            with self.subTest(code=exc.code), patch('console.views.Backend.catalog', side_effect=exc):
++                response = self.client.post('/plan/', {'stage': 'ci', 'mode': 'real', 'observations': '{}'})
++                self.assertEqual(response.status_code, exc.portal_status)
++                self.assertFalse(WorkflowRun.objects.exists())
++                self.assertEqual(self.client.get('/').status_code, 200)
++
++    def test_cross_user_runs_hidden_and_legacy_owners_not_claimed(self):
++        legacy = WorkflowRun.objects.create(owner='old-random-owner', stage='ci', mode='demo', state='queued')
++        self.login(token=TOKEN_A)
++        item = self.new_run()
++        self.login(user=self.bob)
++        self.assertEqual(self.client.get(f'/runs/{item.pk}/').status_code, 404)
++        self.assertEqual(self.client.post(f'/runs/{item.pk}/start/').status_code, 404)
++        self.assertEqual(self.client.get(f'/runs/{legacy.pk}/').status_code, 404)
++        item.state = 'planned'
++        item.save()
++        self.worker()
++        legacy.refresh_from_db()
++        self.assertEqual(legacy.owner, 'old-random-owner')
++        self.assertEqual(legacy.state, 'queued')
++
++    def test_same_user_two_sessions_never_share_credentials(self):
++        self.login(token=TOKEN_A)
++        first = self.new_run()
++        other = self.login(Client(), token=TOKEN_B)
++        second = self.new_run(other)
++        self.assertEqual(first.owner, second.owner)
++        self.assertEqual(run_token(first), TOKEN_A)
++        self.assertEqual(run_token(second), TOKEN_B)
++        self.client.post('/login/', {'action': 'backend_disconnect'})
++        with self.assertRaises(AuthorizationUnavailable):
++            run_token(first)
++        self.assertEqual(run_token(second), TOKEN_B)
++
++    def test_logout_invalidates_grant_without_reassigning_owner(self):
++        self.login(token=TOKEN_A)
++        item = self.new_run()
++        self.client.post('/logout/')
++        with self.assertRaises(AuthorizationUnavailable):
++            run_token(item)
++        item.refresh_from_db()
++        self.assertEqual(item.owner, owner_for_user(self.alice))
++
++    def test_rotating_token_keeps_projects_but_invalidates_old_grant(self):
++        project = create_project(self.alice, name='P', slug='p')
++        self.login(token=TOKEN_A)
++        item = self.new_run()
++        with patch('console.views.Backend.catalog', return_value=[]):
++            self.client.post('/login/', {'action': 'backend_connect', 'token': TOKEN_B})
++        with self.assertRaises(AuthorizationUnavailable):
++            run_token(item)
++        second = self.new_run()
++        self.assertEqual(run_token(second), TOKEN_B)
++        self.assertEqual(second.owner, item.owner)
++        self.assertEqual(get_owned_project(self.alice, project.pk), project)
++
++    def test_deleted_session_expiry_inactive_user_and_password_change_revoke(self):
++        self.login(token=TOKEN_A)
++        item = self.new_run()
++        self.alice.set_password('changed-only-in-test')
++        self.alice.save()
++        with self.assertRaises(AuthorizationUnavailable):
++            run_token(item)
++        self.login(token=TOKEN_A)
++        item = self.new_run()
++        get_user_model().objects.filter(pk=self.alice.pk).update(is_active=False)
++        with self.assertRaises(AuthorizationUnavailable):
++            run_token(item)
++
++    def test_expired_authorization_and_tampered_binding_fail_closed(self):
++        self.login(token=TOKEN_A)
++        item = self.new_run()
++        changed = dict(item.plan['access_context'])
++        item.plan['access_context']['run_id'] = 'wrong-run'
++        with self.assertRaises(AuthorizationUnavailable):
++            run_token(item)
++        item.plan['access_context'] = changed
++        Session.objects.exclude(session_key=self.client.session.session_key).update(expire_date=timezone.now() - timedelta(seconds=1))
++        with self.assertRaises(AuthorizationUnavailable):
++            run_token(item)
++
++    def test_secrets_not_in_business_records_or_authorization_reference(self):
++        self.login(token=TOKEN_A)
++        item = self.new_run()
++        stored = json.dumps({'owner': item.owner, 'inputs': item.inputs, 'plan': item.plan, 'results': item.results})
++        self.assertNotIn(TOKEN_A, stored)
++        self.assertNotIn(self.client.session.session_key, stored)
++        with patch('console.views.Backend.catalog', return_value=[]):
++            response = self.client.post('/plan/', {'stage': 'ci', 'mode': 'real', 'intent': TOKEN_A, 'observations': '{}'})
++        self.assertEqual(response.status_code, 400)
++        self.assertEqual(WorkflowRun.objects.count(), 1)
++
++    def test_worker_planning_preserves_exact_authorization(self):
++        self.login(token=TOKEN_A)
++        item = self.new_run()
++        expected = item.plan['access_context']
++        with patch('console.management.commands.portal_worker.build_plan', return_value={'analyzers': ['1.01'], 'source': 'rules'}):
++            self.worker()
++        item.refresh_from_db()
++        self.assertEqual(item.state, 'planned')
++        self.assertEqual(item.plan['access_context'], expected)
++        self.assertEqual(run_token(item), TOKEN_A)
++
++    def test_backend_403_not_bypassed_and_remaining_calls_not_started(self):
++        item = self.queued()
++        backend = Mock()
++        backend.return_value.submit.side_effect = BackendError('backend_operator_role_required', 403)
++        self.worker(backend)
++        item.refresh_from_db()
++        self.assertEqual(item.state, 'completed_with_errors')
++        self.assertEqual(backend.return_value.submit.call_count, 1)
++        self.assertEqual(item.results['1.01']['error'], 'backend_operator_role_required')
++        self.assertEqual(item.results['1.04']['state'], 'not_started')
++
++    def test_worker_does_not_switch_to_another_session_after_logout(self):
++        item = self.queued()
++        self.login(Client(), token=TOKEN_B)
++        self.client.post('/logout/')
++        backend = self.worker()
++        backend.assert_not_called()
++        item.refresh_from_db()
++        self.assertEqual(item.state, 'completed_with_errors')
++
++    def test_backend_errors_are_sanitized_and_posts_are_not_retried(self):
++        backend = Backend(TOKEN_A)
++        with patch.object(backend.session, 'request', return_value=Mock(status_code=403)) as transport:
++            with self.assertRaises(BackendError) as error:
++                backend.submit('1.01', {'log': 'error'})
++        self.assertEqual(str(error.exception), 'backend_operator_role_required')
++        self.assertEqual(transport.call_count, 1)
++
++    def test_worker_redacts_echoed_secret_in_result_and_audit(self):
++        item = self.queued()
++        item.plan['analyzers'] = ['1.01']
++        item.save()
++        with TemporaryDirectory() as runtime, override_settings(RUNTIME=Path(runtime)), patch('console.management.commands.portal_worker.Backend') as backend, patch('console.management.commands.portal_worker.time.sleep'):
++            backend.return_value.submit.return_value = {'job_id': JOB}
++            backend.return_value.request.return_value = {'state': 'completed', 'job_id': JOB, 'result': {'status': 'ok', 'analysis': {'text': TOKEN_A}}}
++            call_command('portal_worker', once=True)
++            for path in (Path(runtime) / 'audit').glob('*'):
++                self.assertNotIn(TOKEN_A, path.read_text())
++        item.refresh_from_db()
++        self.assertNotIn(TOKEN_A, json.dumps(item.results))
++        self.assertIn('[REDACTED]', json.dumps(item.results))
++
++    def test_login_by_token_only_is_no_longer_an_identity(self):
++        response = self.client.post('/login/', {'token': TOKEN_A})
++        self.assertEqual(response.status_code, 403)
++        self.assertNotIn('_auth_user_id', self.client.session)
++        self.assertEqual(self.client.post('/login/', {'action': 'backend_connect', 'token': TOKEN_A}).status_code, 401)
++
++    def test_deleted_issuer_session_cannot_fall_back_to_another_login(self):
++        self.login(token=TOKEN_A)
++        item = self.new_run()
++        self.login(Client(), token=TOKEN_B)
++        Session.objects.filter(session_key=self.client.session.session_key).delete()
++        with self.assertRaises(AuthorizationUnavailable):
++            run_token(item)
++
++    def test_start_backend_failure_does_not_enqueue_or_replace_binding(self):
++        self.login(token=TOKEN_A)
++        item = self.new_run()
++        item.state = 'planned'
++        item.save()
++        binding = dict(item.plan['access_context'])
++        with patch('console.views.Backend.catalog', side_effect=BackendError('backend_unauthorized', 401)):
++            response = self.client.post(f'/runs/{item.pk}/start/')
++        self.assertEqual(response.status_code, 401)
++        item.refresh_from_db()
++        self.assertEqual(item.state, 'planned')
++        self.assertEqual(item.plan['access_context'], binding)
++
++    def test_worker_distinguishes_failed_job_from_partial_result(self):
++        for job_state, payload_status, expected in [('failed', 'error', 'completed_with_errors'), ('completed', 'needs_data', 'completed')]:
++            with self.subTest(job_state=job_state):
++                item = self.queued()
++                item.plan['analyzers'] = ['1.01']
++                item.save()
++                backend = Mock()
++                backend.return_value.submit.return_value = {'job_id': JOB}
++                backend.return_value.request.return_value = {'state': job_state, 'job_id': JOB, 'result': {'status': payload_status}}
++                self.worker(backend)
++                item.refresh_from_db()
++                self.assertEqual(item.state, expected)
++
++    def test_posted_owner_is_ignored_and_secret_is_not_echoed_on_connection_error(self):
++        self.login(token=TOKEN_A)
++        with patch('console.views.Backend.catalog', return_value=[]):
++            response = self.client.post('/plan/', {'stage': 'ci', 'mode': 'real', 'observations': '{}', 'owner': owner_for_user(self.bob), 'user_id': self.bob.pk})
++        item = WorkflowRun.objects.get(pk=response.url.rstrip('/').rsplit('/', 1)[-1])
++        self.assertEqual(item.owner, owner_for_user(self.alice))
++        with patch('console.views.Backend.catalog', side_effect=BackendError('backend_unavailable')):
++            response = self.client.post('/login/', {'action': 'backend_connect', 'token': TOKEN_B})
++        self.assertEqual(response.status_code, 503)
++        self.assertNotContains(response, TOKEN_B, status_code=503)
+--- a/devops_portal/console/tests.py
++++ b/devops_portal/console/tests.py
+@@ -1,18 +1,43 @@
+ import json
++from pathlib import Path
++from tempfile import TemporaryDirectory
+ from unittest.mock import patch
+-from django.test import TestCase
++from django.contrib.auth import get_user_model
++from django.core.management import call_command
++from django.test import TestCase, Client, override_settings
+ from .models import WorkflowRun
+-from .services import build_plan, demo_inputs, STAGES
++from .services import build_plan, demo_inputs, STAGES, Backend, BackendError
++from .identity import owner_for_user
++
++TOKEN = 'test-only-backend-credential-000000000000'
++JOB = 'a' * 32
++
+ 
+ class FakeLLMClient:
+     def __init__(self, value=None, error=False):
+         self.value, self.error = value, error
++
+     def chat(self, payload, timeout):
+         if self.error:
+             raise TimeoutError()
+         return {'message': {'content': self.value}}
+ 
++
+ class PortalTests(TestCase):
++    @classmethod
++    def setUpTestData(cls):
++        cls.user = get_user_model().objects.create_user(username='portal-test', password='test-only-password')
++
++    def setUp(self):
++        self.network = patch('requests.sessions.Session.request', side_effect=AssertionError('Real HTTP forbidden in tests'))
++        self.network.start()
++        self.addCleanup(self.network.stop)
++
++    def connect(self):
++        self.client.force_login(self.user)
++        with patch('console.views.Backend.catalog', return_value=[]):
++            return self.client.post('/login/', {'action': 'backend_connect', 'token': TOKEN})
++
+     def test_valid_plan(self):
+         result = build_plan('ci', 'test', {'1.01': {'log': 'error'}}, FakeLLMClient('{"analyzers":["1.01"]}'))
+         self.assertEqual(result['source'], 'llm')
+@@ -40,9 +65,9 @@
+         item = WorkflowRun.objects.create(owner='other', stage='ci', mode='demo')
+         self.assertEqual(self.client.get(f'/runs/{item.pk}/').status_code, 404)
+ 
+-    @patch('console.views.Backend.catalog', return_value={})
++    @patch('console.views.Backend.catalog', return_value=[])
+     def test_login_plan_and_idempotent_start(self, mocked):
+-        self.assertEqual(self.client.post('/login/', {'token': 'test-only'}).status_code, 302)
++        self.assertEqual(self.connect().status_code, 302)
+         self.assertEqual(self.client.post('/plan/', {'stage': 'ci', 'mode': 'real', 'observations': '{"shell":{}}'}).status_code, 400)
+         response = self.client.post('/plan/', {'stage': 'ci', 'mode': 'real', 'observations': '{"1.01":{"log":"error"}}'})
+         self.assertEqual(response.status_code, 302)
+@@ -56,45 +81,37 @@
+         self.assertEqual(item.state, 'queued')
+ 
+     def test_csrf(self):
+-        from django.test import Client
+-        self.assertEqual(Client(enforce_csrf_checks=True).post('/login/', {'token': 'x'}).status_code, 403)
++        self.assertEqual(Client(enforce_csrf_checks=True).post('/login/', {'username': 'x', 'password': 'x'}).status_code, 403)
+ 
+-    @patch('console.views.Backend.catalog', side_effect=ConnectionError)
+-    def test_login_failure(self, mocked):
+-        self.assertEqual(self.client.post('/login/', {'token': 'x'}).status_code, 403)
++    def test_login_failure(self):
++        self.assertEqual(self.client.post('/login/', {'username': self.user.username, 'password': 'wrong'}).status_code, 403)
+ 
+     def test_transport_timeout_does_not_repeat_submission(self):
+-        from .services import Backend
+-        backend = Backend('test-only')
++        backend = Backend(TOKEN)
+         with patch.object(backend.session, 'request', side_effect=TimeoutError) as transport:
+-            with self.assertRaises(TimeoutError):
++            with self.assertRaises(BackendError):
+                 backend.submit('1.01', {'log': 'measured log'})
+             self.assertEqual(transport.call_count, 1)
+ 
+     def test_worker_result_and_job_persistence(self):
+-        from django.core.management import call_command
+-        from django.contrib.sessions.backends.db import SessionStore
+-        session = SessionStore()
+-        session['owner'] = 'worker-owner'
+-        session['backend_token'] = 'test-only'
+-        session.save()
+-        item = WorkflowRun.objects.create(owner='worker-owner', stage='ci', mode='real', state='queued', inputs={'1.01': {'log': 'error'}}, plan={'analyzers': ['1.01']})
+-        from tempfile import TemporaryDirectory
+-        from pathlib import Path
+-        from django.test import override_settings
++        self.connect()
++        with patch('console.views.Backend.catalog', return_value=[]):
++            self.client.post('/plan/', {'stage': 'ci', 'mode': 'real', 'observations': '{"1.01":{"log":"error"}}'})
++        item = WorkflowRun.objects.get()
++        item.plan['analyzers'] = ['1.01']
++        item.state = 'queued'
++        item.save()
+         with TemporaryDirectory() as runtime, override_settings(RUNTIME=Path(runtime)), patch('console.management.commands.portal_worker.Backend') as backend, patch('console.management.commands.portal_worker.time.sleep'), patch('console.management.commands.portal_worker.audit'):
+-            backend.return_value.submit.return_value = {'job_id': 'test-job'}
+-            backend.return_value.request.return_value = {'state': 'completed', 'job_id': 'test-job', 'result': {'status': 'ok', 'authorizes_execution': False}}
++            backend.return_value.submit.return_value = {'job_id': JOB}
++            backend.return_value.request.return_value = {'state': 'completed', 'job_id': JOB, 'result': {'status': 'ok', 'authorizes_execution': False}}
+             call_command('portal_worker', once=True)
+         item.refresh_from_db()
+         self.assertEqual(item.state, 'completed')
+-        self.assertEqual(item.results['1.01']['job_id'], 'test-job')
++        self.assertEqual(item.results['1.01']['job_id'], JOB)
+ 
+     def test_untrusted_excerpt_is_escaped(self):
+-        session = self.client.session
+-        session['owner'] = 'ui-owner'
+-        session.save()
+-        item = WorkflowRun.objects.create(owner='ui-owner', stage='ci', mode='real', results={'1.01': {'state': 'completed', 'result': {'status': 'ok', 'facts': {'candidates': [{'excerpt': '<script>alert(1)</script>', 'start_line': 1, 'end_line': 1, 'score': .5}]}}}})
++        self.client.force_login(self.user)
++        item = WorkflowRun.objects.create(owner=owner_for_user(self.user), stage='ci', mode='real', results={'1.01': {'state': 'completed', 'result': {'status': 'ok', 'facts': {'candidates': [{'excerpt': '<script>alert(1)</script>', 'start_line': 1, 'end_line': 1, 'score': .5}]}}}})
+         response = self.client.get(f'/runs/{item.pk}/')
+         self.assertContains(response, '&lt;script&gt;')
+         self.assertNotContains(response, '<script>alert(1)</script>')
+--- a/devops_portal/console/views.py
++++ b/devops_portal/console/views.py
+@@ -1,35 +1,67 @@
+ import json
+-import secrets
++from django.contrib.auth import authenticate, login as django_login, logout as django_logout
++from django.db import transaction
+ from django.http import JsonResponse
+ from django.shortcuts import render, redirect, get_object_or_404
++from django.views.decorators.debug import sensitive_post_parameters, sensitive_variables
+ from django.views.decorators.http import require_POST
+ from .models import WorkflowRun
+-from .services import Backend, STAGES, OBJECTIVES, build_plan, demo_inputs, audit
++from .services import Backend, BackendError, STAGES, OBJECTIVES
++from .services import build_plan, demo_inputs, audit
+ from .presentation import cards
++from .identity import owner_for_user
++from .authorization import (AuthorizationUnavailable, connect_backend, disconnect_backend,
++                            session_token, bind_run, check_business_input)
++
+ 
+ def owner(request):
+-    return request.session.get('owner')
++    return owner_for_user(request.user) if request.user.is_authenticated and request.user.is_active else None
++
+ 
+ def home(request):
+-    return render(request, 'home.html', {'stages': STAGES.items(), 'objectives': OBJECTIVES, 'logged_in': bool(owner(request)), 'runs': WorkflowRun.objects.filter(owner=owner(request)).order_by('-created')[:20] if owner(request) else []})
++    logged_in = bool(owner(request))
++    return render(request, 'home.html', {'stages': STAGES.items(), 'objectives': OBJECTIVES,
++        'logged_in': logged_in, 'backend_connected': bool(request.session.get('backend_authorization')) if logged_in else False,
++        'runs': WorkflowRun.objects.filter(owner=owner(request)).order_by('-created')[:20] if logged_in else []})
+ 
++
++@sensitive_post_parameters('password', 'token')
++@sensitive_variables('token', 'password')
+ @require_POST
+ def login(request):
+-    token = request.POST.get('token', '')
+-    try:
+-        Backend(token).catalog()
+-    except Exception:
+-        return render(request, 'message.html', {'message': 'Connexion refusée ou serveur existant indisponible.'}, status=403)
+-    request.session.cycle_key()
+-    request.session['owner'] = secrets.token_hex(24)
+-    request.session['backend_token'] = token
++    action = request.POST.get('action', 'login')
++    if action in ('backend_connect', 'backend_disconnect'):
++        if not owner(request):
++            return JsonResponse({'error': 'django_authentication_required'}, status=401)
++        if action == 'backend_disconnect':
++            disconnect_backend(request.session)
++            return redirect('home')
++        try:
++            connect_backend(request.user, request.session, request.POST.get('token', ''))
++        except AuthorizationUnavailable:
++            return render(request, 'message.html', {'message': 'Jeton absent ou invalide. Votre connexion Django reste active.'}, status=400)
++        except BackendError as exc:
++            return render(request, 'message.html', {'message': 'Autorisation backend refusée ou service indisponible. Votre connexion Django reste active.'}, status=exc.portal_status)
++        return redirect('home')
++    if action != 'login':
++        return JsonResponse({'error': 'invalid_login_action'}, status=400)
++    user = authenticate(request, username=request.POST.get('username', ''), password=request.POST.get('password', ''))
++    if user is None or not user.is_active:
++        return render(request, 'message.html', {'message': 'Identifiants Django invalides.'}, status=403)
++    disconnect_backend(request.session)
++    django_login(request, user)
+     return redirect('home')
++
+ 
+ @require_POST
+ def logout(request):
+-    request.session.flush()
++    disconnect_backend(request.session)
++    django_logout(request)
+     return redirect('home')
+ 
++
++@sensitive_post_parameters()
++@sensitive_variables('token')
+ @require_POST
+ def plan(request):
+     if not owner(request):
+@@ -45,21 +77,50 @@
+         log = request.POST.get('ci_log', '')
+         if mode == 'real' and stage in ('ci', 'incident') and log.strip():
+             inputs['1.01'] = {'log': log, 'job_context': {'repository': request.POST.get('repository', '')[:500], 'commit_sha': request.POST.get('commit_sha', '')[:64], 'provenance': 'user_supplied_not_independently_verified'}}
++        token = session_token(request.user, request.session)
++        intent = request.POST.get('intent', '')[:2000]
++        check_business_input({'inputs': inputs, 'intent': intent}, token)
++        Backend(token).catalog()  # No run is created when 8005 is unavailable or rejects the token.
++        with transaction.atomic():
++            item = WorkflowRun.objects.create(owner=owner(request), stage=stage, mode=mode, intent=intent, inputs=inputs, state='authorization_pending')
++            item.plan = {'access_context': bind_run(item, request.user, request.session)}
++            item.state = 'planning'
++            item.save()
++    except AuthorizationUnavailable:
++        return JsonResponse({'error': 'backend_authorization_required'}, status=403)
++    except BackendError as exc:
++        return JsonResponse({'error': exc.code}, status=exc.portal_status)
+     except (ValueError, TypeError):
+-        return JsonResponse({'error': 'Expected an object mapping allowed analyzer IDs to input objects.'}, status=400)
+-    item = WorkflowRun.objects.create(owner=owner(request), stage=stage, mode=mode, intent=request.POST.get('intent', '')[:2000], inputs=inputs, state='planning')
+-    # Worker handles inference; HTTP requests never wait for model loading.
++        return JsonResponse({'error': 'invalid_or_sensitive_analysis_input'}, status=400)
+     return redirect('run', pk=item.pk)
++
+ 
+ def run(request, pk):
+     item = get_object_or_404(WorkflowRun, pk=pk, owner=owner(request))
+     return render(request, 'run.html', {'item': item, 'cards': cards(item.results), 'plan_json': json.dumps(item.plan, ensure_ascii=False, indent=2), 'results_json': json.dumps(item.results, ensure_ascii=False, indent=2), 'pending': item.state in ('planning', 'queued', 'running')})
+ 
++
++@sensitive_variables('token')
+ @require_POST
+ def start(request, pk):
+     item = get_object_or_404(WorkflowRun, pk=pk, owner=owner(request))
+-    WorkflowRun.objects.filter(pk=item.pk, state='planned').update(state='queued')
++    try:
++        if item.state == 'planned':
++            token = session_token(request.user, request.session)
++            Backend(token).catalog()
++            with transaction.atomic():
++                claimed = WorkflowRun.objects.filter(pk=item.pk, owner=owner(request), state='planned').update(state='authorization_pending')
++                if claimed:
++                    item = WorkflowRun.objects.get(pk=item.pk, owner=owner(request))
++                    item.plan['access_context'] = bind_run(item, request.user, request.session)
++                    item.state = 'queued'
++                    item.save()
++    except AuthorizationUnavailable:
++        return JsonResponse({'error': 'backend_authorization_required'}, status=403)
++    except BackendError as exc:
++        return JsonResponse({'error': exc.code}, status=exc.portal_status)
+     return redirect('run', pk=item.pk)
++
+ 
+ def health(request):
+     return JsonResponse({'status': 'alive', 'prototype': True, 'authorizes_execution': False})
+--- /dev/null
++++ b/devops_portal/README-phase1B.md
+@@ -0,0 +1,96 @@
++# Phase 1B proposée — identité Django et autorisation backend séparées
++
++Ce fichier appartient au diff en attente de validation. Aucun compte utilisateur,
++changement d'authentification ou nouveau schéma n'est appliqué par sa préparation.
++
++## Fonctionnement prévu après application et redémarrage cohérent du serveur/worker
++
++1. Se connecter avec un compte Django provisionné explicitement. Aucun compte
++   n'est créé automatiquement depuis un jeton. Aucune inscription publique ajoutée.
++2. Associer son jeton personnel 8005 dans sa session. Le portail ne lit pas le
++   fichier de comptes et n'injecte aucun jeton opérateur ou administrateur commun.
++3. Une reconnexion au même compte retrouve le même propriétaire. Les nouveaux
++   projets utilisent exclusivement Project.owner_user ; les services d'accès
++   filtrent ce propriétaire, même pour un superutilisateur Django. Les écrans
++   de gestion de projets restent réservés à la phase 1C.
++4. Le contrôle GET du catalogue vérifie seulement l'accès en lecture. L'API
++   n'expose pas de rôle : le portail ne lui en attribue aucun. Un jeton viewer
++   peut passer ce contrôle, mais son POST d'analyse reste refusé par 8005 (403).
++5. Déconnexion Django ou retrait/remplacement du jeton invalident les contextes
++   de cette session. Les sessions concurrentes du même utilisateur sont isolées.
++
++La création initiale d'un compte peut être réalisée par l'opérateur avec les
++outils Django existants (par exemple `manage.py createsuperuser`, interactif).
++Ces droits Django ne confèrent aucun droit operator/admin sur 8005. Aucune
++commande de provisionnement n'est exécutée pendant la préparation du diff.
++
++## Contexte exact d'une demande, sans migration
++
++WorkflowRun.owner utilise le marqueur django:<User.pk>, indépendant du jeton.
++L'ancien propriétaire aléatoire n'est jamais transformé automatiquement.
++
++Le jeton reste uniquement dans la session DB qui l'a reçu. Le run conserve une
++référence non secrète : version, ID de run, ID utilisateur et nonce public.
++Une clé HMAC dérivée côté serveur permet au worker de retrouver directement
++un enregistrement d'autorisation dédié dans django_session. Celui-ci référence
++la session émettrice ; il ne contient pas une copie du jeton et n'est pas une
++session de connexion Django.
++
++Avant les appels, le worker vérifie l'expiration, la session émettrice, le compte
++actif, le hash d'authentification Django, la génération du jeton et le run lié.
++Il ne parcourt jamais les sessions pour prendre la première du propriétaire.
++Changer le mot de passe invalide ces contextes. Un contexte expire au plus tard
++après 15 minutes ; au lancement d'un plan, une nouvelle liaison est créée pour
++la session qui effectue cette demande. Après expiration, il faut relancer depuis
++une session valide ; aucune autorisation de secours n'est choisie.
++
++Les références expirées sans secret sont nettoyables par l'outil Django
++clearsessions. Une session est limitée à 100 contextes actifs. Les secrets
++de session restent soumis à la durée de session et au retrait explicite.
++
++## Confidentialité et limites
++
++- Les sessions DB sont signées, pas chiffrées au repos. Le jeton et la clé de
++  session émettrice restent des secrets dans le stockage serveur autorisé ; ce
++  diff ne prétend pas fournir un coffre chiffré. Protéger SQLite et ses copies.
++- Les jetons connus sont refusés dans les entrées métier et masqués dans les
++  résultats avant stockage/audit. Le nettoyage existant est réutilisé. Cela ne
++  remplace pas une revue exhaustive de secrets arbitraires présents dans des logs.
++- Les erreurs de transport exposent des codes contrôlés, sans corps de réponse
++  HTTP, headers ou messages de provider. Les formulaires signalent les champs
++  sensibles aux filtres Django. DEBUG doit rester désactivé en usage partagé.
++- Révoquer le jeton dans le portail interdit les nouveaux appels de ce contexte ;
++  cela n'annule pas une requête déjà acceptée par le backend. Le rechargement
++  des comptes 8005 reste celui du serveur existant, chargé au démarrage.
++- Une erreur de POST ne déclenche aucun second POST automatique. Un job dont
++  l'issue est inconnue reste à examiner, sans le soumettre à nouveau.
++- Les projets et résultats locaux restent lisibles selon les droits Django
++  lorsque 8005 est indisponible. Une nouvelle analyse backend n'est pas lancée
++  si la vérification échoue. Les résultats existants restent consultatifs.
++- Les runs historiques sont conservés mais non attribués aux nouveaux comptes.
++  Le nouveau worker ne traite pas les anciens propriétaires aléatoires. Leur
++  reprise requiert une procédure séparée, validée avec des preuves.
++- L'ancien verify_live.py utilise encore la connexion par jeton : il n'est pas
++  adapté à ce parcours et n'est pas exécuté. Sa révision relève d'une validation
++  ultérieure. Les tests de cette proposition simulent le backend, sans réseau.
++
++## Périmètre et vérification
++
++Six fichiers existants changent : console/views.py, console/services.py,
++console/management/commands/portal_worker.py, console/tests.py,
++templates/home.html et templates/base.html. Les modules identity.py,
++authorization.py, test_identity.py et workflow/services/projects.py sont nouveaux.
++Ni les modèles ni les migrations ne changent. Aucune route n'est ajoutée :
++les actions de connexion/retrait backend utilisent le POST /login/ existant.
++
++La vérification de revue se lance depuis la racine du dépôt :
++
++```powershell
++& .\devops_portal\.venv\Scripts\python.exe -B .\artifacts\workflow-phase1b-20261015\build_proposal.py
++& .\devops_portal\.venv\Scripts\python.exe -B .\artifacts\workflow-phase1b-20261015\verify_proposal.py
++```
++
++Ces scripts préparent le diff et testent une copie temporaire avec SQLite en
++mémoire et réseau interdit par les mocks. MD5 est utilisé seulement pour les
++mots de passe fictifs de cette copie de tests ; les hashers de l'application
++ne sont pas modifiés. Aucun paquet n'est installé.
+--- a/devops_portal/templates/base.html
++++ b/devops_portal/templates/base.html
+@@ -1,2 +1,2 @@
+ <!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Delivery Workspace</title><style>
+-:root{font:16px/1.6 system-ui;color:#152239;background:#f3f6fa}body{margin:0}header{background:#132741;color:white;padding:22px 5%;display:flex;justify-content:space-between;align-items:center}header a{color:white;text-decoration:none}main{max-width:1200px;margin:auto;padding:30px}h1{font-size:30px}h2{font-size:21px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.card,section{background:white;border:1px solid #dce3ed;border-radius:12px;padding:22px;margin-bottom:20px}.badge{background:#e8eef9;color:#264b7c;border-radius:20px;padding:5px 12px;font-size:13px}label{display:block;margin:16px 0 6px;font-weight:600}input,select,textarea{box-sizing:border-box;width:100%;padding:12px;border:1px solid #b6c2d3;border-radius:7px;font:inherit}textarea{font-family:monospace}button,.button{background:#255bce;color:white;border:0;border-radius:7px;padding:12px 20px;font:inherit;cursor:pointer;display:inline-block}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f2f5fa;padding:16px}small,.muted{color:#52647c}.warning{border-left:4px solid #cf8b1c;padding:12px;background:#fff6e6}a{color:#255bce}table{width:100%;text-align:left}td,th{padding:10px;border-bottom:1px solid #dde4ee}nav{display:flex;gap:12px;flex-wrap:wrap}details{margin:16px 0}header form{margin:0}header button{background:#314762}</style>{% block head %}{% endblock %}</head><body><header><a href="/">◈ Delivery Workspace</a><span>DevOps · analyses consultatives</span>{% if request.session.owner %}<form action="/logout/" method="post">{% csrf_token %}<button>Se déconnecter</button></form>{% endif %}</header><main><span class="badge">Prototype · aucune commande de déploiement exécutée</span>{% block content %}{% endblock %}</main></body></html>
++:root{font:16px/1.6 system-ui;color:#152239;background:#f3f6fa}body{margin:0}header{background:#132741;color:white;padding:22px 5%;display:flex;justify-content:space-between;align-items:center}header a{color:white;text-decoration:none}main{max-width:1200px;margin:auto;padding:30px}h1{font-size:30px}h2{font-size:21px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.card,section{background:white;border:1px solid #dce3ed;border-radius:12px;padding:22px;margin-bottom:20px}.badge{background:#e8eef9;color:#264b7c;border-radius:20px;padding:5px 12px;font-size:13px}label{display:block;margin:16px 0 6px;font-weight:600}input,select,textarea{box-sizing:border-box;width:100%;padding:12px;border:1px solid #b6c2d3;border-radius:7px;font:inherit}textarea{font-family:monospace}button,.button{background:#255bce;color:white;border:0;border-radius:7px;padding:12px 20px;font:inherit;cursor:pointer;display:inline-block}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f2f5fa;padding:16px}small,.muted{color:#52647c}.warning{border-left:4px solid #cf8b1c;padding:12px;background:#fff6e6}a{color:#255bce}table{width:100%;text-align:left}td,th{padding:10px;border-bottom:1px solid #dde4ee}nav{display:flex;gap:12px;flex-wrap:wrap}details{margin:16px 0}header form{margin:0}header button{background:#314762}</style>{% block head %}{% endblock %}</head><body><header><a href="/">◈ Delivery Workspace</a><span>DevOps · analyses consultatives</span>{% if request.user.is_authenticated %}<span>{{ request.user.get_username }}</span><form action="/logout/" method="post">{% csrf_token %}<button>Se déconnecter</button></form>{% endif %}</header><main><span class="badge">Prototype · aucune commande de déploiement exécutée</span>{% block content %}{% endblock %}</main></body></html>
+--- a/devops_portal/templates/home.html
++++ b/devops_portal/templates/home.html
+@@ -1,5 +1,5 @@
+ {% extends 'base.html' %}{% block content %}
+ <h1>Une analyse au bon moment du workflow</h1><p>Décrivez votre situation. L’orchestrateur propose les spécialistes adaptés ; vous consultez leurs calculs, preuves et limites.</p>
+ <div class="grid">{% for id,title in objectives %}<div class="card"><small>OBJECTIF MÉTIER {{ id }}</small><h2>{{ title }}</h2></div>{% endfor %}</div>
+-{% if not logged_in %}<section><h2>Accès opérateur</h2><p>Utilisez votre jeton de l’application existante. Il reste côté serveur, dans la session locale.</p><form action="/login/" method="post">{% csrf_token %}<label for="token">Jeton opérateur</label><input id="token" type="password" name="token" required autocomplete="off"><p><button>Se connecter</button></p></form></section>
+-{% else %}<section><h2>1. Situer votre besoin</h2><nav>{% for key,value in stages %}<span class="badge">{{ value.0 }}</span>{% endfor %}</nav><form action="/plan/" method="post">{% csrf_token %}<label>Étape DevOps</label><select name="stage">{% for key,value in stages %}<option value="{{ key }}">{{ value.0 }} — {{ value.1|join:', ' }}</option>{% endfor %}</select><label>Situation à analyser</label><input name="intent" maxlength="2000" placeholder="Ex. comprendre l’échec des tests avant de livrer"><label>Origine des observations</label><select name="mode"><option value="demo">Démonstration synthétique — scénarios existants</option><option value="real">Observations fournies — données réelles ou simulation Git mesurée</option></select><details><summary>Ajouter directement un log CI (build/tests ou incident)</summary><label>D?p?t Git ? r?f?rence informative</label><input name="repository" placeholder="organisation/depot ou chemin du d?p?t de simulation"><label>Commit SHA observ?</label><input name="commit_sha" maxlength="64"><label>Log produit par votre CI</label><textarea name="ci_log" rows="8" placeholder="Coller le log, sans secret ni jeton"></textarea><small>Un log fourni d?clenche la suggestion de passage 1.01. Le d?p?t et le SHA saisis ne sont pas v?rifi?s automatiquement.</small></details><label>Observations JSON par identifiant d’analyseur</label><textarea name="observations" rows="8" spellcheck="false">{}</textarea><small>Exemple : {"1.01": {"log": "votre log CI"}} à l’étape Build et tests. Les données absentes restent absentes. En démonstration, ce champ n’est pas utilisé.</small><p><button>Préparer le plan d’analyse</button></p></form></section><section><h2>Vos analyses</h2><table><thead><tr><th>Date</th><th>Étape</th><th>Origine</th><th>État technique</th></tr></thead><tbody>{% for run in runs %}<tr><td><a href="{% url 'run' run.pk %}">{{ run.created }}</a></td><td>{{ run.stage }}</td><td>{{ run.mode }}</td><td>{{ run.state }}</td></tr>{% empty %}<tr><td colspan="4">Aucune analyse pour cette session.</td></tr>{% endfor %}</tbody></table></section>{% endif %}{% endblock %}
++{% if not logged_in %}<section><h2>Connexion au portail</h2><p>Utilisez votre compte Django. L'accès au serveur d'analyse est associé séparément après connexion.</p><form action="/login/" method="post">{% csrf_token %}<input type="hidden" name="action" value="login"><label for="username">Nom d'utilisateur</label><input id="username" name="username" maxlength="150" required autocomplete="username"><label for="password">Mot de passe</label><input id="password" type="password" name="password" required autocomplete="current-password"><p><button>Se connecter</button></p></form></section>
++{% else %}<section><h2>Autorisation du serveur d'analyse</h2><p>Votre identité Django et vos projets restent indépendants du jeton backend.</p>{% if backend_connected %}<p>Un jeton est associé à cette session. Sa validité est revérifiée lors des demandes. Le rôle n'est pas exposé par l'API : 8005 autorise ou refuse chaque soumission.</p><form action="/login/" method="post">{% csrf_token %}<input type="hidden" name="action" value="backend_disconnect"><button>Retirer l'autorisation backend</button></form>{% else %}<p>Aucune autorisation backend associée. Vos données locales restent consultables ; les nouvelles analyses nécessitent un jeton valide.</p>{% endif %}<form action="/login/" method="post">{% csrf_token %}<input type="hidden" name="action" value="backend_connect"><label for="token">Jeton personnel du serveur 8005</label><input id="token" type="password" name="token" required minlength="32" maxlength="512" autocomplete="off"><p><button>Associer ou remplacer le jeton</button></p></form></section><section><h2>1. Situer votre besoin</h2><nav>{% for key,value in stages %}<span class="badge">{{ value.0 }}</span>{% endfor %}</nav><form action="/plan/" method="post">{% csrf_token %}<label>Étape DevOps</label><select name="stage">{% for key,value in stages %}<option value="{{ key }}">{{ value.0 }} — {{ value.1|join:', ' }}</option>{% endfor %}</select><label>Situation à analyser</label><input name="intent" maxlength="2000" placeholder="Ex. comprendre l’échec des tests avant de livrer"><label>Origine des observations</label><select name="mode"><option value="demo">Démonstration synthétique — scénarios existants</option><option value="real">Observations fournies — données réelles ou simulation Git mesurée</option></select><details><summary>Ajouter directement un log CI (build/tests ou incident)</summary><label>D?p?t Git ? r?f?rence informative</label><input name="repository" placeholder="organisation/depot ou chemin du d?p?t de simulation"><label>Commit SHA observ?</label><input name="commit_sha" maxlength="64"><label>Log produit par votre CI</label><textarea name="ci_log" rows="8" placeholder="Coller le log, sans secret ni jeton"></textarea><small>Un log fourni d?clenche la suggestion de passage 1.01. Le d?p?t et le SHA saisis ne sont pas v?rifi?s automatiquement.</small></details><label>Observations JSON par identifiant d’analyseur</label><textarea name="observations" rows="8" spellcheck="false">{}</textarea><small>Exemple : {"1.01": {"log": "votre log CI"}} à l’étape Build et tests. Les données absentes restent absentes. En démonstration, ce champ n’est pas utilisé.</small><p><button {% if not backend_connected %}disabled{% endif %}>Préparer le plan d’analyse</button></p></form></section><section><h2>Vos analyses</h2><table><thead><tr><th>Date</th><th>Étape</th><th>Origine</th><th>État technique</th></tr></thead><tbody>{% for run in runs %}<tr><td><a href="{% url 'run' run.pk %}">{{ run.created }}</a></td><td>{{ run.stage }}</td><td>{{ run.mode }}</td><td>{{ run.state }}</td></tr>{% empty %}<tr><td colspan="4">Aucune analyse pour cette session.</td></tr>{% endfor %}</tbody></table></section>{% endif %}{% endblock %}
+--- /dev/null
++++ b/devops_portal/workflow/services/projects.py
+@@ -0,0 +1,18 @@
++"""Ownership services only; project/repository screens belong to phase 1C."""
++from django.shortcuts import get_object_or_404
++from console.identity import require_user
++from workflow.models import Project
++
++
++def owned_projects(user):
++    return Project.objects.filter(owner_user=require_user(user), owner_key__isnull=True)
++
++
++def get_owned_project(user, project_id):
++    return get_object_or_404(owned_projects(user), pk=project_id)
++
++
++def create_project(user, *, name, slug, description=''):
++    # Caller cannot supply either owner field through this signature.
++    return Project.objects.create(owner_user=require_user(user), owner_key=None,
++                                  name=name, slug=slug, description=description)

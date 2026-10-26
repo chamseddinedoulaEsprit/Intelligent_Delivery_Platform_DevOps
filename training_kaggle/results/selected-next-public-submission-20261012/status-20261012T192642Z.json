@@ -1,0 +1,23 @@
+{
+  "observed_at": "2026-10-12T19:26:42.087805+00:00",
+  "profiles": [
+    {
+      "profile_id": "3.05",
+      "kernel": "chamsdl/idp-profile-3-05-qlora",
+      "returncode": 0,
+      "stdout": "Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.1), please consider upgrading to the latest version (2.2.2)\nchamsdl/idp-profile-3-05-qlora has status \"KernelWorkerStatus.RUNNING\"\n",
+      "stderr": "",
+      "completion_verified": false
+    },
+    {
+      "profile_id": "4.04",
+      "kernel": "chamsdl/idp-profile-4-04-qlora",
+      "returncode": 0,
+      "stdout": "Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.1), please consider upgrading to the latest version (2.2.2)\nchamsdl/idp-profile-4-04-qlora has status \"KernelWorkerStatus.RUNNING\"\n",
+      "stderr": "",
+      "completion_verified": false
+    }
+  ],
+  "local_tests": "7 passed: public_tool_contract, nab_corpus, gitbugs_corpus",
+  "expert_validated": false
+}

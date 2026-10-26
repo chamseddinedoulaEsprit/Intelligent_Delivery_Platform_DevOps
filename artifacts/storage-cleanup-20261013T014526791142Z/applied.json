@@ -1,0 +1,87 @@
+﻿{
+    "status":  "completed",
+    "files_deleted":  14,
+    "bytes_deleted":  9989115488,
+    "volume_free_before":  55278682112,
+    "volume_free_after":  65268469760,
+    "retained_models":  [
+                            "C:\\Users\\chams\\OneDrive\\Bureau\\projetPIDEV\\Intelligent_Delivery_Platform_DevOps\\training_kaggle\\results\\profile107-gguf-completed-v3-20261012\\ollama-profile107-gitbugs-v3-q4km\\idp-profile107-gitbugs-v3-q4_k_m.gguf",
+                            "C:\\Users\\chams\\OneDrive\\Bureau\\projetPIDEV\\Intelligent_Delivery_Platform_DevOps\\training_kaggle\\results\\profile305-gguf-completed-v1-20261012\\ollama-profile305-iac-v2-q4km\\idp-profile305-iac-v2-q4_k_m.gguf",
+                            "C:\\Users\\chams\\OneDrive\\Bureau\\projetPIDEV\\Intelligent_Delivery_Platform_DevOps\\training_kaggle\\results\\profile403-gguf-completed-v1-20261012\\ollama-profile403-nab-v1-q4km\\idp-profile403-nab-v1-q4_k_m.gguf",
+                            "C:\\Users\\chams\\OneDrive\\Bureau\\projetPIDEV\\Intelligent_Delivery_Platform_DevOps\\training_kaggle\\results\\qwen3-base-gguf-kaggle-output-v5-downloaded-20261012\\ollama-qwen3-base-q4km-rerun-v5\\qwen3-4b-instruct-2507-bf16-q4_k_m.gguf"
+                        ],
+    "plan_sha256":  "9bc357fb3bb058408f6b90de7498b4b67fbe5f576f54e0b51a58579d0f52e19a",
+    "records":  [
+                    {
+                        "path":  "C:\\Users\\chams\\OneDrive\\Bureau\\projetPIDEV\\Intelligent_Delivery_Platform_DevOps\\training_kaggle\\results\\profile107-gguf-completed-v3-20261012\\ollama-profile107-gitbugs-v3-q4km\\idp-profile107-gitbugs-v3-q4_k_m.gguf.part-125829120-718691543",
+                        "bytes":  592862424,
+                        "deleted":  true
+                    },
+                    {
+                        "path":  "C:\\Users\\chams\\OneDrive\\Bureau\\projetPIDEV\\Intelligent_Delivery_Platform_DevOps\\training_kaggle\\results\\profile107-gguf-completed-v3-20261012\\ollama-profile107-gitbugs-v3-q4km\\idp-profile107-gitbugs-v3-q4_k_m.gguf.part-1311553968-1904416391",
+                        "bytes":  592862424,
+                        "deleted":  true
+                    },
+                    {
+                        "path":  "C:\\Users\\chams\\OneDrive\\Bureau\\projetPIDEV\\Intelligent_Delivery_Platform_DevOps\\training_kaggle\\results\\profile107-gguf-completed-v3-20261012\\ollama-profile107-gitbugs-v3-q4km\\idp-profile107-gitbugs-v3-q4_k_m.gguf.part-1904416392-2497278815",
+                        "bytes":  592862424,
+                        "deleted":  true
+                    },
+                    {
+                        "path":  "C:\\Users\\chams\\OneDrive\\Bureau\\projetPIDEV\\Intelligent_Delivery_Platform_DevOps\\training_kaggle\\results\\profile107-gguf-completed-v3-20261012\\ollama-profile107-gitbugs-v3-q4km\\idp-profile107-gitbugs-v3-q4_k_m.gguf.part-718691544-1311553967",
+                        "bytes":  592862424,
+                        "deleted":  true
+                    },
+                    {
+                        "path":  "C:\\Users\\chams\\OneDrive\\Bureau\\projetPIDEV\\Intelligent_Delivery_Platform_DevOps\\training_kaggle\\results\\profile107-gguf-completed-v3-20261012\\ollama-profile107-gitbugs-v3-q4km\\interrupted-download-prefix.bin",
+                        "bytes":  125829120,
+                        "deleted":  true
+                    },
+                    {
+                        "path":  "C:\\Users\\chams\\OneDrive\\Bureau\\projetPIDEV\\Intelligent_Delivery_Platform_DevOps\\training_kaggle\\results\\profile305-gguf-completed-v1-20261012\\ollama-profile305-iac-v2-q4km\\idp-profile305-iac-v2-q4_k_m.gguf.part-0-624319703",
+                        "bytes":  624319704,
+                        "deleted":  true
+                    },
+                    {
+                        "path":  "C:\\Users\\chams\\OneDrive\\Bureau\\projetPIDEV\\Intelligent_Delivery_Platform_DevOps\\training_kaggle\\results\\profile305-gguf-completed-v1-20261012\\ollama-profile305-iac-v2-q4km\\idp-profile305-iac-v2-q4_k_m.gguf.part-1248639408-1872959111",
+                        "bytes":  624319704,
+                        "deleted":  true
+                    },
+                    {
+                        "path":  "C:\\Users\\chams\\OneDrive\\Bureau\\projetPIDEV\\Intelligent_Delivery_Platform_DevOps\\training_kaggle\\results\\profile305-gguf-completed-v1-20261012\\ollama-profile305-iac-v2-q4km\\idp-profile305-iac-v2-q4_k_m.gguf.part-1872959112-2497278815",
+                        "bytes":  624319704,
+                        "deleted":  true
+                    },
+                    {
+                        "path":  "C:\\Users\\chams\\OneDrive\\Bureau\\projetPIDEV\\Intelligent_Delivery_Platform_DevOps\\training_kaggle\\results\\profile305-gguf-completed-v1-20261012\\ollama-profile305-iac-v2-q4km\\idp-profile305-iac-v2-q4_k_m.gguf.part-624319704-1248639407",
+                        "bytes":  624319704,
+                        "deleted":  true
+                    },
+                    {
+                        "path":  "C:\\Users\\chams\\OneDrive\\Bureau\\projetPIDEV\\Intelligent_Delivery_Platform_DevOps\\training_kaggle\\results\\profile403-gguf-completed-v1-20261012\\ollama-profile403-nab-v1-q4km\\idp-profile403-nab-v1-q4_k_m.gguf.part-0-624319703",
+                        "bytes":  624319704,
+                        "deleted":  true
+                    },
+                    {
+                        "path":  "C:\\Users\\chams\\OneDrive\\Bureau\\projetPIDEV\\Intelligent_Delivery_Platform_DevOps\\training_kaggle\\results\\profile403-gguf-completed-v1-20261012\\ollama-profile403-nab-v1-q4km\\idp-profile403-nab-v1-q4_k_m.gguf.part-1248639408-1872959111",
+                        "bytes":  624319704,
+                        "deleted":  true
+                    },
+                    {
+                        "path":  "C:\\Users\\chams\\OneDrive\\Bureau\\projetPIDEV\\Intelligent_Delivery_Platform_DevOps\\training_kaggle\\results\\profile403-gguf-completed-v1-20261012\\ollama-profile403-nab-v1-q4km\\idp-profile403-nab-v1-q4_k_m.gguf.part-1872959112-2497278815",
+                        "bytes":  624319704,
+                        "deleted":  true
+                    },
+                    {
+                        "path":  "C:\\Users\\chams\\OneDrive\\Bureau\\projetPIDEV\\Intelligent_Delivery_Platform_DevOps\\training_kaggle\\results\\profile403-gguf-completed-v1-20261012\\ollama-profile403-nab-v1-q4km\\idp-profile403-nab-v1-q4_k_m.gguf.part-624319704-1248639407",
+                        "bytes":  624319704,
+                        "deleted":  true
+                    },
+                    {
+                        "path":  "C:\\Users\\chams\\OneDrive\\Bureau\\projetPIDEV\\Intelligent_Delivery_Platform_DevOps\\training_kaggle\\results\\qwen3-base-gguf-kaggle-output-v3-20261012\\ollama-qwen3-base-q4km-rerun-v3\\qwen3-4b-instruct-2507-bf16-q4_k_m.gguf",
+                        "bytes":  2497279040,
+                        "deleted":  true
+                    }
+                ],
+    "execution":  "Native PowerShell commands; execution policy unchanged"
+}

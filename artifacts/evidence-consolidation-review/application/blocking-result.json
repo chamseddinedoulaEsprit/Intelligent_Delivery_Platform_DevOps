@@ -1,0 +1,393 @@
+{
+  "applied_source": "devops_portal\\delivery\\services\\dispatch.py",
+  "submission_checks": [
+    {
+      "id": "1db7b767-ec60-4015-b030-71075905a790",
+      "analyzer": "4.04",
+      "submission_refused": "analysis_prerequisites_missing"
+    },
+    {
+      "id": "4e99cad6-af46-421b-a59d-341c0c7fc479",
+      "analyzer": "2.02",
+      "submission_refused": "analysis_prerequisites_missing"
+    },
+    {
+      "id": "5ec656a3-f486-45aa-aae2-4c421d86266e",
+      "analyzer": "4.04",
+      "submission_refused": "analysis_prerequisites_missing"
+    },
+    {
+      "id": "71009aa5-6d48-4cbf-9cad-9b9eaf2cfcd0",
+      "analyzer": "4.04",
+      "submission_refused": "analysis_prerequisites_missing"
+    },
+    {
+      "id": "8123ad25-6a7f-4a61-8885-ccc3c7b326ef",
+      "analyzer": "2.02",
+      "submission_refused": "analysis_prerequisites_missing"
+    },
+    {
+      "id": "85596f50-26a6-4719-b395-144130db8117",
+      "analyzer": "4.03",
+      "submission_refused": "analysis_prerequisites_missing"
+    },
+    {
+      "id": "a2489613-f983-4fe4-a8bb-f2f6b12c2089",
+      "analyzer": "4.04",
+      "submission_refused": "analysis_prerequisites_missing"
+    },
+    {
+      "id": "a40e1232-67f8-42ef-bf85-8e56532732cf",
+      "analyzer": "4.04",
+      "submission_refused": "analysis_prerequisites_missing"
+    },
+    {
+      "id": "b4eea7fc-384f-4570-9b82-b3ae8a36f787",
+      "analyzer": "4.03",
+      "submission_refused": "analysis_prerequisites_missing"
+    },
+    {
+      "id": "d61d3993-58ef-4bb9-9a9d-2f4051490cf1",
+      "analyzer": "4.04",
+      "submission_refused": "analysis_prerequisites_missing"
+    }
+  ],
+  "blocked_artifacts": [
+    {
+      "id": "0bd623e5-491d-46ac-ab86-8449af96bf0c",
+      "kind": "PIPELINE_HISTORY",
+      "reasons": [
+        "LEGACY_UNDOCUMENTED"
+      ],
+      "owner_view": 200,
+      "foreign_user": 404,
+      "anonymous": "PermissionDenied"
+    },
+    {
+      "id": "15cb0e78-2ea6-4a86-89eb-b2522c712704",
+      "kind": "OBSERVATIONS",
+      "reasons": [
+        "LEGACY_UNDOCUMENTED"
+      ],
+      "owner_view": 200,
+      "foreign_user": 404,
+      "anonymous": "PermissionDenied"
+    },
+    {
+      "id": "1f37d42d-908d-4e6a-a607-bc405f9cf357",
+      "kind": "PIPELINE_HISTORY",
+      "reasons": [
+        "LEGACY_UNDOCUMENTED"
+      ],
+      "owner_view": 200,
+      "foreign_user": 404,
+      "anonymous": "PermissionDenied"
+    },
+    {
+      "id": "213cd9a3-c40e-48ca-807b-93c0a4d3045a",
+      "kind": "OBSERVATIONS",
+      "reasons": [
+        "LEGACY_UNDOCUMENTED"
+      ],
+      "owner_view": 200,
+      "foreign_user": 404,
+      "anonymous": "PermissionDenied"
+    },
+    {
+      "id": "34b15e90-b170-4da1-a76e-68cd03a436f8",
+      "kind": "METRIC_SERIES",
+      "reasons": [
+        "LEGACY_UNDOCUMENTED"
+      ],
+      "owner_view": 200,
+      "foreign_user": 404,
+      "anonymous": "PermissionDenied"
+    },
+    {
+      "id": "44695242-4976-40c8-97d0-28e8e92f21f1",
+      "kind": "PIPELINE_HISTORY",
+      "reasons": [
+        "LEGACY_UNDOCUMENTED"
+      ],
+      "owner_view": 200,
+      "foreign_user": 404,
+      "anonymous": "PermissionDenied"
+    },
+    {
+      "id": "5918fcb2-9ea5-48ba-85bf-92855c77aad6",
+      "kind": "PIPELINE_HISTORY",
+      "reasons": [
+        "LEGACY_UNDOCUMENTED"
+      ],
+      "owner_view": 200,
+      "foreign_user": 404,
+      "anonymous": "PermissionDenied"
+    },
+    {
+      "id": "5a813d4c-787d-4609-a3a2-bcd667f5d3dd",
+      "kind": "METRIC_SERIES",
+      "reasons": [
+        "LEGACY_UNDOCUMENTED"
+      ],
+      "owner_view": 200,
+      "foreign_user": 404,
+      "anonymous": "PermissionDenied"
+    },
+    {
+      "id": "5d326add-77f3-4dcd-9dd3-d339baa728ce",
+      "kind": "GIT_DIFF_STATS",
+      "reasons": [
+        "LEGACY_UNDOCUMENTED"
+      ],
+      "owner_view": 200,
+      "foreign_user": 404,
+      "anonymous": "PermissionDenied"
+    },
+    {
+      "id": "5ede93ef-3346-4d8f-8d06-9a9a25b0f78b",
+      "kind": "GIT_DIFF_STATS",
+      "reasons": [
+        "LEGACY_UNDOCUMENTED"
+      ],
+      "owner_view": 200,
+      "foreign_user": 404,
+      "anonymous": "PermissionDenied"
+    },
+    {
+      "id": "61372c00-bed0-44f6-9f75-a4279317eac1",
+      "kind": "GIT_DIFF_STATS",
+      "reasons": [
+        "LEGACY_UNDOCUMENTED"
+      ],
+      "owner_view": 200,
+      "foreign_user": 404,
+      "anonymous": "PermissionDenied"
+    },
+    {
+      "id": "7554d253-2768-4070-b8f3-7b00391cf577",
+      "kind": "PIPELINE_HISTORY",
+      "reasons": [
+        "LEGACY_UNDOCUMENTED"
+      ],
+      "owner_view": 200,
+      "foreign_user": 404,
+      "anonymous": "PermissionDenied"
+    },
+    {
+      "id": "8ce9fedd-c53e-4524-abe1-60210726bbcc",
+      "kind": "PIPELINE_HISTORY",
+      "reasons": [
+        "LEGACY_UNDOCUMENTED"
+      ],
+      "owner_view": 200,
+      "foreign_user": 404,
+      "anonymous": "PermissionDenied"
+    },
+    {
+      "id": "8f069dd8-c2a1-4f82-8034-d4a5ebafca64",
+      "kind": "GIT_DIFF",
+      "reasons": [
+        "LEGACY_UNDOCUMENTED"
+      ],
+      "owner_view": 200,
+      "foreign_user": 404,
+      "anonymous": "PermissionDenied"
+    },
+    {
+      "id": "a72adbdb-d137-4c90-9c31-547c29a87688",
+      "kind": "PIPELINE_HISTORY",
+      "reasons": [
+        "LEGACY_UNDOCUMENTED"
+      ],
+      "owner_view": 200,
+      "foreign_user": 404,
+      "anonymous": "PermissionDenied"
+    },
+    {
+      "id": "b0580745-4bea-41bc-973d-f9faeb3b7e35",
+      "kind": "GIT_DIFF_STATS",
+      "reasons": [
+        "LEGACY_UNDOCUMENTED"
+      ],
+      "owner_view": 200,
+      "foreign_user": 404,
+      "anonymous": "PermissionDenied"
+    },
+    {
+      "id": "b93e032c-c939-481a-879c-11208028f7f0",
+      "kind": "METRIC_SERIES",
+      "reasons": [
+        "LEGACY_UNDOCUMENTED"
+      ],
+      "owner_view": 200,
+      "foreign_user": 404,
+      "anonymous": "PermissionDenied"
+    },
+    {
+      "id": "c5c8126d-9e46-4bc9-a70e-eca981d291d4",
+      "kind": "GIT_DIFF",
+      "reasons": [
+        "LEGACY_UNDOCUMENTED"
+      ],
+      "owner_view": 200,
+      "foreign_user": 404,
+      "anonymous": "PermissionDenied"
+    },
+    {
+      "id": "c6e3228d-bae2-4b0b-b56e-6afb206a48b2",
+      "kind": "GIT_DIFF",
+      "reasons": [
+        "LEGACY_UNDOCUMENTED"
+      ],
+      "owner_view": 200,
+      "foreign_user": 404,
+      "anonymous": "PermissionDenied"
+    },
+    {
+      "id": "d6ea86ae-7223-4bff-9890-1b696bec78c6",
+      "kind": "METRIC_SERIES",
+      "reasons": [
+        "LEGACY_UNDOCUMENTED"
+      ],
+      "owner_view": 200,
+      "foreign_user": 404,
+      "anonymous": "PermissionDenied"
+    },
+    {
+      "id": "de961e00-5aa4-484c-846c-1a230f5e87f0",
+      "kind": "METRIC_SERIES",
+      "reasons": [
+        "LEGACY_UNDOCUMENTED"
+      ],
+      "owner_view": 200,
+      "foreign_user": 404,
+      "anonymous": "PermissionDenied"
+    },
+    {
+      "id": "e82f9247-1cf2-4d64-997a-7b5b52733aa9",
+      "kind": "GIT_DIFF",
+      "reasons": [
+        "LEGACY_UNDOCUMENTED"
+      ],
+      "owner_view": 200,
+      "foreign_user": 404,
+      "anonymous": "PermissionDenied"
+    },
+    {
+      "id": "f0fa5cb3-b964-468d-b7d1-ed95dd6ee661",
+      "kind": "PIPELINE_HISTORY",
+      "reasons": [
+        "LEGACY_UNDOCUMENTED"
+      ],
+      "owner_view": 200,
+      "foreign_user": 404,
+      "anonymous": "PermissionDenied"
+    },
+    {
+      "id": "f78a8d16-1e30-45f5-9342-844979d20d74",
+      "kind": "OBSERVATIONS",
+      "reasons": [
+        "LEGACY_UNDOCUMENTED"
+      ],
+      "owner_view": 200,
+      "foreign_user": 404,
+      "anonymous": "PermissionDenied"
+    }
+  ],
+  "changed_analyses": [
+    {
+      "id": "1db7b767-ec60-4015-b030-71075905a790",
+      "analyzer": "4.04",
+      "before": "READY",
+      "after": "WAITING_DATA",
+      "reason_codes": [
+        "LEGACY_UNDOCUMENTED"
+      ]
+    },
+    {
+      "id": "4e99cad6-af46-421b-a59d-341c0c7fc479",
+      "analyzer": "2.02",
+      "before": "READY",
+      "after": "WAITING_DATA",
+      "reason_codes": [
+        "LEGACY_UNDOCUMENTED"
+      ]
+    },
+    {
+      "id": "5ec656a3-f486-45aa-aae2-4c421d86266e",
+      "analyzer": "4.04",
+      "before": "READY",
+      "after": "WAITING_DATA",
+      "reason_codes": [
+        "LEGACY_UNDOCUMENTED"
+      ]
+    },
+    {
+      "id": "71009aa5-6d48-4cbf-9cad-9b9eaf2cfcd0",
+      "analyzer": "4.04",
+      "before": "READY",
+      "after": "WAITING_DATA",
+      "reason_codes": [
+        "LEGACY_UNDOCUMENTED"
+      ]
+    },
+    {
+      "id": "8123ad25-6a7f-4a61-8885-ccc3c7b326ef",
+      "analyzer": "2.02",
+      "before": "READY",
+      "after": "WAITING_DATA",
+      "reason_codes": [
+        "LEGACY_UNDOCUMENTED"
+      ]
+    },
+    {
+      "id": "85596f50-26a6-4719-b395-144130db8117",
+      "analyzer": "4.03",
+      "before": "READY",
+      "after": "WAITING_DATA",
+      "reason_codes": [
+        "LEGACY_UNDOCUMENTED"
+      ]
+    },
+    {
+      "id": "a2489613-f983-4fe4-a8bb-f2f6b12c2089",
+      "analyzer": "4.04",
+      "before": "READY",
+      "after": "WAITING_DATA",
+      "reason_codes": [
+        "LEGACY_UNDOCUMENTED"
+      ]
+    },
+    {
+      "id": "a40e1232-67f8-42ef-bf85-8e56532732cf",
+      "analyzer": "4.04",
+      "before": "READY",
+      "after": "WAITING_DATA",
+      "reason_codes": [
+        "LEGACY_UNDOCUMENTED"
+      ]
+    },
+    {
+      "id": "b4eea7fc-384f-4570-9b82-b3ae8a36f787",
+      "analyzer": "4.03",
+      "before": "READY",
+      "after": "WAITING_DATA",
+      "reason_codes": [
+        "LEGACY_UNDOCUMENTED"
+      ]
+    },
+    {
+      "id": "d61d3993-58ef-4bb9-9a9d-2f4051490cf1",
+      "analyzer": "4.04",
+      "before": "READY",
+      "after": "WAITING_DATA",
+      "reason_codes": [
+        "LEGACY_UNDOCUMENTED"
+      ]
+    }
+  ],
+  "network_calls": 0,
+  "backend_calls": 0,
+  "artifact_writes": 0,
+  "migration_applied": false
+}

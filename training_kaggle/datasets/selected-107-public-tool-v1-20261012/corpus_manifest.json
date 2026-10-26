@@ -1,0 +1,26 @@
+{
+  "profile_id": "1.07",
+  "rows": {
+    "train": 282,
+    "validation": 66,
+    "test": 44
+  },
+  "parent_documents": 196,
+  "company_groups": 91,
+  "source_revision": "8d8ae84553f3b2f02bc3c6aed6e4f78c3faa2c15",
+  "supervision": "synthetic_public_tool_interpretation",
+  "human_review": "not_performed",
+  "expert_validated": false,
+  "limitations": [
+    "Title-derived queries are easy and not real user queries.",
+    "Company strings may contain aliases; no independent organization-identity audit.",
+    "No human semantic relevance judgments; labels are tool decisions, not incident cause.",
+    "Templates shared across splits; no real-incident generalization claim.",
+    "GPL source index metadata used; original linked articles are not copied."
+  ],
+  "sha256": {
+    "train": "e8a3d9aca40135727cfe73c1dd41c8d5cdc8f79c348addbb71d5f534e55efd06",
+    "validation": "541c54d0ba352d19f286cdf3c1c79d86bc3c497ae92cbf920c96546f3498f624",
+    "test": "0193fe13bca2ff7be60d048cb40f489bd9978f09e721ebbaee23301ed3b773d9"
+  }
+}

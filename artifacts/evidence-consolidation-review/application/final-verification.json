@@ -1,0 +1,144 @@
+{
+  "source": "applied portal",
+  "approved_files": 6,
+  "protected_files_before": 639,
+  "unexpected_source_changes": [],
+  "added_sources": [
+    "devops_portal/delivery/evidence_contracts.py",
+    "devops_portal/delivery/services/provenance.py",
+    "devops_portal/delivery/test_evidence_contracts.py"
+  ],
+  "sqlite_integrity": "ok",
+  "sqlite_foreign_key_errors": [],
+  "historical_artifacts_identical": 86,
+  "historical_analysis_results_unchanged": 95,
+  "changed_analyses": [
+    {
+      "id": "1db7b767ec604015b03071075905a790",
+      "fields": [
+        "evidence_ids",
+        "input_snapshot",
+        "missing",
+        "status",
+        "updated_at"
+      ]
+    },
+    {
+      "id": "4e99cad6af46421ba59d341c0c7fc479",
+      "fields": [
+        "evidence_ids",
+        "input_snapshot",
+        "missing",
+        "status",
+        "updated_at"
+      ]
+    },
+    {
+      "id": "5ec656a3f48645aaaae24c421d86266e",
+      "fields": [
+        "evidence_ids",
+        "input_snapshot",
+        "missing",
+        "status",
+        "updated_at"
+      ]
+    },
+    {
+      "id": "71009aa56d484cbf9cad9b9eaf2cfcd0",
+      "fields": [
+        "evidence_ids",
+        "input_snapshot",
+        "missing",
+        "status",
+        "updated_at"
+      ]
+    },
+    {
+      "id": "8123ad256a7f4a618885ccc3c7b326ef",
+      "fields": [
+        "evidence_ids",
+        "input_snapshot",
+        "missing",
+        "status",
+        "updated_at"
+      ]
+    },
+    {
+      "id": "85596f5026a64719b395144130db8117",
+      "fields": [
+        "evidence_ids",
+        "input_snapshot",
+        "missing",
+        "status",
+        "updated_at"
+      ]
+    },
+    {
+      "id": "a2489613f9834fe4a8bbf2f6b12c2089",
+      "fields": [
+        "evidence_ids",
+        "input_snapshot",
+        "missing",
+        "status",
+        "updated_at"
+      ]
+    },
+    {
+      "id": "a40e123267f842efbf858e56532732cf",
+      "fields": [
+        "evidence_ids",
+        "input_snapshot",
+        "missing",
+        "status",
+        "updated_at"
+      ]
+    },
+    {
+      "id": "b4eea7fc384f45709b82b3ae8a36f787",
+      "fields": [
+        "evidence_ids",
+        "input_snapshot",
+        "missing",
+        "status",
+        "updated_at"
+      ]
+    },
+    {
+      "id": "d61d399358ef4bb99a9d2f4051490cf1",
+      "fields": [
+        "evidence_ids",
+        "input_snapshot",
+        "missing",
+        "status",
+        "updated_at"
+      ]
+    }
+  ],
+  "all_other_analyses_identical": 85,
+  "analysis_statuses": {
+    "FAILED": 3,
+    "QUEUED": 1,
+    "READY": 6,
+    "SUCCEEDED": 4,
+    "WAITING_DATA": 81
+  },
+  "preserved_business_tables": {
+    "workflow_project": 2,
+    "workflow_repository": 1,
+    "workflow_commit": 3,
+    "workflow_pipelinerun": 9,
+    "workflow_jobrun": 54,
+    "delivery_workflowevent": 36,
+    "delivery_interventionproposal": 0,
+    "console_workflowrun": 9
+  },
+  "migrations_unchanged": true,
+  "tests_run": 210,
+  "tests_passed": 209,
+  "tests_skipped": 1,
+  "test_seconds": 268.37,
+  "backend_calls": 0,
+  "legacy_artifacts_consultable": 24,
+  "submission_refusals": 10,
+  "phase2_started": false
+}

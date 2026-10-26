@@ -1,0 +1,22 @@
+{
+  "artifacts/workflow-phase1b-20261015/build_proposal.py": "ba7a4491273350ea65b5caa315c6e9da55664704b9ba65232079ed7df013f4e7",
+  "artifacts/workflow-phase1b-20261015/integration-proposee.diff": "b7c9f6f9c3d51465d58f81251249e9f3f5d67f6e02d97fbcd5b2cdd99049b237",
+  "artifacts/workflow-phase1b-20261015/migration-drift.txt": "93e6e2d5be3c054add80c0f19101608803f7ca8a7df1fa41f76bbb9a1f570f4a",
+  "artifacts/workflow-phase1b-20261015/proposed/devops_portal/console/authorization.py": "51c4d02f3efdc5127429fab611948e8d75c1c8744b677ca0b31877745a22acd0",
+  "artifacts/workflow-phase1b-20261015/proposed/devops_portal/console/identity.py": "90037c6ace45a1016a986171c22fd75723cb8d7904a7e674e6c68f6f2a3315f1",
+  "artifacts/workflow-phase1b-20261015/proposed/devops_portal/console/management/commands/portal_worker.py": "04585ce8b6e566823b6da89d5ffe9e3b2c9970c875c7182b29d3bdc637936de2",
+  "artifacts/workflow-phase1b-20261015/proposed/devops_portal/console/services.py": "81d07700cf28de7cee7c7dbb28304ce62e7fd582c5b70ba34549ecfb91acb07b",
+  "artifacts/workflow-phase1b-20261015/proposed/devops_portal/console/test_identity.py": "b92a07e8a7656c78c148bbe5c48c5329497952f456e9f0a10ca8a2fbc9803937",
+  "artifacts/workflow-phase1b-20261015/proposed/devops_portal/console/tests.py": "41a7bf93315ef5c00d7f27903972523d3a6b219c113f87dd6498eceba1b40a0b",
+  "artifacts/workflow-phase1b-20261015/proposed/devops_portal/console/views.py": "84616052bca6de0587727bf8b5a3458e16951b9cde46d1dac12f7d3fdf5cbbdc",
+  "artifacts/workflow-phase1b-20261015/proposed/devops_portal/README-phase1B.md": "f1d778ddcf8eb0c4675e9a13f02a2470d23a3b21cdbf6e422e1d6df6ba2a7050",
+  "artifacts/workflow-phase1b-20261015/proposed/devops_portal/templates/base.html": "1b1882cac321862e18c4c5e597b2f959eb85d1124749180f66bf85c18c530e62",
+  "artifacts/workflow-phase1b-20261015/proposed/devops_portal/templates/home.html": "8e39e2094a0e0356c3a17734c3eee68f94a6a69e5492a1722ab8ce68b0e992b7",
+  "artifacts/workflow-phase1b-20261015/proposed/devops_portal/workflow/services/projects.py": "027c1fabd271289feda55cdab485f065f427ce127a96cb54d1d490e44ffcd80d",
+  "artifacts/workflow-phase1b-20261015/rapport-revue.md": "8af25150394c2b99b32b229bcaaa2c918cc82b251752fa414d233e9fc3b2a535",
+  "artifacts/workflow-phase1b-20261015/source-hashes.json": "07c0f4753f9fabcd71f3b66e714eb1b94655e4f44b2fec26258ca3993e43141a",
+  "artifacts/workflow-phase1b-20261015/summary.json": "16422293ee7bd5031d0ddd7b3b7e8b50e2e45600b4ce026c62d8b81e5adc2444",
+  "artifacts/workflow-phase1b-20261015/tests-proposition.log": "2b7aba192d5e6c84d02eddce48bce346f9d6974bb9a338374ea0d9fc64707ab1",
+  "artifacts/workflow-phase1b-20261015/verification.json": "c12e1c3cb2773d21297d1e0ba92480fe400f68e3e9d0c167e21f8b97eb242620",
+  "artifacts/workflow-phase1b-20261015/verify_proposal.py": "db08eea6adca36f63dd9c859417342d298e2f5d07ee7f28c2211d94d66672055"
+}

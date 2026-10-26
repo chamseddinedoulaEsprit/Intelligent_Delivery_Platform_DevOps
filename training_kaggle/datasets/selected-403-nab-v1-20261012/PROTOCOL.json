@@ -1,0 +1,17 @@
+{
+  "created_at": "2026-10-12T12:58:28.827824+00:00",
+  "revision": "ea702d75cc2258d9d7dd35ca8e5e2539d71f3140",
+  "assignment": {
+    "realAWSCloudwatch": "train",
+    "realAdExchange": "validation",
+    "realTraffic": "test"
+  },
+  "selection": "Lexicographic first 4 train / 2 validation / 2 test CSV files by category, before values or labels.",
+  "window": "24 past observations plus current; nonoverlapping 25-row windows; first 32 train / 16 validation / 16 test windows per series.",
+  "threshold": "Existing 4.03 tool, minimum_delta=0, threshold=3*1.4826*MAD, no fitting.",
+  "targets": "Actual tool outputs; not NAB official labels or human-approved explanations.",
+  "training": "Pinned Qwen base NF4, rank 8, alpha 16, lr 1e-4, 2 epochs, seed 42, smoke 2 steps.",
+  "evaluation": "One paired greedy base/adapter evaluation on held-out metric families; no automatic promotion.",
+  "exclusions": "Invalid numeric/timestamp source rows fail construction; no output-dependent selection.",
+  "source_time": "Dataset timestamps are observation order; ingestion time is not provided. No historical as-of availability claim."
+}

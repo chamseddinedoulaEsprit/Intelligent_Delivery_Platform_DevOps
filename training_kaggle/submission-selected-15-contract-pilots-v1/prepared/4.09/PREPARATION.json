@@ -1,0 +1,45 @@
+{
+  "profile_id": "4.09",
+  "name": "Critical Path Detection",
+  "specialist_method": "dag_longest_path",
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "seed": 42,
+  "max_length": 2048,
+  "max_new_tokens": 512,
+  "rank": 8,
+  "alpha": 16,
+  "epochs": 2,
+  "learning_rate": 0.0001,
+  "smoke_steps": 2,
+  "quantization": "NF4 double quantization",
+  "compute_dtype": "float16",
+  "source_candidates": [
+    "actual DAGs and measured job durations"
+  ],
+  "status": "prepared_not_submitted",
+  "expert_validated": false,
+  "training_role": "French evidence-grounded advisory response; specialist calculation remains external",
+  "allowed_decisions": [
+    "needs_data",
+    "critical_path"
+  ],
+  "replacement_for": null,
+  "replacement_reason": null,
+  "tool_distillation": true,
+  "supervision": "synthetic_contract_curriculum_not_domain_training",
+  "independent_real_test": false,
+  "related_templates_across_splits": true,
+  "data_sha256": {
+    "train": "b45ed806511a26761637bbe51b3d78bf2399413b55a04c6ec0b577b5fdc88b21",
+    "validation": "c2ac0f3e5d1eecca41baf18916d86baf827bbf7552ef7b43a64b33125ee4e14f",
+    "test": "bd45bf9ba1d886cd60e2e1e310092a8e906544c0a48fb697ac538d820e78a662"
+  },
+  "rows": {
+    "train": 32,
+    "validation": 8,
+    "test": 8
+  },
+  "training_executed": false,
+  "notebook_sha256": "622ac3b4f28cc373ed999863c817a740652c7fc7d250ecc61069e9632872cff6"
+}

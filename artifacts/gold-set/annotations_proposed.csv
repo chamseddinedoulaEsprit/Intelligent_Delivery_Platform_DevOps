@@ -1,0 +1,16 @@
+# PROPOSITIONS CODEX — À VALIDER HUMAINEMENT. Ne pas copier sans vérification ligne par ligne.
+file,proposed_line,proposed_category,confidence,evidence,alternatives
+encode_httpx__37009481166__110845502631.log,621,test_failure,HIGH,"ResourceWarning: Async generator 'httpx._content.ByteStream.__aiter__' was garbage collected before it had been exhausted.",704
+encode_httpx__36918360067__110557897192.log,517,build,HIGH,"InvalidDistribution: Invalid distribution metadata: '2.5' is not a",
+encode_httpx__36888745184__110458665267.log,483,config,HIGH,Version in changelog does not match version in httpx/__version__.py!,
+encode_httpx__35071320524__104713276675.log,508,build,HIGH,"InvalidDistribution: Invalid distribution metadata: '2.5' is not a",
+psf_requests__36454554828__109037451922.log,236,lint,HIGH,- files were modified by this hook,234
+psf_requests__36454548018__109037429054.log,224,lint,HIGH,- files were modified by this hook,222
+pytest-dev_pytest__40147490790__121031849299.log,530,build,MEDIUM,WARNING: broken link: fixture.html (),531
+psf_black__40117283188__120941056321.log,218,config,MEDIUM,##[error]Artifact directory does not exist: /home/runner/work/_temp/diff-shades-artifacts,167
+psf_black__40117243318__120940943719.log,169,other,HIGH,"Please add '(#5612)' change line to CHANGES.md (or if appropriate, ask a maintainer to add the 'ci: skip news' label)",
+psf_black__40106430461__120908964670.log,169,other,HIGH,"Please add '(#5610)' change line to CHANGES.md (or if appropriate, ask a maintainer to add the 'ci: skip news' label)",
+pydantic_pydantic__40089277666__120858446690.log,145,config,MEDIUM,##[error]no matching workflow run found with any artifacts?,144
+pydantic_pydantic__39987270947__120529602541.log,145,config,MEDIUM,##[error]no matching workflow run found with any artifacts?,144
+pydantic_pydantic__39978732731__120500109513.log,145,config,MEDIUM,##[error]no matching workflow run found with any artifacts?,144
+pydantic_pydantic__39972906186__120479961957.log,145,config,MEDIUM,##[error]no matching workflow run found with any artifacts?,144

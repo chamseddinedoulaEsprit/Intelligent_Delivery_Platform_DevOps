@@ -1,0 +1,4 @@
+Operations to perform:
+  Apply all migrations: auth, ci_integration, console, contenttypes, delivery, prototype_lab, sessions, supervisor, workflow
+Running migrations:
+  Applying prototype_lab.0001_initial... OK

@@ -1,0 +1,120 @@
+{
+  "schema": "frozen-evaluation-v1",
+  "task": "fault_localization",
+  "planned_cases": 24,
+  "available_inputs": 18,
+  "timeouts": 6,
+  "cases": [
+    {
+      "incident_id": "Compress-1",
+      "status": "reproduced"
+    },
+    {
+      "incident_id": "Compress-2",
+      "status": "reproduced"
+    },
+    {
+      "incident_id": "Compress-3",
+      "status": "reproduced"
+    },
+    {
+      "incident_id": "Compress-4",
+      "status": "reproduced"
+    },
+    {
+      "incident_id": "Compress-5",
+      "status": "reproduced"
+    },
+    {
+      "incident_id": "Compress-6",
+      "status": "reproduced"
+    },
+    {
+      "incident_id": "Compress-7",
+      "status": "reproduced"
+    },
+    {
+      "incident_id": "Compress-8",
+      "status": "reproduced"
+    },
+    {
+      "incident_id": "Jsoup-1",
+      "status": "reproduced"
+    },
+    {
+      "incident_id": "Jsoup-2",
+      "status": "reproduced"
+    },
+    {
+      "incident_id": "Jsoup-3",
+      "status": "reproduced"
+    },
+    {
+      "incident_id": "Jsoup-4",
+      "status": "reproduced"
+    },
+    {
+      "incident_id": "Jsoup-5",
+      "status": "reproduced"
+    },
+    {
+      "incident_id": "Jsoup-6",
+      "status": "reproduced"
+    },
+    {
+      "incident_id": "Jsoup-7",
+      "status": "reproduced"
+    },
+    {
+      "incident_id": "Jsoup-8",
+      "status": "reproduced"
+    },
+    {
+      "incident_id": "Time-1",
+      "status": "timeout"
+    },
+    {
+      "incident_id": "Time-2",
+      "status": "timeout"
+    },
+    {
+      "incident_id": "Time-3",
+      "status": "reproduced"
+    },
+    {
+      "incident_id": "Time-4",
+      "status": "reproduced"
+    },
+    {
+      "incident_id": "Time-5",
+      "status": "timeout"
+    },
+    {
+      "incident_id": "Time-6",
+      "status": "timeout"
+    },
+    {
+      "incident_id": "Time-7",
+      "status": "timeout"
+    },
+    {
+      "incident_id": "Time-8",
+      "status": "timeout"
+    }
+  ],
+  "training_approved": false,
+  "model_evaluated": false,
+  "checks": {
+    "test_only": true,
+    "references_separate_from_inputs": true,
+    "input_export_matches_packets": true
+  },
+  "sha256": {
+    "training_kaggle\\datasets\\defects4j-frozen-test-evidence-v1\\test-inputs.jsonl": "5dff483277eb1e64022fb232bbadd800549c722b43b0e8e33a88ae5e4085d45e",
+    "training_kaggle\\datasets\\defects4j-frozen-test-evidence-v1\\review_packets.jsonl": "43e03aad88eda0e6362b1fd22b0f497cc3d1544c225a9bb891ef272ef785bec0",
+    "training_kaggle\\datasets\\defects4j-frozen-test-reproduction-v1\\reproduction_manifest.json": "4a414409bee465e62f23cd06d83ee15abb2b560eb2a80d223b80206196dab065",
+    "training_kaggle\\datasets\\defects4j-review-v1\\frozen-test-execution.jsonl": "ec3fadb6c0cd93759eff8b41a18434ba8624c9bb637ef5ed3d4f1672e2b49fa7",
+    "training_kaggle\\enrich_defects4j_candidates.py": "ba47bde26074222510f64f1d2a515b66c098da136f7f76ddc2080e3c449500c9",
+    "training_kaggle\\audit_defects4j_evidence.py": "78d5823f26ea0475268afded19c43abb381b784bf5bef3fc7ce36b6f3949fe1e"
+  }
+}

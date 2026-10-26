@@ -1,0 +1,2013 @@
+{
+  "schema": "localization-v2-target-structure-audit-v1",
+  "inference_run_sha256": "cd32c96f9469388f8de2ea7a344bdbde17eb37490d1db1c1a45a239ca56462f1",
+  "frozen_inputs_sha256": "3dafe581e113476d971bb554236417ce4a9cf6dad0a62cefe1bebb370538235d",
+  "reference_manifest_sha256": "0324d6627e03813c5fe503121e8a18699d3f07ab15531b892a8861925e1f5602",
+  "cases": 24,
+  "target_present": 17,
+  "target_absent": 7,
+  "evaluable_by_frozen_count_and_length_only": 17,
+  "target_weak_label_semantics": "file overlap with the Defects4J source patch; not causal ground truth",
+  "structural_signals": {
+    "trace_mentions_target_class": 16,
+    "target_unique_longest_excerpt": 1,
+    "target_unique_shortest_excerpt": 4,
+    "target_first_in_selection_order": 13,
+    "target_first_after_shuffle": 3,
+    "target_ties_or_leads_test_name_similarity": 13,
+    "target_unique_best_test_name_similarity": 13,
+    "target_package_shared_by_majority_of_pool": 13
+  },
+  "by_project": {
+    "Compress": {
+      "cases": 8,
+      "target_present": 7,
+      "target_absent": 1,
+      "trace_mentions_target_class": 7,
+      "target_unique_longest_excerpt": 0,
+      "target_unique_shortest_excerpt": 1,
+      "target_first_in_selection_order": 6,
+      "target_first_after_shuffle": 2,
+      "target_ties_or_leads_test_name_similarity": 4,
+      "target_unique_best_test_name_similarity": 4,
+      "target_package_shared_by_majority_of_pool": 6
+    },
+    "Jsoup": {
+      "cases": 8,
+      "target_present": 4,
+      "target_absent": 4,
+      "trace_mentions_target_class": 3,
+      "target_unique_longest_excerpt": 1,
+      "target_unique_shortest_excerpt": 0,
+      "target_first_in_selection_order": 2,
+      "target_first_after_shuffle": 0,
+      "target_ties_or_leads_test_name_similarity": 3,
+      "target_unique_best_test_name_similarity": 3,
+      "target_package_shared_by_majority_of_pool": 4
+    },
+    "Time": {
+      "cases": 8,
+      "target_present": 6,
+      "target_absent": 2,
+      "trace_mentions_target_class": 6,
+      "target_unique_longest_excerpt": 0,
+      "target_unique_shortest_excerpt": 3,
+      "target_first_in_selection_order": 5,
+      "target_first_after_shuffle": 1,
+      "target_ties_or_leads_test_name_similarity": 6,
+      "target_unique_best_test_name_similarity": 6,
+      "target_package_shared_by_majority_of_pool": 3
+    }
+  },
+  "ranking_metrics_computed": false,
+  "model_outputs_read": false,
+  "cases_detail": [
+    {
+      "incident_id": "Compress-10",
+      "project": "Compress",
+      "prompt_tokens": 2514,
+      "prompt_under_4096": true,
+      "source_candidate_count": 4,
+      "weak_target_paths": [
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipFile.java"
+      ],
+      "target_present_in_candidate_pool": true,
+      "candidate_target_paths": [
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipFile.java"
+      ],
+      "target_positions": {
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipFile.java": {
+          "selection_order_rank": 4,
+          "shuffled_rank": 3,
+          "excerpt_tokens": 128
+        }
+      },
+      "trace_mentions_target_class_name": [
+        "ZipFile"
+      ],
+      "target_vs_candidate_excerpt_length": {
+        "target_lengths": [
+          128
+        ],
+        "non_target_lengths": [
+          128,
+          128,
+          128
+        ],
+        "target_unique_longest": false,
+        "target_unique_shortest": false
+      },
+      "test_target_name_similarity": [
+        {
+          "test_class": "UTF8ZipFilesTest",
+          "candidate_file": "src/main/java/org/apache/commons/compress/archivers/zip/Simple8BitZipEncoding.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.2857142857142857
+        },
+        {
+          "test_class": "UTF8ZipFilesTest",
+          "candidate_file": "src/main/java/org/apache/commons/compress/archivers/zip/ZipEncoding.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.2
+        },
+        {
+          "test_class": "UTF8ZipFilesTest",
+          "candidate_file": "src/main/java/org/apache/commons/compress/archivers/zip/ZipFile.java",
+          "is_weak_target": true,
+          "jaccard_name_tokens": 0.2
+        },
+        {
+          "test_class": "UTF8ZipFilesTest",
+          "candidate_file": "src/main/java/org/apache/commons/compress/archivers/zip/ZipConstants.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.2
+        }
+      ],
+      "common_package_depth_by_target": {
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipFile.java": {
+          "src/main/java/org/apache/commons/compress/archivers/zip/Simple8BitZipEncoding.java": 9,
+          "src/main/java/org/apache/commons/compress/archivers/zip/ZipEncoding.java": 9,
+          "src/main/java/org/apache/commons/compress/archivers/zip/ZipFile.java": 9,
+          "src/main/java/org/apache/commons/compress/archivers/zip/ZipConstants.java": 9
+        }
+      },
+      "target_ties_or_leads_test_name_similarity": false,
+      "target_unique_best_test_name_similarity": false,
+      "target_package_match_count_in_pool": 4,
+      "target_package_shared_by_majority_of_pool": true,
+      "model_output_read": false,
+      "ranking_scores_computed": false
+    },
+    {
+      "incident_id": "Compress-13",
+      "project": "Compress",
+      "prompt_tokens": 2528,
+      "prompt_under_4096": true,
+      "source_candidate_count": 4,
+      "weak_target_paths": [
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveEntry.java"
+      ],
+      "target_present_in_candidate_pool": false,
+      "candidate_target_paths": [],
+      "target_positions": {},
+      "trace_mentions_target_class_name": [],
+      "target_vs_candidate_excerpt_length": {
+        "target_lengths": [],
+        "non_target_lengths": [
+          128,
+          128,
+          128,
+          128
+        ],
+        "target_unique_longest": false,
+        "target_unique_shortest": false
+      },
+      "test_target_name_similarity": [
+        {
+          "test_class": "ZipArchiveInputStreamTest",
+          "candidate_file": "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveOutputStream.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.5
+        },
+        {
+          "test_class": "ZipArchiveInputStreamTest",
+          "candidate_file": "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveInputStream.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.8
+        },
+        {
+          "test_class": "ZipArchiveInputStreamTest",
+          "candidate_file": "src/main/java/org/apache/commons/compress/archivers/zip/ZipFile.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.16666666666666666
+        },
+        {
+          "test_class": "ZipArchiveInputStreamTest",
+          "candidate_file": "src/main/java/org/apache/commons/compress/archivers/ArchiveInputStream.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.6
+        },
+        {
+          "test_class": "ZipFileTest",
+          "candidate_file": "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveOutputStream.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.16666666666666666
+        },
+        {
+          "test_class": "ZipFileTest",
+          "candidate_file": "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveInputStream.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.16666666666666666
+        },
+        {
+          "test_class": "ZipFileTest",
+          "candidate_file": "src/main/java/org/apache/commons/compress/archivers/zip/ZipFile.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.6666666666666666
+        },
+        {
+          "test_class": "ZipFileTest",
+          "candidate_file": "src/main/java/org/apache/commons/compress/archivers/ArchiveInputStream.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.0
+        }
+      ],
+      "common_package_depth_by_target": {
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveEntry.java": {
+          "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveOutputStream.java": 9,
+          "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveInputStream.java": 9,
+          "src/main/java/org/apache/commons/compress/archivers/zip/ZipFile.java": 9,
+          "src/main/java/org/apache/commons/compress/archivers/ArchiveInputStream.java": 8
+        }
+      },
+      "target_ties_or_leads_test_name_similarity": false,
+      "target_unique_best_test_name_similarity": false,
+      "target_package_match_count_in_pool": 0,
+      "target_package_shared_by_majority_of_pool": false,
+      "model_output_read": false,
+      "ranking_scores_computed": false
+    },
+    {
+      "incident_id": "Compress-15",
+      "project": "Compress",
+      "prompt_tokens": 2492,
+      "prompt_under_4096": true,
+      "source_candidate_count": 4,
+      "weak_target_paths": [
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveEntry.java"
+      ],
+      "target_present_in_candidate_pool": true,
+      "candidate_target_paths": [
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveEntry.java"
+      ],
+      "target_positions": {
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveEntry.java": {
+          "selection_order_rank": 1,
+          "shuffled_rank": 3,
+          "excerpt_tokens": 127
+        }
+      },
+      "trace_mentions_target_class_name": [
+        "ZipArchiveEntry"
+      ],
+      "target_vs_candidate_excerpt_length": {
+        "target_lengths": [
+          127
+        ],
+        "non_target_lengths": [
+          128,
+          128,
+          128
+        ],
+        "target_unique_longest": false,
+        "target_unique_shortest": true
+      },
+      "test_target_name_similarity": [
+        {
+          "test_class": "ZipArchiveEntryTest",
+          "candidate_file": "src/main/java/org/apache/commons/compress/archivers/ar/ArArchiveEntry.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.4
+        },
+        {
+          "test_class": "ZipArchiveEntryTest",
+          "candidate_file": "src/main/java/org/apache/commons/compress/archivers/cpio/CpioArchiveEntry.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.4
+        },
+        {
+          "test_class": "ZipArchiveEntryTest",
+          "candidate_file": "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveEntry.java",
+          "is_weak_target": true,
+          "jaccard_name_tokens": 0.75
+        },
+        {
+          "test_class": "ZipArchiveEntryTest",
+          "candidate_file": "src/main/java/org/apache/commons/compress/archivers/ArchiveEntry.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.5
+        }
+      ],
+      "common_package_depth_by_target": {
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveEntry.java": {
+          "src/main/java/org/apache/commons/compress/archivers/ar/ArArchiveEntry.java": 8,
+          "src/main/java/org/apache/commons/compress/archivers/cpio/CpioArchiveEntry.java": 8,
+          "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveEntry.java": 9,
+          "src/main/java/org/apache/commons/compress/archivers/ArchiveEntry.java": 8
+        }
+      },
+      "target_ties_or_leads_test_name_similarity": true,
+      "target_unique_best_test_name_similarity": true,
+      "target_package_match_count_in_pool": 1,
+      "target_package_shared_by_majority_of_pool": false,
+      "model_output_read": false,
+      "ranking_scores_computed": false
+    },
+    {
+      "incident_id": "Compress-16",
+      "project": "Compress",
+      "prompt_tokens": 2488,
+      "prompt_under_4096": true,
+      "source_candidate_count": 4,
+      "weak_target_paths": [
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveStreamFactory.java"
+      ],
+      "target_present_in_candidate_pool": true,
+      "candidate_target_paths": [
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveStreamFactory.java"
+      ],
+      "target_positions": {
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveStreamFactory.java": {
+          "selection_order_rank": 1,
+          "shuffled_rank": 1,
+          "excerpt_tokens": 128
+        }
+      },
+      "trace_mentions_target_class_name": [
+        "ArchiveStreamFactory"
+      ],
+      "target_vs_candidate_excerpt_length": {
+        "target_lengths": [
+          128
+        ],
+        "non_target_lengths": [
+          128,
+          128,
+          127
+        ],
+        "target_unique_longest": false,
+        "target_unique_shortest": false
+      },
+      "test_target_name_similarity": [
+        {
+          "test_class": "ArchiveStreamFactoryTest",
+          "candidate_file": "src/main/java/org/apache/commons/compress/archivers/ArchiveStreamFactory.java",
+          "is_weak_target": true,
+          "jaccard_name_tokens": 0.75
+        },
+        {
+          "test_class": "ArchiveStreamFactoryTest",
+          "candidate_file": "src/main/java/org/apache/commons/compress/compressors/CompressorStreamFactory.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.4
+        },
+        {
+          "test_class": "ArchiveStreamFactoryTest",
+          "candidate_file": "src/main/java/org/apache/commons/compress/archivers/ArchiveInputStream.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.4
+        },
+        {
+          "test_class": "ArchiveStreamFactoryTest",
+          "candidate_file": "src/main/java/org/apache/commons/compress/archivers/ArchiveOutputStream.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.4
+        }
+      ],
+      "common_package_depth_by_target": {
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveStreamFactory.java": {
+          "src/main/java/org/apache/commons/compress/archivers/ArchiveStreamFactory.java": 8,
+          "src/main/java/org/apache/commons/compress/compressors/CompressorStreamFactory.java": 7,
+          "src/main/java/org/apache/commons/compress/archivers/ArchiveInputStream.java": 8,
+          "src/main/java/org/apache/commons/compress/archivers/ArchiveOutputStream.java": 8
+        }
+      },
+      "target_ties_or_leads_test_name_similarity": true,
+      "target_unique_best_test_name_similarity": true,
+      "target_package_match_count_in_pool": 3,
+      "target_package_shared_by_majority_of_pool": true,
+      "model_output_read": false,
+      "ranking_scores_computed": false
+    },
+    {
+      "incident_id": "Compress-19",
+      "project": "Compress",
+      "prompt_tokens": 2532,
+      "prompt_under_4096": true,
+      "source_candidate_count": 4,
+      "weak_target_paths": [
+        "src/main/java/org/apache/commons/compress/archivers/zip/Zip64ExtendedInformationExtraField.java"
+      ],
+      "target_present_in_candidate_pool": true,
+      "candidate_target_paths": [
+        "src/main/java/org/apache/commons/compress/archivers/zip/Zip64ExtendedInformationExtraField.java"
+      ],
+      "target_positions": {
+        "src/main/java/org/apache/commons/compress/archivers/zip/Zip64ExtendedInformationExtraField.java": {
+          "selection_order_rank": 1,
+          "shuffled_rank": 3,
+          "excerpt_tokens": 128
+        }
+      },
+      "trace_mentions_target_class_name": [
+        "Zip64ExtendedInformationExtraField"
+      ],
+      "target_vs_candidate_excerpt_length": {
+        "target_lengths": [
+          128
+        ],
+        "non_target_lengths": [
+          127,
+          128,
+          128
+        ],
+        "target_unique_longest": false,
+        "target_unique_shortest": false
+      },
+      "test_target_name_similarity": [
+        {
+          "test_class": "ZipFileTest",
+          "candidate_file": "src/main/java/org/apache/commons/compress/archivers/zip/ZipConstants.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.25
+        },
+        {
+          "test_class": "ZipFileTest",
+          "candidate_file": "src/main/java/org/apache/commons/compress/archivers/zip/ZipFile.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.6666666666666666
+        },
+        {
+          "test_class": "ZipFileTest",
+          "candidate_file": "src/main/java/org/apache/commons/compress/archivers/zip/Zip64ExtendedInformationExtraField.java",
+          "is_weak_target": true,
+          "jaccard_name_tokens": 0.125
+        },
+        {
+          "test_class": "ZipFileTest",
+          "candidate_file": "src/main/java/org/apache/commons/compress/archivers/zip/ZipEncoding.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.25
+        }
+      ],
+      "common_package_depth_by_target": {
+        "src/main/java/org/apache/commons/compress/archivers/zip/Zip64ExtendedInformationExtraField.java": {
+          "src/main/java/org/apache/commons/compress/archivers/zip/ZipConstants.java": 9,
+          "src/main/java/org/apache/commons/compress/archivers/zip/ZipFile.java": 9,
+          "src/main/java/org/apache/commons/compress/archivers/zip/Zip64ExtendedInformationExtraField.java": 9,
+          "src/main/java/org/apache/commons/compress/archivers/zip/ZipEncoding.java": 9
+        }
+      },
+      "target_ties_or_leads_test_name_similarity": false,
+      "target_unique_best_test_name_similarity": false,
+      "target_package_match_count_in_pool": 4,
+      "target_package_shared_by_majority_of_pool": true,
+      "model_output_read": false,
+      "ranking_scores_computed": false
+    },
+    {
+      "incident_id": "Compress-22",
+      "project": "Compress",
+      "prompt_tokens": 2542,
+      "prompt_under_4096": true,
+      "source_candidate_count": 4,
+      "weak_target_paths": [
+        "src/main/java/org/apache/commons/compress/compressors/bzip2/BZip2CompressorInputStream.java"
+      ],
+      "target_present_in_candidate_pool": true,
+      "candidate_target_paths": [
+        "src/main/java/org/apache/commons/compress/compressors/bzip2/BZip2CompressorInputStream.java"
+      ],
+      "target_positions": {
+        "src/main/java/org/apache/commons/compress/compressors/bzip2/BZip2CompressorInputStream.java": {
+          "selection_order_rank": 1,
+          "shuffled_rank": 3,
+          "excerpt_tokens": 127
+        }
+      },
+      "trace_mentions_target_class_name": [
+        "BZip2CompressorInputStream"
+      ],
+      "target_vs_candidate_excerpt_length": {
+        "target_lengths": [
+          127
+        ],
+        "non_target_lengths": [
+          127,
+          127,
+          128
+        ],
+        "target_unique_longest": false,
+        "target_unique_shortest": false
+      },
+      "test_target_name_similarity": [
+        {
+          "test_class": "PythonTruncatedBzip2Test",
+          "candidate_file": "src/main/java/org/apache/commons/compress/archivers/sevenz/LZMA2Decoder.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.16666666666666666
+        },
+        {
+          "test_class": "PythonTruncatedBzip2Test",
+          "candidate_file": "src/main/java/org/apache/commons/compress/compressors/bzip2/BZip2Utils.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.125
+        },
+        {
+          "test_class": "PythonTruncatedBzip2Test",
+          "candidate_file": "src/main/java/org/apache/commons/compress/compressors/bzip2/BZip2CompressorInputStream.java",
+          "is_weak_target": true,
+          "jaccard_name_tokens": 0.1
+        },
+        {
+          "test_class": "PythonTruncatedBzip2Test",
+          "candidate_file": "src/main/java/org/apache/commons/compress/compressors/bzip2/BZip2Constants.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.125
+        }
+      ],
+      "common_package_depth_by_target": {
+        "src/main/java/org/apache/commons/compress/compressors/bzip2/BZip2CompressorInputStream.java": {
+          "src/main/java/org/apache/commons/compress/archivers/sevenz/LZMA2Decoder.java": 7,
+          "src/main/java/org/apache/commons/compress/compressors/bzip2/BZip2Utils.java": 9,
+          "src/main/java/org/apache/commons/compress/compressors/bzip2/BZip2CompressorInputStream.java": 9,
+          "src/main/java/org/apache/commons/compress/compressors/bzip2/BZip2Constants.java": 9
+        }
+      },
+      "target_ties_or_leads_test_name_similarity": false,
+      "target_unique_best_test_name_similarity": false,
+      "target_package_match_count_in_pool": 3,
+      "target_package_shared_by_majority_of_pool": true,
+      "model_output_read": false,
+      "ranking_scores_computed": false
+    },
+    {
+      "incident_id": "Compress-25",
+      "project": "Compress",
+      "prompt_tokens": 2508,
+      "prompt_under_4096": true,
+      "source_candidate_count": 4,
+      "weak_target_paths": [
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveInputStream.java"
+      ],
+      "target_present_in_candidate_pool": true,
+      "candidate_target_paths": [
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveInputStream.java"
+      ],
+      "target_positions": {
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveInputStream.java": {
+          "selection_order_rank": 1,
+          "shuffled_rank": 1,
+          "excerpt_tokens": 128
+        }
+      },
+      "trace_mentions_target_class_name": [
+        "ZipArchiveInputStream"
+      ],
+      "target_vs_candidate_excerpt_length": {
+        "target_lengths": [
+          128
+        ],
+        "non_target_lengths": [
+          128,
+          128,
+          128
+        ],
+        "target_unique_longest": false,
+        "target_unique_shortest": false
+      },
+      "test_target_name_similarity": [
+        {
+          "test_class": "ZipArchiveInputStreamTest",
+          "candidate_file": "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveInputStream.java",
+          "is_weak_target": true,
+          "jaccard_name_tokens": 0.8
+        },
+        {
+          "test_class": "ZipArchiveInputStreamTest",
+          "candidate_file": "src/main/java/org/apache/commons/compress/archivers/ar/ArArchiveInputStream.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.5
+        },
+        {
+          "test_class": "ZipArchiveInputStreamTest",
+          "candidate_file": "src/main/java/org/apache/commons/compress/archivers/ArchiveInputStream.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.6
+        },
+        {
+          "test_class": "ZipArchiveInputStreamTest",
+          "candidate_file": "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveOutputStream.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.5
+        }
+      ],
+      "common_package_depth_by_target": {
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveInputStream.java": {
+          "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveInputStream.java": 9,
+          "src/main/java/org/apache/commons/compress/archivers/ar/ArArchiveInputStream.java": 8,
+          "src/main/java/org/apache/commons/compress/archivers/ArchiveInputStream.java": 8,
+          "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveOutputStream.java": 9
+        }
+      },
+      "target_ties_or_leads_test_name_similarity": true,
+      "target_unique_best_test_name_similarity": true,
+      "target_package_match_count_in_pool": 2,
+      "target_package_shared_by_majority_of_pool": true,
+      "model_output_read": false,
+      "ranking_scores_computed": false
+    },
+    {
+      "incident_id": "Compress-37",
+      "project": "Compress",
+      "prompt_tokens": 2507,
+      "prompt_under_4096": true,
+      "source_candidate_count": 4,
+      "weak_target_paths": [
+        "src/main/java/org/apache/commons/compress/archivers/tar/TarArchiveInputStream.java"
+      ],
+      "target_present_in_candidate_pool": true,
+      "candidate_target_paths": [
+        "src/main/java/org/apache/commons/compress/archivers/tar/TarArchiveInputStream.java"
+      ],
+      "target_positions": {
+        "src/main/java/org/apache/commons/compress/archivers/tar/TarArchiveInputStream.java": {
+          "selection_order_rank": 1,
+          "shuffled_rank": 3,
+          "excerpt_tokens": 128
+        }
+      },
+      "trace_mentions_target_class_name": [
+        "TarArchiveInputStream"
+      ],
+      "target_vs_candidate_excerpt_length": {
+        "target_lengths": [
+          128
+        ],
+        "non_target_lengths": [
+          128,
+          128,
+          127
+        ],
+        "target_unique_longest": false,
+        "target_unique_shortest": false
+      },
+      "test_target_name_similarity": [
+        {
+          "test_class": "TarArchiveInputStreamTest",
+          "candidate_file": "src/main/java/org/apache/commons/compress/archivers/ArchiveInputStream.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.6
+        },
+        {
+          "test_class": "TarArchiveInputStreamTest",
+          "candidate_file": "src/main/java/org/apache/commons/compress/archivers/ar/ArArchiveInputStream.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.5
+        },
+        {
+          "test_class": "TarArchiveInputStreamTest",
+          "candidate_file": "src/main/java/org/apache/commons/compress/archivers/tar/TarArchiveInputStream.java",
+          "is_weak_target": true,
+          "jaccard_name_tokens": 0.8
+        },
+        {
+          "test_class": "TarArchiveInputStreamTest",
+          "candidate_file": "src/main/java/org/apache/commons/compress/archivers/tar/TarArchiveOutputStream.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.5
+        }
+      ],
+      "common_package_depth_by_target": {
+        "src/main/java/org/apache/commons/compress/archivers/tar/TarArchiveInputStream.java": {
+          "src/main/java/org/apache/commons/compress/archivers/ArchiveInputStream.java": 8,
+          "src/main/java/org/apache/commons/compress/archivers/ar/ArArchiveInputStream.java": 8,
+          "src/main/java/org/apache/commons/compress/archivers/tar/TarArchiveInputStream.java": 9,
+          "src/main/java/org/apache/commons/compress/archivers/tar/TarArchiveOutputStream.java": 9
+        }
+      },
+      "target_ties_or_leads_test_name_similarity": true,
+      "target_unique_best_test_name_similarity": true,
+      "target_package_match_count_in_pool": 2,
+      "target_package_shared_by_majority_of_pool": true,
+      "model_output_read": false,
+      "ranking_scores_computed": false
+    },
+    {
+      "incident_id": "Jsoup-17",
+      "project": "Jsoup",
+      "prompt_tokens": 2419,
+      "prompt_under_4096": true,
+      "source_candidate_count": 4,
+      "weak_target_paths": [
+        "src/main/java/org/jsoup/parser/TreeBuilderState.java"
+      ],
+      "target_present_in_candidate_pool": false,
+      "candidate_target_paths": [],
+      "target_positions": {},
+      "trace_mentions_target_class_name": [],
+      "target_vs_candidate_excerpt_length": {
+        "target_lengths": [],
+        "non_target_lengths": [
+          127,
+          128,
+          128,
+          128
+        ],
+        "target_unique_longest": false,
+        "target_unique_shortest": false
+      },
+      "test_target_name_similarity": [
+        {
+          "test_class": "ParserTest",
+          "candidate_file": "src/main/java/org/jsoup/parser/Parser.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.5
+        },
+        {
+          "test_class": "ParserTest",
+          "candidate_file": "src/main/java/org/jsoup/select/QueryParser.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.3333333333333333
+        },
+        {
+          "test_class": "ParserTest",
+          "candidate_file": "src/main/java/org/jsoup/parser/ParseError.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.0
+        },
+        {
+          "test_class": "ParserTest",
+          "candidate_file": "src/main/java/org/jsoup/parser/CharacterReader.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.0
+        }
+      ],
+      "common_package_depth_by_target": {
+        "src/main/java/org/jsoup/parser/TreeBuilderState.java": {
+          "src/main/java/org/jsoup/parser/Parser.java": 6,
+          "src/main/java/org/jsoup/select/QueryParser.java": 5,
+          "src/main/java/org/jsoup/parser/ParseError.java": 6,
+          "src/main/java/org/jsoup/parser/CharacterReader.java": 6
+        }
+      },
+      "target_ties_or_leads_test_name_similarity": false,
+      "target_unique_best_test_name_similarity": false,
+      "target_package_match_count_in_pool": 0,
+      "target_package_shared_by_majority_of_pool": false,
+      "model_output_read": false,
+      "ranking_scores_computed": false
+    },
+    {
+      "incident_id": "Jsoup-43",
+      "project": "Jsoup",
+      "prompt_tokens": 2429,
+      "prompt_under_4096": true,
+      "source_candidate_count": 4,
+      "weak_target_paths": [
+        "src/main/java/org/jsoup/nodes/Element.java"
+      ],
+      "target_present_in_candidate_pool": true,
+      "candidate_target_paths": [
+        "src/main/java/org/jsoup/nodes/Element.java"
+      ],
+      "target_positions": {
+        "src/main/java/org/jsoup/nodes/Element.java": {
+          "selection_order_rank": 1,
+          "shuffled_rank": 2,
+          "excerpt_tokens": 128
+        }
+      },
+      "trace_mentions_target_class_name": [
+        "Element"
+      ],
+      "target_vs_candidate_excerpt_length": {
+        "target_lengths": [
+          128
+        ],
+        "non_target_lengths": [
+          128,
+          127,
+          127
+        ],
+        "target_unique_longest": false,
+        "target_unique_shortest": false
+      },
+      "test_target_name_similarity": [
+        {
+          "test_class": "ElementTest",
+          "candidate_file": "src/main/java/org/jsoup/nodes/FormElement.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.3333333333333333
+        },
+        {
+          "test_class": "ElementTest",
+          "candidate_file": "src/main/java/org/jsoup/nodes/Element.java",
+          "is_weak_target": true,
+          "jaccard_name_tokens": 0.5
+        },
+        {
+          "test_class": "ElementTest",
+          "candidate_file": "src/main/java/org/jsoup/nodes/Attribute.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.0
+        },
+        {
+          "test_class": "ElementTest",
+          "candidate_file": "src/main/java/org/jsoup/nodes/Attributes.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.0
+        },
+        {
+          "test_class": "ElementTest",
+          "candidate_file": "src/main/java/org/jsoup/nodes/FormElement.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.3333333333333333
+        },
+        {
+          "test_class": "ElementTest",
+          "candidate_file": "src/main/java/org/jsoup/nodes/Element.java",
+          "is_weak_target": true,
+          "jaccard_name_tokens": 0.5
+        },
+        {
+          "test_class": "ElementTest",
+          "candidate_file": "src/main/java/org/jsoup/nodes/Attribute.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.0
+        },
+        {
+          "test_class": "ElementTest",
+          "candidate_file": "src/main/java/org/jsoup/nodes/Attributes.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.0
+        }
+      ],
+      "common_package_depth_by_target": {
+        "src/main/java/org/jsoup/nodes/Element.java": {
+          "src/main/java/org/jsoup/nodes/FormElement.java": 6,
+          "src/main/java/org/jsoup/nodes/Element.java": 6,
+          "src/main/java/org/jsoup/nodes/Attribute.java": 6,
+          "src/main/java/org/jsoup/nodes/Attributes.java": 6
+        }
+      },
+      "target_ties_or_leads_test_name_similarity": true,
+      "target_unique_best_test_name_similarity": true,
+      "target_package_match_count_in_pool": 4,
+      "target_package_shared_by_majority_of_pool": true,
+      "model_output_read": false,
+      "ranking_scores_computed": false
+    },
+    {
+      "incident_id": "Jsoup-46",
+      "project": "Jsoup",
+      "prompt_tokens": 2431,
+      "prompt_under_4096": true,
+      "source_candidate_count": 4,
+      "weak_target_paths": [
+        "src/main/java/org/jsoup/nodes/Entities.java"
+      ],
+      "target_present_in_candidate_pool": false,
+      "candidate_target_paths": [],
+      "target_positions": {},
+      "trace_mentions_target_class_name": [],
+      "target_vs_candidate_excerpt_length": {
+        "target_lengths": [],
+        "non_target_lengths": [
+          128,
+          128,
+          127,
+          128
+        ],
+        "target_unique_longest": false,
+        "target_unique_shortest": false
+      },
+      "test_target_name_similarity": [
+        {
+          "test_class": "DocumentTest",
+          "candidate_file": "src/main/java/org/jsoup/nodes/DocumentType.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.3333333333333333
+        },
+        {
+          "test_class": "DocumentTest",
+          "candidate_file": "src/main/java/org/jsoup/nodes/Attribute.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.0
+        },
+        {
+          "test_class": "DocumentTest",
+          "candidate_file": "src/main/java/org/jsoup/nodes/Document.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.5
+        },
+        {
+          "test_class": "DocumentTest",
+          "candidate_file": "src/main/java/org/jsoup/nodes/Attributes.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.0
+        }
+      ],
+      "common_package_depth_by_target": {
+        "src/main/java/org/jsoup/nodes/Entities.java": {
+          "src/main/java/org/jsoup/nodes/DocumentType.java": 6,
+          "src/main/java/org/jsoup/nodes/Attribute.java": 6,
+          "src/main/java/org/jsoup/nodes/Document.java": 6,
+          "src/main/java/org/jsoup/nodes/Attributes.java": 6
+        }
+      },
+      "target_ties_or_leads_test_name_similarity": false,
+      "target_unique_best_test_name_similarity": false,
+      "target_package_match_count_in_pool": 0,
+      "target_package_shared_by_majority_of_pool": false,
+      "model_output_read": false,
+      "ranking_scores_computed": false
+    },
+    {
+      "incident_id": "Jsoup-53",
+      "project": "Jsoup",
+      "prompt_tokens": 2433,
+      "prompt_under_4096": true,
+      "source_candidate_count": 4,
+      "weak_target_paths": [
+        "src/main/java/org/jsoup/parser/TokenQueue.java"
+      ],
+      "target_present_in_candidate_pool": false,
+      "candidate_target_paths": [],
+      "target_positions": {},
+      "trace_mentions_target_class_name": [],
+      "target_vs_candidate_excerpt_length": {
+        "target_lengths": [],
+        "non_target_lengths": [
+          128,
+          128,
+          128,
+          128
+        ],
+        "target_unique_longest": false,
+        "target_unique_shortest": false
+      },
+      "test_target_name_similarity": [
+        {
+          "test_class": "SelectorTest",
+          "candidate_file": "src/main/java/org/jsoup/nodes/Element.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.0
+        },
+        {
+          "test_class": "SelectorTest",
+          "candidate_file": "src/main/java/org/jsoup/select/QueryParser.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.0
+        },
+        {
+          "test_class": "SelectorTest",
+          "candidate_file": "src/main/java/org/jsoup/select/Selector.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.5
+        },
+        {
+          "test_class": "SelectorTest",
+          "candidate_file": "src/main/java/org/jsoup/nodes/Attribute.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.0
+        }
+      ],
+      "common_package_depth_by_target": {
+        "src/main/java/org/jsoup/parser/TokenQueue.java": {
+          "src/main/java/org/jsoup/nodes/Element.java": 5,
+          "src/main/java/org/jsoup/select/QueryParser.java": 5,
+          "src/main/java/org/jsoup/select/Selector.java": 5,
+          "src/main/java/org/jsoup/nodes/Attribute.java": 5
+        }
+      },
+      "target_ties_or_leads_test_name_similarity": false,
+      "target_unique_best_test_name_similarity": false,
+      "target_package_match_count_in_pool": 0,
+      "target_package_shared_by_majority_of_pool": false,
+      "model_output_read": false,
+      "ranking_scores_computed": false
+    },
+    {
+      "incident_id": "Jsoup-67",
+      "project": "Jsoup",
+      "prompt_tokens": 2445,
+      "prompt_under_4096": true,
+      "source_candidate_count": 4,
+      "weak_target_paths": [
+        "src/main/java/org/jsoup/parser/HtmlTreeBuilder.java"
+      ],
+      "target_present_in_candidate_pool": true,
+      "candidate_target_paths": [
+        "src/main/java/org/jsoup/parser/HtmlTreeBuilder.java"
+      ],
+      "target_positions": {
+        "src/main/java/org/jsoup/parser/HtmlTreeBuilder.java": {
+          "selection_order_rank": 3,
+          "shuffled_rank": 3,
+          "excerpt_tokens": 128
+        }
+      },
+      "trace_mentions_target_class_name": [],
+      "target_vs_candidate_excerpt_length": {
+        "target_lengths": [
+          128
+        ],
+        "non_target_lengths": [
+          128,
+          128,
+          128
+        ],
+        "target_unique_longest": false,
+        "target_unique_shortest": false
+      },
+      "test_target_name_similarity": [
+        {
+          "test_class": "HtmlParserTest",
+          "candidate_file": "src/main/java/org/jsoup/parser/HtmlTreeBuilderState.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.16666666666666666
+        },
+        {
+          "test_class": "HtmlParserTest",
+          "candidate_file": "src/main/java/org/jsoup/select/QueryParser.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.25
+        },
+        {
+          "test_class": "HtmlParserTest",
+          "candidate_file": "src/main/java/org/jsoup/parser/HtmlTreeBuilder.java",
+          "is_weak_target": true,
+          "jaccard_name_tokens": 0.2
+        },
+        {
+          "test_class": "HtmlParserTest",
+          "candidate_file": "src/main/java/org/jsoup/parser/Parser.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.3333333333333333
+        }
+      ],
+      "common_package_depth_by_target": {
+        "src/main/java/org/jsoup/parser/HtmlTreeBuilder.java": {
+          "src/main/java/org/jsoup/parser/HtmlTreeBuilderState.java": 6,
+          "src/main/java/org/jsoup/select/QueryParser.java": 5,
+          "src/main/java/org/jsoup/parser/HtmlTreeBuilder.java": 6,
+          "src/main/java/org/jsoup/parser/Parser.java": 6
+        }
+      },
+      "target_ties_or_leads_test_name_similarity": false,
+      "target_unique_best_test_name_similarity": false,
+      "target_package_match_count_in_pool": 3,
+      "target_package_shared_by_majority_of_pool": true,
+      "model_output_read": false,
+      "ranking_scores_computed": false
+    },
+    {
+      "incident_id": "Jsoup-84",
+      "project": "Jsoup",
+      "prompt_tokens": 2456,
+      "prompt_under_4096": true,
+      "source_candidate_count": 4,
+      "weak_target_paths": [
+        "src/main/java/org/jsoup/helper/W3CDom.java"
+      ],
+      "target_present_in_candidate_pool": true,
+      "candidate_target_paths": [
+        "src/main/java/org/jsoup/helper/W3CDom.java"
+      ],
+      "target_positions": {
+        "src/main/java/org/jsoup/helper/W3CDom.java": {
+          "selection_order_rank": 2,
+          "shuffled_rank": 3,
+          "excerpt_tokens": 128
+        }
+      },
+      "trace_mentions_target_class_name": [
+        "W3CDom"
+      ],
+      "target_vs_candidate_excerpt_length": {
+        "target_lengths": [
+          128
+        ],
+        "non_target_lengths": [
+          127,
+          126,
+          128
+        ],
+        "target_unique_longest": false,
+        "target_unique_shortest": false
+      },
+      "test_target_name_similarity": [
+        {
+          "test_class": "W3CDomTest",
+          "candidate_file": "src/main/java/org/jsoup/nodes/CDataNode.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.16666666666666666
+        },
+        {
+          "test_class": "W3CDomTest",
+          "candidate_file": "src/main/java/org/jsoup/select/NodeTraversor.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.0
+        },
+        {
+          "test_class": "W3CDomTest",
+          "candidate_file": "src/main/java/org/jsoup/helper/W3CDom.java",
+          "is_weak_target": true,
+          "jaccard_name_tokens": 0.75
+        },
+        {
+          "test_class": "W3CDomTest",
+          "candidate_file": "src/main/java/org/jsoup/helper/ChangeNotifyingArrayList.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.0
+        }
+      ],
+      "common_package_depth_by_target": {
+        "src/main/java/org/jsoup/helper/W3CDom.java": {
+          "src/main/java/org/jsoup/nodes/CDataNode.java": 5,
+          "src/main/java/org/jsoup/select/NodeTraversor.java": 5,
+          "src/main/java/org/jsoup/helper/W3CDom.java": 6,
+          "src/main/java/org/jsoup/helper/ChangeNotifyingArrayList.java": 6
+        }
+      },
+      "target_ties_or_leads_test_name_similarity": true,
+      "target_unique_best_test_name_similarity": true,
+      "target_package_match_count_in_pool": 2,
+      "target_package_shared_by_majority_of_pool": true,
+      "model_output_read": false,
+      "ranking_scores_computed": false
+    },
+    {
+      "incident_id": "Jsoup-85",
+      "project": "Jsoup",
+      "prompt_tokens": 2425,
+      "prompt_under_4096": true,
+      "source_candidate_count": 4,
+      "weak_target_paths": [
+        "src/main/java/org/jsoup/nodes/Attribute.java"
+      ],
+      "target_present_in_candidate_pool": true,
+      "candidate_target_paths": [
+        "src/main/java/org/jsoup/nodes/Attribute.java"
+      ],
+      "target_positions": {
+        "src/main/java/org/jsoup/nodes/Attribute.java": {
+          "selection_order_rank": 1,
+          "shuffled_rank": 4,
+          "excerpt_tokens": 128
+        }
+      },
+      "trace_mentions_target_class_name": [
+        "Attribute"
+      ],
+      "target_vs_candidate_excerpt_length": {
+        "target_lengths": [
+          128
+        ],
+        "non_target_lengths": [
+          127,
+          124,
+          126
+        ],
+        "target_unique_longest": true,
+        "target_unique_shortest": false
+      },
+      "test_target_name_similarity": [
+        {
+          "test_class": "AttributeTest",
+          "candidate_file": "src/main/java/org/jsoup/nodes/CDataNode.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.0
+        },
+        {
+          "test_class": "AttributeTest",
+          "candidate_file": "src/main/java/org/jsoup/nodes/Attributes.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.0
+        },
+        {
+          "test_class": "AttributeTest",
+          "candidate_file": "src/main/java/org/jsoup/nodes/BooleanAttribute.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.3333333333333333
+        },
+        {
+          "test_class": "AttributeTest",
+          "candidate_file": "src/main/java/org/jsoup/nodes/Attribute.java",
+          "is_weak_target": true,
+          "jaccard_name_tokens": 0.5
+        }
+      ],
+      "common_package_depth_by_target": {
+        "src/main/java/org/jsoup/nodes/Attribute.java": {
+          "src/main/java/org/jsoup/nodes/CDataNode.java": 6,
+          "src/main/java/org/jsoup/nodes/Attributes.java": 6,
+          "src/main/java/org/jsoup/nodes/BooleanAttribute.java": 6,
+          "src/main/java/org/jsoup/nodes/Attribute.java": 6
+        }
+      },
+      "target_ties_or_leads_test_name_similarity": true,
+      "target_unique_best_test_name_similarity": true,
+      "target_package_match_count_in_pool": 4,
+      "target_package_shared_by_majority_of_pool": true,
+      "model_output_read": false,
+      "ranking_scores_computed": false
+    },
+    {
+      "incident_id": "Jsoup-91",
+      "project": "Jsoup",
+      "prompt_tokens": 2188,
+      "prompt_under_4096": true,
+      "source_candidate_count": 3,
+      "weak_target_paths": [
+        "src/main/java/org/jsoup/UncheckedIOException.java",
+        "src/main/java/org/jsoup/parser/CharacterReader.java"
+      ],
+      "target_present_in_candidate_pool": false,
+      "candidate_target_paths": [],
+      "target_positions": {},
+      "trace_mentions_target_class_name": [],
+      "target_vs_candidate_excerpt_length": {
+        "target_lengths": [],
+        "non_target_lengths": [
+          127,
+          128,
+          128
+        ],
+        "target_unique_longest": false,
+        "target_unique_shortest": false
+      },
+      "test_target_name_similarity": [
+        {
+          "test_class": "ConnectTest",
+          "candidate_file": "src/main/java/org/jsoup/parser/ParseSettings.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.0
+        },
+        {
+          "test_class": "ConnectTest",
+          "candidate_file": "src/main/java/org/jsoup/parser/ParseError.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.0
+        },
+        {
+          "test_class": "ConnectTest",
+          "candidate_file": "src/main/java/org/jsoup/parser/ParseErrorList.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.0
+        },
+        {
+          "test_class": "ConnectTest",
+          "candidate_file": "src/main/java/org/jsoup/parser/ParseSettings.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.0
+        },
+        {
+          "test_class": "ConnectTest",
+          "candidate_file": "src/main/java/org/jsoup/parser/ParseError.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.0
+        },
+        {
+          "test_class": "ConnectTest",
+          "candidate_file": "src/main/java/org/jsoup/parser/ParseErrorList.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.0
+        },
+        {
+          "test_class": "ParseTest",
+          "candidate_file": "src/main/java/org/jsoup/parser/ParseSettings.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.3333333333333333
+        },
+        {
+          "test_class": "ParseTest",
+          "candidate_file": "src/main/java/org/jsoup/parser/ParseError.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.3333333333333333
+        },
+        {
+          "test_class": "ParseTest",
+          "candidate_file": "src/main/java/org/jsoup/parser/ParseErrorList.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.25
+        }
+      ],
+      "common_package_depth_by_target": {
+        "src/main/java/org/jsoup/UncheckedIOException.java": {
+          "src/main/java/org/jsoup/parser/ParseSettings.java": 5,
+          "src/main/java/org/jsoup/parser/ParseError.java": 5,
+          "src/main/java/org/jsoup/parser/ParseErrorList.java": 5
+        },
+        "src/main/java/org/jsoup/parser/CharacterReader.java": {
+          "src/main/java/org/jsoup/parser/ParseSettings.java": 6,
+          "src/main/java/org/jsoup/parser/ParseError.java": 6,
+          "src/main/java/org/jsoup/parser/ParseErrorList.java": 6
+        }
+      },
+      "target_ties_or_leads_test_name_similarity": false,
+      "target_unique_best_test_name_similarity": false,
+      "target_package_match_count_in_pool": 0,
+      "target_package_shared_by_majority_of_pool": false,
+      "model_output_read": false,
+      "ranking_scores_computed": false
+    },
+    {
+      "incident_id": "Time-15",
+      "project": "Time",
+      "prompt_tokens": 2438,
+      "prompt_under_4096": true,
+      "source_candidate_count": 4,
+      "weak_target_paths": [
+        "src/main/java/org/joda/time/field/FieldUtils.java"
+      ],
+      "target_present_in_candidate_pool": true,
+      "candidate_target_paths": [
+        "src/main/java/org/joda/time/field/FieldUtils.java"
+      ],
+      "target_positions": {
+        "src/main/java/org/joda/time/field/FieldUtils.java": {
+          "selection_order_rank": 1,
+          "shuffled_rank": 3,
+          "excerpt_tokens": 128
+        }
+      },
+      "trace_mentions_target_class_name": [
+        "FieldUtils"
+      ],
+      "target_vs_candidate_excerpt_length": {
+        "target_lengths": [
+          128
+        ],
+        "non_target_lengths": [
+          128,
+          128,
+          128
+        ],
+        "target_unique_longest": false,
+        "target_unique_shortest": false
+      },
+      "test_target_name_similarity": [
+        {
+          "test_class": "TestFieldUtils",
+          "candidate_file": "src/main/java/org/joda/time/DurationField.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.25
+        },
+        {
+          "test_class": "TestFieldUtils",
+          "candidate_file": "src/main/java/org/joda/time/field/BaseDurationField.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.2
+        },
+        {
+          "test_class": "TestFieldUtils",
+          "candidate_file": "src/main/java/org/joda/time/field/FieldUtils.java",
+          "is_weak_target": true,
+          "jaccard_name_tokens": 0.6666666666666666
+        },
+        {
+          "test_class": "TestFieldUtils",
+          "candidate_file": "src/main/java/org/joda/time/format/FormatUtils.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.25
+        }
+      ],
+      "common_package_depth_by_target": {
+        "src/main/java/org/joda/time/field/FieldUtils.java": {
+          "src/main/java/org/joda/time/DurationField.java": 6,
+          "src/main/java/org/joda/time/field/BaseDurationField.java": 7,
+          "src/main/java/org/joda/time/field/FieldUtils.java": 7,
+          "src/main/java/org/joda/time/format/FormatUtils.java": 6
+        }
+      },
+      "target_ties_or_leads_test_name_similarity": true,
+      "target_unique_best_test_name_similarity": true,
+      "target_package_match_count_in_pool": 2,
+      "target_package_shared_by_majority_of_pool": true,
+      "model_output_read": false,
+      "ranking_scores_computed": false
+    },
+    {
+      "incident_id": "Time-16",
+      "project": "Time",
+      "prompt_tokens": 2491,
+      "prompt_under_4096": true,
+      "source_candidate_count": 4,
+      "weak_target_paths": [
+        "src/main/java/org/joda/time/format/DateTimeFormatter.java"
+      ],
+      "target_present_in_candidate_pool": true,
+      "candidate_target_paths": [
+        "src/main/java/org/joda/time/format/DateTimeFormatter.java"
+      ],
+      "target_positions": {
+        "src/main/java/org/joda/time/format/DateTimeFormatter.java": {
+          "selection_order_rank": 1,
+          "shuffled_rank": 4,
+          "excerpt_tokens": 128
+        }
+      },
+      "trace_mentions_target_class_name": [
+        "DateTimeFormatter"
+      ],
+      "target_vs_candidate_excerpt_length": {
+        "target_lengths": [
+          128
+        ],
+        "non_target_lengths": [
+          127,
+          128,
+          128
+        ],
+        "target_unique_longest": false,
+        "target_unique_shortest": false
+      },
+      "test_target_name_similarity": [
+        {
+          "test_class": "TestDateTimeFormatter",
+          "candidate_file": "src/main/java/org/joda/time/DateTime.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.5
+        },
+        {
+          "test_class": "TestDateTimeFormatter",
+          "candidate_file": "src/main/java/org/joda/time/format/DateTimeFormat.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.4
+        },
+        {
+          "test_class": "TestDateTimeFormatter",
+          "candidate_file": "src/main/java/org/joda/time/format/DateTimeFormatterBuilder.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.6
+        },
+        {
+          "test_class": "TestDateTimeFormatter",
+          "candidate_file": "src/main/java/org/joda/time/format/DateTimeFormatter.java",
+          "is_weak_target": true,
+          "jaccard_name_tokens": 0.75
+        },
+        {
+          "test_class": "TestDateTimeFormatter",
+          "candidate_file": "src/main/java/org/joda/time/DateTime.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.5
+        },
+        {
+          "test_class": "TestDateTimeFormatter",
+          "candidate_file": "src/main/java/org/joda/time/format/DateTimeFormat.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.4
+        },
+        {
+          "test_class": "TestDateTimeFormatter",
+          "candidate_file": "src/main/java/org/joda/time/format/DateTimeFormatterBuilder.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.6
+        },
+        {
+          "test_class": "TestDateTimeFormatter",
+          "candidate_file": "src/main/java/org/joda/time/format/DateTimeFormatter.java",
+          "is_weak_target": true,
+          "jaccard_name_tokens": 0.75
+        },
+        {
+          "test_class": "TestDateTimeFormatter",
+          "candidate_file": "src/main/java/org/joda/time/DateTime.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.5
+        },
+        {
+          "test_class": "TestDateTimeFormatter",
+          "candidate_file": "src/main/java/org/joda/time/format/DateTimeFormat.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.4
+        },
+        {
+          "test_class": "TestDateTimeFormatter",
+          "candidate_file": "src/main/java/org/joda/time/format/DateTimeFormatterBuilder.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.6
+        },
+        {
+          "test_class": "TestDateTimeFormatter",
+          "candidate_file": "src/main/java/org/joda/time/format/DateTimeFormatter.java",
+          "is_weak_target": true,
+          "jaccard_name_tokens": 0.75
+        }
+      ],
+      "common_package_depth_by_target": {
+        "src/main/java/org/joda/time/format/DateTimeFormatter.java": {
+          "src/main/java/org/joda/time/DateTime.java": 6,
+          "src/main/java/org/joda/time/format/DateTimeFormat.java": 7,
+          "src/main/java/org/joda/time/format/DateTimeFormatterBuilder.java": 7,
+          "src/main/java/org/joda/time/format/DateTimeFormatter.java": 7
+        }
+      },
+      "target_ties_or_leads_test_name_similarity": true,
+      "target_unique_best_test_name_similarity": true,
+      "target_package_match_count_in_pool": 3,
+      "target_package_shared_by_majority_of_pool": true,
+      "model_output_read": false,
+      "ranking_scores_computed": false
+    },
+    {
+      "incident_id": "Time-19",
+      "project": "Time",
+      "prompt_tokens": 2441,
+      "prompt_under_4096": true,
+      "source_candidate_count": 4,
+      "weak_target_paths": [
+        "src/main/java/org/joda/time/DateTimeZone.java"
+      ],
+      "target_present_in_candidate_pool": true,
+      "candidate_target_paths": [
+        "src/main/java/org/joda/time/DateTimeZone.java"
+      ],
+      "target_positions": {
+        "src/main/java/org/joda/time/DateTimeZone.java": {
+          "selection_order_rank": 1,
+          "shuffled_rank": 2,
+          "excerpt_tokens": 127
+        }
+      },
+      "trace_mentions_target_class_name": [
+        "DateTimeZone"
+      ],
+      "target_vs_candidate_excerpt_length": {
+        "target_lengths": [
+          127
+        ],
+        "non_target_lengths": [
+          128,
+          128,
+          128
+        ],
+        "target_unique_longest": false,
+        "target_unique_shortest": true
+      },
+      "test_target_name_similarity": [
+        {
+          "test_class": "TestDateTimeZoneCutover",
+          "candidate_file": "src/main/java/org/joda/time/tz/CachedDateTimeZone.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.5
+        },
+        {
+          "test_class": "TestDateTimeZoneCutover",
+          "candidate_file": "src/main/java/org/joda/time/DateTimeZone.java",
+          "is_weak_target": true,
+          "jaccard_name_tokens": 0.6
+        },
+        {
+          "test_class": "TestDateTimeZoneCutover",
+          "candidate_file": "src/main/java/org/joda/time/tz/FixedDateTimeZone.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.5
+        },
+        {
+          "test_class": "TestDateTimeZoneCutover",
+          "candidate_file": "src/main/java/org/joda/time/tz/DateTimeZoneBuilder.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.5
+        }
+      ],
+      "common_package_depth_by_target": {
+        "src/main/java/org/joda/time/DateTimeZone.java": {
+          "src/main/java/org/joda/time/tz/CachedDateTimeZone.java": 6,
+          "src/main/java/org/joda/time/DateTimeZone.java": 6,
+          "src/main/java/org/joda/time/tz/FixedDateTimeZone.java": 6,
+          "src/main/java/org/joda/time/tz/DateTimeZoneBuilder.java": 6
+        }
+      },
+      "target_ties_or_leads_test_name_similarity": true,
+      "target_unique_best_test_name_similarity": true,
+      "target_package_match_count_in_pool": 1,
+      "target_package_shared_by_majority_of_pool": false,
+      "model_output_read": false,
+      "ranking_scores_computed": false
+    },
+    {
+      "incident_id": "Time-22",
+      "project": "Time",
+      "prompt_tokens": 2430,
+      "prompt_under_4096": true,
+      "source_candidate_count": 4,
+      "weak_target_paths": [
+        "src/main/java/org/joda/time/base/BasePeriod.java"
+      ],
+      "target_present_in_candidate_pool": false,
+      "candidate_target_paths": [],
+      "target_positions": {},
+      "trace_mentions_target_class_name": [],
+      "target_vs_candidate_excerpt_length": {
+        "target_lengths": [],
+        "non_target_lengths": [
+          128,
+          128,
+          128,
+          128
+        ],
+        "target_unique_longest": false,
+        "target_unique_shortest": false
+      },
+      "test_target_name_similarity": [
+        {
+          "test_class": "TestDuration_Basics",
+          "candidate_file": "src/main/java/org/joda/time/Duration.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.3333333333333333
+        },
+        {
+          "test_class": "TestDuration_Basics",
+          "candidate_file": "src/main/java/org/joda/time/MutablePeriod.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.0
+        },
+        {
+          "test_class": "TestDuration_Basics",
+          "candidate_file": "src/main/java/org/joda/time/DurationField.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.25
+        },
+        {
+          "test_class": "TestDuration_Basics",
+          "candidate_file": "src/main/java/org/joda/time/Period.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.0
+        },
+        {
+          "test_class": "TestPeriod_Constructors",
+          "candidate_file": "src/main/java/org/joda/time/Duration.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.0
+        },
+        {
+          "test_class": "TestPeriod_Constructors",
+          "candidate_file": "src/main/java/org/joda/time/MutablePeriod.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.25
+        },
+        {
+          "test_class": "TestPeriod_Constructors",
+          "candidate_file": "src/main/java/org/joda/time/DurationField.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.0
+        },
+        {
+          "test_class": "TestPeriod_Constructors",
+          "candidate_file": "src/main/java/org/joda/time/Period.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.3333333333333333
+        }
+      ],
+      "common_package_depth_by_target": {
+        "src/main/java/org/joda/time/base/BasePeriod.java": {
+          "src/main/java/org/joda/time/Duration.java": 6,
+          "src/main/java/org/joda/time/MutablePeriod.java": 6,
+          "src/main/java/org/joda/time/DurationField.java": 6,
+          "src/main/java/org/joda/time/Period.java": 6
+        }
+      },
+      "target_ties_or_leads_test_name_similarity": false,
+      "target_unique_best_test_name_similarity": false,
+      "target_package_match_count_in_pool": 0,
+      "target_package_shared_by_majority_of_pool": false,
+      "model_output_read": false,
+      "ranking_scores_computed": false
+    },
+    {
+      "incident_id": "Time-23",
+      "project": "Time",
+      "prompt_tokens": 2450,
+      "prompt_under_4096": true,
+      "source_candidate_count": 4,
+      "weak_target_paths": [
+        "src/main/java/org/joda/time/DateTimeZone.java"
+      ],
+      "target_present_in_candidate_pool": true,
+      "candidate_target_paths": [
+        "src/main/java/org/joda/time/DateTimeZone.java"
+      ],
+      "target_positions": {
+        "src/main/java/org/joda/time/DateTimeZone.java": {
+          "selection_order_rank": 1,
+          "shuffled_rank": 3,
+          "excerpt_tokens": 127
+        }
+      },
+      "trace_mentions_target_class_name": [
+        "DateTimeZone"
+      ],
+      "target_vs_candidate_excerpt_length": {
+        "target_lengths": [
+          127
+        ],
+        "non_target_lengths": [
+          128,
+          128,
+          128
+        ],
+        "target_unique_longest": false,
+        "target_unique_shortest": true
+      },
+      "test_target_name_similarity": [
+        {
+          "test_class": "TestDateTimeZone",
+          "candidate_file": "src/main/java/org/joda/time/tz/DateTimeZoneBuilder.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.6
+        },
+        {
+          "test_class": "TestDateTimeZone",
+          "candidate_file": "src/main/java/org/joda/time/tz/CachedDateTimeZone.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.6
+        },
+        {
+          "test_class": "TestDateTimeZone",
+          "candidate_file": "src/main/java/org/joda/time/DateTimeZone.java",
+          "is_weak_target": true,
+          "jaccard_name_tokens": 0.75
+        },
+        {
+          "test_class": "TestDateTimeZone",
+          "candidate_file": "src/main/java/org/joda/time/tz/FixedDateTimeZone.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.6
+        }
+      ],
+      "common_package_depth_by_target": {
+        "src/main/java/org/joda/time/DateTimeZone.java": {
+          "src/main/java/org/joda/time/tz/DateTimeZoneBuilder.java": 6,
+          "src/main/java/org/joda/time/tz/CachedDateTimeZone.java": 6,
+          "src/main/java/org/joda/time/DateTimeZone.java": 6,
+          "src/main/java/org/joda/time/tz/FixedDateTimeZone.java": 6
+        }
+      },
+      "target_ties_or_leads_test_name_similarity": true,
+      "target_unique_best_test_name_similarity": true,
+      "target_package_match_count_in_pool": 1,
+      "target_package_shared_by_majority_of_pool": false,
+      "model_output_read": false,
+      "ranking_scores_computed": false
+    },
+    {
+      "incident_id": "Time-24",
+      "project": "Time",
+      "prompt_tokens": 2469,
+      "prompt_under_4096": true,
+      "source_candidate_count": 4,
+      "weak_target_paths": [
+        "src/main/java/org/joda/time/format/DateTimeParserBucket.java"
+      ],
+      "target_present_in_candidate_pool": false,
+      "candidate_target_paths": [],
+      "target_positions": {},
+      "trace_mentions_target_class_name": [],
+      "target_vs_candidate_excerpt_length": {
+        "target_lengths": [],
+        "non_target_lengths": [
+          128,
+          128,
+          128,
+          128
+        ],
+        "target_unique_longest": false,
+        "target_unique_shortest": false
+      },
+      "test_target_name_similarity": [
+        {
+          "test_class": "TestDateTimeFormatter",
+          "candidate_file": "src/main/java/org/joda/time/format/DateTimeFormatter.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.75
+        },
+        {
+          "test_class": "TestDateTimeFormatter",
+          "candidate_file": "src/main/java/org/joda/time/DateTime.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.5
+        },
+        {
+          "test_class": "TestDateTimeFormatter",
+          "candidate_file": "src/main/java/org/joda/time/format/DateTimeFormat.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.4
+        },
+        {
+          "test_class": "TestDateTimeFormatter",
+          "candidate_file": "src/main/java/org/joda/time/format/DateTimeFormatterBuilder.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.6
+        },
+        {
+          "test_class": "TestDateTimeFormatter",
+          "candidate_file": "src/main/java/org/joda/time/format/DateTimeFormatter.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.75
+        },
+        {
+          "test_class": "TestDateTimeFormatter",
+          "candidate_file": "src/main/java/org/joda/time/DateTime.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.5
+        },
+        {
+          "test_class": "TestDateTimeFormatter",
+          "candidate_file": "src/main/java/org/joda/time/format/DateTimeFormat.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.4
+        },
+        {
+          "test_class": "TestDateTimeFormatter",
+          "candidate_file": "src/main/java/org/joda/time/format/DateTimeFormatterBuilder.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.6
+        }
+      ],
+      "common_package_depth_by_target": {
+        "src/main/java/org/joda/time/format/DateTimeParserBucket.java": {
+          "src/main/java/org/joda/time/format/DateTimeFormatter.java": 7,
+          "src/main/java/org/joda/time/DateTime.java": 6,
+          "src/main/java/org/joda/time/format/DateTimeFormat.java": 7,
+          "src/main/java/org/joda/time/format/DateTimeFormatterBuilder.java": 7
+        }
+      },
+      "target_ties_or_leads_test_name_similarity": false,
+      "target_unique_best_test_name_similarity": false,
+      "target_package_match_count_in_pool": 0,
+      "target_package_shared_by_majority_of_pool": false,
+      "model_output_read": false,
+      "ranking_scores_computed": false
+    },
+    {
+      "incident_id": "Time-25",
+      "project": "Time",
+      "prompt_tokens": 2480,
+      "prompt_under_4096": true,
+      "source_candidate_count": 4,
+      "weak_target_paths": [
+        "src/main/java/org/joda/time/DateTimeZone.java"
+      ],
+      "target_present_in_candidate_pool": true,
+      "candidate_target_paths": [
+        "src/main/java/org/joda/time/DateTimeZone.java"
+      ],
+      "target_positions": {
+        "src/main/java/org/joda/time/DateTimeZone.java": {
+          "selection_order_rank": 1,
+          "shuffled_rank": 1,
+          "excerpt_tokens": 127
+        }
+      },
+      "trace_mentions_target_class_name": [
+        "DateTimeZone"
+      ],
+      "target_vs_candidate_excerpt_length": {
+        "target_lengths": [
+          127
+        ],
+        "non_target_lengths": [
+          128,
+          128,
+          128
+        ],
+        "target_unique_longest": false,
+        "target_unique_shortest": true
+      },
+      "test_target_name_similarity": [
+        {
+          "test_class": "TestDateTimeZoneCutover",
+          "candidate_file": "src/main/java/org/joda/time/DateTimeZone.java",
+          "is_weak_target": true,
+          "jaccard_name_tokens": 0.6
+        },
+        {
+          "test_class": "TestDateTimeZoneCutover",
+          "candidate_file": "src/main/java/org/joda/time/tz/CachedDateTimeZone.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.5
+        },
+        {
+          "test_class": "TestDateTimeZoneCutover",
+          "candidate_file": "src/main/java/org/joda/time/tz/DateTimeZoneBuilder.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.5
+        },
+        {
+          "test_class": "TestDateTimeZoneCutover",
+          "candidate_file": "src/main/java/org/joda/time/tz/FixedDateTimeZone.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.5
+        },
+        {
+          "test_class": "TestDateTimeZoneCutover",
+          "candidate_file": "src/main/java/org/joda/time/DateTimeZone.java",
+          "is_weak_target": true,
+          "jaccard_name_tokens": 0.6
+        },
+        {
+          "test_class": "TestDateTimeZoneCutover",
+          "candidate_file": "src/main/java/org/joda/time/tz/CachedDateTimeZone.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.5
+        },
+        {
+          "test_class": "TestDateTimeZoneCutover",
+          "candidate_file": "src/main/java/org/joda/time/tz/DateTimeZoneBuilder.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.5
+        },
+        {
+          "test_class": "TestDateTimeZoneCutover",
+          "candidate_file": "src/main/java/org/joda/time/tz/FixedDateTimeZone.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.5
+        }
+      ],
+      "common_package_depth_by_target": {
+        "src/main/java/org/joda/time/DateTimeZone.java": {
+          "src/main/java/org/joda/time/DateTimeZone.java": 6,
+          "src/main/java/org/joda/time/tz/CachedDateTimeZone.java": 6,
+          "src/main/java/org/joda/time/tz/DateTimeZoneBuilder.java": 6,
+          "src/main/java/org/joda/time/tz/FixedDateTimeZone.java": 6
+        }
+      },
+      "target_ties_or_leads_test_name_similarity": true,
+      "target_unique_best_test_name_similarity": true,
+      "target_package_match_count_in_pool": 1,
+      "target_package_shared_by_majority_of_pool": false,
+      "model_output_read": false,
+      "ranking_scores_computed": false
+    },
+    {
+      "incident_id": "Time-27",
+      "project": "Time",
+      "prompt_tokens": 2454,
+      "prompt_under_4096": true,
+      "source_candidate_count": 4,
+      "weak_target_paths": [
+        "src/main/java/org/joda/time/format/PeriodFormatterBuilder.java"
+      ],
+      "target_present_in_candidate_pool": true,
+      "candidate_target_paths": [
+        "src/main/java/org/joda/time/format/PeriodFormatterBuilder.java"
+      ],
+      "target_positions": {
+        "src/main/java/org/joda/time/format/PeriodFormatterBuilder.java": {
+          "selection_order_rank": 2,
+          "shuffled_rank": 3,
+          "excerpt_tokens": 128
+        }
+      },
+      "trace_mentions_target_class_name": [
+        "PeriodFormatterBuilder"
+      ],
+      "target_vs_candidate_excerpt_length": {
+        "target_lengths": [
+          128
+        ],
+        "non_target_lengths": [
+          128,
+          128,
+          128
+        ],
+        "target_unique_longest": false,
+        "target_unique_shortest": false
+      },
+      "test_target_name_similarity": [
+        {
+          "test_class": "TestPeriodFormatterBuilder",
+          "candidate_file": "src/main/java/org/joda/time/Period.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.25
+        },
+        {
+          "test_class": "TestPeriodFormatterBuilder",
+          "candidate_file": "src/main/java/org/joda/time/format/DateTimeFormatterBuilder.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.3333333333333333
+        },
+        {
+          "test_class": "TestPeriodFormatterBuilder",
+          "candidate_file": "src/main/java/org/joda/time/format/PeriodFormatterBuilder.java",
+          "is_weak_target": true,
+          "jaccard_name_tokens": 0.75
+        },
+        {
+          "test_class": "TestPeriodFormatterBuilder",
+          "candidate_file": "src/main/java/org/joda/time/format/PeriodFormatter.java",
+          "is_weak_target": false,
+          "jaccard_name_tokens": 0.5
+        }
+      ],
+      "common_package_depth_by_target": {
+        "src/main/java/org/joda/time/format/PeriodFormatterBuilder.java": {
+          "src/main/java/org/joda/time/Period.java": 6,
+          "src/main/java/org/joda/time/format/DateTimeFormatterBuilder.java": 7,
+          "src/main/java/org/joda/time/format/PeriodFormatterBuilder.java": 7,
+          "src/main/java/org/joda/time/format/PeriodFormatter.java": 7
+        }
+      },
+      "target_ties_or_leads_test_name_similarity": true,
+      "target_unique_best_test_name_similarity": true,
+      "target_package_match_count_in_pool": 3,
+      "target_package_shared_by_majority_of_pool": true,
+      "model_output_read": false,
+      "ranking_scores_computed": false
+    }
+  ]
+}

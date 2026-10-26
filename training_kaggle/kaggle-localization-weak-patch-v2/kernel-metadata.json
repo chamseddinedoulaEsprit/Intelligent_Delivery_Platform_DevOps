@@ -1,0 +1,13 @@
+{
+  "id": "chamsdl/idp-qwen3-localization-weak-patch-v1",
+  "title": "IDP Qwen3 Localization Weak Patch v1",
+  "code_file": "training.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": []
+}

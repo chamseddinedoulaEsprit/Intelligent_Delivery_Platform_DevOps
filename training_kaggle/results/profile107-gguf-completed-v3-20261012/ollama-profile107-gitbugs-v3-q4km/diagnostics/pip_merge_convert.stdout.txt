@@ -1,0 +1,110 @@
+Processing /tmp/idp-qwen3-llama.cpp/gguf-py
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting transformers==4.56.2
+  Downloading transformers-4.56.2-py3-none-any.whl.metadata (40 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 40.1/40.1 kB 69.7 MB/s eta 0:00:00
+Collecting peft==0.17.1
+  Downloading peft-0.17.1-py3-none-any.whl.metadata (14 kB)
+Collecting accelerate==1.10.1
+  Downloading accelerate-1.10.1-py3-none-any.whl.metadata (19 kB)
+Collecting safetensors==0.6.2
+  Downloading safetensors-0.6.2-cp38-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.1 kB)
+Collecting huggingface_hub==0.36.2
+  Downloading huggingface_hub-0.36.2-py3-none-any.whl.metadata (15 kB)
+Collecting numpy==2.2.6
+  Downloading numpy-2.2.6-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (62 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.0/62.0 kB 175.4 MB/s eta 0:00:00
+Collecting sentencepiece==0.2.1
+  Downloading sentencepiece-0.2.1-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (10 kB)
+Collecting protobuf==4.25.9
+  Downloading protobuf-4.25.9-cp37-abi3-manylinux2014_x86_64.whl.metadata (541 bytes)
+Requirement already satisfied: filelock in /tmp/idp-profile107-merge-work/python-env/lib/python3.13/site-packages (from transformers==4.56.2) (3.32.3)
+Collecting packaging>=20.0 (from transformers==4.56.2)
+  Downloading packaging-26.3-py3-none-any.whl.metadata (3.5 kB)
+Collecting pyyaml>=5.1 (from transformers==4.56.2)
+  Downloading pyyaml-6.0.3-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.4 kB)
+Collecting regex!=2019.12.17 (from transformers==4.56.2)
+  Downloading regex-2026.9.29-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (40 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 40.6/40.6 kB 113.6 MB/s eta 0:00:00
+Collecting requests (from transformers==4.56.2)
+  Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Collecting tokenizers<=0.23.0,>=0.22.0 (from transformers==4.56.2)
+  Downloading tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (7.3 kB)
+Collecting tqdm>=4.27 (from transformers==4.56.2)
+  Downloading tqdm-4.70.1-py3-none-any.whl.metadata (57 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 57.4/57.4 kB 196.4 MB/s eta 0:00:00
+Collecting psutil (from peft==0.17.1)
+  Downloading psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl.metadata (22 kB)
+Requirement already satisfied: torch>=1.13.0 in /tmp/idp-profile107-merge-work/python-env/lib/python3.13/site-packages (from peft==0.17.1) (2.11.0+cpu)
+Requirement already satisfied: fsspec>=2023.5.0 in /tmp/idp-profile107-merge-work/python-env/lib/python3.13/site-packages (from huggingface_hub==0.36.2) (2026.7.0)
+Collecting hf-xet<2.0.0,>=1.1.3 (from huggingface_hub==0.36.2)
+  Downloading hf_xet-1.7.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (4.9 kB)
+Requirement already satisfied: typing-extensions>=3.7.4.3 in /tmp/idp-profile107-merge-work/python-env/lib/python3.13/site-packages (from huggingface_hub==0.36.2) (4.16.0)
+Collecting charset_normalizer<4,>=2 (from requests->transformers==4.56.2)
+  Downloading charset_normalizer-3.5.2-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (46 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 46.4/46.4 kB 179.8 MB/s eta 0:00:00
+Collecting idna<4,>=2.5 (from requests->transformers==4.56.2)
+  Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+Collecting urllib3<3,>=1.26 (from requests->transformers==4.56.2)
+  Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+Collecting certifi>=2023.5.7 (from requests->transformers==4.56.2)
+  Downloading certifi-2026.7.22-py3-none-any.whl.metadata (2.5 kB)
+Requirement already satisfied: setuptools<82 in /tmp/idp-profile107-merge-work/python-env/lib/python3.13/site-packages (from torch>=1.13.0->peft==0.17.1) (78.1.0)
+Requirement already satisfied: sympy>=1.13.3 in /tmp/idp-profile107-merge-work/python-env/lib/python3.13/site-packages (from torch>=1.13.0->peft==0.17.1) (1.14.0)
+Requirement already satisfied: networkx>=2.5.1 in /tmp/idp-profile107-merge-work/python-env/lib/python3.13/site-packages (from torch>=1.13.0->peft==0.17.1) (3.6.1)
+Requirement already satisfied: jinja2 in /tmp/idp-profile107-merge-work/python-env/lib/python3.13/site-packages (from torch>=1.13.0->peft==0.17.1) (3.1.6)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in /tmp/idp-profile107-merge-work/python-env/lib/python3.13/site-packages (from sympy>=1.13.3->torch>=1.13.0->peft==0.17.1) (1.3.0)
+Requirement already satisfied: MarkupSafe>=2.0 in /tmp/idp-profile107-merge-work/python-env/lib/python3.13/site-packages (from jinja2->torch>=1.13.0->peft==0.17.1) (3.0.3)
+Downloading transformers-4.56.2-py3-none-any.whl (11.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.6/11.6 MB 159.9 MB/s eta 0:00:00
+Downloading peft-0.17.1-py3-none-any.whl (504 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 504.9/504.9 kB 280.8 MB/s eta 0:00:00
+Downloading accelerate-1.10.1-py3-none-any.whl (374 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 374.9/374.9 kB 268.3 MB/s eta 0:00:00
+Downloading safetensors-0.6.2-cp38-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (485 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 485.8/485.8 kB 268.5 MB/s eta 0:00:00
+Downloading huggingface_hub-0.36.2-py3-none-any.whl (566 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 566.4/566.4 kB 263.3 MB/s eta 0:00:00
+Downloading numpy-2.2.6-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (16.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.5/16.5 MB 217.9 MB/s eta 0:00:00
+Downloading sentencepiece-0.2.1-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (1.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 200.0 MB/s eta 0:00:00
+Downloading protobuf-4.25.9-cp37-abi3-manylinux2014_x86_64.whl (295 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 295.2/295.2 kB 237.8 MB/s eta 0:00:00
+Downloading hf_xet-1.7.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.2/4.2 MB 237.4 MB/s eta 0:00:00
+Downloading packaging-26.3-py3-none-any.whl (129 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 130.0/130.0 kB 103.4 MB/s eta 0:00:00
+Downloading pyyaml-6.0.3-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (801 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 801.6/801.6 kB 171.6 MB/s eta 0:00:00
+Downloading regex-2026.9.29-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (807 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 807.9/807.9 kB 255.5 MB/s eta 0:00:00
+Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 73.1/73.1 kB 165.6 MB/s eta 0:00:00
+Downloading tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.3/3.3 MB 180.3 MB/s eta 0:00:00
+Downloading tqdm-4.70.1-py3-none-any.whl (80 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 80.2/80.2 kB 200.3 MB/s eta 0:00:00
+Downloading psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl (155 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 155.6/155.6 kB 247.9 MB/s eta 0:00:00
+Downloading certifi-2026.7.22-py3-none-any.whl (136 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 137.0/137.0 kB 37.8 MB/s eta 0:00:00
+Downloading charset_normalizer-3.5.2-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (254 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 254.7/254.7 kB 177.9 MB/s eta 0:00:00
+Downloading idna-3.20-py3-none-any.whl (69 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 69.6/69.6 kB 227.8 MB/s eta 0:00:00
+Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 135.7/135.7 kB 218.2 MB/s eta 0:00:00
+Building wheels for collected packages: gguf
+  Building wheel for gguf (pyproject.toml): started
+  Building wheel for gguf (pyproject.toml): finished with status 'done'
+  Created wheel for gguf: filename=gguf-0.19.0-py3-none-any.whl size=138823 sha256=b4d31fcb19c46784b98bebc1fd2fc51679f6ffd2137228f46137ac798a6e4cb6
+  Stored in directory: /tmp/pip-ephem-wheel-cache-_xx1zheh/wheels/3f/78/df/a673bd71f5a2289d914a844180f295eb0076bd199820c5d1b3
+Successfully built gguf
+Installing collected packages: urllib3, tqdm, sentencepiece, safetensors, regex, pyyaml, psutil, protobuf, packaging, numpy, idna, hf-xet, charset_normalizer, certifi, requests, huggingface_hub, gguf, tokenizers, accelerate, transformers, peft
+Successfully installed accelerate-1.10.1 certifi-2026.7.22 charset_normalizer-3.5.2 gguf-0.19.0 hf-xet-1.7.0 huggingface_hub-0.36.2 idna-3.20 numpy-2.2.6 packaging-26.3 peft-0.17.1 protobuf-4.25.9 psutil-7.2.2 pyyaml-6.0.3 regex-2026.9.29 requests-2.34.2 safetensors-0.6.2 sentencepiece-0.2.1 tokenizers-0.22.2 tqdm-4.70.1 transformers-4.56.2 urllib3-2.8.0

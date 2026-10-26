@@ -1,0 +1,11 @@
+--- a/devops_portal/ci_integration/hybrid_excerpt.py
++++ b/devops_portal/ci_integration/hybrid_excerpt.py
+@@ -85,7 +85,7 @@
+     while len(rebuilt) > LIMIT:
+         rebuilt = rebuilt[rebuilt.find('\n') + 1:]
+         mapping.pop(0)
+-    if rebuilt != excerpt or len(mapping) != len(excerpt.splitlines()):
++    if rebuilt != excerpt or len(mapping) != len(excerpt.split('\n')):
+         raise ValueError('hybrid_window_mapping_mismatch')
+     return excerpt, mapping
+ 

@@ -1,0 +1,26 @@
+{
+  "raw_rows": 303079,
+  "raw_columns": [
+    "run_id",
+    "repo",
+    "repo_name",
+    "commit_sha",
+    "conclusion",
+    "duration",
+    "created_at",
+    "updated_at",
+    "committed_date",
+    "msg_len",
+    "is_merge",
+    "num_parents",
+    "additions",
+    "deletions",
+    "total_churn",
+    "files_modified",
+    "commit_date",
+    "workflow_id",
+    "head_sha",
+    "run_attempt"
+  ],
+  "label_counts_raw": {
+    "success": 137168

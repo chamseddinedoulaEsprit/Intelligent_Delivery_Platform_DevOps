@@ -107,7 +107,17 @@ Poids Llama partagés, inférence sans fine-tuning.'''
 def profile(aid):
     from .idea_revisions import REVISIONS,revised_profile
     base=_profile_base(aid)
-    return revised_profile(aid,base) if aid in REVISIONS else base
+    value = revised_profile(aid,base) if aid in REVISIONS else base
+    if aid == '1.07':
+        from .profile_107 import metadata
+        return metadata(value)
+    if aid == '3.05':
+        from .profile_305 import metadata
+        return metadata(value)
+    if aid == '4.04':
+        from .profile_404 import metadata
+        return metadata(value)
+    return value
 
 def install(out):
     out=Path(out)
@@ -128,6 +138,18 @@ def install(out):
     save(out/'manifest.json',{'profiles':records,'count':len(records),'fine_tuning':False})
 
 def propose(aid,p,calculation,provenance,upstream=None,client=None,timeout=120,budget=320):
+    if aid == '1.07':
+        from .profile_107 import settings, propose as propose_adapter
+        if settings().get('enabled'):
+            return propose_adapter(p, calculation, provenance, client=client, timeout=timeout)
+    if aid == '3.05':
+        from .profile_305 import settings, propose as propose_adapter
+        if settings().get('enabled'):
+            return propose_adapter(p, calculation, provenance, client=client, timeout=timeout)
+    if aid == '4.04':
+        from .profile_404 import settings, propose as propose_base
+        if settings().get('enabled'):
+            return propose_base(p, calculation, provenance, client=client, timeout=timeout)
     client=client or OllamaClient();prof=profile(aid);tick=time.monotonic();e=context(aid,p,calculation)
     e['provenance']=provenance;e['upstream_proposals']=(upstream or [])[:3];reference='E'+digest(e)[:16]
     schema={'type':'object','additionalProperties':False,'properties':{

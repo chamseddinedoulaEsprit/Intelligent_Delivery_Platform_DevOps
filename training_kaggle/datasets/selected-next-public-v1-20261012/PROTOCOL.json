@@ -1,0 +1,37 @@
+{
+  "created_at": "2026-10-12T19:17:50.478434+00:00",
+  "profiles": [
+    "3.05",
+    "4.04"
+  ],
+  "checkov_revision": "0f2f7cdf16dc0b71f06e2d33bef097ae1f960446",
+  "iac_split": {
+    "train": [
+      "SecurityGroupUnrestrictedIngress22",
+      "SecurityGroupUnrestrictedIngress3389"
+    ],
+    "validation": [
+      "SecurityGroupUnrestrictedIngress80"
+    ],
+    "test": [
+      "SecurityGroupUnrestrictedIngressAny"
+    ]
+  },
+  "iac_selection": "One source resource per example, aws_security_group only. No mutation; no pass/fail names in prompts.",
+  "ci_split": {
+    "train": "scikit-learn/scikit-learn",
+    "validation": "pallets/flask",
+    "test": "fastapi/fastapi"
+  },
+  "ci_selection": "First three API pages of 100 completed runs per repository; chronological disjoint five-run windows.",
+  "ci_duration": "Observed updated_at minus run_started_at; NOT exact execution or billing duration.",
+  "supervision": "Replay project tools on published sources; templated explanation, no human review.",
+  "training": "Pinned Qwen4B NF4, seed42, rank8 alpha16 lr1e-4 epochs2 smoke2; 2048 context, 512 output.",
+  "limits": [
+    "Authored Checkov fixtures are not real incidents.",
+    "One repository per CI partition; narrow domain.",
+    "IaC split by fixture family, not independent repositories.",
+    "Possible pretraining contamination.",
+    "No historical ingestion timestamps; no causal or production-performance claim."
+  ]
+}

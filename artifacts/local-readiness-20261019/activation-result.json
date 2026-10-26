@@ -1,0 +1,46 @@
+{
+  "scope": "local_windows_demonstration",
+  "prototype": true,
+  "source_hashes_match_approval": true,
+  "database_integrity": "ok",
+  "foreign_key_errors": 0,
+  "migrations_unchanged": true,
+  "tests_count": 170,
+  "tests_seconds": 181.198,
+  "test_result": "OK (skipped=1)",
+  "http_checks": [
+    {
+      "url": "http://127.0.0.1:8006/health/",
+      "expected": 200,
+      "actual": 200,
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:8006/",
+      "expected": 200,
+      "actual": 200,
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:8006/workspace/",
+      "expected": 403,
+      "actual": 403,
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:8005/health/live",
+      "expected": 200,
+      "actual": 200,
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:8005/api/agents",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    }
+  ],
+  "authenticated_live_analysis_performed": false,
+  "previous_results_recomputed": false,
+  "network_tests_in_unit_suite": "mocked"
+}

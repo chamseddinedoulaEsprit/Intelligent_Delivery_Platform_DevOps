@@ -1,0 +1,13 @@
+{
+  "git_version": "git version 2.44.0.windows.1",
+  "expected_fixture_shas": [
+    "d1d354adcbc5d7f60b905a9204aebe96569f3e55",
+    "b9164a4644df71b41fe044832b9203f47c0479a8"
+  ],
+  "application_workflow_tables": 0,
+  "application_workflow_migrations": 0,
+  "settings_diff_applied": false,
+  "authentication_modified": false,
+  "existing_analyzers_modified": false,
+  "repository_code_executed": false
+}

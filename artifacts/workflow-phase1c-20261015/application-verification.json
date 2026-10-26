@@ -1,0 +1,70 @@
+{
+  "applied": true,
+  "copy_or_overlay_used": false,
+  "steps": [
+    {
+      "step": "project-tests",
+      "returncode": 0,
+      "wall_seconds": 55.797,
+      "command": [
+        "C:\\Users\\chams\\OneDrive\\Bureau\\projetPIDEV\\Intelligent_Delivery_Platform_DevOps\\devops_portal\\.venv\\Scripts\\python.exe",
+        "-B",
+        "C:\\Users\\chams\\OneDrive\\Bureau\\projetPIDEV\\Intelligent_Delivery_Platform_DevOps\\devops_portal\\manage.py",
+        "test",
+        "workflow",
+        "console",
+        "--settings=workflow.test_settings",
+        "-v",
+        "2"
+      ],
+      "tests_run": 92,
+      "test_seconds": 54.07
+    },
+    {
+      "step": "import25-test",
+      "returncode": 0,
+      "wall_seconds": 12.312,
+      "command": [
+        "C:\\Users\\chams\\OneDrive\\Bureau\\projetPIDEV\\Intelligent_Delivery_Platform_DevOps\\devops_portal\\.venv\\Scripts\\python.exe",
+        "-B",
+        "C:\\Users\\chams\\OneDrive\\Bureau\\projetPIDEV\\Intelligent_Delivery_Platform_DevOps\\devops_portal\\manage.py",
+        "test",
+        "test_applied_import25.AppliedImport25Tests.test_exact_25_commit_import_and_over_100_rejected",
+        "--settings=workflow.test_settings",
+        "-v",
+        "2"
+      ],
+      "tests_run": 1,
+      "test_seconds": 10.693
+    },
+    {
+      "step": "migration-drift",
+      "returncode": 0,
+      "wall_seconds": 1.328,
+      "command": [
+        "C:\\Users\\chams\\OneDrive\\Bureau\\projetPIDEV\\Intelligent_Delivery_Platform_DevOps\\devops_portal\\.venv\\Scripts\\python.exe",
+        "-B",
+        "C:\\Users\\chams\\OneDrive\\Bureau\\projetPIDEV\\Intelligent_Delivery_Platform_DevOps\\devops_portal\\manage.py",
+        "makemigrations",
+        "--check",
+        "--dry-run"
+      ],
+      "no_changes_detected": true
+    }
+  ],
+  "scope_before": {
+    "file_mismatches": [],
+    "migrations_unchanged": true,
+    "files_checked": 210
+  },
+  "scope_after": {
+    "file_mismatches": [],
+    "migrations_unchanged": true,
+    "files_checked": 210
+  },
+  "migration_applied": false,
+  "phase_1D_started": false,
+  "application_database": "untouched; tests use SQLite in memory",
+  "new_git_fixtures": "temporary deterministic fixtures; repository code never executed",
+  "success": true
+}

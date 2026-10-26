@@ -1,0 +1,8 @@
+{
+  "model_sha256": "b2c96ffbb4a9489daf2d6b2110126ef97d5e40fdb776fdb105b123f8eb7a7494",
+  "source_model_sha256": "12a932929655883832cb0861fc50f3508d1781c77591f08bf691b615943d0340",
+  "validation_cases": 8620,
+  "maximum_probability_error": 1.6653345369377348e-16,
+  "test_opened": false,
+  "training_executed": false
+}

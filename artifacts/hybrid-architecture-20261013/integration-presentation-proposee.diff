@@ -1,0 +1,40 @@
+--- a/model_workflow/server.py
++++ b/model_workflow/server.py
+@@ -21,6 +21,7 @@
+ from .code_localization import OllamaCodeLocalizer, localize_code
+ 
+ from analysis_services.server_extension import AnalysisRuntimeMixin, AnalysisHandlerMixin, execute_analysis
++from hybrid_analyzers.api_extension import HybridHandlerMixin, execute_hybrid_analysis
+ 
+ class Runtime(AnalysisRuntimeMixin, BaseRuntime):
+     def __init__(self,directory,campaign=None):
+@@ -64,6 +65,9 @@
+                 payload=self.store.job(key)['input'];dest=self.directory/'campaigns'/key
+                 self.store.update_job(key,state='running',progress='Starting personalized workflow')
+                 cancel=lambda:self.store.job(key)['cancel_requested']
++                if payload.get('_hybrid_analysis'):
++                    execute_hybrid_analysis(self,key,payload,cancel)
++                    continue
+                 if payload.get('_analysis'):
+                     execute_analysis(self,key,payload,cancel)
+                     continue
+@@ -119,6 +123,8 @@
+ 
+ class Handler(AnalysisHandlerMixin, BaseHandler):
+     def do_POST(self):
++        if urlsplit(self.path).path in ('/analysis/critical-path','/analysis/change-coverage','/analysis/failure-excerpt','/analysis/flaky-test'):
++            return HybridHandlerMixin.do_POST(self)
+         if urlsplit(self.path).path!='/api/code-localization':
+             return super().do_POST()
+         account=self.auth(write=True)
+--- a/model_workflow/dashboard.html
++++ b/model_workflow/dashboard.html
+@@ -134,7 +134,4 @@
+  finally{button.disabled=false;}
+ };
+ </script>
+-<script type="module">
+-import {mountAnalyses} from "/analysis/assets/dashboard.js";
+-mountAnalyses(document.body, api);
+-</script></html>
++<script src="/analysis/assets/hybrid-dashboard.js" defer></script></html>

@@ -1,0 +1,86 @@
+[
+  {
+    "idea": "1.02",
+    "route": "predict-pipeline-failure",
+    "job_id": "94595cecc53b4a378fbc38dd27986228",
+    "state": "completed",
+    "status": "error",
+    "source": "rules",
+    "elapsed_s": 1.4614467500068713,
+    "error_type": "AttributeError",
+    "input_origin": "actual_GADFPD_train_features",
+    "test_101_opened": false
+  },
+  {
+    "idea": "2.01",
+    "route": "evaluate-action",
+    "job_id": "a2073015da6c4c0d815a39ad0f002ee8",
+    "state": "completed",
+    "status": "needs_data",
+    "source": "rules",
+    "elapsed_s": 0.2821639880130533,
+    "error_type": null,
+    "input_origin": "empty_data_behavior_check",
+    "test_101_opened": false
+  },
+  {
+    "idea": "2.02",
+    "route": "root-cause-analysis",
+    "job_id": "da752531cfa54cdb920786cb694de06a",
+    "state": "completed",
+    "status": "needs_data",
+    "source": "rules",
+    "elapsed_s": 0.28925495299336035,
+    "error_type": "NeedsData",
+    "input_origin": "empty_data_behavior_check",
+    "test_101_opened": false
+  },
+  {
+    "idea": "2.08",
+    "route": "rank-remediations",
+    "job_id": "2faad44f8bad49e2bde3ca0a45fc6a2a",
+    "state": "completed",
+    "status": "needs_data",
+    "source": "rules",
+    "elapsed_s": 0.2865513049910078,
+    "error_type": null,
+    "input_origin": "empty_data_behavior_check",
+    "test_101_opened": false
+  },
+  {
+    "idea": "3.03",
+    "route": "scan-dependencies",
+    "job_id": "a96a904bc09c4c6cb13ba3918062b1d3",
+    "state": "completed",
+    "status": "needs_data",
+    "source": "rules",
+    "elapsed_s": 0.30627861399261747,
+    "error_type": null,
+    "input_origin": "empty_data_behavior_check",
+    "test_101_opened": false
+  },
+  {
+    "idea": "3.04",
+    "route": "detect-config-drift",
+    "job_id": "e1876ef6fccf4755aba5a62246a0532c",
+    "state": "completed",
+    "status": "ok",
+    "source": "rules",
+    "elapsed_s": 0.2843195940076839,
+    "error_type": null,
+    "input_origin": "actual_cfgdrift_pair",
+    "test_101_opened": false
+  },
+  {
+    "idea": "4.02",
+    "route": "propagate-risk",
+    "job_id": "2218edf61d164c73ad55363b7f1a9ee5",
+    "state": "completed",
+    "status": "needs_data",
+    "source": "rules",
+    "elapsed_s": 0.2828975500015076,
+    "error_type": null,
+    "input_origin": "empty_data_behavior_check",
+    "test_101_opened": false
+  }
+]

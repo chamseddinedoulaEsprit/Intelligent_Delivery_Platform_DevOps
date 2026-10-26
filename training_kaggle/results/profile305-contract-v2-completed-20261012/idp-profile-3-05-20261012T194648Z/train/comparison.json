@@ -1,0 +1,28 @@
+{
+  "base": {
+    "cases": 2,
+    "schema_valid": 2,
+    "accepted": 2,
+    "rejected_by_guard": 0,
+    "model_abstained": 0,
+    "candidate_accepted": 2,
+    "decision_exact": 2,
+    "evidence_ids_exact": 2
+  },
+  "adapter": {
+    "cases": 2,
+    "schema_valid": 2,
+    "accepted": 2,
+    "rejected_by_guard": 0,
+    "model_abstained": 0,
+    "candidate_accepted": 2,
+    "decision_exact": 2,
+    "evidence_ids_exact": 2
+  },
+  "profile_id": "3.05",
+  "expert_validated": false,
+  "promotion": "not_performed",
+  "semantic_review": "not_performed",
+  "discordant_decisions": [],
+  "limitation": "Decision and existing-reference counts do not validate explanation relevance or business efficacy."
+}

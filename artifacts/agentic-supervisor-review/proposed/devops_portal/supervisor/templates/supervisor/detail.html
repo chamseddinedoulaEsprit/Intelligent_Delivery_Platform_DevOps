@@ -1,0 +1,29 @@
+{% extends 'delivery/base.html' %}{% block workspace %}
+<h1>Investigation du pipeline</h1>
+<p><a href="{% url 'delivery:pipeline' investigation.pipeline_id %}">{{ investigation.pipeline_id }}</a> · commit {{ investigation.pipeline.commit.sha }}</p>
+<p>État : {{ investigation.status }} · planification {{ investigation.planning_source }} · {{ investigation.tool_calls }}/15 appels</p>
+<p>Échéance : {{ investigation.deadline_at }}. Après 120 secondes, aucune nouvelle analyse n’est demandée par cette investigation. Les demandes déjà confiées au worker restent consultables dans le pipeline.</p>
+{% if expired and not closed %}<p class="warning">Budget temporel écoulé. Actualisez pour clôturer le résultat partiel.</p>{% endif %}
+{% if not closed %}<form method="post" action="{% url 'supervisor:refresh' investigation.pk %}">{% csrf_token %}<button>Actualiser l’investigation</button></form>
+<form method="post" action="{% url 'supervisor:cancel' investigation.pk %}">{% csrf_token %}<button>Arrêter la coordination</button></form>{% endif %}
+<h2>Faits observés</h2><p>État du pipeline : {{ investigation.summary.observed_facts.pipeline_status }}</p>
+{% if not closed and not expired and not investigation.summary.planning_advice %}<form method="post" action="{% url 'supervisor:advice' investigation.pk %}">{% csrf_token %}<button>Demander un conseil de priorité IA, si disponible</button></form><p>Option serveur désactivée par défaut. Un conseil ne lance aucune analyse.</p>{% endif %}
+{% if investigation.summary.planning_advice %}<p>Conseil de priorité : {{ investigation.summary.planning_advice.source }} · {{ investigation.summary.planning_advice.order|join:', ' }} · {{ investigation.summary.planning_advice.fallback_reason }}</p>{% endif %}
+{% for job in investigation.summary.failed_jobs %}<p>{{ job.job_key }} · tentative {{ job.attempt }} · {{ job.status }} · code {{ job.exit_code }}</p>{% empty %}<p>Aucun job échoué observé dans ce pipeline.</p>{% endfor %}
+<h2>Étapes et agents</h2><ol>{% for step in steps %}<li class="card"><strong>{{ step.objective }}</strong> · {{ step.status }}
+{% if step.agent_role %}<p>Agent : {{ step.agent_role }} · analyseur {{ step.analyzer }}</p>{% endif %}
+<p>{{ step.duration_ms }} ms · {{ step.error_code }} {{ step.stop_reason }}</p>
+{% if step.status == 'WAITING_APPROVAL' and not closed and not expired %}<form method="post" action="{% url 'supervisor:request' investigation.pk step.pk %}">{% csrf_token %}<button>Demander cette analyse avec mon autorisation backend</button></form>{% endif %}
+{% if step.result.usable %}<p>Résultat vérifié dans son périmètre · {{ step.result.engine }}</p>
+{% if step.result.result.analysis.excerpt %}<pre>{{ step.result.result.analysis.excerpt }}</pre>{% endif %}
+{% if step.result.result.analysis.summary %}<p>Interprétation à vérifier : {{ step.result.result.analysis.summary }}</p>{% endif %}
+<p>Les causes et remédiations restent des hypothèses ou propositions non confirmées.</p>{% endif %}
+{% if step.result.inconsistency %}<p class="warning">Désynchronisation détectée. Conserver les deux historiques et demander une réconciliation séparée. Aucune relance automatique.</p>{% endif %}
+{% for eid in step.evidence_ids %}<a href="{% url 'delivery:evidence' eid %}">Preuve {{ forloop.counter }}</a> {% endfor %}
+<details><summary>Résultat structuré et contrôles</summary><pre>{{ step.result }}</pre></details></li>{% endfor %}</ol>
+<h2>Capacités et preuves à compléter</h2>{% for item in investigation.summary.unavailable_capabilities %}<p>{{ item.analyzer }} : {% for r in item.reasons %}{{ r.message }} {% endfor %}</p>{% empty %}<p>Aucune capacité pertinente bloquée par les preuves examinées.</p>{% endfor %}
+{% for item in investigation.summary.inconsistencies %}<p class="warning">{{ item.inconsistency }} · analyse {{ item.analysis_id }} · demande backend {{ item.backend_run_id }}. Réconciliation manuelle requise.</p>{% endfor %}
+<h2>Prochaine action humaine</h2><p>{{ investigation.summary.next_human_action }}</p>
+<h2>Limites</h2>{% for text in investigation.summary.limitations %}<p>{{ text }}</p>{% endfor %}
+<p>{{ investigation.stop_reason }}</p><details><summary>Synthèse structurée</summary><pre>{{ investigation.summary }}</pre></details>
+{% endblock %}

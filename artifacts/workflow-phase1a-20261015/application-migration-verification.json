@@ -1,0 +1,27 @@
+{
+  "approved_settings_diff_applied": true,
+  "migration_applied": [
+    "0001_initial"
+  ],
+  "workflow_tables": [
+    "workflow_commit",
+    "workflow_project",
+    "workflow_repository"
+  ],
+  "sqlite_integrity": "ok",
+  "protected_files_changed": [],
+  "requested_test_settings_command": {
+    "outcome": "failed_before_test_discovery",
+    "reason": "duplicate_workflow_app_registration"
+  },
+  "normal_settings_test_command": {
+    "settings": "portal.settings",
+    "discovered": 39,
+    "passed": 38,
+    "skipped": 1,
+    "seconds": 13.875,
+    "test_database": "in_memory"
+  },
+  "test_settings_correction_applied": false,
+  "phase_1B_started": false
+}

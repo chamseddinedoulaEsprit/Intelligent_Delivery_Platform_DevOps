@@ -1,0 +1,93 @@
+{
+  "profiles": [
+    "4.03"
+  ],
+  "measurements": {
+    "4.03": {
+      "rows": 192,
+      "max_prompt_tokens": 349,
+      "data_sha256": {
+        "train": "04671f23acf0b35d82022d8b4409a62992e438c5132986a39f230ff879464806",
+        "validation": "71db96e271d527aa66c186bb9a2567a102df1781364751698663620e82bb3d1d",
+        "test": "25320074298f3d7454380f4f57ddd9d80883cb6c312b5398c9a42cbbd7016599"
+      }
+    }
+  },
+  "supervision": "real_sources_only",
+  "blocked_profiles": [
+    {
+      "profile_id": "1.01",
+      "data": null,
+      "missing": "Corpus non admis : LRTS; CI-Repair-Bench"
+    },
+    {
+      "profile_id": "1.02",
+      "data": null,
+      "missing": "Corpus non admis : LRTS; CI-Datasets"
+    },
+    {
+      "profile_id": "1.04",
+      "data": null,
+      "missing": "Corpus non admis : FlakeFlagger; IDoFT"
+    },
+    {
+      "profile_id": "2.01",
+      "data": null,
+      "missing": "Corpus non admis : internal action checks and policies"
+    },
+    {
+      "profile_id": "2.02",
+      "data": null,
+      "missing": "Corpus non admis : RCAEval; reviewed incident evidence"
+    },
+    {
+      "profile_id": "2.03",
+      "data": null,
+      "missing": "Corpus non admis : reviewed component/configuration evidence; RCAEval only for service task"
+    },
+    {
+      "profile_id": "2.08",
+      "data": null,
+      "missing": "Corpus non admis : internal admissible actions and outcomes"
+    },
+    {
+      "profile_id": "3.03",
+      "data": null,
+      "missing": "Corpus non admis : OSV; NVD; dated SBOM/scanner reports"
+    },
+    {
+      "profile_id": "3.04",
+      "data": null,
+      "missing": "Corpus non admis : versioned expected/observed configuration pairs"
+    },
+    {
+      "profile_id": "3.05",
+      "data": null,
+      "missing": "Corpus non admis : IaCSecBench; verified IaC fixtures"
+    },
+    {
+      "profile_id": "3.06",
+      "data": null,
+      "missing": "Corpus non admis : Defects4J coverage; same-revision changed/covered executable lines"
+    },
+    {
+      "profile_id": "4.02",
+      "data": null,
+      "missing": "Corpus non admis : actual versioned pipeline dependency graphs"
+    },
+    {
+      "profile_id": "4.04",
+      "data": null,
+      "missing": "Corpus non admis : LRTS; CI-Datasets"
+    },
+    {
+      "profile_id": "4.09",
+      "data": null,
+      "missing": "Corpus non admis : actual DAGs and measured job durations"
+    }
+  ],
+  "training_executed": false,
+  "expert_validated": false,
+  "notebook_sha256": "918e2f7896fdaa4888c737fd6389834355f292afa9f75303d96e5a98caffeee2",
+  "input_manifest_sha256": "30874233d5f66a83577fedcdb94017ecbf88f627c9f1a0a8ca7e5ee1ff51a0bd"
+}

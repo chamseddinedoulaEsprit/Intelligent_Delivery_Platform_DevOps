@@ -1,0 +1,18 @@
+{
+  "recorded_at": "2026-10-11T09:33:51.042226+00:00",
+  "sha256": {
+    "LOCALIZATION_HYBRID_PHASE1_ADDENDUM_2_20261011.md": "90bce4da5ddc00c6d496d2af73676b56be30944d747cdd72e9b4582a7e585a6d",
+    "localization_prompt_c_v1.txt": "4bb2706a41372505a1226997777043190cfb1f522e57e06dbb6cafb9cb89598f",
+    "LOCALIZATION_ABSTENTION_BENCHMARK_PROTOCOL_ADDENDUM_2_20261011.md": "cf2274c419204d9f5f280f2f42bc66512a9ca3b99f1cfc31479be3f98d8d7916",
+    "reproduce_hybrid_development.py": "4c78f23bd1bb4b86b0f6f45357cc593315faee7f7adab46a250499d5e76bc8a9",
+    "build_hybrid_development_kernel.py": "f944e79f8212cc002f31b78c70fdc21bd86f45adc056d2515b61b11f7c393ca9",
+    "datasets/localization-hybrid-reservation-v1/reserve-audit-addendum2.json": "d1f3e2e9e5dca279bd0868dc96b83d65784fef63a963dddade8bfceb199840c7",
+    "kaggle-hybrid-development-repro-v2/reproduction.ipynb": "cee2e4576cf82f1222ee4ac540774467fa91600bd9a7689366113cd19a6a0211"
+  },
+  "kernel": "https://www.kaggle.com/code/chamsdl/idp-hybrid-development-reproduction-v1",
+  "submitted_version": 1,
+  "last_observed_status": "RUNNING",
+  "generation_executed": false,
+  "sealed_cohort_submitted": false,
+  "measurements_available": false
+}

@@ -1,0 +1,37 @@
+{
+  "numpy": {
+    "loaded_version": "2.4.4",
+    "distribution_metadata": "1.26.4"
+  },
+  "sklearn": {
+    "loaded_version": "1.7.2",
+    "distribution_metadata": "1.5.2"
+  },
+  "pandas": {
+    "loaded_version": "2.3.3",
+    "distribution_metadata": "2.3.3"
+  },
+  "xgboost": {
+    "loaded_version": "3.0.5",
+    "distribution_metadata": "3.0.5"
+  },
+  "lightgbm": {
+    "loaded_version": "4.6.0",
+    "distribution_metadata": "4.6.0"
+  },
+  "fastapi": {
+    "importable": false,
+    "error_type": "ModuleNotFoundError",
+    "reason": "No module named 'fastapi'"
+  },
+  "uvicorn": {
+    "importable": false,
+    "error_type": "ModuleNotFoundError",
+    "reason": "No module named 'uvicorn'"
+  },
+  "shap": {
+    "importable": false,
+    "error_type": "ImportError",
+    "reason": "Numba needs NumPy 2.0 or less. Got NumPy 2.4."
+  }
+}

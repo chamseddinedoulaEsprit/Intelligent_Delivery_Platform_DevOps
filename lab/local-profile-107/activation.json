@@ -1,0 +1,15 @@
+{
+  "enabled": true,
+  "model": "idp-qwen3-incident-retrieval-107:gitbugs-v3-q4_k_m",
+  "model_digest": "ec86ff38b2712211247a96954c7088c9b782b39c56bfb85dda1e31145a8f8312",
+  "gguf_sha256": "6416a8b17de616dc9eeff9b2716dfe551fa84039020340de82fbd7fa6d69475c",
+  "adapter_sha256": {
+    "adapter_config.json": "0a00189065f24536a7922eb91bfb0af5f29fa03712a03242a67c21480c269b69",
+    "adapter_model.safetensors": "68e3545e787d877982083304ba64ab1d2eb9487ef5774267d8ce68d4d99d16eb"
+  },
+  "status": "prototype",
+  "expert_validated": false,
+  "local_accuracy_validated": false,
+  "installed_at": "2026-10-12T18:57:31.054950+00:00",
+  "audit_directory": "/mnt/c/Users/chams/OneDrive/Bureau/projetPIDEV/Intelligent_Delivery_Platform_DevOps/lab/local-profile-107/install-20261012T185550696319Z"
+}

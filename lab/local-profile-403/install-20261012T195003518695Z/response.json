@@ -1,0 +1,17 @@
+{
+  "model": "idp-qwen3-anomaly-403:nab-v1-q4_k_m",
+  "created_at": "2026-10-12T19:50:50.580008554Z",
+  "message": {
+    "role": "assistant",
+    "content": "{\"task\": \"4.03\", \"decision\": \"within_baseline\", \"evidence_ids\": [\"manual-install-403\"], \"explanation\": \"Le résultat est calculé à partir d'une analyse manuelle, et le seuil de seuil est respecté.\", \"next_check\": \"Vérifier la cohérence avec les données de référence.\", \"authorizes_execution\": false}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 8238272096,
+  "load_duration": 5292939590,
+  "prompt_eval_count": 274,
+  "prompt_eval_cached_count": 0,
+  "prompt_eval_duration": 335762000,
+  "eval_count": 84,
+  "eval_duration": 2595810000
+}

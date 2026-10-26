@@ -1,0 +1,50 @@
+{
+  "started_at": "2026-10-19T20:30:45.070180+00:00",
+  "approved_diff_sha256": "05211f4e22de68348f4bac9d7a98e0bf3fe8a3976ecc6c5772696cb1e80c84e4",
+  "backup": "artifacts\\evidence-consolidation-review\\application\\portal-before-phase1.sqlite3",
+  "backup_sha256": "220899b89297db728bebb47f4ee5ae6a896b42b84179493dd753fcd49d20f573",
+  "backup_integrity": "ok",
+  "backup_foreign_keys": "ok",
+  "files": [
+    {
+      "path": "devops_portal/delivery/evidence_contracts.py",
+      "before": null,
+      "after": "99d53a85dc919fd9cdaef23d4494593e37fd7eaec6f9f10cf98b321c956bb169"
+    },
+    {
+      "path": "devops_portal/delivery/services/dispatch.py",
+      "before": "4b7c6ee38cf389410dd95e3a15117e85c7b567f3ffc0c441b9709be691cfc365",
+      "after": "a299fcc5bc8f105fce08e969b07ffa03f5ca0e2b2fd8f5a45f96def20c37dc11"
+    },
+    {
+      "path": "devops_portal/delivery/services/evidence.py",
+      "before": "09dc1ea7bfa7791a57eba80bd7c2ad56351544bebf0f97ea300a5de11219cd95",
+      "after": "0f9b18ef5e7a28637434e9e4d58c2be27842e480a72d8a48ab01d80cf20d11fc"
+    },
+    {
+      "path": "devops_portal/delivery/services/provenance.py",
+      "before": null,
+      "after": "963c3a180ef46a8f0e2bac7a3100a96e1b3ddac4b0a45575770e0d339de237cc"
+    },
+    {
+      "path": "devops_portal/delivery/test_evidence_contracts.py",
+      "before": null,
+      "after": "c19860b712b805daad353cea7edb3b97dddce3bbb7b8149e4d618c5e4a22d78b"
+    },
+    {
+      "path": "devops_portal/delivery/tests.py",
+      "before": "c54816d473fdff0e24b11a6063c215b69bb4b55f01e0897b3de05cc27880a509",
+      "after": "5686c523176d7d117fb5b6c46e5b7c3950849ffb307f31df936c7bbc4b89f21c"
+    }
+  ],
+  "applied_files": [
+    "devops_portal/delivery/evidence_contracts.py",
+    "devops_portal/delivery/services/dispatch.py",
+    "devops_portal/delivery/services/evidence.py",
+    "devops_portal/delivery/services/provenance.py",
+    "devops_portal/delivery/test_evidence_contracts.py",
+    "devops_portal/delivery/tests.py"
+  ],
+  "migration_applied": false,
+  "applied": true
+}

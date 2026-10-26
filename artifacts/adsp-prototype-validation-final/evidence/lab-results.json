@@ -1,0 +1,31 @@
+[
+  {
+    "args": [
+      "test",
+      "prototype_lab",
+      "--settings=prototype_lab.test_settings",
+      "-v",
+      "2"
+    ],
+    "exit_code": 0,
+    "log": "lab-0.log"
+  },
+  {
+    "args": [
+      "check",
+      "--settings=portal.demo_settings"
+    ],
+    "exit_code": 0,
+    "log": "lab-1.log"
+  },
+  {
+    "args": [
+      "makemigrations",
+      "--check",
+      "--dry-run",
+      "--settings=portal.demo_settings"
+    ],
+    "exit_code": 0,
+    "log": "lab-2.log"
+  }
+]

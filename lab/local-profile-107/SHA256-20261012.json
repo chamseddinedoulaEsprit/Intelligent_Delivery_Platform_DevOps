@@ -1,0 +1,10 @@
+{
+  "model_workflow/profile_107.py": "bfff35c774494469518f3b7d549062e0b20bdcf043cbf818851e9f7239ba3689",
+  "model_workflow/install_profile_107.py": "5b11f0cc5651f042ba935e4992af78f689bbaf25f1997ec6e3a992527b43dfe4",
+  "model_workflow/test_profile_107.py": "43f1afdb3d5c4eebe43c5bece34334d0d42d7ccdc7a20df598df7f8ca1453b8f",
+  "model_workflow/review_v21.py": "2e8d92b405ff4e4f4f07835db33750261b215bf3a1dadc7cd50c9473d427e1fe",
+  "model_workflow/dashboard.html": "2bd944c99675e6c357cffa97cf1e59a6f77e455873ac0f7c71d8031f5eb8bd94",
+  "model_workflow/PROFILE_107_INTEGRATION_20261012.md": "04605672dd308917d67e1ba66aac1875c2c076e71df096625649f435890fede4",
+  "training_kaggle/prepare_profile107_export.py": "326a3c827842c7282bba71576e4a446615eb0982408d467f04fb84ee67af03a4",
+  "training_kaggle/submission-profile107-gguf-v1-20261012/conversion.ipynb": "6d8dd07da6360d222f90fe8840097e75019fafa584ef76fdd0f5f15c43e5137b"
+}

@@ -1,0 +1,48 @@
+{
+  "scope": "read-only presentation of existing stored results",
+  "pipeline": "be13ef1a-f346-4066-9ac4-a9edabb04c08",
+  "rows": [
+    {
+      "analyzer": "1.01",
+      "stored_status": "SUCCEEDED",
+      "display_source": "Modèle classique — sans explication LLM",
+      "display_model": "TF-IDF-lignes + régression logistique",
+      "latency_s": null,
+      "no_conclusion": false,
+      "explicit_log_excerpts": 2,
+      "human_review_required": false
+    },
+    {
+      "analyzer": "2.02",
+      "stored_status": "SUCCEEDED",
+      "display_source": "Règles / calcul / gabarit",
+      "display_model": "",
+      "latency_s": null,
+      "no_conclusion": true,
+      "explicit_log_excerpts": 0,
+      "human_review_required": false
+    },
+    {
+      "analyzer": "4.03",
+      "stored_status": "SUCCEEDED",
+      "display_source": "Explication IA",
+      "display_model": "idp-review-4-03:7d729043f6e8",
+      "latency_s": 40.125,
+      "no_conclusion": false,
+      "explicit_log_excerpts": 0,
+      "human_review_required": true
+    },
+    {
+      "analyzer": "4.04",
+      "stored_status": "SUCCEEDED",
+      "display_source": "Explication IA",
+      "display_model": "idp-qwen3-code-localization-base:q4_k_m",
+      "latency_s": 25.04,
+      "no_conclusion": false,
+      "explicit_log_excerpts": 0,
+      "human_review_required": true
+    }
+  ],
+  "backend_calls": 0,
+  "mutations": 0
+}

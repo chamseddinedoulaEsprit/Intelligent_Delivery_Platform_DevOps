@@ -1,0 +1,36 @@
+[
+  {
+    "args": [
+      "test",
+      "workflow",
+      "console",
+      "delivery",
+      "supervisor",
+      "ci_integration",
+      "prototype_lab",
+      "--settings=prototype_lab.test_settings",
+      "-v",
+      "2"
+    ],
+    "exit_code": 0,
+    "log": "full-0.log"
+  },
+  {
+    "args": [
+      "check",
+      "--settings=portal.demo_settings"
+    ],
+    "exit_code": 0,
+    "log": "full-1.log"
+  },
+  {
+    "args": [
+      "makemigrations",
+      "--check",
+      "--dry-run",
+      "--settings=portal.demo_settings"
+    ],
+    "exit_code": 0,
+    "log": "full-2.log"
+  }
+]

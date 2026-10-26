@@ -1,0 +1,138 @@
+{
+  "schema": "localization-repeated-random-baseline-v1",
+  "draws": 10000,
+  "seed": 20261010,
+  "independent_incidents": 8,
+  "label_semantics": "weak patch-file overlap, not causal truth",
+  "deduplication": "unique candidate file paths per incident before random ranking",
+  "metrics": {
+    "top1": {
+      "mean": 0.876225,
+      "simulation_percentile_2_5": 0.75,
+      "simulation_percentile_97_5": 1.0
+    },
+    "top3": {
+      "mean": 1.0,
+      "simulation_percentile_2_5": 1.0,
+      "simulation_percentile_97_5": 1.0
+    },
+    "mrr": {
+      "mean": 0.9381125,
+      "simulation_percentile_2_5": 0.875,
+      "simulation_percentile_97_5": 1.0
+    }
+  },
+  "cases": [
+    {
+      "incident_id": "Chart-1",
+      "candidate_count_unique": 2,
+      "candidate_count_raw": 2,
+      "duplicate_candidate_rows": 0,
+      "patch_target_candidates": [
+        "source/org/jfree/chart/renderer/category/AbstractCategoryItemRenderer.java"
+      ],
+      "patch_targets": [
+        "source/org/jfree/chart/renderer/category/AbstractCategoryItemRenderer.java"
+      ],
+      "random_top1_probability": 0.5
+    },
+    {
+      "incident_id": "Chart-3",
+      "candidate_count_unique": 1,
+      "candidate_count_raw": 2,
+      "duplicate_candidate_rows": 1,
+      "patch_target_candidates": [
+        "source/org/jfree/data/time/TimeSeries.java"
+      ],
+      "patch_targets": [
+        "source/org/jfree/data/time/TimeSeries.java"
+      ],
+      "random_top1_probability": 1.0
+    },
+    {
+      "incident_id": "Chart-4",
+      "candidate_count_unique": 2,
+      "candidate_count_raw": 2,
+      "duplicate_candidate_rows": 0,
+      "patch_target_candidates": [
+        "source/org/jfree/chart/plot/XYPlot.java"
+      ],
+      "patch_targets": [
+        "source/org/jfree/chart/plot/XYPlot.java"
+      ],
+      "random_top1_probability": 0.5
+    },
+    {
+      "incident_id": "Chart-5",
+      "candidate_count_unique": 1,
+      "candidate_count_raw": 1,
+      "duplicate_candidate_rows": 0,
+      "patch_target_candidates": [
+        "source/org/jfree/data/xy/XYSeries.java"
+      ],
+      "patch_targets": [
+        "source/org/jfree/data/xy/XYSeries.java"
+      ],
+      "random_top1_probability": 1.0
+    },
+    {
+      "incident_id": "Chart-6",
+      "candidate_count_unique": 1,
+      "candidate_count_raw": 2,
+      "duplicate_candidate_rows": 1,
+      "patch_target_candidates": [
+        "source/org/jfree/chart/util/ShapeList.java"
+      ],
+      "patch_targets": [
+        "source/org/jfree/chart/util/ShapeList.java"
+      ],
+      "random_top1_probability": 1.0
+    },
+    {
+      "incident_id": "Chart-8",
+      "candidate_count_unique": 1,
+      "candidate_count_raw": 1,
+      "duplicate_candidate_rows": 0,
+      "patch_target_candidates": [
+        "source/org/jfree/data/time/Week.java"
+      ],
+      "patch_targets": [
+        "source/org/jfree/data/time/Week.java"
+      ],
+      "random_top1_probability": 1.0
+    },
+    {
+      "incident_id": "JxPath-5",
+      "candidate_count_unique": 1,
+      "candidate_count_raw": 2,
+      "duplicate_candidate_rows": 1,
+      "patch_target_candidates": [
+        "src/java/org/apache/commons/jxpath/ri/model/NodePointer.java"
+      ],
+      "patch_targets": [
+        "src/java/org/apache/commons/jxpath/ri/model/NodePointer.java"
+      ],
+      "random_top1_probability": 1.0
+    },
+    {
+      "incident_id": "Mockito-7",
+      "candidate_count_unique": 1,
+      "candidate_count_raw": 2,
+      "duplicate_candidate_rows": 1,
+      "patch_target_candidates": [
+        "src/org/mockito/internal/util/reflection/GenericMetadataSupport.java"
+      ],
+      "patch_targets": [
+        "src/org/mockito/internal/util/reflection/GenericMetadataSupport.java"
+      ],
+      "random_top1_probability": 1.0
+    }
+  ],
+  "limitations": [
+    "Only eight fixed validation incidents across three projects.",
+    "Candidate sets are small; some contain a single unique file, making random ranking trivially succeed when that file overlaps the patch.",
+    "Simulation percentiles describe random-ranking variability on these cases, not uncertainty about causal correctness or generalization."
+  ],
+  "source_scored_generations_sha256": "bc6feef1141c91aae63c4d8ef664205f2b14a29139282471e52f143bfbaf813c",
+  "source_run_config_sha256": "2f7a98802091ffb0e7b1690c7d826954a8874840dbe0241cf487319b44431e1a"
+}

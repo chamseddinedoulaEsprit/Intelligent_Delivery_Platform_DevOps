@@ -1,0 +1,6 @@
+{
+  "checked_at": "2026-10-12T13:51:03.651223+00:00",
+  "returncode": 0,
+  "stdout": "Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.1), please consider upgrading to the latest version (2.2.2)\nchamsdl/idp-profile107-gitbugs-gguf has status \"KernelWorkerStatus.RUNNING\"\n",
+  "stderr": ""
+}

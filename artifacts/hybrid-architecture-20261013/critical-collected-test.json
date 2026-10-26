@@ -1,0 +1,203 @@
+{
+  "analyzer": "4.09",
+  "status": "ok",
+  "facts": {
+    "critical_path": [
+      "check-package",
+      "test"
+    ],
+    "total_s": 69.99999999999999,
+    "jobs": {
+      "check-package": {
+        "start_s": 0.0,
+        "finish_s": 17.0,
+        "duration_s": 17.0,
+        "slack_s": -0.0
+      },
+      "test": {
+        "start_s": 16.999999999999986,
+        "finish_s": 69.99999999999999,
+        "duration_s": 53.0,
+        "slack_s": 0.0
+      }
+    },
+    "slack": {
+      "check-package": -0.0,
+      "test": 0.0
+    },
+    "shares_pct": {
+      "check-package": 24.285714285714292,
+      "test": 75.71428571428574
+    },
+    "statistics": {
+      "check-package": {
+        "duration_s": 17.0,
+        "min_s": 16.0,
+        "max_s": 23.0,
+        "stddev_s": 3.0912061651652345,
+        "samples": 3,
+        "low_confidence": false
+      },
+      "test": {
+        "duration_s": 53.0,
+        "min_s": 52.0,
+        "max_s": 56.0,
+        "stddev_s": 1.699673171197595,
+        "samples": 3,
+        "low_confidence": false
+      }
+    },
+    "candidate_actions": [
+      {
+        "action_id": "ACT-001",
+        "job_id": "check-package",
+        "kind": "reduce_duration",
+        "gain_s": 3.3999999999999915,
+        "new_total_s": 66.6,
+        "evidence_ids": [
+          "DAG-001",
+          "JOB-check-package"
+        ],
+        "requires_verification": true,
+        "reduction_pct": 20
+      },
+      {
+        "action_id": "ACT-002",
+        "job_id": "check-package",
+        "kind": "parallel_split",
+        "gain_s": 8.499999999999993,
+        "new_total_s": 61.49999999999999,
+        "evidence_ids": [
+          "DAG-001",
+          "JOB-check-package"
+        ],
+        "requires_verification": true,
+        "assumption": "equal work, zero overhead, independent partitions"
+      },
+      {
+        "action_id": "ACT-003",
+        "job_id": "test",
+        "kind": "reduce_duration",
+        "gain_s": 10.59999999999998,
+        "new_total_s": 59.400000000000006,
+        "evidence_ids": [
+          "DAG-001",
+          "JOB-test"
+        ],
+        "requires_verification": true,
+        "reduction_pct": 20
+      },
+      {
+        "action_id": "ACT-004",
+        "job_id": "test",
+        "kind": "parallel_split",
+        "gain_s": 26.499999999999986,
+        "new_total_s": 43.5,
+        "evidence_ids": [
+          "DAG-001",
+          "JOB-test"
+        ],
+        "requires_verification": true,
+        "assumption": "equal work, zero overhead, independent partitions"
+      },
+      {
+        "action_id": "ACT-005",
+        "job_id": "test",
+        "kind": "remove_dependency",
+        "gain_s": 16.999999999999986,
+        "new_total_s": 53.0,
+        "evidence_ids": [
+          "DAG-001",
+          "JOB-test"
+        ],
+        "requires_verification": true,
+        "dependency": "check-package",
+        "assumption": "dependency necessity must be verified; never execute automatically"
+      }
+    ],
+    "metadata": {
+      "repo": "pytest-dev/pluggy",
+      "workflow_id": "test.yml",
+      "commit_sha": "6995073de5ebc58d97dc017a7c2b7c5904f4c485",
+      "sampled_runs": [
+        {
+          "run_id": 38346397149,
+          "commit_sha": "6995073de5ebc58d97dc017a7c2b7c5904f4c485"
+        },
+        {
+          "run_id": 38344082734,
+          "commit_sha": "50c1ac94b4a3e64d2b8e1a1868d3c580c95c7164"
+        },
+        {
+          "run_id": 38316063119,
+          "commit_sha": "0545501e3183a1cf43a46bb7c584cd41288dfa3f"
+        }
+      ],
+      "excluded_runs": [],
+      "matrix_policy": "max instance duration per successful complete run; then median",
+      "workflow_sha256": "a2f154d574a20eba3e3aeb79a49f06fdbb88ee640b221592d840e87b52016efb",
+      "display_name_normalization": "unique original matrix-axis display names; duration observations unchanged"
+    },
+    "low_confidence_jobs": [],
+    "low_confidence": false,
+    "evidence_ids": [
+      "DAG-001",
+      "JOB-check-package",
+      "JOB-test",
+      "ACT-001",
+      "ACT-002",
+      "ACT-003",
+      "ACT-004",
+      "ACT-005"
+    ],
+    "limitations": [
+      "Unlimited parallel resources; runner queues and matrix contention excluded.",
+      "Splitting jobs/removing dependencies are unverified hypotheses."
+    ]
+  },
+  "analysis": {
+    "summary": "Durée calculée : 69.99999999999999 secondes. Référence DAG-001.",
+    "bottlenecks": [
+      {
+        "job_id": "check-package",
+        "why": "Appartient au chemin critique calculé.",
+        "evidence_ids": [
+          "JOB-check-package"
+        ]
+      },
+      {
+        "job_id": "test",
+        "why": "Appartient au chemin critique calculé.",
+        "evidence_ids": [
+          "JOB-test"
+        ]
+      }
+    ],
+    "recommendations": [],
+    "evidence_ids": [
+      "DAG-001"
+    ],
+    "caveats": []
+  },
+  "validation": {
+    "source": "rules",
+    "schema_ok": true,
+    "references_ok": true,
+    "numbers_ok": true,
+    "attempts": 0,
+    "transport_attempts": 0,
+    "errors": []
+  },
+  "evidence_ids": [
+    "DAG-001",
+    "JOB-check-package",
+    "JOB-test",
+    "ACT-001",
+    "ACT-002",
+    "ACT-003",
+    "ACT-004",
+    "ACT-005"
+  ],
+  "status_label": "prototype",
+  "authorizes_execution": false
+}

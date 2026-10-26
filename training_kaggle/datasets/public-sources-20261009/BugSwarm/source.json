@@ -1,0 +1,20 @@
+{
+  "repository": "BugSwarm/bugswarm",
+  "revision": "2b276ac5c475bcc71c9d62384943206c7768408f",
+  "files": [
+    {
+      "path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/BugSwarm/bugswarm/2b276ac5c475bcc71c9d62384943206c7768408f/LICENSE",
+      "sha256": "45992b54f4149769ad95f6ef38f1cdb16a2ece4a67c2782076f8e7963ff1b94e",
+      "bytes": 1582
+    },
+    {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/BugSwarm/bugswarm/2b276ac5c475bcc71c9d62384943206c7768408f/README.md",
+      "sha256": "994153108c2fef0f6265fdce8ae2297747906dabcce3a07a18365b8ca8860431",
+      "bytes": 22366
+    }
+  ],
+  "training_approved": false,
+  "license_scope": "Repository notice does not automatically cover all upstream artifacts"
+}

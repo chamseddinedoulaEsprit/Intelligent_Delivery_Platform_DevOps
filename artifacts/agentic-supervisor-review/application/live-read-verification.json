@@ -1,0 +1,101 @@
+{
+  "database": "actual portal, SQLite mode=ro and query_only",
+  "blocked_analyses": [
+    {
+      "analysis": "1db7b767-ec60-4015-b030-71075905a790",
+      "analyzer": "4.04",
+      "status": "WAITING_DATA",
+      "reason_codes": [
+        "LEGACY_UNDOCUMENTED"
+      ]
+    },
+    {
+      "analysis": "4e99cad6-af46-421b-a59d-341c0c7fc479",
+      "analyzer": "2.02",
+      "status": "WAITING_DATA",
+      "reason_codes": [
+        "LEGACY_UNDOCUMENTED"
+      ]
+    },
+    {
+      "analysis": "5ec656a3-f486-45aa-aae2-4c421d86266e",
+      "analyzer": "4.04",
+      "status": "WAITING_DATA",
+      "reason_codes": [
+        "LEGACY_UNDOCUMENTED"
+      ]
+    },
+    {
+      "analysis": "71009aa5-6d48-4cbf-9cad-9b9eaf2cfcd0",
+      "analyzer": "4.04",
+      "status": "WAITING_DATA",
+      "reason_codes": [
+        "LEGACY_UNDOCUMENTED"
+      ]
+    },
+    {
+      "analysis": "8123ad25-6a7f-4a61-8885-ccc3c7b326ef",
+      "analyzer": "2.02",
+      "status": "WAITING_DATA",
+      "reason_codes": [
+        "LEGACY_UNDOCUMENTED"
+      ]
+    },
+    {
+      "analysis": "85596f50-26a6-4719-b395-144130db8117",
+      "analyzer": "4.03",
+      "status": "WAITING_DATA",
+      "reason_codes": [
+        "LEGACY_UNDOCUMENTED"
+      ]
+    },
+    {
+      "analysis": "a2489613-f983-4fe4-a8bb-f2f6b12c2089",
+      "analyzer": "4.04",
+      "status": "WAITING_DATA",
+      "reason_codes": [
+        "LEGACY_UNDOCUMENTED"
+      ]
+    },
+    {
+      "analysis": "a40e1232-67f8-42ef-bf85-8e56532732cf",
+      "analyzer": "4.04",
+      "status": "WAITING_DATA",
+      "reason_codes": [
+        "LEGACY_UNDOCUMENTED"
+      ]
+    },
+    {
+      "analysis": "b4eea7fc-384f-4570-9b82-b3ae8a36f787",
+      "analyzer": "4.03",
+      "status": "WAITING_DATA",
+      "reason_codes": [
+        "LEGACY_UNDOCUMENTED"
+      ]
+    },
+    {
+      "analysis": "d61d3993-58ef-4bb9-9a9d-2f4051490cf1",
+      "analyzer": "4.04",
+      "status": "WAITING_DATA",
+      "reason_codes": [
+        "LEGACY_UNDOCUMENTED"
+      ]
+    }
+  ],
+  "inadmissible_artifacts_still_readable": 24,
+  "desynchronizations_preserved": [
+    {
+      "analysis": "467336c8-b573-48d7-8ed5-d5849506415d",
+      "analyzer": "4.03",
+      "analysis_status": "QUEUED",
+      "backend_state": "completed",
+      "usable": false,
+      "inconsistency": "analysis_backend_desynchronization"
+    }
+  ],
+  "owner_get_pages_ok": 1,
+  "cross_owner_get_404": 1,
+  "network_calls": 0,
+  "submissions": 0,
+  "integrity": "ok"
+}

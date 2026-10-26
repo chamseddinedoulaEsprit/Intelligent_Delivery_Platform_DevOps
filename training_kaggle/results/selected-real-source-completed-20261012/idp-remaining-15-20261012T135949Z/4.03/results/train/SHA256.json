@@ -1,0 +1,18 @@
+{
+  "manifest.json": "4af592a0d3994ef3e59311a9762a2c7b0f5c811383c9f7f7be44d149cf8fd769",
+  "test_generations.jsonl": "9a059c18c67a58029e8e9b7f085c1c8b88c2ec6ebbf36fbc0c94569d377f1fa4",
+  "lengths.json": "de876cd4057391d1617709844a5d59c951b32904c8cf51aba15e5b095591d413",
+  "gradient_checks.jsonl": "4157a61bd2e709cc91074a3dc4fd7bb0358292c8f6f383afec52d85e67228399",
+  "comparison.json": "bef4071049794c8ac46a79d7b892f2761c5f1e318277a9350c027e7674eaaba4",
+  "adapter/special_tokens_map.json": "a36726f7fe394c1324021cac4a9ee3ad6c4f6285c0d98721f9b0b95888ec9905",
+  "adapter/tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+  "adapter/tokenizer_config.json": "6ea222687bb0c5b8b2f8df309357efc93c6f5bb5eb960270a9ac5d846a2780e5",
+  "adapter/training_args.bin": "ca0d77f2dd5b2335af368ff3bc4ffa5aeeaf2b39b2c8a73cff49f7c8d149f654",
+  "adapter/adapter_model.safetensors": "7ce67ca6dc93aba26b99150253c835e7b13985d3ad10f2df24a3a6bca391e284",
+  "adapter/vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+  "adapter/adapter_config.json": "00df6097b50638df3d370876e9941bc4a7edd837d782337d55f1a9b2a81302fd",
+  "adapter/merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+  "adapter/README.md": "0565b8046c1656c1818cff338e6e61b6f3d9aad19d0bae4f14fe422ea98a024b",
+  "adapter/chat_template.jinja": "64f85b198065d0fba2a81f37e10ed68161ce2c19a754c7100e67e0ca2ee9c326",
+  "adapter/added_tokens.json": "c0284b582e14987fbd3d5a2cb2bd139084371ed9acbae488829a1c900833c680"
+}

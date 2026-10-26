@@ -1,0 +1,242 @@
+{
+  "first_candidate": {
+    "Chart-1": {
+      "ranked_files": [
+        "source/org/jfree/chart/LegendItemCollection.java",
+        "source/org/jfree/chart/renderer/category/AbstractCategoryItemRenderer.java"
+      ],
+      "patch_top1": false,
+      "patch_top3": true,
+      "patch_reciprocal_rank": 0.5,
+      "target_semantics": "weak_patch_file_overlap_not_causal_truth"
+    },
+    "Chart-3": {
+      "ranked_files": [
+        "source/org/jfree/data/time/TimeSeries.java",
+        "source/org/jfree/data/time/TimeSeries.java"
+      ],
+      "patch_top1": true,
+      "patch_top3": true,
+      "patch_reciprocal_rank": 1.0,
+      "target_semantics": "weak_patch_file_overlap_not_causal_truth"
+    },
+    "Chart-4": {
+      "ranked_files": [
+        "source/org/jfree/chart/plot/XYPlot.java",
+        "source/org/jfree/chart/axis/NumberAxis.java"
+      ],
+      "patch_top1": true,
+      "patch_top3": true,
+      "patch_reciprocal_rank": 1.0,
+      "target_semantics": "weak_patch_file_overlap_not_causal_truth"
+    },
+    "Chart-5": {
+      "ranked_files": [
+        "source/org/jfree/data/xy/XYSeries.java"
+      ],
+      "patch_top1": true,
+      "patch_top3": true,
+      "patch_reciprocal_rank": 1.0,
+      "target_semantics": "weak_patch_file_overlap_not_causal_truth"
+    },
+    "Chart-6": {
+      "ranked_files": [
+        "source/org/jfree/chart/util/ShapeList.java",
+        "source/org/jfree/chart/util/ShapeList.java"
+      ],
+      "patch_top1": true,
+      "patch_top3": true,
+      "patch_reciprocal_rank": 1.0,
+      "target_semantics": "weak_patch_file_overlap_not_causal_truth"
+    },
+    "Chart-8": {
+      "ranked_files": [
+        "source/org/jfree/data/time/Week.java"
+      ],
+      "patch_top1": true,
+      "patch_top3": true,
+      "patch_reciprocal_rank": 1.0,
+      "target_semantics": "weak_patch_file_overlap_not_causal_truth"
+    },
+    "JxPath-5": {
+      "ranked_files": [
+        "src/java/org/apache/commons/jxpath/ri/model/NodePointer.java",
+        "src/java/org/apache/commons/jxpath/ri/model/NodePointer.java"
+      ],
+      "patch_top1": true,
+      "patch_top3": true,
+      "patch_reciprocal_rank": 1.0,
+      "target_semantics": "weak_patch_file_overlap_not_causal_truth"
+    },
+    "Mockito-7": {
+      "ranked_files": [
+        "src/org/mockito/internal/util/reflection/GenericMetadataSupport.java",
+        "src/org/mockito/internal/util/reflection/GenericMetadataSupport.java"
+      ],
+      "patch_top1": true,
+      "patch_top3": true,
+      "patch_reciprocal_rank": 1.0,
+      "target_semantics": "weak_patch_file_overlap_not_causal_truth"
+    }
+  },
+  "bm25": {
+    "Chart-1": {
+      "ranked_files": [
+        "source/org/jfree/chart/renderer/category/AbstractCategoryItemRenderer.java",
+        "source/org/jfree/chart/LegendItemCollection.java"
+      ],
+      "patch_top1": true,
+      "patch_top3": true,
+      "patch_reciprocal_rank": 1.0,
+      "target_semantics": "weak_patch_file_overlap_not_causal_truth"
+    },
+    "Chart-3": {
+      "ranked_files": [
+        "source/org/jfree/data/time/TimeSeries.java",
+        "source/org/jfree/data/time/TimeSeries.java"
+      ],
+      "patch_top1": true,
+      "patch_top3": true,
+      "patch_reciprocal_rank": 1.0,
+      "target_semantics": "weak_patch_file_overlap_not_causal_truth"
+    },
+    "Chart-4": {
+      "ranked_files": [
+        "source/org/jfree/chart/axis/NumberAxis.java",
+        "source/org/jfree/chart/plot/XYPlot.java"
+      ],
+      "patch_top1": false,
+      "patch_top3": true,
+      "patch_reciprocal_rank": 0.5,
+      "target_semantics": "weak_patch_file_overlap_not_causal_truth"
+    },
+    "Chart-5": {
+      "ranked_files": [
+        "source/org/jfree/data/xy/XYSeries.java"
+      ],
+      "patch_top1": true,
+      "patch_top3": true,
+      "patch_reciprocal_rank": 1.0,
+      "target_semantics": "weak_patch_file_overlap_not_causal_truth"
+    },
+    "Chart-6": {
+      "ranked_files": [
+        "source/org/jfree/chart/util/ShapeList.java",
+        "source/org/jfree/chart/util/ShapeList.java"
+      ],
+      "patch_top1": true,
+      "patch_top3": true,
+      "patch_reciprocal_rank": 1.0,
+      "target_semantics": "weak_patch_file_overlap_not_causal_truth"
+    },
+    "Chart-8": {
+      "ranked_files": [
+        "source/org/jfree/data/time/Week.java"
+      ],
+      "patch_top1": true,
+      "patch_top3": true,
+      "patch_reciprocal_rank": 1.0,
+      "target_semantics": "weak_patch_file_overlap_not_causal_truth"
+    },
+    "JxPath-5": {
+      "ranked_files": [
+        "src/java/org/apache/commons/jxpath/ri/model/NodePointer.java",
+        "src/java/org/apache/commons/jxpath/ri/model/NodePointer.java"
+      ],
+      "patch_top1": true,
+      "patch_top3": true,
+      "patch_reciprocal_rank": 1.0,
+      "target_semantics": "weak_patch_file_overlap_not_causal_truth"
+    },
+    "Mockito-7": {
+      "ranked_files": [
+        "src/org/mockito/internal/util/reflection/GenericMetadataSupport.java",
+        "src/org/mockito/internal/util/reflection/GenericMetadataSupport.java"
+      ],
+      "patch_top1": true,
+      "patch_top3": true,
+      "patch_reciprocal_rank": 1.0,
+      "target_semantics": "weak_patch_file_overlap_not_causal_truth"
+    }
+  },
+  "random": {
+    "Chart-1": {
+      "ranked_files": [
+        "source/org/jfree/chart/LegendItemCollection.java",
+        "source/org/jfree/chart/renderer/category/AbstractCategoryItemRenderer.java"
+      ],
+      "patch_top1": false,
+      "patch_top3": true,
+      "patch_reciprocal_rank": 0.5,
+      "target_semantics": "weak_patch_file_overlap_not_causal_truth"
+    },
+    "Chart-3": {
+      "ranked_files": [
+        "source/org/jfree/data/time/TimeSeries.java",
+        "source/org/jfree/data/time/TimeSeries.java"
+      ],
+      "patch_top1": true,
+      "patch_top3": true,
+      "patch_reciprocal_rank": 1.0,
+      "target_semantics": "weak_patch_file_overlap_not_causal_truth"
+    },
+    "Chart-4": {
+      "ranked_files": [
+        "source/org/jfree/chart/plot/XYPlot.java",
+        "source/org/jfree/chart/axis/NumberAxis.java"
+      ],
+      "patch_top1": true,
+      "patch_top3": true,
+      "patch_reciprocal_rank": 1.0,
+      "target_semantics": "weak_patch_file_overlap_not_causal_truth"
+    },
+    "Chart-5": {
+      "ranked_files": [
+        "source/org/jfree/data/xy/XYSeries.java"
+      ],
+      "patch_top1": true,
+      "patch_top3": true,
+      "patch_reciprocal_rank": 1.0,
+      "target_semantics": "weak_patch_file_overlap_not_causal_truth"
+    },
+    "Chart-6": {
+      "ranked_files": [
+        "source/org/jfree/chart/util/ShapeList.java",
+        "source/org/jfree/chart/util/ShapeList.java"
+      ],
+      "patch_top1": true,
+      "patch_top3": true,
+      "patch_reciprocal_rank": 1.0,
+      "target_semantics": "weak_patch_file_overlap_not_causal_truth"
+    },
+    "Chart-8": {
+      "ranked_files": [
+        "source/org/jfree/data/time/Week.java"
+      ],
+      "patch_top1": true,
+      "patch_top3": true,
+      "patch_reciprocal_rank": 1.0,
+      "target_semantics": "weak_patch_file_overlap_not_causal_truth"
+    },
+    "JxPath-5": {
+      "ranked_files": [
+        "src/java/org/apache/commons/jxpath/ri/model/NodePointer.java",
+        "src/java/org/apache/commons/jxpath/ri/model/NodePointer.java"
+      ],
+      "patch_top1": true,
+      "patch_top3": true,
+      "patch_reciprocal_rank": 1.0,
+      "target_semantics": "weak_patch_file_overlap_not_causal_truth"
+    },
+    "Mockito-7": {
+      "ranked_files": [
+        "src/org/mockito/internal/util/reflection/GenericMetadataSupport.java",
+        "src/org/mockito/internal/util/reflection/GenericMetadataSupport.java"
+      ],
+      "patch_top1": true,
+      "patch_top3": true,
+      "patch_reciprocal_rank": 1.0,
+      "target_semantics": "weak_patch_file_overlap_not_causal_truth"
+    }
+  }
+}

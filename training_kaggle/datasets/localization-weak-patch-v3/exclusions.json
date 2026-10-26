@@ -1,0 +1,186 @@
+[
+  {
+    "sample_id": "defects4j-Cli-2",
+    "reason": "no_unique_patch_overlap"
+  },
+  {
+    "sample_id": "defects4j-Cli-3",
+    "reason": "no_unique_patch_overlap"
+  },
+  {
+    "sample_id": "defects4j-Cli-4",
+    "reason": "no_unique_patch_overlap"
+  },
+  {
+    "sample_id": "defects4j-Cli-9",
+    "reason": "no_unique_patch_overlap"
+  },
+  {
+    "sample_id": "defects4j-Closure-1",
+    "reason": "no_unique_patch_overlap"
+  },
+  {
+    "sample_id": "defects4j-Closure-3",
+    "reason": "no_unique_patch_overlap"
+  },
+  {
+    "sample_id": "defects4j-Closure-5",
+    "reason": "no_unique_patch_overlap"
+  },
+  {
+    "sample_id": "defects4j-Closure-8",
+    "reason": "no_unique_patch_overlap"
+  },
+  {
+    "sample_id": "defects4j-Codec-1",
+    "reason": "no_unique_patch_overlap"
+  },
+  {
+    "sample_id": "defects4j-Codec-2",
+    "reason": "no_unique_patch_overlap"
+  },
+  {
+    "sample_id": "defects4j-Codec-3",
+    "reason": "no_unique_patch_overlap"
+  },
+  {
+    "sample_id": "defects4j-Codec-4",
+    "reason": "no_unique_patch_overlap"
+  },
+  {
+    "sample_id": "defects4j-Codec-8",
+    "reason": "no_unique_patch_overlap"
+  },
+  {
+    "sample_id": "defects4j-Collections-5",
+    "reason": "no_unique_patch_overlap"
+  },
+  {
+    "sample_id": "defects4j-Csv-1",
+    "reason": "no_unique_patch_overlap"
+  },
+  {
+    "sample_id": "defects4j-Csv-3",
+    "reason": "no_unique_patch_overlap"
+  },
+  {
+    "sample_id": "defects4j-Csv-5",
+    "reason": "no_unique_patch_overlap"
+  },
+  {
+    "sample_id": "defects4j-Csv-7",
+    "reason": "no_unique_patch_overlap"
+  },
+  {
+    "sample_id": "defects4j-Gson-2",
+    "reason": "no_unique_patch_overlap"
+  },
+  {
+    "sample_id": "defects4j-Gson-3",
+    "reason": "no_unique_patch_overlap"
+  },
+  {
+    "sample_id": "defects4j-Gson-5",
+    "reason": "no_unique_patch_overlap"
+  },
+  {
+    "sample_id": "defects4j-JacksonCore-1",
+    "reason": "no_unique_patch_overlap"
+  },
+  {
+    "sample_id": "defects4j-JacksonCore-2",
+    "reason": "no_unique_patch_overlap"
+  },
+  {
+    "sample_id": "defects4j-JacksonCore-3",
+    "reason": "no_unique_patch_overlap"
+  },
+  {
+    "sample_id": "defects4j-JacksonCore-7",
+    "reason": "no_unique_patch_overlap"
+  },
+  {
+    "sample_id": "defects4j-JacksonXml-1",
+    "reason": "no_unique_patch_overlap"
+  },
+  {
+    "sample_id": "defects4j-JacksonXml-2",
+    "reason": "no_unique_patch_overlap"
+  },
+  {
+    "sample_id": "defects4j-JacksonXml-4",
+    "reason": "no_unique_patch_overlap"
+  },
+  {
+    "sample_id": "defects4j-JacksonXml-5",
+    "reason": "no_unique_patch_overlap"
+  },
+  {
+    "sample_id": "defects4j-JacksonXml-6",
+    "reason": "no_unique_patch_overlap"
+  },
+  {
+    "sample_id": "defects4j-Lang-8",
+    "reason": "no_unique_patch_overlap"
+  },
+  {
+    "sample_id": "defects4j-Lang-9",
+    "reason": "no_unique_patch_overlap"
+  },
+  {
+    "sample_id": "defects4j-Math-1",
+    "reason": "no_unique_patch_overlap"
+  },
+  {
+    "sample_id": "defects4j-Math-2",
+    "reason": "no_unique_patch_overlap"
+  },
+  {
+    "sample_id": "defects4j-Math-4",
+    "reason": "no_unique_patch_overlap"
+  },
+  {
+    "sample_id": "defects4j-Math-5",
+    "reason": "no_unique_patch_overlap"
+  },
+  {
+    "sample_id": "defects4j-Chart-2",
+    "reason": "no_unique_patch_overlap"
+  },
+  {
+    "sample_id": "defects4j-Chart-7",
+    "reason": "no_unique_patch_overlap"
+  },
+  {
+    "sample_id": "defects4j-JxPath-1",
+    "reason": "no_unique_patch_overlap"
+  },
+  {
+    "sample_id": "defects4j-JxPath-2",
+    "reason": "no_unique_patch_overlap"
+  },
+  {
+    "sample_id": "defects4j-JxPath-3",
+    "reason": "no_unique_patch_overlap"
+  },
+  {
+    "sample_id": "defects4j-JxPath-4",
+    "reason": "no_unique_patch_overlap"
+  },
+  {
+    "sample_id": "defects4j-JxPath-6",
+    "reason": "no_unique_patch_overlap"
+  },
+  {
+    "sample_id": "defects4j-JxPath-7",
+    "reason": "no_unique_patch_overlap"
+  },
+  {
+    "sample_id": "defects4j-JxPath-8",
+    "reason": "no_unique_patch_overlap"
+  },
+  {
+    "sample_id": "defects4j-Mockito-2",
+    "reason": "no_unique_patch_overlap"
+  }
+]

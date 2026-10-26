@@ -1,0 +1,12 @@
+{
+  "total_candidates": 24,
+  "attempted": 24,
+  "complete": true,
+  "statuses": {
+    "reproduced": 24
+  },
+  "approved_rows": 0,
+  "training_executed": false,
+  "runner_returncode": 0,
+  "archive": "new-holdout-reproduction-artifacts.zip"
+}

@@ -1,0 +1,47 @@
+--- a/model_workflow/server.py
++++ b/model_workflow/server.py
+@@ -22,6 +22,7 @@
+ 
+ from analysis_services.server_extension import AnalysisRuntimeMixin, AnalysisHandlerMixin, execute_analysis
+ from hybrid_analyzers.api_extension import HybridHandlerMixin, execute_hybrid_analysis
++from pipeline_prototypes.application_extension import ROUTES as SEVEN_ROUTES, ASSET as SEVEN_ASSET, handle_post as seven_post, handle_asset as seven_asset, execute as execute_seven
+ 
+ class Runtime(AnalysisRuntimeMixin, BaseRuntime):
+     def __init__(self,directory,campaign=None):
+@@ -65,6 +66,9 @@
+                 payload=self.store.job(key)['input'];dest=self.directory/'campaigns'/key
+                 self.store.update_job(key,state='running',progress='Starting personalized workflow')
+                 cancel=lambda:self.store.job(key)['cancel_requested']
++                if payload.get('_seven_prototype'):
++                    execute_seven(self,key,payload,cancel)
++                    continue
+                 if payload.get('_hybrid_analysis'):
+                     execute_hybrid_analysis(self,key,payload,cancel)
+                     continue
+@@ -123,6 +127,8 @@
+ 
+ class Handler(AnalysisHandlerMixin, BaseHandler):
+     def do_POST(self):
++        if urlsplit(self.path).path in SEVEN_ROUTES:
++            return seven_post(self)
+         if urlsplit(self.path).path in ('/analysis/critical-path','/analysis/change-coverage','/analysis/failure-excerpt','/analysis/flaky-test'):
+             return HybridHandlerMixin.do_POST(self)
+         if urlsplit(self.path).path!='/api/code-localization':
+@@ -149,6 +155,8 @@
+ 
+     def do_GET(self):
+         path=urlsplit(self.path).path
++        if path==SEVEN_ASSET:
++            return seven_asset(self)
+         if path=='/analysis/assets/hybrid-dashboard.js':
+             return HybridHandlerMixin.do_GET(self)
+         if path=='/':
+--- a/model_workflow/dashboard.html
++++ b/model_workflow/dashboard.html
+@@ -134,4 +134,5 @@
+  finally{button.disabled=false;}
+ };
+ </script>
+-<script src="/analysis/assets/hybrid-dashboard.js" defer></script></html>
++<script src="/analysis/assets/hybrid-dashboard.js" defer></script>
++<script src="/analysis/assets/seven-prototypes.js" defer></script></html>

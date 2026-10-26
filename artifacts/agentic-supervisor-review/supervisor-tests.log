@@ -1,0 +1,88 @@
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Found 51 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: staticfiles, supervisor
+  Apply all migrations: auth, console, contenttypes, delivery, sessions, workflow
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table supervisor_investigation
+    Creating table supervisor_investigationstep
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0001_initial... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying console.0001_initial... OK
+  Applying workflow.0001_initial... OK
+  Applying workflow.0002_pipeline_runs... OK
+  Applying delivery.0001_evidence_workflow... OK
+  Applying sessions.0001_initial...test_430_stale_detected_without_write_or_reexecution (supervisor.tests.SupervisorTests.test_430_stale_detected_without_write_or_reexecution) ... ok
+test_anonymous_refused (supervisor.tests.SupervisorTests.test_anonymous_refused) ... ok
+test_call_budget_stops_without_new_submission (supervisor.tests.SupervisorTests.test_call_budget_stops_without_new_submission) ... ok
+test_cancellation_is_idempotent_no_backend_side_effect (supervisor.tests.SupervisorTests.test_cancellation_is_idempotent_no_backend_side_effect) ... ok
+test_changed_input_snapshot_rejected (supervisor.tests.SupervisorTests.test_changed_input_snapshot_rejected) ... ok
+test_crashed_reservation_never_replayed (supervisor.tests.SupervisorTests.test_crashed_reservation_never_replayed) ... ok
+test_cross_pipeline_step_rejected (supervisor.tests.SupervisorTests.test_cross_pipeline_step_rejected) ... ok
+test_csrf_required_and_get_cannot_submit (supervisor.tests.SupervisorTests.test_csrf_required_and_get_cannot_submit) ... ok
+test_dependencies_cannot_cycle (supervisor.tests.SupervisorTests.test_dependencies_cannot_cycle) ... ok
+test_end_to_end_failed_pipeline_results_and_django (supervisor.tests.SupervisorTests.test_end_to_end_failed_pipeline_results_and_django) ... ok
+test_expired_grant_worker_refuses (supervisor.tests.SupervisorTests.test_expired_grant_worker_refuses) ... ok
+test_expired_investigation_no_submission (supervisor.tests.SupervisorTests.test_expired_investigation_no_submission) ... ok
+test_explicit_request_uses_existing_dispatch_once (supervisor.tests.SupervisorTests.test_explicit_request_uses_existing_dispatch_once) ... ok
+test_get_is_read_only_no_new_records (supervisor.tests.SupervisorTests.test_get_is_read_only_no_new_records) ... ok
+test_invented_excerpt_rejected (supervisor.tests.SupervisorTests.test_invented_excerpt_rejected) ... ok
+test_llm_available_advice_does_not_submit (supervisor.tests.SupervisorTests.test_llm_available_advice_does_not_submit) ... ok
+test_llm_disabled_by_default_falls_back_without_calls (supervisor.tests.SupervisorTests.test_llm_disabled_by_default_falls_back_without_calls) ... ok
+test_llm_enabled_requires_session_authorization (supervisor.tests.SupervisorTests.test_llm_enabled_requires_session_authorization) ... ok
+test_llm_tag_missing_deterministic_without_inference (supervisor.tests.SupervisorTests.test_llm_tag_missing_deterministic_without_inference) ... ok
+test_missing_evidence_excludes_capability (supervisor.tests.SupervisorTests.test_missing_evidence_excludes_capability) ... ok
+test_missing_validation_not_promoted (supervisor.tests.SupervisorTests.test_missing_validation_not_promoted) ... ok
+test_new_request_key_new_investigation (supervisor.tests.SupervisorTests.test_new_request_key_new_investigation) ... ok
+test_new_step_over_ten_rejected (supervisor.tests.SupervisorTests.test_new_step_over_ten_rejected) ... ok
+test_no_available_capability_ends_blocked (supervisor.tests.SupervisorTests.test_no_available_capability_ends_blocked) ... ok
+test_no_token_stops_without_backend_run (supervisor.tests.SupervisorTests.test_no_token_stops_without_backend_run) ... ok
+test_output_bounded_in_utf8_bytes (supervisor.tests.SupervisorTests.test_output_bounded_in_utf8_bytes) ... ok
+test_owner_b_cannot_start_or_direct_access (supervisor.tests.SupervisorTests.test_owner_b_cannot_start_or_direct_access) ... ok
+test_partial_results_kept (supervisor.tests.SupervisorTests.test_partial_results_kept) ... ok
+test_prompt_injection_log_cannot_select_tool (supervisor.tests.SupervisorTests.test_prompt_injection_log_cannot_select_tool) ... ok
+test_registry_sixteen_four_roles_actual_unverified (supervisor.tests.SupervisorTests.test_registry_sixteen_four_roles_actual_unverified) ... ok
+test_replay_same_key_same_investigation (supervisor.tests.SupervisorTests.test_replay_same_key_same_investigation) ... ok
+test_result_valid_with_exact_excerpt (supervisor.tests.SupervisorTests.test_result_valid_with_exact_excerpt) ... ok
+test_same_key_different_goal_rejected (supervisor.tests.SupervisorTests.test_same_key_different_goal_rejected) ... ok
+test_scoped_evidence_reader_refuses_other_owner (supervisor.tests.SupervisorTests.test_scoped_evidence_reader_refuses_other_owner) ... ok
+test_secret_pattern_rejected (supervisor.tests.SupervisorTests.test_secret_pattern_rejected) ... ok
+test_start_is_admissible_bounded_no_submission (supervisor.tests.SupervisorTests.test_start_is_admissible_bounded_no_submission) ... ok
+test_tools_unknown_and_free_shell_refused (supervisor.tests.SupervisorTests.test_tools_unknown_and_free_shell_refused) ... ok
+test_two_sessions_never_replace_first_grant (supervisor.tests.SupervisorTests.test_two_sessions_never_replace_first_grant) ... ok
+test_unknown_goal_refused (supervisor.tests.SupervisorTests.test_unknown_goal_refused) ... ok
+test_valid_log_accepted (supervisor.tests.SupervisorTests.test_valid_log_accepted) ... ok
+test_viewer_post_refused_by_backend_authority (supervisor.tests.SupervisorTests.test_viewer_post_refused_by_backend_authority) ... ok
+test_wrong_commit_rejected (supervisor.tests.SupervisorTests.test_wrong_commit_rejected) ... ok
+test_wrong_provenance_rejected (supervisor.tests.SupervisorTests.test_wrong_provenance_rejected) ... ok
+test_additional_text_cannot_override_policy (supervisor.test_advisor.AdvisorTests.test_additional_text_cannot_override_policy) ... ok
+test_duplicate_or_missing_id_rejected (supervisor.test_advisor.AdvisorTests.test_duplicate_or_missing_id_rejected) ... ok
+test_invalid_json_fallback (supervisor.test_advisor.AdvisorTests.test_invalid_json_fallback) ... ok
+test_logs_not_in_model_prompt (supervisor.test_advisor.AdvisorTests.test_logs_not_in_model_prompt) ... ok
+test_no_client_is_unavailable (supervisor.test_advisor.AdvisorTests.test_no_client_is_unavailable) ... ok
+test_transport_error_bounded (supervisor.test_advisor.AdvisorTests.test_transport_error_bounded) ... ok
+test_unknown_tool_never_accepted (supervisor.test_advisor.AdvisorTests.test_unknown_tool_never_accepted) ... ok
+test_valid_order (supervisor.test_advisor.AdvisorTests.test_valid_order) ... ok
+
+----------------------------------------------------------------------
+Ran 51 tests in 117.689s
+
+OK
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+ OK
+System check identified no issues (0 silenced).

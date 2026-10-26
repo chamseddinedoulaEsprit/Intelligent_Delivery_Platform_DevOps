@@ -1,0 +1,11 @@
+{
+  "rows": 18,
+  "projects": [
+    "Chart",
+    "JxPath",
+    "Mockito"
+  ],
+  "approved_rows": 0,
+  "training_executed": false,
+  "source_packets_sha256": "75e3e210cb3dcabd1b788e889134e4c7791f59ecb9c9c956bc6b6b879aa1b9e4"
+}

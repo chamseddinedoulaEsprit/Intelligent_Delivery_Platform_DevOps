@@ -1,0 +1,42 @@
+[
+  {
+    "path": "/kaggle/input/datasets/chamsdl/idp-qwen3-localization-hf-eval-input-v1/README.md",
+    "bytes": 283
+  },
+  {
+    "path": "/kaggle/input/datasets/chamsdl/idp-qwen3-localization-hf-eval-input-v1/adapter/adapter_config.json",
+    "bytes": 889
+  },
+  {
+    "path": "/kaggle/input/datasets/chamsdl/idp-qwen3-localization-hf-eval-input-v1/adapter/adapter_model.safetensors",
+    "bytes": 23631240
+  },
+  {
+    "path": "/kaggle/input/datasets/chamsdl/idp-qwen3-localization-hf-eval-input-v1/input_manifest.json",
+    "bytes": 1401
+  },
+  {
+    "path": "/kaggle/input/datasets/chamsdl/idp-qwen3-localization-hf-eval-input-v1/licenses/Chart/licence-LGPL.txt",
+    "bytes": 26430
+  },
+  {
+    "path": "/kaggle/input/datasets/chamsdl/idp-qwen3-localization-hf-eval-input-v1/licenses/JxPath/LICENSE.txt",
+    "bytes": 11358
+  },
+  {
+    "path": "/kaggle/input/datasets/chamsdl/idp-qwen3-localization-hf-eval-input-v1/licenses/JxPath/NOTICE.txt",
+    "bytes": 183
+  },
+  {
+    "path": "/kaggle/input/datasets/chamsdl/idp-qwen3-localization-hf-eval-input-v1/licenses/Mockito/LICENSE",
+    "bytes": 1080
+  },
+  {
+    "path": "/kaggle/input/datasets/chamsdl/idp-qwen3-localization-hf-eval-input-v1/licenses/Mockito/NOTICE",
+    "bytes": 160
+  },
+  {
+    "path": "/kaggle/input/datasets/chamsdl/idp-qwen3-localization-hf-eval-input-v1/validation.jsonl",
+    "bytes": 49952
+  }
+]
