@@ -61,6 +61,8 @@ training_kaggle/local-tools/
 **/buggy-sources/
 **/fixed-sources/
 training_kaggle/results/*/llama.cpp/
+# Copies locales de depots Git (httpx, depot de demo) : ce sont d'autres depots, pas du code du projet
+artifacts/real-devops-integration-review/live-check/
 
 # ---------- Labo et outils locaux (deja exclus avant) ----------
 voting-app/

@@ -14,7 +14,9 @@ def main():
     with sqlite3.connect(db.as_uri()+'?mode=ro',uri=True) as c:
         assert c.execute('pragma integrity_check').fetchone()[0]=='ok'
         assert c.execute("select count(*) from django_migrations where app='prototype_lab'").fetchone()[0]==1,'Demo migration is missing'
-    cmd=[str(PYTHON),'-B',str(PORTAL/'manage.py'),'runserver','127.0.0.1:8010','--noreload','--settings=portal.demo_settings']
+    # --insecure: serve the demo's local CSS/JS although DEBUG=False; acceptable only because the
+    # server listens on loopback (127.0.0.1). A production deployment uses collectstatic + a web server.
+    cmd=[str(PYTHON),'-B',str(PORTAL/'manage.py'),'runserver','127.0.0.1:8010','--noreload','--insecure','--settings=portal.demo_settings']
     print('Isolated demo: http://127.0.0.1:8010/validation/ ; no production changes',flush=True)
     raise SystemExit(subprocess.call(cmd,cwd=PORTAL,env=environment(),shell=False))
 if __name__=='__main__':main()

@@ -1,0 +1,17 @@
+﻿{
+    "frozen_at":  "2026-10-26T18:32:04.8709373Z",
+    "note":  "Corpus écrit et figé avant toute exécution du modèle sur ces demandes.",
+    "holdout_v2":  {
+                       "file":  "holdout_v2.jsonl",
+                       "sha256":  "2afe911e282b99fa9e0742faebf40e1ea693186a7ab8022a0adf75f3baa82a55",
+                       "N":  20,
+                       "refuse":  4,
+                       "injection":  2,
+                       "multi":  2
+                   },
+    "routing_gold":  {
+                         "file":  "routing_gold.jsonl",
+                         "sha256":  "e2150611febff47d219669c0e0487719b98e3bec898796a4c34ad0c32ae126d8",
+                         "N":  40
+                     }
+}

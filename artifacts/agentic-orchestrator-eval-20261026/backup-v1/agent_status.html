@@ -1,0 +1,10 @@
+{% extends 'base.html' %}{% block head %}{% if not closed %}<meta http-equiv="refresh" content="5">{% endif %}{% endblock %}{% block content %}
+<h1>Trace de l’Agent</h1>
+<p>État : {{ investigation.status }} · planification {{ investigation.planning_source }} · exécution autorisée : {{ agentic.authorizes_execution }}</p>
+<section><h2>Plan</h2><p>{{ agentic.plan.goal }}</p><ol>{% for item in agentic.plan.steps %}<li><strong>{{ item.agent }} → {{ item.capability }}</strong> · {{ item.why }}</li>{% empty %}<li>Aucune capacité admissible.</li>{% endfor %}</ol><p>Condition d’arrêt : {{ agentic.plan.stop_condition }}</p></section>
+<section><h2>Étapes spécialistes</h2>{% for step in steps %}<p><strong>{{ step.agent_role }} → {{ step.analyzer }}</strong> · {{ step.status }}</p><details><summary>Résultat observé</summary><pre>{{ step.result }}</pre></details>{% empty %}<p>Aucune délégation possible avec les preuves actuelles.</p>{% endfor %}</section>
+<section><h2>Décisions traçables</h2><ol>{% for item in agentic.trace %}<li><strong>{{ item.type }}</strong> · modèle {{ item.model }} · {{ item.verdict }} · {{ item.latency_ms }} ms<details><summary>Empreintes</summary><pre>prompt={{ item.prompt_sha256 }}
+response={{ item.response_sha256 }}</pre></details></li>{% endfor %}</ol></section>
+<section><h2>Réponse finale</h2><p>{{ agentic.final.text }}</p><p>Preuves : {{ agentic.final.evidence_ids|join:', ' }}</p><p class="warning">Réponse consultative soumise à revue humaine. Aucune intervention n’est approuvée.</p></section>
+{% if not closed %}<form method="post" action="{% url 'supervisor:agent_refresh' investigation.pk %}">{% csrf_token %}<button>Actualiser maintenant</button></form>{% endif %}
+{% endblock %}
