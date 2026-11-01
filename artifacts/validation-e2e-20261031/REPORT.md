@@ -139,7 +139,39 @@ Corrections de la page Agent après une démonstration (exception à l'exécutio
 
 Vérification dans Chrome : `browser/ui_interactive_test.py` (18/18 ; avec un dossier en argument, il enregistre des captures). Il contrôle aussi qu'aucune erreur JavaScript ne survient et qu'il n'y a pas de défilement horizontal sur téléphone (390 px).
 
+## Évaluation des réponses de l'Agent sur les 13 pipelines réels (01/11/2026)
+
+Chaque réponse a été comparée à l'erreur réellement introduite dans le commit (dépôt `idp-demo-calculator`). Les moteurs déterministes trouvaient déjà la bonne ligne de log dans les 6 pannes. Les erreurs venaient de la chaîne d'explication. Les causes ont été corrigées dans le code, puis l'Agent a été relancé depuis sa page, pipeline par pipeline. Aucun texte n'a été modifié à la main : les anciennes investigations restent dans l'historique.
+
+| Défaut constaté | Cause | Correction |
+|---|---|---|
+| 613cd98 : « La CI se comporte de manière non autorisée » | Le modèle a reformulé le drapeau technique `authorizes_execution=false`. | Règle déterministe : une explication ou une synthèse qui qualifie la CI, une exécution ou une action d'« autorisée » ou « non autorisée » est refusée. |
+| Explications génériques ou inventées pour « Analyse des comportements CI/CD » et « Chemin critique » (« grande échelle », « 4.09 unités ») | Le résultat du backend est rangé dans `results[].specialist.computed`, alors que le générateur lisait `facts` : le modèle ne recevait **aucun fait**. | Le spécialiste, l'évaluateur et Gemini reçoivent les valeurs calculées, copiées telles quelles. |
+| Gemini jugeait « non fidèle » une explication exacte | Gemini comparait l'explication à l'enveloppe brute du backend. | Gemini audite les mêmes faits que le spécialiste. |
+| Réponses vides : délai de 180 s dépassé (22e434b, 5aa491f, 22dca39) | Sur un GPU de 4 Go, llama3.1 met environ 37 s par réponse. L'évaluateur LLM, limité à 30 s, échouait à chaque étape. | L'évaluateur LLM n'est consulté qu'après la dernière étape du plan, quand il reste plus de 100 s. Le contrôle déterministe s'applique toujours. |
+| 5e40aa2 : « 0.2167 secondes » au lieu de 0,2167 minute | Aucune vérification d'unité. Gemini ne l'a pas détecté. | Règle déterministe : une valeur calculée en minutes (`*_min`) ne peut pas être écrite en secondes, et inversement. |
+| Synthèse refusée : « …est confirmée par les logs » | La question (« quelles analyses le confirment ? ») pousse le modèle vers ce mot, que le garde-fou refuse. | La consigne demande « signalé par les logs ». Elle interdit aussi de présenter une limite du modèle comme un fait observé (716e9cb : « il n'y a pas de contention de ressources »). |
+| 833f70b bloqué « en attente de résultats » | Un redémarrage du worker pendant une analyse laissait le lot « running » pour toujours. | Au démarrage, le worker reprend les tâches déjà soumises, par simple lecture et sans nouvel envoi. Si l'autorisation a expiré, il les clôt en échec. |
+
+Résultat après relance :
+
+| Commit | Erreur introduite | Réponse de l'Agent (extrait) |
+|---|---|---|
+| 21b34be | `add` renvoie `a - b` | « erreur d'assertion (-1 != 5) et un échec de test » |
+| 22e434b | `requests==99.0.0` | « la version requests==99.0.0 est ignorée ou introuvable… dépendance non installable » (3 analyses, toutes fidèles) |
+| 436888a | `:` manquant | « manque de ':' dans la définition d'une fonction dans le fichier calculator.py » |
+| 033c802 | `numpy` non déclaré | « erreur de module 'numpy'… dépendance non installable » |
+| e008b95 | division par zéro | « erreur de division par zéro a été signalée dans un test de calcul » |
+| 5aa491f | `LICENSE` absent | « absence de fichier LICENSE » |
+| 7 pipelines réussis | — | taux d'échec nul, durée médiane et chemin critique avec la bonne unité ; aucune affirmation fausse |
+
+Les 6 pannes sont nommées correctement. Pour 4 pipelines réussis et 033c802, llama3.1 a dépassé 60 s pour la synthèse (mémoire vive saturée). La page affiche alors la liste des explications validées au lieu d'un résumé : le contenu est exact, la forme est moins concise. Pour 833f70b, l'analyse « Chemin critique » est restée « bloquée », car sa tâche a été perdue lors d'un redémarrage et une analyse n'est jamais relancée deux fois sur le même événement.
+
+Tests : 381 tests unitaires (console, delivery, supervisor, workflow), avec 6 nouveaux tests pour ces cas.
+
 ## Limites connues
+
+- Machine de démonstration : GPU de 4 Go et 16 Go de RAM. Fermer Chrome et les autres applications lourdes avant la démonstration. Avec moins de 1 Go de RAM libre, les modèles locaux dépassent leurs délais.
 
 - Les résumés courts de l'Agent sont corrects mais parfois génériques, par exemple « décision inconnue ».
 - L'audit externe (Gemini) n'a pas été exercé par le robot, car le portail lancé pour le test n'avait pas de `GEMINI_API_KEY`. Il est couvert par les tests unitaires (`supervisor/test_external_review.py`) et a été vérifié manuellement auparavant.
