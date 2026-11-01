@@ -5,8 +5,17 @@ OUT=Path(__file__).resolve().parent
 ROOT=OUT.parents[1]
 PORTAL=OUT/'demo/devops_portal'
 PYTHON=ROOT/'devops_portal/.venv/Scripts/python.exe'
+def ca_bundle():
+    # Mozilla CA list (certifi, already installed): GitHub's current certificate chain may be missing from
+    # the Windows store, and the CI import then fails with "ci_unavailable". Verification stays complete.
+    try:
+        import certifi
+        return certifi.where()
+    except ImportError:
+        return ''
 def environment():
-    return {**os.environ,'PYTHONPATH':str(ROOT),'PYTHONDONTWRITEBYTECODE':'1','DJANGO_SETTINGS_MODULE':'portal.demo_settings'}
+    extra={'SSL_CERT_FILE':ca_bundle()} if ca_bundle() and not os.environ.get('SSL_CERT_FILE') else {}
+    return {**os.environ,**extra,'PYTHONPATH':str(ROOT),'PYTHONDONTWRITEBYTECODE':'1','DJANGO_SETTINGS_MODULE':'portal.demo_settings'}
 def main():
     assert PYTHON.is_file(),'Existing Python environment missing; nothing installed automatically'
     db=PORTAL/'runtime/portal.sqlite3';assert db.is_file(),'Initialize isolated demo database first'

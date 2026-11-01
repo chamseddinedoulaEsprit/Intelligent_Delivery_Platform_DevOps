@@ -2,7 +2,7 @@
   "passed": 284,
   "failed": 0,
   "total": 284,
-  "duration_min": 16.8,
+  "duration_min": 14.9,
   "checks": [
     {
       "area": "accès",
@@ -314,7 +314,7 @@
       "area": "fiabilité",
       "name": "cassé 1.07 contient le résultat attendu",
       "ok": true,
-      "detail": "{\"agrees_with_specialist\": true, \"authorizes_execution\": false, \"decision_forced_to_specialist\": false, \"decision_owner\": \"qwen_proposal\", \"display_projection\": \"reason <- explanation; evidence_ids preserved; no invented claims\", \"duration_seconds\": 21.249, \"excluded_documents\": [], \"execution_kind\""
+      "detail": "{\"agrees_with_specialist\": true, \"authorizes_execution\": false, \"decision_forced_to_specialist\": false, \"decision_owner\": \"qwen_proposal\", \"display_projection\": \"reason <- explanation; evidence_ids preserved; no invented claims\", \"duration_seconds\": 19.866, \"excluded_documents\": [], \"execution_kind\""
     },
     {
       "area": "fiabilité",
@@ -338,7 +338,7 @@
       "area": "fiabilité",
       "name": "cassé 2.02 contient le résultat attendu",
       "ok": true,
-      "detail": "{\"candidate_services\": [\"app.py:add\"], \"candidate_types\": [\"fonction_modifiee_appelee_par_le_test_en_echec\"], \"confirmed_cause\": null, \"evidence_ids\": [\"job-8cc9ba4e-f08c-4027-9a9c-468c2a11a779\", \"job-8cc9ba4e-f08c-4027-9a9c-468c2a11a779-stdout\", \"derived-change-add\"], \"limitations\": [\"Supplied hypo"
+      "detail": "{\"candidate_services\": [\"app.py:add\"], \"candidate_types\": [\"fonction_modifiee_appelee_par_le_test_en_echec\"], \"confirmed_cause\": null, \"evidence_ids\": [\"job-ffe3437e-b8b2-4c9e-b2db-3b8d08e61d68\", \"job-ffe3437e-b8b2-4c9e-b2db-3b8d08e61d68-stdout\", \"derived-change-add\"], \"limitations\": [\"Supplied hypo"
     },
     {
       "area": "fiabilité",
@@ -350,7 +350,7 @@
       "area": "fiabilité",
       "name": "cassé 2.03 contient le résultat attendu",
       "ok": true,
-      "detail": "{\"agrees_with_specialist\": true, \"authorizes_execution\": false, \"decision_forced_to_specialist\": false, \"decision_owner\": \"llama_proposal\", \"duration_seconds\": 31.891, \"evidence_id\": \"E0c545a005e95ca0d\", \"execution_kind\": \"real_ollama\", \"human_review_required\": true, \"idea\": \"2.03\", \"llm_role\": \"ind"
+      "detail": "{\"agrees_with_specialist\": true, \"authorizes_execution\": false, \"decision_forced_to_specialist\": false, \"decision_owner\": \"llama_proposal\", \"duration_seconds\": 54.222, \"evidence_id\": \"Ec9b1156dea19d39c\", \"execution_kind\": \"real_ollama\", \"human_review_required\": true, \"idea\": \"2.03\", \"llm_role\": \"ind"
     },
     {
       "area": "fiabilité",
@@ -374,7 +374,7 @@
       "area": "fiabilité",
       "name": "cassé 3.03 contient le résultat attendu",
       "ok": true,
-      "detail": "{\"database_as_of\": \"2026-10-31T00:46:48.529349+00:00\", \"evidence_ids\": [\"GHSA-2xpw-w6gg-jr37\", \"GHSA-34jh-p97f-mpxf\", \"GHSA-38jv-5279-wg99\", \"GHSA-9hjg-9r4m-mvj7\", \"GHSA-9wx4-h78v-vm56\", \"GHSA-g4mx-q9vg-27p4\", \"GHSA-gc5v-m9x4-r6x2\", \"GHSA-gm62-xv2j-4w53\", \"GHSA-gwvm-45gx-3cf8\", \"GHSA-j8r2-6x86-q33q\""
+      "detail": "{\"database_as_of\": \"2026-11-01T09:11:49.130127+00:00\", \"evidence_ids\": [\"GHSA-2xpw-w6gg-jr37\", \"GHSA-34jh-p97f-mpxf\", \"GHSA-38jv-5279-wg99\", \"GHSA-9hjg-9r4m-mvj7\", \"GHSA-9wx4-h78v-vm56\", \"GHSA-g4mx-q9vg-27p4\", \"GHSA-gc5v-m9x4-r6x2\", \"GHSA-gm62-xv2j-4w53\", \"GHSA-gwvm-45gx-3cf8\", \"GHSA-j8r2-6x86-q33q\""
     },
     {
       "area": "fiabilité",
@@ -398,7 +398,7 @@
       "area": "fiabilité",
       "name": "cassé 3.05 contient le résultat attendu",
       "ok": true,
-      "detail": "{\"agrees_with_specialist\": true, \"authorizes_execution\": false, \"decision_forced_to_specialist\": true, \"decision_owner\": \"specialized_iac_rules\", \"duration_seconds\": 16.271, \"execution_kind\": \"real_ollama\", \"generated_tokens\": \"[REDACTED]\", \"human_review_required\": true, \"idea\": \"3.05\", \"limitations"
+      "detail": "{\"agrees_with_specialist\": true, \"authorizes_execution\": false, \"decision_forced_to_specialist\": true, \"decision_owner\": \"specialized_iac_rules\", \"duration_seconds\": 21.73, \"execution_kind\": \"real_ollama\", \"generated_tokens\": \"[REDACTED]\", \"human_review_required\": true, \"idea\": \"3.05\", \"limitations\""
     },
     {
       "area": "fiabilité",
@@ -552,7 +552,7 @@
     },
     {
       "area": "pages",
-      "name": "GET /workspace/pipelines/cdaa6088-ae6b-4df9-a588-99f37b2c68ed/",
+      "name": "GET /workspace/pipelines/c255f3f5-387f-424c-a66b-75e0f361858a/",
       "ok": true,
       "detail": "200"
     },
@@ -992,7 +992,7 @@
       "area": "fiabilité",
       "name": "corrigé 3.03 contient le résultat attendu",
       "ok": true,
-      "detail": "{\"database_as_of\": \"2026-10-31T00:54:44.948889+00:00\", \"evidence_ids\": [\"GHSA-2xpw-w6gg-jr37\", \"GHSA-34jh-p97f-mpxf\", \"GHSA-38jv-5279-wg99\", \"GHSA-9hjg-9r4m-mvj7\", \"GHSA-9wx4-h78v-vm56\", \"GHSA-g4mx-q9vg-27p4\", \"GHSA-gc5v-m9x4-r6x2\", \"GHSA-gm62-xv2j-4w53\", \"GHSA-gwvm-45gx-3cf8\", \"GHSA-j8r2-6x86-q33q\""
+      "detail": "{\"database_as_of\": \"2026-11-01T09:16:36.816318+00:00\", \"evidence_ids\": [\"GHSA-2xpw-w6gg-jr37\", \"GHSA-34jh-p97f-mpxf\", \"GHSA-38jv-5279-wg99\", \"GHSA-9hjg-9r4m-mvj7\", \"GHSA-9wx4-h78v-vm56\", \"GHSA-g4mx-q9vg-27p4\", \"GHSA-gc5v-m9x4-r6x2\", \"GHSA-gm62-xv2j-4w53\", \"GHSA-gwvm-45gx-3cf8\", \"GHSA-j8r2-6x86-q33q\""
     },
     {
       "area": "fiabilité",
@@ -1016,7 +1016,7 @@
       "area": "fiabilité",
       "name": "corrigé 3.05 contient le résultat attendu",
       "ok": true,
-      "detail": "{\"agrees_with_specialist\": true, \"authorizes_execution\": false, \"decision_forced_to_specialist\": true, \"decision_owner\": \"specialized_iac_rules\", \"duration_seconds\": 13.907, \"execution_kind\": \"real_ollama\", \"generated_tokens\": \"[REDACTED]\", \"human_review_required\": true, \"idea\": \"3.05\", \"limitations"
+      "detail": "{\"agrees_with_specialist\": true, \"authorizes_execution\": false, \"decision_forced_to_specialist\": true, \"decision_owner\": \"specialized_iac_rules\", \"duration_seconds\": 22.364, \"execution_kind\": \"real_ollama\", \"generated_tokens\": \"[REDACTED]\", \"human_review_required\": true, \"idea\": \"3.05\", \"limitations"
     },
     {
       "area": "fiabilité",
@@ -1058,7 +1058,7 @@
       "area": "fiabilité",
       "name": "corrigé 4.09 contient le résultat attendu",
       "ok": true,
-      "detail": "{\"agrees_with_specialist\": true, \"authorizes_execution\": false, \"decision_forced_to_specialist\": true, \"decision_owner\": \"specialized_dag_algorithm\", \"duration_seconds\": 29.006, \"evidence_id\": \"E75f3941afd0dfcd6\", \"execution_kind\": \"real_ollama\", \"explanation_mode\": \"controlled_tool_statement\", \"hum"
+      "detail": "{\"agrees_with_specialist\": true, \"authorizes_execution\": false, \"decision_forced_to_specialist\": true, \"decision_owner\": \"specialized_dag_algorithm\", \"duration_seconds\": 41.606, \"evidence_id\": \"E0c8e283dbc30ef36\", \"execution_kind\": \"real_ollama\", \"explanation_mode\": \"controlled_tool_statement\", \"hum"
     },
     {
       "area": "agent",
@@ -1996,7 +1996,17 @@
       "final_source": "llm",
       "violations": [],
       "summary": "L'hypothèse de famille est indéterminée, et aucune cause ou diagnostic n'est établi. Le moteur a une décision « inconnue ». Une revue humaine est recommandée.",
-      "external_review": null,
+      "external_review": {
+        "provider": "gemini",
+        "provider_label": "Gemini",
+        "model": "gemini-flash-lite-latest",
+        "verdict": "FAITHFUL",
+        "issues": [],
+        "correction_refused": [],
+        "reason": null,
+        "reason_fr": null,
+        "corrected": false
+      },
       "steps": [
         [
           "1.01",
@@ -2025,7 +2035,17 @@
       "final_source": "llm",
       "violations": [],
       "summary": "L'hypothèse de famille est indéterminée, et aucune cause ou diagnostic n'est établi.",
-      "external_review": null,
+      "external_review": {
+        "provider": "gemini",
+        "provider_label": "Gemini",
+        "model": "gemini-flash-lite-latest",
+        "verdict": "FAITHFUL",
+        "issues": [],
+        "correction_refused": [],
+        "reason": null,
+        "reason_fr": null,
+        "corrected": false
+      },
       "steps": [
         [
           "1.01",
@@ -2253,7 +2273,17 @@
       "final_source": "llm",
       "violations": [],
       "summary": "L'enchaînement de jobs détermine la durée du workflow, mais la limite connue est que le modèle suppose pas de contention de ressources et que les gains de parallélisation restent hypothétiques.",
-      "external_review": null,
+      "external_review": {
+        "provider": "gemini",
+        "provider_label": "Gemini",
+        "model": "gemini-flash-lite-latest",
+        "verdict": "FAITHFUL",
+        "issues": [],
+        "correction_refused": [],
+        "reason": null,
+        "reason_fr": null,
+        "corrected": false
+      },
       "steps": [
         [
           "4.09",
