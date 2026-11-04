@@ -1,0 +1,171 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Espace de livraison</title><link rel="stylesheet" href="/static/idp/ui.css"><script defer src="/static/idp/ui.js"></script></head><body><a class="skip-link" href="#main-content">Aller au contenu</a><header><a class="brand" href="/">◈ Espace de livraison</a><span>DevOps · analyses consultatives</span><a href="/workspace/">Espace DevOps</a><a href="/projects/">Mes projets</a><span>delivery-alice</span><form action="/logout/" method="post"><input type="hidden" name="csrfmiddlewaretoken" value="9kitByskC3InMHKzeh9V4EHy14NTCDK33JgaPOLGBcaJzLm0x4j8c2shr9SgPJBp"><button class="secondary">Se déconnecter</button></form><button type="button" class="secondary" data-theme-toggle aria-pressed="false" aria-label="Activer ou désactiver le thème sombre">◐ Thème</button></header><main id="main-content"><span class="badge">Prototype · aucune commande de déploiement exécutée</span>
+<nav class="workspace-nav" aria-label="Navigation DevOps"><a href="/workspace/">Vue d’ensemble</a><a href="/projects/">Projets et dépôts</a><a href="/workspace/objectives/developer/">Développeur</a><a href="/workspace/objectives/investigation/">Investigation</a><a href="/workspace/objectives/security/">Sécurité</a><a href="/workspace/analytics/">Livraisons</a><a href="/ci/">Pipelines CI importés</a><a href="/">Connexion backend</a></nav>
+
+<div data-status-url="/workspace/pipelines/99d43c0a-26d7-47cb-abfa-e19fa8923fb5/status.json">
+<script id="live-snapshot" type="application/json">{"status": "RUNNING", "label": "En cours", "jobs": [{"id": "319214e8-ce40-43bc-8b88-ee4c5055d04a", "status": "RUNNING", "label": "En cours"}, {"id": "53b1848d-8c25-45a0-b5ef-e77fbf60f9ea", "status": "QUEUED", "label": "En attente"}, {"id": "c69999cc-d726-4266-b1b7-7795af414744", "status": "QUEUED", "label": "En attente"}, {"id": "73c0f5f4-6065-4f5d-ba20-b412bb93f243", "status": "QUEUED", "label": "En attente"}, {"id": "b7663ebf-cc77-453e-aee2-86801df13fa7", "status": "QUEUED", "label": "En attente"}, {"id": "acd7dfab-b19b-4c41-98c7-880fa2a976a1", "status": "QUEUED", "label": "En attente"}], "analyses": [{"id": "442fc769-d092-4c27-b4c6-9e15caef5e3d", "idea": "1.02", "status": "READY", "label": "Pr\u00eat \u00e0 analyser", "version": "c637f77b167fbba854602db8b04e3ea3e4dee502b16617131db252fdd9c02f32"}, {"id": "365c6bf1-5cf9-4927-8959-d872c6991aad", "idea": "3.03", "status": "WAITING_DATA", "label": "Preuves \u00e0 compl\u00e9ter", "version": "90a9f8a5115ee9aa9a3df4dfb20e8f532733021eac06ff715128f3a914d98ff6"}, {"id": "384a8413-ae6d-48f0-9f2b-06c5f4b112a0", "idea": "3.05", "status": "WAITING_DATA", "label": "Preuves \u00e0 compl\u00e9ter", "version": "9cd30ac4060126b1307ef6fec8a9f6af5b9a1383d09821dbb769d1947264eab3"}], "has_agent_answer": false, "active": true, "version": "678416565f0424f7c6446a01487b8c23dcad5b9045d65feb3fa81152b819ff2c"}</script>
+<p class="live-note" data-live-note role="status" aria-live="polite">Suivi des états enregistrés, actualisé toutes les quatre secondes.</p>
+
+
+<h1>Demo · Pipeline</h1>
+<p><span class="badge" data-pipeline-status data-status="RUNNING">En cours</span> · commit <span class="small-id">b9164a4644df</span> · Simulation · Oct. 27, 2026, 2:29 a.m.</p>
+
+
+<section id="pipeline-answer" data-live-fragment data-pipeline-status data-status="RUNNING" class="answer" aria-live="polite">
+<div class="answer-title"><span class="state-icon" aria-hidden="true"></span><h2>Le pipeline est en cours d’exécution.</h2></div>
+
+
+
+<p>Les résultats arrivent : la page se met à jour automatiquement.</p>
+
+
+<p class="warning">Réponse consultative : les causes restent des hypothèses à vérifier. Aucune action n’est exécutée.</p>
+<p class="tools">Outils avancés : <a href="/investigations/pipeline/99d43c0a-26d7-47cb-abfa-e19fa8923fb5/agent/">Interroger l’Agent</a> (question libre) · <a href="/investigations/pipeline/99d43c0a-26d7-47cb-abfa-e19fa8923fb5/">Préparer une investigation</a> (mode expert) · <a href="#investigation">Analyses une par une</a></p>
+<form id="refresh-form" class="inline" method="post" action="/workspace/pipelines/99d43c0a-26d7-47cb-abfa-e19fa8923fb5/refresh/"><input type="hidden" name="csrfmiddlewaretoken" value="9kitByskC3InMHKzeh9V4EHy14NTCDK33JgaPOLGBcaJzLm0x4j8c2shr9SgPJBp"><button class="compact">Actualiser les résultats</button></form>
+
+<form class="inline" method="post" action="/workspace/pipelines/99d43c0a-26d7-47cb-abfa-e19fa8923fb5/cancel/"><input type="hidden" name="csrfmiddlewaretoken" value="9kitByskC3InMHKzeh9V4EHy14NTCDK33JgaPOLGBcaJzLm0x4j8c2shr9SgPJBp"><button class="compact">Annuler</button></form>
+
+
+
+<p class="warning">Aucun jeton backend associé à cette session. <a href="/">Associer mon autorisation personnelle</a> pour demander une analyse. Les projets et résultats existants restent consultables.</p>
+</section>
+
+<section id="jobs" data-live-fragment><h2>Étapes du workflow</h2><p class="muted">Cliquez sur une étape pour voir son journal.</p>
+<ol class="timeline"><li data-record-id="319214e8-ce40-43bc-8b88-ee4c5055d04a" data-status="RUNNING" class=""><strong>Étape du workflow</strong><br><span class="badge" data-status-label data-status="RUNNING">En cours</span>
+<button type="button" class="job-button" data-drawer="job-log-319214e8-ce40-43bc-8b88-ee4c5055d04a" aria-haspopup="dialog">checks · Journal ↗</button>
+<div class="dependencies"></div>
+<details id="job-log-319214e8-ce40-43bc-8b88-ee4c5055d04a"><summary>checks</summary><small>Tentative locale 1 · Prérequis : aucun<br>Code de sortie : non exécuté ·  </small><pre>
+</pre></details></li><li data-record-id="53b1848d-8c25-45a0-b5ef-e77fbf60f9ea" data-status="QUEUED" class=""><strong>Compilation</strong><br><span class="badge" data-status-label data-status="QUEUED">En attente</span>
+<button type="button" class="job-button" data-drawer="job-log-53b1848d-8c25-45a0-b5ef-e77fbf60f9ea" aria-haspopup="dialog">build · Journal ↗</button>
+<div class="dependencies"><span class="dependency-edge">checks → build</span></div>
+<details id="job-log-53b1848d-8c25-45a0-b5ef-e77fbf60f9ea"><summary>build</summary><small>Tentative locale 1 · Prérequis : checks<br>Code de sortie : non exécuté ·  </small><pre>
+</pre></details></li><li data-record-id="c69999cc-d726-4266-b1b7-7795af414744" data-status="QUEUED" class=""><strong>Étape du workflow</strong><br><span class="badge" data-status-label data-status="QUEUED">En attente</span>
+<button type="button" class="job-button" data-drawer="job-log-c69999cc-d726-4266-b1b7-7795af414744" aria-haspopup="dialog">tests · Journal ↗</button>
+<div class="dependencies"><span class="dependency-edge">build → tests</span></div>
+<details id="job-log-c69999cc-d726-4266-b1b7-7795af414744"><summary>tests</summary><small>Tentative locale 1 · Prérequis : build<br>Code de sortie : non exécuté ·  </small><pre>
+</pre></details></li><li data-record-id="73c0f5f4-6065-4f5d-ba20-b412bb93f243" data-status="QUEUED" class=""><strong>Étape du workflow</strong><br><span class="badge" data-status-label data-status="QUEUED">En attente</span>
+<button type="button" class="job-button" data-drawer="job-log-73c0f5f4-6065-4f5d-ba20-b412bb93f243" aria-haspopup="dialog">prepare · Journal ↗</button>
+<div class="dependencies"><span class="dependency-edge">tests → prepare</span></div>
+<details id="job-log-73c0f5f4-6065-4f5d-ba20-b412bb93f243"><summary>prepare</summary><small>Tentative locale 1 · Prérequis : tests<br>Code de sortie : non exécuté ·  </small><pre>
+</pre></details></li><li data-record-id="b7663ebf-cc77-453e-aee2-86801df13fa7" data-status="QUEUED" class=""><strong>Étape du workflow</strong><br><span class="badge" data-status-label data-status="QUEUED">En attente</span>
+<button type="button" class="job-button" data-drawer="job-log-b7663ebf-cc77-453e-aee2-86801df13fa7" aria-haspopup="dialog">delivery · Journal ↗</button>
+<div class="dependencies"><span class="dependency-edge">prepare → delivery</span></div>
+<details id="job-log-b7663ebf-cc77-453e-aee2-86801df13fa7"><summary>delivery</summary><small>Tentative locale 1 · Prérequis : prepare<br>Code de sortie : non exécuté ·  </small><pre>
+</pre></details></li><li data-record-id="acd7dfab-b19b-4c41-98c7-880fa2a976a1" data-status="QUEUED" class=""><strong>Observation CI</strong><br><span class="badge" data-status-label data-status="QUEUED">En attente</span>
+<button type="button" class="job-button" data-drawer="job-log-acd7dfab-b19b-4c41-98c7-880fa2a976a1" aria-haspopup="dialog">observe · Journal ↗</button>
+<div class="dependencies"><span class="dependency-edge">delivery → observe</span></div>
+<details id="job-log-acd7dfab-b19b-4c41-98c7-880fa2a976a1"><summary>observe</summary><small>Tentative locale 1 · Prérequis : delivery<br>Code de sortie : non exécuté ·  </small><pre>
+</pre></details></li></ol></section>
+
+<section id="investigation" data-live-fragment><h2>Résultats des analyses</h2><p class="muted">Chaque analyse est calculée par un moteur déterministe ; le texte IA ne fait qu’expliquer. Les causes restent des hypothèses.</p>
+<article class="result-card" data-record-id="442fc769-d092-4c27-b4c6-9e15caef5e3d" data-status="READY"><small>Débloquer le développeur</small><h3><span class="idea">1.02</span> Prédiction des échecs de pipeline</h3>
+<p><span class="badge" data-status-label data-status="READY">Prêt à analyser</span></p>
+<details class="analysis-body"><summary>Voir le résultat et ses preuves</summary>
+<a href="/">Connecter le backend pour analyser</a>
+
+
+
+<details><summary>À quoi sert cette idée ?</summary><p>Estimer avant exécution si les caractéristiques connues du commit ressemblent à des échecs historiques.</p><p><strong>Comment fonctionne-t-elle ?</strong> Variables de commit et d’historique traitées par le modèle classique configuré.</p><p><strong>Résultat attendu :</strong> Un score de risque exploratoire qui ne peut ni bloquer ni autoriser le pipeline.</p><p><strong>Moteur de calcul :</strong> Modèle classique.</p><p><strong>Profil consultatif :</strong> developer · idp-qwen3-incident-retrieval-107:gitbugs-v3-q4_k_m. Le profil aide à sélectionner, prioriser ou expliquer ; il ne remplace pas le calcul et n’autorise aucune exécution.</p></details>
+</details><div class="proofs"><a href="/workspace/evidence/ec55afd5-ffb0-4c20-9c52-0ea7749f4ad6/">Preuve 1</a></div></article>
+
+<details><summary>Autres analyses : preuves manquantes (2)</summary><ul class="compact-list"><li><strong>3.03 — Vulnérabilités des dépendances</strong> · Preuves à compléter · <span class="muted">Preuve absente. Type : DEPENDENCY_MANIFEST</span></li><li><strong>3.05 — Mauvaises configurations IaC</strong> · Preuves à compléter · <span class="muted">Preuve absente. Type : IAC_RESOURCES</span></li></ul></details>
+</section>
+
+<section id="objectives" data-live-fragment><h2>Objectifs</h2><div class="objectives-rings"><button type="button" class="objective-button" data-objective="bo-1"><span class="ring" data-ring data-value="0" data-total="4"><span>0/4</span></span><span>BO1</span><span>BO1 · Réduire le temps de blocage des développeurs</span></button><button type="button" class="objective-button" data-objective="bo-2"><span class="ring" data-ring data-value="0" data-total="4"><span>0/4</span></span><span>BO2</span><span>BO2 · Automatisation sûre et explicable</span></button><button type="button" class="objective-button" data-objective="bo-3"><span class="ring" data-ring data-value="0" data-total="4"><span>0/4</span></span><span>BO3</span><span>BO3 · Réduire les échecs de déploiement évitables</span></button><button type="button" class="objective-button" data-objective="bo-4"><span class="ring" data-ring data-value="0" data-total="4"><span>0/4</span></span><span>BO4</span><span>BO4 · Visibilité et prévisibilité des livraisons</span></button></div><details><summary><strong>Objectifs</strong> · état des 16 idées pour ce pipeline</summary><p class="muted">D’après les preuves disponibles. Aucun calcul n’est lancé par ce tableau.</p><details id="bo-1"><summary><strong>BO1 · Réduire le temps de blocage des développeurs</strong> · 0/4 admissibles ou faites</summary><div class="table-scroll"><table><tr><th>Idée</th><th>État</th><th>Détail</th></tr><tr><td>1.01 — Suggestion du passage décisif CI</td><td><span class="badge">non concernée</span></td><td>Aucun événement correspondant dans ce pipeline.</td></tr><tr><td>1.02 — Prédiction des échecs de pipeline</td><td><span class="badge">en attente de preuves</span></td><td>Prédiction pré-exécution fermée : le pipeline a déjà démarré. Type : GIT_DIFF_STATS</td></tr><tr><td>1.04 — Instabilité observée des tests</td><td><span class="badge">non concernée</span></td><td>Aucun événement correspondant dans ce pipeline.</td></tr><tr><td>1.07 — Recherche d’incidents similaires</td><td><span class="badge">non concernée</span></td><td>Aucun événement correspondant dans ce pipeline.</td></tr></table></div></details><details id="bo-2"><summary><strong>BO2 · Automatisation sûre et explicable</strong> · 0/4 admissibles ou faites</summary><div class="table-scroll"><table><tr><th>Idée</th><th>État</th><th>Détail</th></tr><tr><td>2.01 — Risque des actions</td><td><span class="badge">non concernée</span></td><td>Aucun événement correspondant dans ce pipeline.</td></tr><tr><td>2.02 — Hypothèses de cause de panne</td><td><span class="badge">non concernée</span></td><td>Aucun événement correspondant dans ce pipeline.</td></tr><tr><td>2.03 — Localisation de panne</td><td><span class="badge">non concernée</span></td><td>Aucun événement correspondant dans ce pipeline.</td></tr><tr><td>2.08 — Classement des remédiations</td><td><span class="badge">non concernée</span></td><td>Aucun événement correspondant dans ce pipeline.</td></tr></table></div></details><details id="bo-3"><summary><strong>BO3 · Réduire les échecs de déploiement évitables</strong> · 0/4 admissibles ou faites</summary><div class="table-scroll"><table><tr><th>Idée</th><th>État</th><th>Détail</th></tr><tr><td>3.03 — Vulnérabilités des dépendances</td><td><span class="badge">en attente de preuves</span></td><td>Preuve absente. Type : DEPENDENCY_MANIFEST</td></tr><tr><td>3.04 — Dérives de configuration</td><td><span class="badge">non concernée</span></td><td>Aucun événement correspondant dans ce pipeline.</td></tr><tr><td>3.05 — Mauvaises configurations IaC</td><td><span class="badge">en attente de preuves</span></td><td>Preuve absente. Type : IAC_RESOURCES</td></tr><tr><td>3.06 — Couverture des changements</td><td><span class="badge">non concernée</span></td><td>Aucun événement correspondant dans ce pipeline.</td></tr></table></div></details><details id="bo-4"><summary><strong>BO4 · Visibilité et prévisibilité des livraisons</strong> · 0/4 admissibles ou faites</summary><div class="table-scroll"><table><tr><th>Idée</th><th>État</th><th>Détail</th></tr><tr><td>4.02 — Propagation entre pipelines</td><td><span class="badge">non concernée</span></td><td>Aucun événement correspondant dans ce pipeline.</td></tr><tr><td>4.03 — Détection d’anomalies</td><td><span class="badge">non concernée</span></td><td>Aucun événement correspondant dans ce pipeline.</td></tr><tr><td>4.04 — Analyse des comportements CI/CD</td><td><span class="badge">non concernée</span></td><td>Aucun événement correspondant dans ce pipeline.</td></tr><tr><td>4.09 — Chemin critique</td><td><span class="badge">non concernée</span></td><td>Aucun événement correspondant dans ce pipeline.</td></tr></table></div></details></details></section>
+
+<section id="proofs"><details><summary><strong>Faits et preuves traçables</strong> (4)</summary><p><a href="/workspace/evidence/ec55afd5-ffb0-4c20-9c52-0ea7749f4ad6/">GIT_DIFF_STATS</a> · MEASURED_SIMULATION · secure_diff_and_prior_runs<br><span class="small-id">SHA256 3ef076daec16d62f150bd5bf10ed26cf58a862795c74b45f29e978efd648ded6</span></p><p><a href="/workspace/evidence/a7ba2b79-1f17-4933-90fb-25966a8cdebe/">GIT_DIFF</a> · MEASURED_SIMULATION · secure_git_reader<br><span class="small-id">SHA256 36fc6a33e9bf439420444d3095b4c420312358b9c9558b8ac11e5b7f979a56d7</span></p><p><a href="/workspace/evidence/ba252e68-a358-4858-8b7b-32d84b7b426f/">WORKFLOW_DEFINITION</a> · MEASURED_SIMULATION · manifest_adapter<br><span class="small-id">SHA256 bacec7ee3408a9fef5cb12ecb94d971c1e2e0e35c4c1fc4845f5fbaeb194aedf</span></p><p><a href="/workspace/evidence/cb68f71d-0be4-40fe-b4f4-f244b8bf7b0e/">PIPELINE_MANIFEST</a> · MEASURED_SIMULATION · pipeline_manifest<br><span class="small-id">SHA256 c985610578214c3703342467a6dba0dd32b49333da9da0d936a5e384ba348a17</span></p><details><summary>Importer un rapport disponible</summary><p>JSON public uniquement. Indiquez la date réelle et signalez les données synthétiques. Un import utilisateur n’est pas une preuve vérifiée indépendamment.</p><form method="post" action="/workspace/pipelines/99d43c0a-26d7-47cb-abfa-e19fa8923fb5/evidence/"><input type="hidden" name="csrfmiddlewaretoken" value="9kitByskC3InMHKzeh9V4EHy14NTCDK33JgaPOLGBcaJzLm0x4j8c2shr9SgPJBp"><p>
+    <label for="id_kind">Type de preuve:</label>
+    <select name="kind" id="id_kind">
+  <option value="ACTION_POLICY">ACTION_POLICY</option>
+
+  <option value="ACTION_PROPOSAL">ACTION_PROPOSAL</option>
+
+  <option value="CI_TEST_REPORT">CI_TEST_REPORT</option>
+
+  <option value="COMPONENT_MAP">COMPONENT_MAP</option>
+
+  <option value="COVERAGE_REPORT">COVERAGE_REPORT</option>
+
+  <option value="DEPENDENCY_MANIFEST">DEPENDENCY_MANIFEST</option>
+
+  <option value="EXPECTED_CONFIG">EXPECTED_CONFIG</option>
+
+  <option value="GIT_DIFF">GIT_DIFF</option>
+
+  <option value="GIT_DIFF_STATS">GIT_DIFF_STATS</option>
+
+  <option value="IAC_RESOURCES">IAC_RESOURCES</option>
+
+  <option value="INCIDENT_HISTORY">INCIDENT_HISTORY</option>
+
+  <option value="JOB_LOG">JOB_LOG</option>
+
+  <option value="JOB_TIMINGS">JOB_TIMINGS</option>
+
+  <option value="METRIC_SERIES">METRIC_SERIES</option>
+
+  <option value="OBSERVATIONS">OBSERVATIONS</option>
+
+  <option value="OBSERVED_CONFIG">OBSERVED_CONFIG</option>
+
+  <option value="PIPELINE_HISTORY">PIPELINE_HISTORY</option>
+
+  <option value="PIPELINE_MANIFEST">PIPELINE_MANIFEST</option>
+
+  <option value="PIPELINE_STATES">PIPELINE_STATES</option>
+
+  <option value="TEST_EXECUTIONS">TEST_EXECUTIONS</option>
+
+  <option value="WORKFLOW_DEFINITION">WORKFLOW_DEFINITION</option>
+
+</select>
+    
+    
+  </p>
+
+  
+  <p>
+    <label for="id_payload">Contenu JSON du rapport:</label>
+    <textarea name="payload" cols="40" rows="9" required id="id_payload">
+null</textarea>
+    
+    
+  </p>
+
+  
+  <p>
+    <label for="id_observed_at">Date réelle de l’observation (avec fuseau):</label>
+    <input type="text" name="observed_at" value="2026-10-27 02:29:40" required id="id_observed_at">
+    
+    
+  </p>
+
+  
+  <p>
+    <label for="id_synthetic">Données synthétiques de test:</label>
+    <input type="checkbox" name="synthetic" id="id_synthetic">
+    
+    
+      
+    
+  </p><button>Enregistrer la preuve</button></form></details></details></section>
+
+<section id="actions"><details><summary><strong>Propositions d’intervention</strong> (0)</summary><p>Aucune proposition n’autorise ni ne déclenche une exécution. Les contrôles 2.01 et 2.08 sont consultatifs.</p><p>Aucune intervention proposée.</p><details><summary>Soumettre une proposition à l’analyse</summary><form method="post" action="/workspace/pipelines/99d43c0a-26d7-47cb-abfa-e19fa8923fb5/interventions/"><input type="hidden" name="csrfmiddlewaretoken" value="9kitByskC3InMHKzeh9V4EHy14NTCDK33JgaPOLGBcaJzLm0x4j8c2shr9SgPJBp"><p>
+    <label for="id_title">Intervention proposée:</label>
+    <input type="text" name="title" maxlength="160" required id="id_title">
+    
+    
+  </p>
+
+  
+  <p>
+    <label for="id_artifact_id">Identifiant de la preuve ACTION_PROPOSAL:</label>
+    <input type="text" name="artifact_id" required id="id_artifact_id">
+    
+    
+      
+    
+  </p><button>Enregistrer sans exécuter</button></form></details></details></section>
+<details><summary>Historique des événements</summary><p>Oct. 27, 2026, 2:29 a.m. · commit_created · commit_created</p></details>
+<dialog id="job-drawer" aria-label="Journal du job"><button type="button" class="secondary drawer-close" data-close-drawer>Fermer</button><h2>Journal de l’étape</h2><div id="drawer-body"></div></dialog></div>
+
+</main><div id="ui-toast" class="toast" role="status" aria-live="polite"></div></body></html>

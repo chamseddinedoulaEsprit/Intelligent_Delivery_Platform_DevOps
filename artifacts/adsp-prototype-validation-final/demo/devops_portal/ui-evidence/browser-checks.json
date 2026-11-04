@@ -1,0 +1,91 @@
+{
+  "scope": "Synthetic Django test fixtures, browser rendering only",
+  "checks": [
+    {
+      "page": "pipeline-failed",
+      "width": 1360,
+      "overflow": false,
+      "theme": true,
+      "live": true,
+      "copy": 6
+    },
+    {
+      "page": "pipeline-failed",
+      "width": 360,
+      "overflow": false,
+      "theme": true,
+      "live": true,
+      "copy": 6
+    },
+    {
+      "page": "pipeline-running",
+      "width": 1360,
+      "overflow": false,
+      "theme": true,
+      "live": true,
+      "copy": 6
+    },
+    {
+      "page": "pipeline-running",
+      "width": 360,
+      "overflow": false,
+      "theme": true,
+      "live": true,
+      "copy": 6
+    },
+    {
+      "page": "pipeline-succeeded",
+      "width": 1360,
+      "overflow": false,
+      "theme": true,
+      "live": true,
+      "copy": 6
+    },
+    {
+      "page": "pipeline-succeeded",
+      "width": 360,
+      "overflow": false,
+      "theme": true,
+      "live": true,
+      "copy": 6
+    },
+    {
+      "page": "agent",
+      "width": 1360,
+      "overflow": false,
+      "theme": true,
+      "live": true,
+      "copy": 9
+    },
+    {
+      "page": "agent",
+      "width": 360,
+      "overflow": false,
+      "theme": true,
+      "live": true,
+      "copy": 9
+    },
+    {
+      "page": "dashboard",
+      "width": 1360,
+      "overflow": false,
+      "theme": true,
+      "live": true,
+      "copy": 0
+    },
+    {
+      "page": "dashboard",
+      "width": 360,
+      "overflow": false,
+      "theme": true,
+      "live": true,
+      "copy": 0
+    }
+  ],
+  "javascript_errors": 0,
+  "automatic_posts": 0,
+  "drawer": "passed",
+  "filters": "passed",
+  "reduced_motion": "passed",
+  "theme": "passed"
+}

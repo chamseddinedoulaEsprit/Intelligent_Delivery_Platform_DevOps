@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% load tz %}
+
+{% block content %}
+<nav class="workspace-nav" aria-label="Navigation DevOps"><a href="{% url 'delivery:dashboard' %}">Vue d’ensemble</a><a href="{% url 'workflow:project_list' %}">Projets et dépôts</a><a href="{% url 'delivery:objective' 'developer' %}">Développeur</a><a href="{% url 'delivery:objective' 'investigation' %}">Investigation</a><a href="{% url 'delivery:objective' 'security' %}">Sécurité</a><a href="{% url 'delivery:analytics' %}">Livraisons</a><a href="{% url 'ci:index' %}">Pipelines CI importés</a><a href="{% url 'home' %}">Connexion backend</a></nav>
+{% timezone 'Africa/Tunis' %}{% block workspace %}{% endblock %}{% endtimezone %}
+{% endblock %}

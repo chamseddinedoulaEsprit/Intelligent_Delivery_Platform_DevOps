@@ -1,0 +1,41 @@
+{% extends 'delivery/base.html' %}{% load idp_labels %}{% block workspace %}
+<h1>Investigation du pipeline</h1>
+<p><a href="{% url 'delivery:pipeline' investigation.pipeline_id %}">{{ investigation.pipeline_id }}</a> · commit {{ investigation.pipeline.commit.sha }}</p>
+<p>État : {{ investigation.status }} · planification {{ investigation.planning_source }} · {{ investigation.tool_calls }}/15 appels</p>
+<p>Échéance : {{ investigation.deadline_at }}. Après 120 secondes, aucune nouvelle analyse n’est demandée par cette investigation. Les demandes déjà confiées au worker restent consultables dans le pipeline.</p>
+{% if expired and not closed %}<p class="warning">Budget temporel écoulé. Actualisez pour clôturer le résultat partiel.</p>{% endif %}
+{% if not closed %}<form method="post" action="{% url 'supervisor:refresh' investigation.pk %}">{% csrf_token %}<button>Actualiser l’investigation</button></form>
+<form method="post" action="{% url 'supervisor:cancel' investigation.pk %}">{% csrf_token %}<button>Arrêter la coordination</button></form>{% endif %}
+<h2>Faits observés</h2><p>État du pipeline : {{ investigation.summary.observed_facts.pipeline_status }}</p>
+{% if investigation.summary.collection %}<section><h2>Collecte CI</h2>
+<p>{{ investigation.summary.collection.status }} · tentative distante {{ investigation.summary.collection.remote_attempt }}. Aucune cause confirmée par la collecte.</p>
+{% for item in investigation.summary.collection.access_refused %}<p class="warning">Accès refusé par la CI : {{ item.resource }} · {{ item.code }} · job {{ item.job_id }}. Aucun contournement de permission.</p>{% endfor %}
+{% for item in investigation.summary.collection.missing %}<p>Preuve absente ou expirée : {{ item.resource }} · {{ item.code }}</p>{% endfor %}
+{% for item in investigation.summary.collection.other_errors %}<p>Erreur de collecte : {{ item.resource }} · {{ item.code }}</p>{% endfor %}
+<p>Les preuves collectées ne signifient pas que leurs analyses ont été exécutées.</p></section>{% endif %}
+{% if not closed and not expired and not investigation.summary.planning_advice %}<form method="post" action="{% url 'supervisor:advice' investigation.pk %}">{% csrf_token %}<button>Demander un conseil de priorité IA, si disponible</button></form><p>Option serveur désactivée par défaut. Un conseil ne lance aucune analyse.</p>{% endif %}
+{% if investigation.summary.planning_advice %}<p>Conseil de priorité : {{ investigation.summary.planning_advice.source }} · {{ investigation.summary.planning_advice.order|idea_names_list }} · {{ investigation.summary.planning_advice.fallback_reason }}</p>{% endif %}
+{% for profile in investigation.summary.planning_advice.profiles %}<p>Profil {{ profile.business_objective }} : {{ profile.model }} · {{ profile.source }}{% if profile.fallback_reason %} · {{ profile.fallback_reason }}{% endif %}</p>{% endfor %}
+{% for job in investigation.summary.failed_jobs %}<p>{{ job.job_key }} · tentative {{ job.attempt }} · {{ job.status }} · code {{ job.exit_code }}</p>{% empty %}<p>Aucun job échoué observé dans ce pipeline.</p>{% endfor %}
+<h2>Étapes et agents</h2><ol>{% for step in steps %}<li class="card"><strong>{{ step.objective|idea_names }}</strong> · {{ step.status }}
+{% if step.agent_role %}<p>Agent : {{ step.agent_role }} · analyse « {{ step.analyzer|idea_name }} »</p>{% endif %}
+<p>{{ step.duration_ms }} ms · {{ step.error_code }} {{ step.stop_reason }}</p>
+{% if step.status == 'WAITING_APPROVAL' and not closed and not expired %}<form method="post" action="{% url 'supervisor:request' investigation.pk step.pk %}">{% csrf_token %}<button>Demander cette analyse avec mon autorisation backend</button></form>{% endif %}
+{% if step.result.usable %}<p>Résultat vérifié dans son périmètre · {{ step.result.engine }}</p>
+{% if step.result.result.analysis.excerpt %}<pre>{{ step.result.result.analysis.excerpt }}</pre>{% endif %}
+{% if step.result.result.analysis.summary %}<p>Interprétation à vérifier : {{ step.result.result.analysis.summary|idea_names }}</p>{% endif %}
+<p>Les causes et remédiations restent des hypothèses ou propositions non confirmées.</p>{% endif %}
+{% if step.result.inconsistency %}<p class="warning">Désynchronisation détectée. Conserver les deux historiques et demander une réconciliation séparée. Aucune relance automatique.</p>{% endif %}
+{% for eid in step.evidence_ids %}<a href="{% url 'delivery:evidence' eid %}">Preuve {{ forloop.counter }}</a> {% endfor %}
+<details><summary>Résultat structuré et contrôles</summary><pre>{{ step.result }}</pre></details></li>{% endfor %}</ol>
+<h2>Capacités et preuves à compléter</h2>{% for item in investigation.summary.unavailable_capabilities %}<p>{{ item.analyzer|idea_name }} : {% for r in item.reasons %}{{ r.message|idea_names }} {% endfor %}</p>{% empty %}<p>Aucune capacité pertinente bloquée par les preuves examinées.</p>{% endfor %}
+{% for item in investigation.summary.inconsistencies %}<p class="warning">{{ item.inconsistency }} · analyse {{ item.analysis_id }} · demande backend {{ item.backend_run_id }}. Réconciliation manuelle requise.</p>{% endfor %}
+<h2>Prochaine action humaine</h2><p>{{ investigation.summary.next_human_action|idea_names }}</p>
+<h2>Limites</h2>{% for text in investigation.summary.limitations %}<p>{{ text|idea_names }}</p>{% endfor %}
+<p>{{ investigation.stop_reason }}</p><details><summary>Synthèse structurée</summary><pre>{{ investigation.summary }}</pre></details>
+<h2>Évaluation des réponses</h2>
+<p>{{ investigation.summary.evaluation_summary.accepted }} résultat(s) admis ; {{ investigation.summary.evaluation_summary.needs_data }} en attente de preuves ; {{ investigation.summary.evaluation_summary.blocked }} bloqué(s). Exactitude sémantique : {{ investigation.summary.evaluation_summary.semantic_accuracy }}.</p>
+{% for evaluation in investigation.summary.agent_results %}<p>Agent {{ evaluation.agent_role }} · {{ evaluation.capability_id|idea_name }} : {{ evaluation.status }} · revue humaine nécessaire.</p><details><summary>Contrôles</summary><pre>{{ evaluation.checks }}</pre></details>{% endfor %}
+<h2>Matrice des preuves</h2>
+{% for item in investigation.summary.evidence_matrix %}<p>{{ item.kind }} · {{ item.origin }} · {% if item.admissible %}admissible{% else %}non admissible : {{ item.reason_codes|join:', ' }}{% endif %} · <a href="{% url 'delivery:evidence' item.id %}">preuve</a></p>{% empty %}<p>Aucune preuve enregistrée.</p>{% endfor %}
+{% endblock %}

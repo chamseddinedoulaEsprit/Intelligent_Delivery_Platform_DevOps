@@ -63,6 +63,9 @@ training_kaggle/local-tools/
 training_kaggle/results/*/llama.cpp/
 # Copies locales de depots Git (httpx, depot de demo) : ce sont d'autres depots, pas du code du projet
 artifacts/real-devops-integration-review/live-check/
+# Depots Git imbriques (copie de revue de l'orchestrateur, fixture de test) : pas du code de l'application
+artifacts/agentic-orchestrator-production-review/isolated-copy/
+artifacts/hybrid-architecture-20261013/mini-coverage-repo/
 
 # ---------- Labo et outils locaux (deja exclus avant) ----------
 voting-app/

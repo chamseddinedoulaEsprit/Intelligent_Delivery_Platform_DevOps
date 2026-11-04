@@ -1,0 +1,6 @@
+{% extends 'delivery/base.html' %}{% block workspace %}
+<h1>Catalogue public · {{ link.remote_name }}</h1>
+<p>Fenêtre de 30 workflows et 30 exécutions maximum. Cette consultation explicite ne crée aucun pipeline ni analyse.</p>
+<h2>Workflows</h2>{% for row in catalog.workflows %}<p>{{ row.id }} · {{ row.name }}</p>{% empty %}<p>Aucun workflow disponible.</p>{% endfor %}
+<h2>Exécutions</h2>{% for row in catalog.workflow_runs %}<p>{{ row.id }} · {{ row.name }} · tentative {{ row.run_attempt }} · {{ row.status }} / {{ row.conclusion }} · {{ row.head_sha }}</p>{% endfor %}
+<a href="{% url 'ci:index' %}">Retour aux imports</a>{% endblock %}

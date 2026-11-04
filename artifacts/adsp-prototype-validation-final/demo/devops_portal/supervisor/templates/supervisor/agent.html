@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% block content %}
+<h1>Agent DevOps · {{ run.repository.name }}</h1>
+<p>Décrivez le problème en langage naturel. L’orchestrateur planifie au plus quatre capacités et six décisions. Les profils spécialistes sont servis par Ollama Ubuntu/WSL ; aucune commande ni intervention n’est autorisée.</p>
+<form method="post" action="{% url 'supervisor:agent_run' run.pk %}">{% csrf_token %}{{ form.as_p }}<button>Lancer l’analyse agentique</button></form>
+<h2>Historique</h2>
+{% for inv in history %}<p><a href="{% url 'supervisor:agent_status' inv.pk %}">{{ inv.created_at }} · {{ inv.status }} · {{ inv.planning_source }}</a></p>{% empty %}<p>Aucune orchestration enregistrée.</p>{% endfor %}
+{% endblock %}
