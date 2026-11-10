@@ -1,0 +1,70 @@
+{
+  "checked_on_local_date": "2026-11-05",
+  "timezone": "Africa/Tunis",
+  "source_commit": "87a8d218f453188eaf66e84d9c60ef506987eb0e",
+  "report": {
+    "path": "RAPPORT_TECHNIQUE.md",
+    "version": "1.1",
+    "sha256": "2158e39289da4f020c1d0d87a61de6631031d7a22a3f5e0e9c31e9646ed65e6e",
+    "word_count_whitespace": 9175,
+    "local_links_checked": 50,
+    "missing_local_links": [],
+    "unfinished_draft_markers": 0,
+    "pdf_rendered": false,
+    "final_pdf_page_count": null,
+    "design_thinking": {
+      "included": true,
+      "personas": 4,
+      "personas_empirically_validated": false,
+      "user_interviews_documented": false,
+      "usability_test_results_available": false
+    }
+  },
+  "software_checks": [
+    {
+      "command": ".\\devops_portal\\.venv\\Scripts\\python.exe -B -m unittest training_kaggle.test_training_contracts training_kaggle.test_profile_campaign training_kaggle.test_tool_distillation training_kaggle.test_tool_review training_kaggle.test_reviewed_corpus -q",
+      "exit_code": 0,
+      "tests_run": 20,
+      "skipped": 0,
+      "duration_seconds": 1.353,
+      "result": "OK",
+      "model_training_executed": false
+    },
+    {
+      "command": ".\\devops_portal\\.venv\\Scripts\\python.exe -B devops_portal/manage.py test workflow console delivery supervisor --settings=supervisor.test_settings -v 1",
+      "exit_code": 0,
+      "tests_run": 261,
+      "skipped": 1,
+      "duration_seconds": 338.933,
+      "result": "OK (skipped=1)",
+      "system_check": "System check identified no issues (0 silenced).",
+      "database": "SQLite :memory: via workflow.test_settings",
+      "production_database_migrated": false
+    }
+  ],
+  "archived_artifact_integrity": {
+    "root": "artifacts/seven-prototypes-20261013/pipeline-failure-ml-attempt2",
+    "manifest": "manifest.json",
+    "algorithm": "SHA-256",
+    "verified_files": [
+      "dataset-audit.json",
+      "evaluation.json",
+      "model.pkl",
+      "shap-blocked.json",
+      "test-predictions.jsonl",
+      "test.jsonl",
+      "train.jsonl",
+      "val.jsonl"
+    ],
+    "matching_files": 8,
+    "mismatches": []
+  },
+  "scope": {
+    "new_gpu_training": false,
+    "new_kaggle_submission": false,
+    "new_llm_generation": false,
+    "live_service_availability_verified": false,
+    "human_semantic_review_performed": false,
+    "performance_metrics_source": "Existing experiment reports and JSON artifacts; not rerun for report writing."
+  }
+}
