@@ -135,6 +135,8 @@ export default function App() {
     const onKey = (e) => {
       const tag = e.target.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA') { if (e.key === 'Escape') e.target.blur(); return; }
+      // A focused video keeps Space (play/pause) and arrows (seek); Escape gives the keys back to the deck.
+      if (tag === 'VIDEO') { if (e.key === 'Escape') e.target.blur(); return; }
       const onButton = tag === 'BUTTON';
       const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
       if (['ArrowRight', 'PageDown'].includes(key) || ((key === ' ' || key === 'Enter') && !onButton)) { e.preventDefault(); next(); }
