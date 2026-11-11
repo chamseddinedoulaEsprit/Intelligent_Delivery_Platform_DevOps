@@ -1,0 +1,226 @@
+{
+ "fps": 30,
+ "duration_s": 90.033,
+ "blocks": [
+  {
+   "name": "intro",
+   "start": 0.0,
+   "end": 7.5,
+   "title": null,
+   "eyebrow": null,
+   "caption": null,
+   "clips": []
+  },
+  {
+   "name": "overview",
+   "start": 6.7,
+   "end": 15.7,
+   "title": "Every pipeline at a glance",
+   "eyebrow": "PLATFORM OVERVIEW",
+   "caption": "4 business objectives \u00b7 pipeline health \u00b7 recent runs",
+   "clips": [
+    {
+     "src": "00:42.5",
+     "dur": 9.0,
+     "speed": 1.0,
+     "chip": null,
+     "freeze": false
+    }
+   ]
+  },
+  {
+   "name": "realci",
+   "start": 15.2,
+   "end": 25.8,
+   "title": "Real failures from GitHub Actions",
+   "eyebrow": "REAL CI DATA",
+   "caption": "Real runs \u00b7 real commits \u00b7 read-only import",
+   "clips": [
+    {
+     "src": "01:12",
+     "dur": 4.0,
+     "speed": 1.0,
+     "chip": null,
+     "freeze": false
+    },
+    {
+     "src": "02:00",
+     "dur": 4.0,
+     "speed": 1.0,
+     "chip": null,
+     "freeze": false
+    },
+    {
+     "src": "02:44",
+     "dur": 3.2,
+     "speed": 1.0,
+     "chip": null,
+     "freeze": false
+    }
+   ]
+  },
+  {
+   "name": "agent",
+   "start": 25.3,
+   "end": 36.967,
+   "title": "The AI agent explains the failure",
+   "eyebrow": "AI AGENT",
+   "caption": "Advisory only \u2014 no action is executed",
+   "clips": [
+    {
+     "src": "03:11",
+     "dur": 7.0,
+     "speed": 0.6,
+     "chip": null,
+     "freeze": false
+    }
+   ]
+  },
+  {
+   "name": "critical",
+   "start": 36.467,
+   "end": 42.267,
+   "title": "Critical path \u2014 computed, not guessed",
+   "eyebrow": "DELIVERY INSIGHTS",
+   "caption": null,
+   "clips": [
+    {
+     "src": "03:20",
+     "dur": 2.9,
+     "speed": 0.5,
+     "chip": null,
+     "freeze": false
+    }
+   ]
+  },
+  {
+   "name": "objectives",
+   "start": 41.767,
+   "end": 46.767,
+   "title": "16 analyses \u00b7 4 business objectives",
+   "eyebrow": "COVERAGE",
+   "caption": null,
+   "clips": [
+    {
+     "src": "08:30",
+     "dur": 5.0,
+     "speed": 1.0,
+     "chip": null,
+     "freeze": true
+    }
+   ]
+  },
+  {
+   "name": "evidence",
+   "start": 46.267,
+   "end": 54.967,
+   "title": "Every result comes with its evidence",
+   "eyebrow": "EXPLAINABLE RESULTS",
+   "caption": null,
+   "clips": [
+    {
+     "src": "03:41",
+     "dur": 4.0,
+     "speed": 1.0,
+     "chip": null,
+     "freeze": false
+    },
+    {
+     "src": "04:09",
+     "dur": 5.0,
+     "speed": 1.0,
+     "chip": null,
+     "freeze": false
+    }
+   ]
+  },
+  {
+   "name": "montage",
+   "start": 54.467,
+   "end": 71.467,
+   "title": "Every kind of failure, explained",
+   "eyebrow": "ONE METHOD",
+   "caption": null,
+   "clips": [
+    {
+     "src": "06:39",
+     "dur": 2.2,
+     "speed": 1.0,
+     "chip": "Syntax error",
+     "freeze": false
+    },
+    {
+     "src": "07:00",
+     "dur": 4.0,
+     "speed": 1.0,
+     "chip": "Syntax error",
+     "freeze": false
+    },
+    {
+     "src": "07:11",
+     "dur": 3.0,
+     "speed": 1.0,
+     "chip": "Syntax error",
+     "freeze": false
+    },
+    {
+     "src": "07:35",
+     "dur": 5.0,
+     "speed": 1.0,
+     "chip": "Unknown dependency version",
+     "freeze": false
+    },
+    {
+     "src": "09:54",
+     "dur": 4.0,
+     "speed": 1.0,
+     "chip": "Failing test",
+     "freeze": false
+    }
+   ]
+  },
+  {
+   "name": "trace",
+   "start": 70.967,
+   "end": 75.633,
+   "title": "Traceable evidence",
+   "eyebrow": "TRACEABILITY",
+   "caption": "Provenance and source excerpt for every input",
+   "clips": [
+    {
+     "src": "09:50",
+     "dur": 2.8,
+     "speed": 0.6,
+     "chip": null,
+     "freeze": false
+    }
+   ]
+  },
+  {
+   "name": "back",
+   "start": 75.033,
+   "end": 81.033,
+   "title": null,
+   "eyebrow": null,
+   "caption": null,
+   "clips": [
+    {
+     "src": "11:21",
+     "dur": 6.0,
+     "speed": 1.0,
+     "chip": null,
+     "freeze": false
+    }
+   ]
+  },
+  {
+   "name": "outro",
+   "start": 80.033,
+   "end": 90.033,
+   "title": null,
+   "eyebrow": null,
+   "caption": null,
+   "clips": []
+  }
+ ]
+}

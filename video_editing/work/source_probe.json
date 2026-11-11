@@ -1,0 +1,28 @@
+{
+  "file": "validation final/demo.mp4",
+  "size_bytes": 46723811,
+  "tracks": [
+    {
+      "type": "video",
+      "timescale": 90000,
+      "duration_s": 687.433,
+      "codec": "avc1",
+      "width": 1918,
+      "height": 946,
+      "samples": 20623,
+      "avg_fps": 30.0,
+      "constant_frame_rate": true,
+      "keyframes": 128
+    },
+    {
+      "type": "audio",
+      "timescale": 48000,
+      "duration_s": 686.763,
+      "codec": "mp4a",
+      "channels": 2,
+      "sample_rate": 48000,
+      "samples": 32192
+    }
+  ],
+  "duration_s": 687.434
+}

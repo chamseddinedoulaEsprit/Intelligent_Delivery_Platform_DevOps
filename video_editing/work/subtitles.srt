@@ -1,0 +1,56 @@
+1
+00:00:00,800 --> 00:00:06,700
+INTELLIGENT DELIVERY PLATFORM
+From commit to decision.
+
+2
+00:00:06,900 --> 00:00:15,250
+Every pipeline at a glance
+4 business objectives · pipeline health · recent runs
+
+3
+00:00:15,400 --> 00:00:25,350
+Real failures from GitHub Actions
+Real runs · real commits · read-only import
+
+4
+00:00:25,500 --> 00:00:36,517
+The AI agent explains the failure
+Advisory only — no action is executed
+
+5
+00:00:36,667 --> 00:00:41,817
+Critical path — computed, not guessed
+
+6
+00:00:41,967 --> 00:00:46,317
+16 analyses · 4 business objectives
+
+7
+00:00:46,467 --> 00:00:54,517
+Every result comes with its evidence
+
+8
+00:00:54,567 --> 00:01:02,767
+Every kind of failure, explained
+Syntax error
+
+9
+00:01:02,867 --> 00:01:07,467
+Every kind of failure, explained
+Unknown dependency version
+
+10
+00:01:07,567 --> 00:01:11,167
+Every kind of failure, explained
+Failing test
+
+11
+00:01:11,167 --> 00:01:15,183
+Traceable evidence
+Provenance and source excerpt for every input
+
+12
+00:01:20,633 --> 00:01:28,433
+INTELLIGENT DELIVERY PLATFORM
+Smarter pipelines. Better decisions.

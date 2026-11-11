@@ -1,0 +1,99 @@
+{
+  "status": "PROPOSAL — waiting for approval (phase 3). Nothing has been edited or rendered.",
+  "source": {
+    "path": "validation final/demo.mp4",
+    "sha256_file": "video_editing/work/source_sha256.txt",
+    "duration_s": 687.4,
+    "video": "H.264 1918x946 30 fps CFR",
+    "audio": "AAC stereo 48 kHz, ambient noise only — removed"
+  },
+  "output": {
+    "path": "video_editing/output/IDP_Final_Demo.mp4",
+    "video": "H.264 High, 1920x1080, 30 fps, yuv420p, CRF 18",
+    "audio": "AAC 192 kb/s stereo 48 kHz, music only",
+    "target_duration_s": 104,
+    "framing": "source UI at 1:1 (1918x946) or slightly reduced inside a branded 1920x1080 canvas; zooms <= 1.5x"
+  },
+  "brand": {
+    "colors": { "navy": "#08111F", "deep_blue": "#10233F", "electric_blue": "#2563EB", "cyan": "#06B6D4", "white": "#F8FAFC", "light_gray": "#CBD5E1" },
+    "font": "Segoe UI Semibold / Segoe UI (installed on Windows 11)",
+    "title_style": "uppercase eyebrow in cyan + white title, 0.5 s rise-and-fade, thin cyan underline"
+  },
+  "excluded_ranges": [
+    { "start": "00:11", "end": "00:39", "reason": "auth.json with readable backend tokens" },
+    { "start": "04:33", "end": "04:41", "reason": "Google AI Studio credentials page (external)" }
+  ],
+  "timeline": [
+    { "id": 1, "out": "00:00-00:07", "type": "generated", "name": "Cinematic introduction",
+      "text": { "eyebrow": "AI-ASSISTED CI/CD DIAGNOSIS", "title": "INTELLIGENT DELIVERY PLATFORM", "subtitle": "From commit to decision." },
+      "visual": "navy gradient, slow drifting cyan/blue light, title reveal word by word, thin cyan line drawing under the title",
+      "transition_out": "zoom-through dissolve (0.6 s) into the real dashboard", "music": "fade-in 2 s, soft pad" },
+    { "id": 2, "out": "00:07-00:17", "type": "footage", "name": "Platform overview",
+      "clips": [ { "src": "00:42-00:51", "effect": "Ken Burns 1.00 -> 1.25 towards the pipeline health ring" } ],
+      "text": { "title": "EVERY PIPELINE AT A GLANCE", "caption": "4 business objectives · pipeline health · recent runs" },
+      "transition_out": "short cross-dissolve (0.4 s)" },
+    { "id": 3, "out": "00:17-00:28", "type": "footage", "name": "Real CI data",
+      "clips": [
+        { "src": "01:12-01:16", "effect": "push-in on the red (failed) runs" },
+        { "src": "02:01-02:05", "effect": "zoom on the red 'package' node of the run graph" },
+        { "src": "02:44-02:47", "effect": "zoom on the changed line of the commit diff" } ],
+      "text": { "title": "REAL FAILURES FROM GITHUB ACTIONS", "caption": "Real runs · real commits · read-only import" },
+      "transition_out": "cuts on the beat, then whip-dissolve (0.3 s)" },
+    { "id": 4, "out": "00:28-00:40", "type": "footage", "name": "AI agent explanation",
+      "clips": [ { "src": "02:16-02:26", "effect": "push-in on the decisive log line, then on the agent answer; animated highlight frame (cyan)" } ],
+      "text": { "title": "THE AI AGENT EXPLAINS THE FAILURE", "caption": "Advisory only — no action is executed" },
+      "atmosphere": "slightly more technological: cyan accents, subtle scanline on the highlight frame",
+      "transition_out": "slide-left dissolve (0.4 s)" },
+    { "id": 5, "out": "00:40-00:47", "type": "footage", "name": "Critical path",
+      "clips": [ { "src": "03:18-03:24", "effect": "slow left-to-right pan along lint -> test -> package" } ],
+      "text": { "title": "CRITICAL PATH — COMPUTED, NOT GUESSED" },
+      "transition_out": "cross-dissolve (0.4 s)" },
+    { "id": 6, "out": "00:47-00:52", "type": "footage", "name": "Business objectives",
+      "clips": [ { "src": "03:29-03:33", "effect": "push-in on the four objective rings" } ],
+      "text": { "title": "16 ANALYSES · 4 BUSINESS OBJECTIVES" },
+      "transition_out": "cut" },
+    { "id": 7, "out": "00:52-01:01", "type": "footage", "name": "Evidence-backed results",
+      "clips": [
+        { "src": "03:41-03:45", "effect": "zoom on 'Suggestion du passage décisif CI'" },
+        { "src": "04:09-04:14", "effect": "zoom on the critical-path explanation" } ],
+      "text": { "title": "EVERY RESULT COMES WITH ITS EVIDENCE" },
+      "transition_out": "zoom transition (0.5 s)" },
+    { "id": 8, "out": "01:01-01:21", "type": "footage", "name": "Every kind of failure (montage)",
+      "clips": [
+        { "src": "06:41-06:43", "chip": "Syntax error", "effect": "fast cut, red 'lint' node" },
+        { "src": "06:52-06:56", "chip": "Syntax error", "effect": "push-in on the agent answer" },
+        { "src": "07:12-07:14", "chip": "Syntax error", "effect": "zoom on 'def multiply(a, b)'" },
+        { "src": "07:40-07:45", "chip": "Unknown dependency version", "effect": "push-in on 'requests==99.0.0'" },
+        { "src": "08:41-08:46", "chip": "Failing test", "effect": "push-in on 'AssertionError -1 != 5'" } ],
+      "text": { "title": "ONE METHOD, EVERY KIND OF FAILURE" },
+      "transition_out": "cross-dissolve (0.4 s)" },
+    { "id": 9, "out": "01:21-01:26", "type": "footage", "name": "Traceability",
+      "clips": [ { "src": "09:51-09:55", "effect": "slow push-in on the evidence provenance" } ],
+      "text": { "title": "TRACEABLE EVIDENCE" },
+      "transition_out": "cross-dissolve (0.5 s)" },
+    { "id": 10, "out": "01:26-01:34", "type": "footage", "name": "Back to the dashboard",
+      "clips": [ { "src": "11:18-11:24", "effect": "slow pull-out (1.15 -> 1.00), darkening to navy" } ],
+      "text": null,
+      "transition_out": "dip to navy (0.8 s)" },
+    { "id": 11, "out": "01:34-01:44", "type": "generated", "name": "Professional closing",
+      "text": { "title": "INTELLIGENT DELIVERY PLATFORM", "subtitle": "Smarter pipelines. Better decisions.",
+                "motto": "Engines compute · LLMs explain · humans decide.",
+                "credits": "Advanced Data Science Project · 2026 · Supervisor: Mohamed Aziz KASSEB" },
+      "visual": "same visual language as the intro, title then subtitle then motto",
+      "music": "final swell, 3 s fade-out", "transition_out": "fade to black" }
+  ],
+  "removed_footage_summary": "about 583 s removed: waits (252 s static), repeated pages, scrolling, GitHub README, commit lists, the two excluded ranges",
+  "music": {
+    "proposal_A": "original instrumental track composed procedurally in Python (pads, soft arpeggio, light pulse, 84 BPM): no third-party rights, separate file video_editing/assets/music_idp_ambient.wav",
+    "proposal_B": "a track you provide with a royalty-free licence (e.g. YouTube Audio Library, Pixabay Music) at video_editing/assets/music.mp3, licence in assets/LICENSE_MUSIC.txt",
+    "mix": "-18 LUFS integrated, true peak <= -1.5 dBTP, 2 s fade-in, 3 s fade-out, cuts aligned on the beat (0.714 s)",
+    "separate_track": "the music stays in its own file; the timeline can later receive a narration track"
+  },
+  "subtitles": "work/subtitles.srt with the on-screen titles and captions (accessibility, LinkedIn autoplay without sound)",
+  "deliverables_after_approval": [
+    "output/IDP_Preview.mp4 (720p, fast) — for your review",
+    "output/IDP_Final_Demo.mp4 — after your approval of the preview",
+    "work/final_timeline.md", "work/editing_report.md", "work/subtitles.srt"
+  ],
+  "blocking_dependency": "FFmpeg + FFprobe are not installed. Proposed: winget install --id Gyan.FFmpeg -e (user install, about 100 MB). Needs your approval."
+}

@@ -1,0 +1,10 @@
+# Extracted frames and review sheets contain screenshots of the source video, including
+# a visible backend token around 00:16-00:35: never commit them.
+frames/
+work/*.jpg
+work/*.png
+work/probe_page.html
+assets/*.wav
+assets/*.mp3
+output/
+work/new_demo/
