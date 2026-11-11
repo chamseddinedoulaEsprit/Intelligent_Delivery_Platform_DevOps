@@ -33,7 +33,7 @@ La commande produit **un seul fichier**, `presentation\dist\index.html`, qui con
 |---|---|
 | → · Espace · Entrée | suivant (étape de la diapositive, puis diapositive suivante) |
 | ← | précédent |
-| F | plein écran |
+| F · bouton « Full screen » (barre du bas) · bouton « Start in full screen » (diapositive de titre) | plein écran ; Échap ou « Exit full screen » pour en sortir |
 | L | pointeur laser (point rouge qui suit la souris ; Échap pour l'enlever) |
 | O | vue d'ensemble des diapositives |
 | Clic sur un chapitre (barre du haut) | aller directement à cette partie |

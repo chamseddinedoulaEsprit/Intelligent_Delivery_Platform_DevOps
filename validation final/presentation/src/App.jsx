@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
+import { Maximize2, Minimize2 } from 'lucide-react';
 import { SECTIONS, slides } from './slides.jsx';
 import { NetworkBackground } from './components.jsx';
 import { TALK } from './config.js';
@@ -36,6 +37,30 @@ function formatTime(seconds) {
 
 const canAnimate = () => !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/* Full screen of the whole deck (with the older WebKit prefix as a fallback). */
+const fullscreenElement = () => document.fullscreenElement || document.webkitFullscreenElement;
+function toggleFullscreen() {
+  if (fullscreenElement()) (document.exitFullscreen || document.webkitExitFullscreen)?.call(document);
+  else {
+    const root = document.documentElement;
+    (root.requestFullscreen || root.webkitRequestFullscreen)?.call(root)?.catch?.(() => {});
+  }
+}
+
+function useIsFullscreen() {
+  const [full, setFull] = useState(() => !!fullscreenElement());
+  useEffect(() => {
+    const sync = () => setFull(!!fullscreenElement());
+    document.addEventListener('fullscreenchange', sync);
+    document.addEventListener('webkitfullscreenchange', sync);
+    return () => {
+      document.removeEventListener('fullscreenchange', sync);
+      document.removeEventListener('webkitfullscreenchange', sync);
+    };
+  }, []);
+  return full;
+}
+
 /* Mouse-following highlight on cards (".spot"): sets --mx/--my in the element's own (unscaled) pixels. */
 function useSpotlight() {
   useEffect(() => {
@@ -69,6 +94,7 @@ export default function App() {
   const [elapsed, setElapsed] = useState(0);
   const [running, setRunning] = useState(false);
   const [laser, setLaser] = useState(null);       // null = off, else {x, y} in stage pixels
+  const isFull = useIsFullscreen();
   const [hint, setHint] = useState(true);
   const [splash, setSplash] = useState(null);     // chapter screen shown when a new section starts
   const started = useRef(false);
@@ -150,10 +176,8 @@ export default function App() {
       else if (key === 'c') { started.current = true; setRunning((r) => !r); }
       else if (key === 'r') setElapsed(0);
       else if (key === '?' || key === 'h') setHelp((v) => !v);
-      else if (key === 'f') {
-        if (document.fullscreenElement) document.exitFullscreen();
-        else document.documentElement.requestFullscreen?.();
-      } else if (key === 'Escape') { setOverview(false); setHelp(false); setLaser(null); }
+      else if (key === 'f') toggleFullscreen();
+      else if (key === 'Escape') { setOverview(false); setHelp(false); setLaser(null); }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -190,7 +214,7 @@ export default function App() {
         <main className={`slide slide-${slide.layout || 'default'} ${document.startViewTransition ? '' : `enter-${direction}`}`} key={slide.id}
               aria-roledescription="slide" aria-label={`${index + 1} of ${slides.length}: ${slide.title}`}>
           {slide.layout !== 'title' && slide.heading !== false && <h2>{slide.title}</h2>}
-          <SlideBody step={step} goTo={goTo} />
+          <SlideBody step={step} goTo={goTo} fullscreen={{ active: isFull, toggle: toggleFullscreen }} />
         </main>
 
         <footer className="deck-footer">
@@ -200,6 +224,11 @@ export default function App() {
             {remaining <= 120 ? '⏱ ' : ''}{formatTime(remaining)}{running ? '' : ' ⏸'}
           </span>
           <span className="counter">{index + 1} / {slides.length}</span>
+          <button type="button" className={`fs-button ${isFull ? 'on' : ''}`} onClick={toggleFullscreen}
+                  aria-pressed={isFull} title="F: full screen">
+            {isFull ? <Minimize2 size={24} strokeWidth={2.4} aria-hidden="true" /> : <Maximize2 size={24} strokeWidth={2.4} aria-hidden="true" />}
+            <span>{isFull ? 'Exit full screen' : 'Full screen'}</span>
+          </button>
           <nav className="footer-nav" aria-label="Navigation">
             <button type="button" onClick={prev} aria-label="Previous">←</button>
             <button type="button" onClick={() => setOverview(true)} aria-label="Overview">▦</button>

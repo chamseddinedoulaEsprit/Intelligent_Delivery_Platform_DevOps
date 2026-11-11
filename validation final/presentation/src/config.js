@@ -9,6 +9,6 @@ export const TALK = {
   // Media: copy the files into presentation/public/ and put their names here (e.g. 'demo.mp4').
   // Empty = a placeholder is shown instead.
   demoVideo: 'demo.mp4',        // edited 90 s demo (copy of validation final/demo.mp4 in public/)
-  promoVideo: '',
+  promoVideo: 'promo.mp4',      // 70 s commercial video (public/promo.mp4)
   poster: 'poster.png',
 };

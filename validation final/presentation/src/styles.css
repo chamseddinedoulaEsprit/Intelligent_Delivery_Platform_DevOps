@@ -692,6 +692,7 @@ html[data-dir='back']::view-transition-new(slide) { animation: vt-in-left 560ms 
 
 /* Poster shown whole (portrait) in the marketing slide */
 .mk-right img.media { object-fit: contain; background: var(--surface); border: 2px solid var(--line); }
+.mk-right video.media { height: auto; aspect-ratio: 16 / 9; object-fit: contain; }   /* promo shown whole, not cropped */
 
 /* Clickable poster thumbnail + full-screen lightbox (fixed inside the scaled stage = covers the stage) */
 .media-btn { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; border-radius: 22px; cursor: zoom-in; }
@@ -704,3 +705,18 @@ html[data-dir='back']::view-transition-new(slide) { animation: vt-in-left 560ms 
   background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); animation: fade-in 250ms ease both;
 }
 .lightbox img { height: 860px; width: auto; max-width: 100%; border-radius: 16px; box-shadow: var(--shadow-lift); animation: pop 350ms cubic-bezier(.2, .9, .3, 1.3) both; }
+
+/* Full-screen controls: footer toggle + call to action on the title slide */
+.fs-button {
+  display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 18px; border-radius: 14px;
+  border: 2px solid var(--line); background: var(--bg); font-size: 24px; font-weight: 700; color: var(--ink);
+  transition: all 200ms ease;
+}
+.fs-button:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+.fs-button.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.start-fs {
+  display: inline-flex; align-items: center; gap: 14px; margin-top: 30px; padding: 16px 30px; border: 0; border-radius: 999px;
+  font-size: 30px; font-weight: 700; background: var(--grad); color: var(--accent-ink); box-shadow: var(--shadow-lift);
+  animation: rise 700ms 1200ms cubic-bezier(.2, .7, .2, 1) both; transition: transform 200ms ease;
+}
+.start-fs:hover { transform: translateY(-3px) scale(1.02); }

@@ -1,5 +1,5 @@
 import {
-  Activity, Bot, BookOpen, Boxes, BrainCircuit, CheckCircle2, Cog, Eye, FlaskConical, Github, GitBranch, Lock, Megaphone,
+  Activity, Bot, BookOpen, Maximize2, Boxes, BrainCircuit, CheckCircle2, Cog, Eye, FlaskConical, Github, GitBranch, Lock, Megaphone,
   MessageSquareText, MonitorSmartphone, Rocket, ShieldCheck, Sparkles, TestTube2, TriangleAlert, UserCheck, Workflow, XCircle, Zap,
 } from 'lucide-react';
 import { TALK } from './config.js';
@@ -31,13 +31,18 @@ export const slides = [
   {
     id: 'title', title: 'Title', layout: 'title',
     notes: 'Open with the tagline. Then: context, needs, market, our solution, business, results, demo.',
-    render: () => (
+    render: ({ fullscreen }) => (
       <div className="title-slide">
         <div className="title-main">
           <p className="eyebrow">{TALK.course}</p>
           <AnimatedTitle text={TALK.title} />
           <p className="tagline">{TALK.tagline}</p>
           <p className="supervisor"><span className="muted">Supervisor</span> <strong>{TALK.supervisor}</strong></p>
+          {fullscreen && !fullscreen.active && (
+            <button type="button" className="start-fs" onClick={fullscreen.toggle}>
+              <Maximize2 size={30} strokeWidth={2.4} aria-hidden="true" /> Start in full screen
+            </button>
+          )}
         </div>
         <HeroFlow />
       </div>
